@@ -1,0 +1,71 @@
+{
+  "version": "0.1",
+  "stage": {"width": 1180, "height": 820},
+  "settings": {
+    "pond": {
+      "label": "Sunny pond",
+      "times": ["day", "sunset"],
+      "spots": ["left", "middle", "right", "water", "tree"],
+      "notes": "A meadow with a big apple tree on the left, a round pond in the middle, reeds and flowers around it."
+    },
+    "forest": {
+      "label": "Quiet forest",
+      "times": ["sunset", "night"],
+      "spots": ["left", "middle", "right", "tree"],
+      "notes": "Tall trees; an old oak on the right with a cosy hole (the 'tree' spot); moss, mushrooms and a fallen log."
+    },
+    "snowy-hill": {
+      "label": "Snowy hill",
+      "times": ["day", "night"],
+      "spots": ["left", "middle", "right", "hilltop"],
+      "notes": "Pine trees, a little house with a glowing window on the left, a gentle hill for sledding on the right."
+    }
+  },
+  "props": {
+    "apple":     {"settings": ["pond"], "count_max": 5, "draggable": true},
+    "stone":     {"settings": ["pond"], "count_max": 5},
+    "lily-pad":  {"settings": ["pond"], "count_max": 4},
+    "flower":    {"settings": ["pond", "forest"], "count_max": 5, "colorable": true, "draggable": true},
+    "bush":      {"settings": ["pond", "forest"], "hide": true},
+    "log":       {"settings": ["pond", "forest"], "hide": true},
+    "leaf-pile": {"settings": ["forest"], "hide": true},
+    "mushroom":  {"settings": ["forest"], "count_max": 5},
+    "acorn":     {"settings": ["forest", "pond"], "count_max": 5, "draggable": true},
+    "firefly":   {"settings": ["forest", "pond"], "count_max": 5, "times": ["sunset", "night"]},
+    "star":      {"settings": ["forest", "pond", "snowy-hill"], "count_max": 5, "times": ["sunset", "night"]},
+    "lantern":   {"settings": ["forest", "snowy-hill"], "draggable": true},
+    "blanket":   {"settings": ["forest", "pond", "snowy-hill"], "colorable": true, "draggable": true},
+    "snowman":   {"settings": ["snowy-hill"]},
+    "carrot":    {"settings": ["snowy-hill", "pond"], "count_max": 3, "draggable": true},
+    "scarf":     {"settings": ["snowy-hill"], "colorable": true, "draggable": true},
+    "gift":      {"settings": ["snowy-hill"], "count_max": 3, "colorable": true, "draggable": true},
+    "sled":      {"settings": ["snowy-hill"]},
+    "snow-pile": {"settings": ["snowy-hill"], "hide": true},
+    "cookie":    {"settings": ["snowy-hill", "forest", "pond"], "count_max": 5, "draggable": true},
+    "bell":      {"settings": ["snowy-hill"], "count_max": 5}
+  },
+  "friends": {
+    "pip":   {"name": "Pip",   "animal": "duckling", "sound": "Quack!",         "can": ["water"], "packs": ["public", "family"]},
+    "fern":  {"name": "Fern",  "animal": "frog",     "sound": "Ribbit!",        "can": ["water"], "packs": ["public", "family"]},
+    "tully": {"name": "Tully", "animal": "turtle",   "sound": "Blub-blub!",     "can": ["water"], "packs": ["public", "family"]},
+    "olive": {"name": "Olive", "animal": "owl",      "sound": "Hoo-hoo!",       "can": ["tree"],  "packs": ["public", "family"]},
+    "bo":    {"name": "Bo",    "animal": "bunny",    "sound": "Thump-thump!",   "can": [],        "packs": ["public", "family"]},
+    "hazel": {"name": "Hazel", "animal": "hedgehog", "sound": "Snuffle-snuffle!", "can": [],      "packs": ["public", "family"]},
+    "luna":  {"name": "Luna",  "animal": "wolf pup", "sound": "Awoo!",          "can": [],        "packs": ["public", "family"]},
+    "matt":  {"name": "Matt",  "animal": "elf",      "sound": "Jingle-jingle!", "can": [],        "packs": ["family"]},
+    "misha": {"name": "Misha", "animal": "elf",      "sound": "Jingle-jingle!", "can": [],        "packs": ["family"]}
+  },
+  "colors": ["red", "orange", "yellow", "green", "blue", "purple", "pink"],
+  "poses": ["happy", "sleepy", "worried"],
+  "help_types": {
+    "tap":    "Tap a friend or a prop. Fields: target (friend id or prop kind).",
+    "find":   "A friend hides behind a prop; the child taps the prop and the friend pops out. Fields: target (friend whose spot is 'hidden' on this page), hide_in (prop kind with hide=true on this page).",
+    "count":  "Count 2-5 props of one kind by tapping each. Fields: kind, n (the page has exactly n of that kind).",
+    "say":    "The text leads into a friend's sound; the child taps the friend and it says it. Fields: target (friend id), line (that friend's kit sound).",
+    "rub":    "Rub back and forth on a friend (tickle, pat, tuck in) or a prop (polish, warm up). Fields: target.",
+    "drag":   "Drag a prop to a friend or another prop. Fields: item (draggable prop kind), to (friend id or prop kind).",
+    "color":  "Pick one of three colours for a prop. Fields: target (colorable prop kind), options (3 kit colours).",
+    "choose": "Pick one of two friends; the story goes a different way for each. Fields: options [{who, label, next}, {who, label, next}]."
+  },
+  "child_placeholder": "{child}"
+}

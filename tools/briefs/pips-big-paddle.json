@@ -1,0 +1,15 @@
+{
+ "id": "pips-big-paddle",
+ "pack": "public",
+ "mode": "day",
+ "setting": "pond",
+ "cast": [
+  "pip",
+  "fern",
+  "tully",
+  "bo"
+ ],
+ "premise": "Pip the duckling wants to get to a picnic on the far side of the pond, but the pond looks very big for a little duck. Her friends each help in their own way, and the child helps too.",
+ "theme": "It is brave to ask for help, and friends like helping.",
+ "ideas": "First choice: who helps Pip cross (Fern the frog or Tully the turtle). Second choice: who Pip shares the picnic with, or who plays with her after. Day turning to sunset at the end is nice."
+}

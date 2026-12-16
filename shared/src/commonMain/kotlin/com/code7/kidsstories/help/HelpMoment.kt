@@ -27,6 +27,13 @@ interface HelpMoment {
 
     /** Does the moment by itself after the timeout. */
     suspend fun auto(scope: HelpScope)
+
+    /**
+     * Props the scene must not draw right now because the moment draws them itself (the drag item while it is
+     * carried, and once it is given away). The scene still lays them out, so their bounds stay known. Read in
+     * composition, so a moment backs it with snapshot state. Added by the task 1332 review; default: none.
+     */
+    val hiddenProps: Set<TargetRef.Prop> get() = emptySet()
 }
 
 /**

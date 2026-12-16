@@ -115,6 +115,7 @@ fun StoryScreen(
                 animate = LocalAnimateScene.current,
                 snowmanItems = snowman,
                 revealed = session.revealed,
+                hiddenProps = host.moment.hiddenProps,
             )
             Box(Modifier.fillMaxSize()) { host.moment.Overlay(host.scope) }
             Box(Modifier.fillMaxSize()) { session.fx.Draw() }

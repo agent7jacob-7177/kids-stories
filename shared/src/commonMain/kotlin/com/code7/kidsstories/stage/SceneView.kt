@@ -77,7 +77,8 @@ import kotlin.math.sqrt
  * Beyond the contract's parameters: [animate] false freezes the cloud drift, twinkles, snow and the pop-up entrance
  * (goldens use it); [revealed] lists hidden friends (by id) to draw, stepped out beside their hiding place
  * (task 1329, for the find moment); [snowmanItems] lists what the snowman wears from the start (`"carrot"`,
- * `"scarf"`, see [snowmanStartItems]) on top of what [memory] says was attached.
+ * `"scarf"`, see [snowmanStartItems]) on top of what [memory] says was attached; [hiddenProps] are laid out (their
+ * bounds stay known) but not drawn, because a help moment draws them itself (the drag item, task 1332 review).
  */
 @Suppress("LongMethod", "LongParameterList")
 @Composable
@@ -92,6 +93,7 @@ fun SceneView(
     animate: Boolean = true,
     snowmanItems: Set<String> = emptySet(),
     revealed: Set<String> = emptySet(),
+    hiddenProps: Set<TargetRef.Prop> = emptySet(),
 ) {
     val layout = remember(scene, revealed) { layoutScene(scene, revealed) }
     val geo = requireNotNull(ArtGeometry.SETTINGS[scene.setting]) { "Unknown setting: ${scene.setting}" }
@@ -127,7 +129,9 @@ fun SceneView(
             BackdropLayer(scene, SettingLayer.FAR, SceneConstants.POP_DELAY_FAR, ctx)
             BackdropLayer(scene, SettingLayer.MID, SceneConstants.POP_DELAY_MID, ctx)
             SceneLayer {
-                layout.props.filterNot { it.inEmit }.forEachIndexed { i, p -> PropItem(p, i, snowmanItems, ctx) }
+                layout.props.filterNot { it.inEmit }.forEachIndexed { i, p ->
+                    PropItem(p, i, snowmanItems, ctx, hidden = TargetRef.Prop(p.kind, p.index) in hiddenProps)
+                }
             }
             tintFor(scene.time)?.let { tint ->
                 Box(Modifier.fillMaxSize().drawBehind { drawRect(tint, blendMode = BlendMode.Multiply) })

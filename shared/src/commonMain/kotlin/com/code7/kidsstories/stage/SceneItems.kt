@@ -74,6 +74,7 @@ internal fun PropItem(
     order: Int,
     snowmanItems: Set<String>,
     ctx: SceneCtx,
+    hidden: Boolean = false,
 ) {
     val geo = ArtGeometry.PROPS.getValue(p.kind)
     val pad = ArtGeometry.PROP_PAD
@@ -86,38 +87,40 @@ internal fun PropItem(
             .size(ctx.u(geo.w + 2 * pad), ctx.u(geo.h + 2 * pad))
             .pop(ctx, SceneConstants.POP_DELAY_PROPS),
     ) {
-        if (p.zone in GroundZones) {
-            Canvas(Modifier.fillMaxSize()) {
-                val k = size.width / (geo.w + 2 * pad)
-                val rx = geo.w * SceneConstants.PROP_SHADOW_RX * k
-                val ry = max(SceneConstants.PROP_SHADOW_MIN_RY, geo.w * SceneConstants.PROP_SHADOW_RY) * k
-                drawOval(
-                    LookColors.GroundShadow.copy(alpha = SceneConstants.PROP_SHADOW_ALPHA),
-                    Offset(size.width / 2 - rx, (pad + geo.h - 1f) * k - ry),
-                    Size(2 * rx, 2 * ry),
-                )
+        if (!hidden) {
+            if (p.zone in GroundZones) {
+                Canvas(Modifier.fillMaxSize()) {
+                    val k = size.width / (geo.w + 2 * pad)
+                    val rx = geo.w * SceneConstants.PROP_SHADOW_RX * k
+                    val ry = max(SceneConstants.PROP_SHADOW_MIN_RY, geo.w * SceneConstants.PROP_SHADOW_RY) * k
+                    drawOval(
+                        LookColors.GroundShadow.copy(alpha = SceneConstants.PROP_SHADOW_ALPHA),
+                        Offset(size.width / 2 - rx, (pad + geo.h - 1f) * k - ry),
+                        Size(2 * rx, 2 * ry),
+                    )
+                }
             }
-        }
-        PaperImage(painterResource(Art.prop(p.kind, color)), ctx)
-        if (p.kind == "snowman") {
-            if ("carrot" in
-                worn
-            ) {
-                Image(
-                    painterResource(Art.snowmanNose),
-                    null,
-                    Modifier.fillMaxSize(),
-                    contentScale = ContentScale.FillBounds,
-                )
-            }
-            if ("scarf" in worn) {
-                val scarf = ctx.memory.colors["scarf"]?.takeIf { it in ArtGeometry.PAINT }
-                Image(
-                    painterResource(Art.snowmanScarf(scarf)),
-                    null,
-                    Modifier.fillMaxSize(),
-                    contentScale = ContentScale.FillBounds,
-                )
+            PaperImage(painterResource(Art.prop(p.kind, color)), ctx)
+            if (p.kind == "snowman") {
+                if ("carrot" in
+                    worn
+                ) {
+                    Image(
+                        painterResource(Art.snowmanNose),
+                        null,
+                        Modifier.fillMaxSize(),
+                        contentScale = ContentScale.FillBounds,
+                    )
+                }
+                if ("scarf" in worn) {
+                    val scarf = ctx.memory.colors["scarf"]?.takeIf { it in ArtGeometry.PAINT }
+                    Image(
+                        painterResource(Art.snowmanScarf(scarf)),
+                        null,
+                        Modifier.fillMaxSize(),
+                        contentScale = ContentScale.FillBounds,
+                    )
+                }
             }
         }
         TrackBounds(ref, order, ctx, Modifier.offset(ctx.u(pad), ctx.u(pad)).size(ctx.u(geo.w), ctx.u(geo.h)))

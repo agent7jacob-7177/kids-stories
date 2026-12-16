@@ -196,9 +196,9 @@ class StoryEngineTest : PlatformTestBase() {
         runTest {
             val s = story("the-snowy-surprise")
             val text = "Matt and Misha are building a snow friend for %s. A special surprise, just for you!"
-            assertEquals(text.format("Aditi"), StoryEngine(s, "Aditi").state.value.text)
+            assertEquals(text.replace("%s", "Aditi"), StoryEngine(s, "Aditi").state.value.text)
             for (name in listOf(null, "", "   ")) {
-                assertEquals(text.format("friend"), StoryEngine(s, name).state.value.text, "name=$name")
+                assertEquals(text.replace("%s", "friend"), StoryEngine(s, name).state.value.text, "name=$name")
             }
             assertEquals(
                 "Now the scarf. Which colour would Aditi like?",

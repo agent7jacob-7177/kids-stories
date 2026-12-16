@@ -87,6 +87,9 @@ kotlin {
 // Res.readBytes("files/kit.json") work on Android and iOS without a second copy in git.
 val copyBundledContent =
     tasks.register<Sync>("copyBundledContent") {
+        // customDirectory below replaces src/commonMain/composeResources, so merge the committed resources
+        // (drawables, fonts, sound clips) in here together with the bundled stories and kit.
+        from(layout.projectDirectory.dir("src/commonMain/composeResources"))
         from(rootProject.layout.projectDirectory.dir("stories/samples/edited")) {
             include("*.json")
             into("files/stories")

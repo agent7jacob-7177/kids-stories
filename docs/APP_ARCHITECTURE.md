@@ -167,7 +167,21 @@ fun allPaths(story: Story): List<String>
   }
   ```
 
-- **Review.** `tools/art_export/contact_sheet.py` puts every exported item on one PNG next to the prototype's own rendering, for a vision check.
+- **Review.** `tools/art_export/contact_sheet.py` puts every exported item on one PNG next to the prototype's own rendering, for a vision check (`docs/design/art/contact_sheet.png`).
+- **Route chosen (task 1324).** `tools/art_export/run.sh` regenerates everything (SVGs, `ArtGeometry.kt`, drawables, contact sheet). The spike items `friend_pip_happy`, `prop_apple` and `setting_pond_day_far` came out identical to Chromium as Android-vector XML, so route 1 is the default. `convert.py` falls back to route 2 per item when the SVG uses something VectorDrawable cannot carry:
+  - **Vector (80 items, `drawable/*.xml`):** seven of the nine friends in every pose, every prop except the blanket (all colours), snowman body, firefly and lantern, the snowman overlays, every `_far` layer, sun, cloud and hand.
+  - **PNG (24 items):** Matt and Misha (hound's-tooth and plaid patterns), the six `_mid` layers (linear gradients on a bounding box), the moon, firefly and lantern (radial gradients), the blanket and snowman (`stroke-dasharray`).
+  - Props and friends are PNG at 3x in `drawable-xxhdpi/`. The `_mid` layers are 2x (2360 x 1640) and so live in `drawable-xhdpi/`, where 1 dp equals 1 stage unit. Total committed art is about 1.5 MB.
+  - Callers size every drawing explicitly (`Modifier.size`), so the intrinsic size of a PNG does not matter. Vector drawings are drawn in stage units: 1 dp = 1 stage unit.
+  - Not verified: how iOS draws the vector XML (only `compileKotlinIosSimulatorArm64` runs here). If iOS renders a vector wrongly, force the kind to PNG with `convert.py --force png`.
+- **What the export bakes in.**
+  - Poses: the exporter applies `player.css` for them. Happy has open eyes, sleepy has the closed-eye arcs, worried has open eyes plus brows. The `eh` (bliss) eyes are not exported.
+  - Shadows: friend shadows and grounded-prop shadows are removed, so SCENE draws them. The paper filter is not applied.
+  - Friend size: a friend is drawn into a `FRIEND_BOX_W x FRIEND_BOX_H` box (180 x 187, from `player.css` `.friend`) times `FriendGeo.scale`, with its feet at the bottom-centre of the view box. It is not drawn at its view box size. `IN_TREE_SCALE` is the extra scale for the `tree` spot.
+  - Props: each is drawn at `w + 2*PROP_PAD` by `h + 2*PROP_PAD`, origin at the bottom-centre of the unpadded box.
+  - Setting layers: both are 1180 x 820 and drawn at the stage origin. The window colour of the snowy hill at night is baked into its layers.
+- **Additions to the list above.** `prop_snowman` is the bare snowman. `player.css` shows the nose and scarf only after the story gives them, so they are overlays in the same box: `prop_snowman_nose`, `prop_snowman_scarf` and `prop_snowman_scarf_<color>`, reached by `Art.snowmanNose` and `Art.snowmanScarf(color)`.
+- **Gaps for SCENE (1327).** Not in `art.js`, so not in `ArtGeometry`: cloud positions, sizes and drift (`player.js` `renderScene`), the time tints (`player.css` `.tint.t-*`), twinkle and halo positions. Read them from `player.js` and `player.css`. `Art.portrait` returns the happy pose for friends without a `pv` view box, which has the full friend view box. Section 3 omits `shared/build.gradle.kts`, which owns `compose.resources.customDirectory`: it replaced the default `composeResources` folder, so 1324 added one `from(...)` line to `copyBundledContent` to merge `src/commonMain/composeResources` in. `Res` is `internal` to `:shared`, so `:app` tests reach drawings only through `Art`.
 
 ## 7. Stage and scene (1327 SCENE)
 - **Stage** (`stage/Stage.kt`): a fixed stage of 1180 x 820 units (`kit.stage`), scaled to fit and centred, with letterbox bars in the look's paper colour.

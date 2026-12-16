@@ -1,0 +1,263 @@
+@file:Suppress("MagicNumber")
+
+package com.code7.kidsstories.stage
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.LongState
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.withFrameMillis
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.code7.kidsstories.art.Art
+import com.code7.kidsstories.art.SettingLayer
+import com.code7.kidsstories.art.generated.ArtGeometry
+import com.code7.kidsstories.art.generated.CelestialGeo
+import com.code7.kidsstories.art.generated.SettingGeo
+import com.code7.kidsstories.content.Scene
+import com.code7.kidsstories.engine.StoryMemory
+import org.jetbrains.compose.resources.painterResource
+import kotlin.math.floor
+import kotlin.math.max
+import kotlin.math.sin
+import kotlin.math.sqrt
+
+// Numbers here are ported from player.js and player.css (see SceneConstants for the named ones).
+
+@Composable
+internal fun SkyLayer(
+    scene: Scene,
+    geo: SettingGeo,
+    ctx: SceneCtx,
+) {
+    val (top, bottom) = (geo.sky[scene.time] ?: geo.sky.values.first()).map { Color(it) }
+    SceneLayer {
+        Box(
+            Modifier.fillMaxSize().background(
+                Brush.verticalGradient(0f to top, SceneConstants.SKY_BOTTOM_STOP to bottom, 1f to bottom),
+            ),
+        )
+        if (ctx.night) Twinkles(ctx)
+        if (geo.clouds && scene.time == "day") SceneConstants.CLOUDS.forEach { Cloud(it, ctx) }
+        val sun = geo.celestial[scene.time]
+        if (sun != null && !ctx.night) Celestial(sun, ctx)
+    }
+}
+
+@Composable
+private fun Celestial(
+    c: CelestialGeo,
+    ctx: SceneCtx,
+) {
+    Image(
+        painterResource(if (c.kind == "sun") Art.sun else Art.moon),
+        null,
+        Modifier.offset(ctx.u(c.x - c.size / 2), ctx.u(c.y - c.size / 2)).size(ctx.u(c.size)),
+        contentScale = ContentScale.FillBounds,
+    )
+}
+
+@Composable
+private fun Cloud(
+    c: SceneConstants.CloudSpec,
+    ctx: SceneCtx,
+) {
+    val w = SceneConstants.CLOUD_BASE_W * c.scale
+    val h = SceneConstants.CLOUD_BASE_H * c.scale
+    Image(
+        painterResource(Art.cloud),
+        null,
+        Modifier
+            .offset(ctx.u(c.x - w / 2), ctx.u(c.y - h / 2))
+            .size(ctx.u(w), ctx.u(h))
+            .graphicsLayer {
+                // player.css `drift`: back and forth over 110 units, ease-in-out, the duration set per cloud.
+                val cycle = ctx.time.longValue / (c.driftSeconds * 1000f) % 2f
+                val p = DriftEasing.transform(if (cycle < 1f) cycle else 2f - cycle)
+                translationX =
+                    (
+                        SceneConstants.CLOUD_DRIFT_FROM +
+                            (SceneConstants.CLOUD_DRIFT_TO - SceneConstants.CLOUD_DRIFT_FROM) * p
+                    ) *
+                    ctx.unitPx
+            },
+        contentScale = ContentScale.FillBounds,
+    )
+}
+
+@Composable
+private fun Twinkles(ctx: SceneCtx) {
+    Canvas(Modifier.fillMaxSize()) {
+        val k = size.width / ArtGeometry.STAGE_W
+        for (i in 0 until SceneConstants.TWINKLE_COUNT) {
+            val x = (i * SceneConstants.TWINKLE_X_MUL + SceneConstants.TWINKLE_X_ADD) % ArtGeometry.STAGE_W
+            val y = SceneConstants.TWINKLE_Y_ADD + (i * SceneConstants.TWINKLE_Y_MUL) % SceneConstants.TWINKLE_Y_MOD
+            // player.css `tw`: opacity .25 to 1 and back every 2.8 s, started after a delay; before it starts it is
+            // fully on.
+            val local =
+                ctx.time.longValue / 1000f - (i % SceneConstants.TWINKLE_DELAY_MOD) * SceneConstants.TWINKLE_DELAY_STEP
+            val alpha =
+                if (local < 0f) {
+                    1f
+                } else {
+                    val cycle = local / SceneConstants.TWINKLE_SECONDS % 1f
+                    val p = DriftEasing.transform(if (cycle < 0.5f) cycle * 2f else 2f - cycle * 2f)
+                    SceneConstants.TWINKLE_MIN_ALPHA + (1f - SceneConstants.TWINKLE_MIN_ALPHA) * p
+                }
+            val half = SceneConstants.TWINKLE_SIZE / 2
+            drawCircle(Color.White.copy(alpha = alpha), half * k, Offset((x + half) * k, (y + half) * k))
+        }
+    }
+}
+
+@Composable
+internal fun BackdropLayer(
+    scene: Scene,
+    layer: SettingLayer,
+    delayMs: Float,
+    ctx: SceneCtx,
+) {
+    val res = Art.settingLayer(scene.setting, scene.time, layer) ?: return
+    SceneLayer {
+        Box(Modifier.fillMaxSize().pop(ctx, delayMs)) { PaperImage(painterResource(res), ctx) }
+    }
+}
+
+@Composable
+internal fun EmitLayer(
+    scene: Scene,
+    geo: SettingGeo,
+    layout: SceneLayout,
+    snowmanItems: Set<String>,
+    ctx: SceneCtx,
+) {
+    SceneLayer {
+        if (geo.snow) Snow(ctx)
+        val moon = geo.celestial[scene.time]
+        if (moon != null && ctx.night) Celestial(moon, ctx)
+        layout.props.filter { it.inEmit }.forEachIndexed {
+            i,
+            p,
+            ->
+            PropItem(p, SceneConstants.ORDER_EMIT + i, snowmanItems, ctx)
+        }
+        if (scene.time != "day") {
+            if (ctx.night) geo.windowGlow?.let { Halo(it.x, it.y, ctx) }
+            layout.props.filter { it.kind == "lantern" }.forEach {
+                Halo(
+                    it.x,
+                    it.y - SceneConstants.HALO_LANTERN_RISE,
+                    ctx,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun Halo(
+    x: Float,
+    y: Float,
+    ctx: SceneCtx,
+) {
+    val r = SceneConstants.HALO_SIZE
+    Canvas(Modifier.offset(ctx.u(x - r / 2), ctx.u(y - r / 2)).size(ctx.u(r))) {
+        val radius = size.width / 2
+        // `radial-gradient(circle, ...)` on a square reaches its last stop at the far corner, so its radius is the
+        // half-diagonal.
+        val brush =
+            Brush.radialGradient(
+                0f to Color(SceneConstants.HALO_INNER),
+                SceneConstants.HALO_STOP_MID to Color(SceneConstants.HALO_MID),
+                SceneConstants.HALO_STOP_END to Color(SceneConstants.HALO_OUTER),
+                1f to Color(SceneConstants.HALO_OUTER),
+                center = center,
+                radius = radius * sqrt(2f),
+            )
+        // player.css says `mix-blend-mode:screen`, but the halo sits in its own isolated layer (.emit), where screen
+        // has
+        // nothing to blend with and the browser draws it as ordinary alpha. Plain alpha matches what the prototype
+        // shows.
+        drawCircle(brush, radius = radius)
+    }
+}
+
+/** player.js:197 `rnd`: a fixed pseudo-random value per flake, so the snow looks the same every time. */
+private fun rnd(
+    i: Int,
+    k: Int,
+): Float {
+    val v = sin(i * 12.9898 + k * 78.233) * 43758.5453
+    return (v - floor(v)).toFloat()
+}
+
+@Composable
+private fun Snow(ctx: SceneCtx) {
+    Canvas(Modifier.fillMaxSize()) {
+        val k = size.width / ArtGeometry.STAGE_W
+        for (i in 0 until SceneConstants.FLAKE_COUNT) {
+            val left = rnd(i, 1) * ArtGeometry.STAGE_W
+            val seconds = 7f + rnd(i, 2) * 5f
+            val phase = (ctx.time.longValue / 1000f + rnd(i, 3) * 12f) / seconds % 1f
+            val dx: Float
+            val dy: Float
+            if (phase < 0.5f) {
+                dx = SceneConstants.FLAKE_MID_DX * phase * 2f
+                dy = SceneConstants.FLAKE_MID_DY * phase * 2f
+            } else {
+                val q = phase * 2f - 1f
+                dx = SceneConstants.FLAKE_MID_DX + (SceneConstants.FLAKE_END_DX - SceneConstants.FLAKE_MID_DX) * q
+                dy = SceneConstants.FLAKE_MID_DY + (SceneConstants.FLAKE_END_DY - SceneConstants.FLAKE_MID_DY) * q
+            }
+            val d = 5f + rnd(i, 4) * 6f
+            drawCircle(
+                Color.White.copy(alpha = SceneConstants.FLAKE_ALPHA),
+                d / 2 * k,
+                Offset((left + dx + d / 2) * k, (SceneConstants.FLAKE_TOP + dy + d / 2) * k),
+            )
+        }
+    }
+}

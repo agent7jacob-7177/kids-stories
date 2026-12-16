@@ -52,6 +52,7 @@ UI strings stay inline in the composables for now (English only). Story text com
 
 ## 3. Shared files with a single editor
 - `shared/build.gradle.kts`: only 1325 MODEL, to write the story index (section 4). Later tasks: report, don't edit.
+- Committed resources (drawables, fonts, sound clips) go in `shared/src/commonMain/composeResources/` as usual. Compose reads `build/generated/bundledContent` instead (its `customDirectory`), and the `copyBundledContent` task merges that folder with the stories, the kit and the story index. Never point Compose at another directory, and never commit anything under `build/`.
 - `.editorconfig`, `config/detekt/detekt.yml`: only 1324 ART, to exclude `art/generated/`.
 - `app/build.gradle.kts`, `.github/workflows/ci.yml`: only 1341 TESTS.
 - `app/src/main/java/com/code7/kidsstories/MainActivity.kt`: only 1328 CARD, to hand the Android context to the narrator, and 1336 SOUND, for the same reason. These are one-line, additive changes.

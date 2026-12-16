@@ -1,0 +1,129 @@
+plugins {
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
+    alias(libs.plugins.android.lint)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.compose.multiplatform)
+    alias(libs.plugins.ktlint)
+    alias(libs.plugins.detekt)
+}
+
+private val iosMinVersion = "16.0"
+
+kotlin {
+    android {
+        namespace = "com.code7.kidsstories.shared"
+        compileSdk {
+            version =
+                release(37) {
+                    minorApiLevel = 1
+                }
+        }
+        minSdk = 26
+
+        withHostTest {
+            isIncludeAndroidResources = true
+        }
+
+        // Compose Multiplatform resources are packaged as Android assets.
+        androidResources {
+            enable = true
+        }
+
+        lint {
+            abortOnError = true
+            warningsAsErrors = false
+        }
+    }
+
+    listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
+        target.compilerOptions {
+            freeCompilerArgs.add("-Xoverride-konan-properties=osVersionMin.${target.konanTarget.name}=$iosMinVersion")
+        }
+        target.binaries.framework {
+            baseName = "Shared"
+            isStatic = true
+        }
+    }
+
+    compilerOptions {
+        freeCompilerArgs.add("-Xexpect-actual-classes")
+    }
+
+    sourceSets {
+        commonMain.dependencies {
+            implementation(libs.cmp.runtime)
+            implementation(libs.cmp.foundation)
+            implementation(libs.cmp.ui)
+            implementation(libs.cmp.ui.tooling.preview)
+            implementation(libs.cmp.material3)
+            implementation(libs.cmp.components.resources)
+            implementation(libs.cmp.lifecycle.viewmodel.compose)
+            implementation(libs.cmp.lifecycle.runtime.compose)
+            implementation(libs.androidx.datastore.preferences.core)
+            implementation(libs.kotlinx.serialization.json)
+            implementation(libs.kotlinx.coroutines.core)
+        }
+        androidMain.dependencies {
+            implementation(libs.androidx.core.ktx)
+            implementation(libs.androidx.activity.compose)
+            implementation(libs.kotlinx.coroutines.android)
+        }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+            implementation(libs.kotlinx.coroutines.test)
+        }
+        getByName("androidHostTest").dependencies {
+            implementation(libs.junit)
+            implementation(libs.robolectric)
+            implementation(libs.androidx.test.core)
+        }
+    }
+}
+
+// The committed sources stay in stories/ and kit/ at the repo root. This task copies them into a generated
+// Compose resources directory under build/, so Res.readBytes("files/stories/<id>.json") and
+// Res.readBytes("files/kit.json") work on Android and iOS without a second copy in git.
+val copyBundledContent =
+    tasks.register<Sync>("copyBundledContent") {
+        from(rootProject.layout.projectDirectory.dir("stories/samples/edited")) {
+            include("*.json")
+            into("files/stories")
+        }
+        from(rootProject.layout.projectDirectory.file("kit/kit.json")) {
+            into("files")
+        }
+        into(layout.buildDirectory.dir("generated/bundledContent"))
+    }
+
+compose.resources {
+    packageOfResClass = "com.code7.kidsstories.resources"
+    customDirectory(
+        sourceSetName = "commonMain",
+        directoryProvider = copyBundledContent.map { layout.projectDirectory.dir(it.destinationDir.absolutePath) },
+    )
+}
+
+tasks.withType<Test>().configureEach {
+    systemProperty("user.timezone", "UTC")
+    maxHeapSize = "3g"
+}
+
+ktlint {
+    version.set(libs.versions.ktlint)
+    filter { exclude { it.file.path.contains("/build/generated/") } }
+}
+
+detekt {
+    buildUponDefaultConfig = true
+    config.setFrom(rootProject.files("config/detekt/detekt.yml"))
+    source.setFrom(
+        "src/commonMain/kotlin",
+        "src/commonTest/kotlin",
+        "src/androidMain/kotlin",
+        "src/androidHostTest/kotlin",
+        "src/iosMain/kotlin",
+        "src/iosTest/kotlin",
+    )
+}

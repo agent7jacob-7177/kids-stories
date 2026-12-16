@@ -1,0 +1,172 @@
+name: iOS release
+
+# Signed Release build of com.code7.kidsstories, uploaded to TestFlight, on our own Mac
+#.
+# Needs the four repository secrets ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 and APPLE_TEAM_ID.
+# Signing: manual, through the App Store Connect API key. .github/scripts/asc_signing.py keeps one Apple
+# Distribution certificate per build Mac (key never leaves it) and makes an App Store profile per run; the
+# archive is built unsigned and .github/scripts/sign_and_upload.sh signs it with codesign and uploads with
+# altool. Xcode's own signing does not work on launchd runners (task 844).
+on:
+  push:
+    tags: ['ios-v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Marketing version (X.Y.Z). Empty: MARKETING_VERSION from iosApp/project.yml.'
+        required: false
+        default: ''
+      revoke_orphaned_certs:
+        description: 'Revoke Apple Distribution certificates whose key is on no build Mac (recovery only).'
+        type: boolean
+        required: false
+        default: false
+
+# One release at a time; never cancel a running upload.
+concurrency:
+  group: ios-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  testflight:
+    name: testflight
+    runs-on: [self-hosted, macOS, ARM64, ios]
+    timeout-minutes: 90
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
+      ARCHIVE_PATH: ${{ github.workspace }}/build/release/iosApp.xcarchive
+      EXPORT_PATH: ${{ github.workspace }}/build/release/export
+    steps:
+      - name: Check the signing secrets
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          missing=()
+          for name in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID; do
+            [ -n "${!name}" ] || missing+=("$name")
+          done
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error title=Missing iOS signing secrets::Empty repository secret(s): ${missing[*]}.."
+            exit 1
+          fi
+          case "$ASC_KEY_P8" in
+            *"-----BEGIN PRIVATE KEY-----"*) ;;
+            *) echo "::error title=ASC_KEY_P8::ASC_KEY_P8 is not the content of a .p8 file (no BEGIN PRIVATE KEY line).."; exit 1 ;;
+          esac
+
+      - name: Clean workspace
+        run: find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Resolve the version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            version="${GITHUB_REF_NAME#ios-v}"
+          elif [ -n "$INPUT_VERSION" ]; then
+            version="$INPUT_VERSION"
+          else
+            version=$(sed -n 's/^ *MARKETING_VERSION: *"\{0,1\}\([^"]*\)"\{0,1\} *$/\1/p' iosApp/project.yml | head -n 1)
+          fi
+          # App Store Connect accepts one to three period-separated integers.
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+(\.[0-9]+){0,2}$'; then
+            echo "::error title=Bad version::'$version' is not X, X.Y or X.Y.Z (tag ios-vX.Y.Z or the version input)."
+            exit 1
+          fi
+          echo "MARKETING_VERSION=$version" >> "$GITHUB_ENV"
+          echo "Version $version, build $BUILD_NUMBER" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true
+
+      - name: Write the App Store Connect API key
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          key_path="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
+          (umask 077 && printf '%s\n' "$ASC_KEY_P8" > "$key_path")
+          chmod 600 "$key_path"
+          echo "ASC_KEY_PATH=$key_path" >> "$GITHUB_ENV"
+
+      - name: Unlock the build Mac's signing keychain
+        # Persistent per-Mac keychain (code7/ios-builders/README.md): the runners are launchd daemons with
+        # no login keychain, and a per-job temp keychain made Xcode fail with "Write permissions error"
+        # and raced between the three runners on one Mac. The Apple Distribution certificate Xcode creates
+        # through the API key stays here and is reused, so we don't hit Apple's certificate limit.
+        run: |
+          keychain="$HOME/Library/Keychains/signing.keychain-db"
+          security unlock-keychain -p "$(cat "$HOME/.config/ci/keychain-pass")" "$keychain"
+          security list-keychains -d user -s "$keychain"
+          security default-keychain -d user -s "$keychain"
+          echo "RELEASE_KEYCHAIN=$keychain" >> "$GITHUB_ENV"
+
+      - name: Set up signing (certificate and App Store profile via the API)
+        # Manual signing: Xcode's automatic signing can't install certificates from a launchd runner
+        # (DVTSecErrorDomain -61). See .github/scripts/asc_signing.py.
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: REVOKE_UNKNOWN_DIST="${{ inputs.revoke_orphaned_certs && '1' || '0' }}" BUNDLE_ID="$(grep -m1 PRODUCT_BUNDLE_IDENTIFIER iosApp/project.yml | awk '{print $2}')" KEYCHAIN_PASS_FILE="$HOME/.config/ci/keychain-pass" python3 -I .github/scripts/asc_signing.py
+
+      - name: Generate the Xcode project
+        working-directory: iosApp
+        run: xcodegen
+
+      - name: Archive (Release, unsigned; signed in the next step)
+        working-directory: iosApp
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: >-
+          xcodebuild archive
+          -project iosApp.xcodeproj -scheme iosApp -configuration Release
+          -destination 'generic/platform=iOS'
+          -archivePath "$ARCHIVE_PATH"
+          -derivedDataPath ../build/release/dd
+          DEVELOPMENT_TEAM="$APPLE_TEAM_ID"
+          CODE_SIGNING_ALLOWED=NO
+          CODE_SIGNING_REQUIRED=NO
+          MARKETING_VERSION="$MARKETING_VERSION"
+          CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
+
+      - name: Sign, package and upload to TestFlight
+        # codesign + altool instead of xcodebuild -exportArchive: see .github/scripts/sign_and_upload.sh
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          bash .github/scripts/sign_and_upload.sh
+          echo "Uploaded $MARKETING_VERSION ($BUILD_NUMBER) to App Store Connect; TestFlight lists it after processing." | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload export logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-release-export
+          path: build/release/export/**
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Delete the API key
+        if: always()
+        run: rm -f "$RUNNER_TEMP"/AuthKey_*.p8 "$RUNNER_TEMP/ExportOptions.plist"

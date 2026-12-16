@@ -1,0 +1,4 @@
+# actionlint: labels of our self-hosted Mac runner.
+self-hosted-runner:
+  labels:
+    - ios

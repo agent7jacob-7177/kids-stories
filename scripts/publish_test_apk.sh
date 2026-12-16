@@ -47,6 +47,16 @@ cp "$APK_FILE" "$OUT_DIR/giggle-hollow.apk"
 cp "$APK_FILE" "$OUT_DIR/apk/giggle-hollow-${VERSION_NAME}.apk"
 if [[ -f prototype/dist/player.html ]]; then
     cp prototype/dist/player.html "$OUT_DIR/player.html"
+    # Copy narration clips next to player.html so the prototype can play them.
+    VOICE_SRC="shared/src/commonMain/composeResources/files/voice"
+    if [[ -d "$VOICE_SRC" ]]; then
+        mkdir -p "$OUT_DIR/voice"
+        cp -r "$VOICE_SRC/common" "$OUT_DIR/voice/" 2>/dev/null || true
+        for story_dir in "$VOICE_SRC"/*/; do
+            [[ -d "$story_dir" ]] && cp -r "$story_dir" "$OUT_DIR/voice/" 2>/dev/null || true
+        done
+        cp "$VOICE_SRC/manifest.json" "$OUT_DIR/voice/" 2>/dev/null || true
+    fi
 fi
 sed -e "s|{{VERSION}}|v${VERSION_NAME}|g" -e "s|{{BUILD_DATE}}|${BUILD_DATE}|g" \
     scripts/lan/index.html.template > "$OUT_DIR/index.html"

@@ -753,12 +753,24 @@ window.ART = (function () {
   // ---------------------------------------------------------------- voice (read-aloud with word timing)
   const VOICE = (() => {
     let voice = null;
-    function pick() {
+    const pick = () => {
       const vs = ('speechSynthesis' in window && speechSynthesis.getVoices()) || [];
       voice = vs.find(v => /Samantha|Karen|Moira|Tessa|Ava/i.test(v.name) && /^en/i.test(v.lang)) ||
-        vs.find(v => /^en[-_]US/i.test(v.lang) && /Google|Natural|Enhanced|Premium/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang)) || null;
-    }
+        vs.find(v => /^en[-_]US/i.test(v.lang) && /Google|Natural|Enhanced|Premium/i.test(v.name)) || vs.find(v => /^en/);
+    };
     if ('speechSynthesis' in window) { pick(); speechSynthesis.onvoiceschanged = pick; }
+
+    // Manifest of narration clips, keyed by exact spoken text.
+    let manifest = null;
+    let _manifestP = null;
+    const loadManifest = async () => {
+      if (manifest || _manifestP) return;
+      _manifestP = fetch('voice/manifest.json').then(r => r.json());
+      manifest = await _manifestP;
+      _manifestP = null;
+    };
+
+    // Play a clip from the manifest, or fall back to speechSynthesis.
     function say(text, { onWord = null, token = S.token } = {}) {
       return new Promise(resolve => {
         const words = text.split(/\s+/).filter(Boolean);
@@ -769,25 +781,77 @@ window.ART = (function () {
           let i = 0;
           const step = () => {
             if (done) return; if (token !== S.token) return finish();
-            if (i < words.length) { onWord && onWord(i); const w = words[i++]; setTimeout(step, (250 + w.length * 22) / rate / SPEED * (DEMO ? 0.85 : 1)); }
+            if (i < words.length) { onWord && onWord(i); const w = words[i++]; setTimeout(step, (250 + w.length * 22) / rate); }
             else setTimeout(finish, 200 / SPEED);
           };
           step();
         };
+
+        // Try clip first — load manifest if needed, then look up text.
+        if (!manifest && _manifestP) {
+          // Manifest loading in flight; wait for it.
+          _manifestP.then(async m => {
+            const entry = m.clips[text];
+            if (entry) { playClip(entry, words, onWord, token, finish); return; }
+            if (!voice || S.muted || DEMO || SHOT) { timed(); return; }
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.voice = voice; u.lang = voice.lang; u.rate = 0.9 * rate; u.pitch = 1.1;
+            const starts = []; let pos = 0;
+            for (const w of words) { const i = text.indexOf(w, pos); starts.push(i); pos = i + w.length; }
+            let boundary = false;
+            u.onboundary = e => { if (e.name && e.name !== 'word') return; boundary = true; let wi = 0; for (let k = 0; k < words.length; k++) { if (text.startsWith(words[k], starts[k]) && text.startsWith(words[k], e.charLength)) { wi = k; break; } } onWord && onWord(wi); };
+            u.onend = finish; u.onerror = finish;
+            speechSynthesis.speak(u);
+            setTimeout(() => { if (!boundary && !done) { let i = 0; const st = () => { if (done || token !== S.token) return finish(); onWord && onWord(i); setTimeout(st, 150); i++; }; st(); } }, 800);
+            setTimeout(finish, 2500 + words.length * 650 / rate);
+          });
+          return;
+        }
+
         if (!voice || S.muted || DEMO || SHOT) return timed();
+        const entry = manifest.clips[text];
+        if (entry) { playClip(entry, words, onWord, token, finish); return; }
+
         speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
         u.voice = voice; u.lang = voice.lang; u.rate = 0.9 * rate; u.pitch = 1.1;
         const starts = []; let pos = 0;
         for (const w of words) { const i = text.indexOf(w, pos); starts.push(i); pos = i + w.length; }
         let boundary = false;
-        u.onboundary = e => { if (e.name && e.name !== 'word') return; boundary = true; let wi = 0; for (let k = 0; k < starts.length; k++) if (starts[k] <= e.charIndex) wi = k; onWord && onWord(wi); };
+        u.onboundary = e => { if (e.name && e.name !== 'word') return; boundary = true; let wi = 0; for (let k = 0; k < words.length; k++) { if (text.startsWith(words[k], starts[k]) && text.startsWith(words[k], e.charLength)) { wi = k; break; } } onWord && onWord(wi); };
         u.onend = finish; u.onerror = finish;
         speechSynthesis.speak(u);
-        setTimeout(() => { if (!boundary && !done) { let i = 0; const st = () => { if (done || token !== S.token) return; if (i < words.length) { onWord && onWord(i++); setTimeout(st, 380 / rate); } }; st(); } }, 700);
+        setTimeout(() => { if (!boundary && !done) { let i = 0; const st = () => { if (done || token !== S.token) return finish(); onWord && onWord(i); setTimeout(st, 150); i++; }; st(); } }, 800);
         setTimeout(finish, 2500 + words.length * 650 / rate);
       });
     }
+
+    // Play a narration clip, firing onWord at each word timing.
+    async function playClip(entry, words, onWord, token, finish) {
+      if (!entry || !entry.file) { timed(); return; }
+      const url = 'voice/' + entry.file;
+      const resp = await fetch(url);
+      if (!resp.ok) { timed(); return; }
+      const buf = await resp.arrayBuffer();
+      const audio = new Audio();
+      audio.src = URL.createObjectURL(new Blob([buf], { type: 'audio/mp4' }));
+      audio.play();
+      const timings = entry.words; // [[start, end], ...]
+      const totalDuration = timings.length ? timings[timings.length - 1][1] : audio.duration;
+      let lastWord = -1;
+      let tick = setInterval(() => {
+        if (token !== S.token) { clearInterval(tick); audio.pause(); audio.src = ''; finish(); return; }
+        const pos = audio.currentTime;
+        for (let i = 0; i < timings.length; i++) {
+          if (pos >= timings[i][0] && pos < timings[i][1] && i !== lastWord) { lastWord = i; onWord(i); }
+        }
+      }, 50);
+      audio.onended = () => { clearInterval(tick); if (token === S.token) onWord(-1); audio.src = ''; finish(); };
+      audio.onerror = () => { clearInterval(tick); audio.src = ''; finish(); };
+      setTimeout(() => { if (token === S.token) { clearInterval(tick); audio.src = ''; finish(); } }, (totalDuration + 1) * 1000);
+    }
+
     function stop() { if ('speechSynthesis' in window) speechSynthesis.cancel(); }
     return { say, stop };
   })();

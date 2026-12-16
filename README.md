@@ -46,3 +46,18 @@ by the `copyBundledContent` task in `:shared`; there is no second copy in git.
 
 Checks (same as CI): `./gradlew assembleDebug lintDebug ktlintCheck detekt testDebugUnitTest :shared:testAndroidHostTest verifyRoborazziDebug`.
 Re-record the screenshot goldens with `./gradlew recordRoborazziDebug`.
+
+## Android test build
+
+Generate a release-signed APK and a LAN install page:
+
+```bash
+source ~/.config/kids-stories/signing.env
+./scripts/publish_test_apk.sh
+```
+
+This writes `~/srv/giggle-hollow/index.html` and the APKs. Serve the directory
+with any HTTP server (e.g. `python3 -m http.server 8790`) and open
+`http://<host-ip>:8790/` on the tablet.
+
+**ADB fallback:** `adb install -r app/build/outputs/apk/release/*.apk`

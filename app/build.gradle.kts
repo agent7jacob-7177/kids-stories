@@ -25,8 +25,32 @@ android {
         versionName = System.getenv("ANDROID_VERSION_NAME") ?: "0.1.0"
     }
 
+    signingConfigs {
+        val ksKeystore = providers.environmentVariable("KS_KEYSTORE").orNull
+        val ksKeystorePassword = providers.environmentVariable("KS_KEYSTORE_PASSWORD").orNull
+        val ksKeyAlias = providers.environmentVariable("KS_KEY_ALIAS").orNull
+        val ksKeyPassword = providers.environmentVariable("KS_KEY_PASSWORD").orNull
+        if (ksKeystore != null && ksKeystorePassword != null &&
+            ksKeyAlias != null && ksKeyPassword != null
+        ) {
+            create("release") {
+                storeFile = file(ksKeystore)
+                storePassword = ksKeystorePassword
+                keyAlias = ksKeyAlias
+                keyPassword = ksKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
+            val ksStore = providers.environmentVariable("KS_KEYSTORE").orNull
+            signingConfig =
+                if (ksStore != null) {
+                    signingConfigs.findByName("release")
+                } else {
+                    signingConfigs.findByName("debug")
+                }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

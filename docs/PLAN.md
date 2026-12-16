@@ -95,5 +95,6 @@ Decided by Jacob on 2026-12-15 (#1315 and in chat).
   - "Pip" is a common character name in similar apps, so Pip stays a character and is not used in the app name.
 - **App and bundle ID:** `com.code7.kidsstories`. It is permanent and never shown to users, so the name can change without touching it.
 - **Look for the test build:** Paper pop-up.
-- **Test tablets:** not known yet. Builds target iPadOS 16+ and Android 8+ (minSdk 26) without Google Play services, so a Fire tablet also works.
+- **Test tablets:** Aditi's iPad, through TestFlight. Jacob has no Android tablet at hand (2026-12-15), so Android builds are checked on the tablet emulator (CI, agent7, agent007). The LAN APK link http://10.131.1.40:8790/ stays up for when a tablet or an Android phone is available. Builds target iPadOS 16+ and Android 8+ (minSdk 26) without Google Play services.
+- **Domain:** gigglehollow.com is not registered (Jacob, 2026-12-15).
 - **Browser glitch:** some taps didn't register. The app uses large hit areas, gives visible feedback on every tap, and accepts taps during animations.

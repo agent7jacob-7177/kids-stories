@@ -27,4 +27,11 @@ pid="$(xcrun simctl launch "$UDID" "$BUNDLE_ID" | awk '{print $NF}')"
 sleep 8
 kill -0 "$pid" 2>/dev/null || { echo "FAIL: app not running after launch" >&2; exit 1; }
 xcrun simctl io "$UDID" screenshot "$OUT/ios-launch.png" >/dev/null
+# The simulator boots in portrait, and simctl cannot rotate it. The landscape-only app is then drawn turned 90 degrees
+# clockwise in the portrait framebuffer, so turn the shot back to what a child holding the iPad sees. sips -r rotates
+# clockwise, so 270 is 90 degrees counter-clockwise.
+read -r W H < <(sips -g pixelWidth -g pixelHeight "$OUT/ios-launch.png" | awk '/pixelWidth/ {w = $2} /pixelHeight/ {h = $2} END {print w, h}')
+if [ "$H" -gt "$W" ]; then
+  sips -r 270 "$OUT/ios-launch.png" >/dev/null
+fi
 echo "screenshot: ios-launch.png"

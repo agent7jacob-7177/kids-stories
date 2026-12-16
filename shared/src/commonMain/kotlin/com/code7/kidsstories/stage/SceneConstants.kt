@@ -76,6 +76,9 @@ internal object SceneConstants {
     const val FACE_SPLIT_LEFT = 560f
     const val FACE_SPLIT_RIGHT = 620f
 
+    /** player.js draws a hiding friend this far right of its hiding prop (`x + 10`); `reveal` measures from there. */
+    const val HIDDEN_DX = 10f
+
     /**
      * player.css:67-68 `.in-water`: bottom 15% clipped, a white ripple ring (8% side inset, 8% up, 22 high, 5
      * thick).

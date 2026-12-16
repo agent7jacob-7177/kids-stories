@@ -1,0 +1,25 @@
+package com.code7.kidsstories.narration
+
+/**
+ * Reads text aloud and reports which word is being spoken. Nothing outside `narration/` may depend on which
+ * implementation is in use (platform voice, recorded clips, or the timer).
+ */
+interface Narrator {
+    /**
+     * Speaks [text] and suspends until it is finished or [stop] is called. [rate] multiplies the prototype's voice
+     * speed (`1f` normal, `0.82f` for bedtime). [onWord] gets the index of each word as it is spoken (indexes as in
+     * [wordRanges]) and `-1` once when the line ends, however it ends, so a highlight can be cleared.
+     * A new [say] stops the one before it.
+     */
+    suspend fun say(
+        text: String,
+        rate: Float = 1f,
+        onWord: (index: Int) -> Unit = {},
+    )
+
+    /** Cancels speech at once. A suspended [say] returns. */
+    fun stop()
+}
+
+/** The platform voice: Android `TextToSpeech`, iOS `AVSpeechSynthesizer`. Falls back to the timer without a voice. */
+expect fun platformNarrator(): Narrator

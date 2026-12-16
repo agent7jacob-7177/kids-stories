@@ -1,0 +1,60 @@
+package com.code7.kidsstories.settings
+
+import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.preferences.core.MutablePreferences
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
+import com.code7.kidsstories.AppContainer
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.first
+import okio.IOException
+import okio.Path.Companion.toPath
+
+/** Where the settings and progress file lives: the app's private files folder (Android) or Documents (iOS). */
+internal expect fun settingsFilePath(): String
+
+/** A preferences DataStore on [path]. A damaged file is replaced by an empty one rather than crashing the app. */
+fun createPreferencesDataStore(
+    path: String,
+    scope: CoroutineScope,
+): DataStore<Preferences> =
+    PreferenceDataStoreFactory.createWithPath(
+        corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+        scope = scope,
+        produceFile = { path.toPath() },
+    )
+
+/**
+ * The saved preferences. A file that cannot be read counts as empty (a damaged one is already replaced by the
+ * corruption handler), so the app never crashes on its saved state (review of task 1340).
+ */
+internal suspend fun DataStore<Preferences>.readOrEmpty(): Preferences =
+    data.catch { e -> if (e is IOException) emit(emptyPreferences()) else throw e }.first()
+
+/**
+ * Applies [change] and returns true. When the file cannot be written (a full disk) the change is only lost and false
+ * is returned, so the end of a story or a settings change never crashes the app.
+ */
+internal suspend fun DataStore<Preferences>.editOrSkip(change: suspend (MutablePreferences) -> Unit): Boolean =
+    try {
+        edit(change)
+        true
+    } catch (ignored: IOException) {
+        false
+    }
+
+/** The app's real container: settings and progress saved on the device. */
+@OptIn(ExperimentalCoroutinesApi::class)
+internal fun persistentContainer(): AppContainer {
+    // One thread, so two quick changes are written in the order they were made.
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1))
+    val store = createPreferencesDataStore(settingsFilePath(), scope)
+    return AppContainer(settings = AppSettings(store = store, scope = scope), progress = PersistentProgressStore(store))
+}

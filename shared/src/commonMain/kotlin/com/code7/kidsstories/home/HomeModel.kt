@@ -17,13 +17,23 @@ fun interface DayClock {
     companion object {
         private const val SECONDS_PER_DAY = 86_400L
 
-        /** The real clock (UTC days; a day turns over at the same moment everywhere). */
+        /** The real clock, in the tablet's local days: today's story changes at local midnight, not at UTC midnight
+         * (which is 7 pm in New York, right before a bedtime story). */
         val System: DayClock =
             DayClock {
-                kotlin.time.Clock.System
-                    .now()
-                    .epochSeconds / SECONDS_PER_DAY
+                localEpochDay(
+                    kotlin.time.Clock.System
+                        .now()
+                        .epochSeconds,
+                    localUtcOffsetSeconds(),
+                )
             }
+
+        /** Days since 1970-01-01 in a zone [offsetSeconds] from UTC; floor division, so times before 1970 work too. */
+        fun localEpochDay(
+            epochSeconds: Long,
+            offsetSeconds: Long,
+        ): Long = (epochSeconds + offsetSeconds).floorDiv(SECONDS_PER_DAY)
 
         fun fixed(epochDay: Long): DayClock = DayClock { epochDay }
     }

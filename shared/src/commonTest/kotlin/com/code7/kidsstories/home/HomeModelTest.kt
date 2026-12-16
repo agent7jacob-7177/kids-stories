@@ -59,4 +59,15 @@ class HomeModelTest : PlatformTestBase() {
             assertEquals(setOf("goodnight-bo", "the-snowy-surprise"), read)
             assertEquals(listOf("goodnight-bo", "the-snowy-surprise"), shelf(all, read).map { it.id })
         }
+
+    @Test
+    fun theDayTurnsOverAtLocalMidnightNotUtc() {
+        // 2026-12-16 03:00 UTC is still 2026-12-15 (epoch day 20802) in New York (UTC-5) ...
+        assertEquals(20802L, DayClock.localEpochDay(1_797_390_000L, -5 * 3_600L))
+        // ... but already 2026-12-16 in UTC and in India (UTC+5:30).
+        assertEquals(20803L, DayClock.localEpochDay(1_797_390_000L, 0L))
+        assertEquals(20803L, DayClock.localEpochDay(1_797_390_000L, 19_800L))
+        // Floor, not truncation, before 1970.
+        assertEquals(-1L, DayClock.localEpochDay(-1L, 0L))
+    }
 }

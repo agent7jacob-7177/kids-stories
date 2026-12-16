@@ -1,4 +1,4 @@
-# Kids story app: build plan v0.2 (2026-12-15)
+# Giggle Hollow (kids story app): build plan v0.3 (2026-12-15)
 
 **Goal:** get a testable version onto Aditi's iPad (TestFlight) and an Android tablet as soon as possible. Build it in small tasks at the lowest cost, then deliver the rest of `docs/CONCEPT.md` in later phases.
 
@@ -64,7 +64,7 @@ Lane by size (task 814): XS/S go to local Qwen (agent07, agent7, agent007), M to
 Local rows each own their own files, so the three local hosts can work in parallel. When a local row fails twice, it moves to Sonnet.
 
 ## Jacob's part
-- **Now:** answer the four questions (#1315).
+- **Done:** the four questions (#1315) and the app name.
 - **Apple (#1319), about 15 minutes:**
   - Register the bundle ID and create the App Store Connect app record.
   - Add the same 4 secrets the other apps use (`APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`) to this repo.
@@ -86,7 +86,14 @@ Local rows each own their own files, so the three local hosts can work in parall
 - **Browser glitches** may be interaction problems, not browser problems. The answers to #1315 go into the phase-2 briefs.
 
 ## Decisions
-Pending #1315; the recommended options are listed first.
-- **App and bundle ID:** `com.code7.kidsstories`. It is permanent and never shown to users. The store name is decided in phase 7, because "Pop-Up Pals" is already used by Playskool/Battat toys, board books and a kids' web game. Test builds are labelled "Pip & Friends".
+Decided by Jacob on 2026-12-15 (#1315 and in chat).
+- **Name: Giggle Hollow**, the place where the animal friends live. It is used for test builds and the stores.
+  - Checked on 2026-12-15: no app with this name on the App Store or Google Play, and gigglehollow.com and gigglehollow.app are unregistered.
+  - The only other uses found are a trail area in the Catskills (NY DEC) and the small-kids ride area at Happy Hollow Park in San Jose.
+  - A trademark search is part of phase 7 (#1350).
+  - Ruled out as taken: Pop-Up Pals (Playskool/Battat), PopTale, Pop-Up Tales, Foldtale, StoryHug, Puddlepop, Hoppaloo, Wobbleberry, Hedgehugs, Pom Pom (a book character).
+  - "Pip" is a common character name in similar apps, so Pip stays a character and is not used in the app name.
+- **App and bundle ID:** `com.code7.kidsstories`. It is permanent and never shown to users, so the name can change without touching it.
 - **Look for the test build:** Paper pop-up.
-- **Test tablets:** to be confirmed.
+- **Test tablets:** not known yet. Builds target iPadOS 16+ and Android 8+ (minSdk 26) without Google Play services, so a Fire tablet also works.
+- **Browser glitch:** some taps didn't register. The app uses large hit areas, gives visible feedback on every tap, and accepts taps during animations.

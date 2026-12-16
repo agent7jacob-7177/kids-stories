@@ -1,0 +1,134 @@
+package com.code7.kidsstories.player
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
+import com.code7.kidsstories.art.generated.ArtGeometry
+import com.code7.kidsstories.card.StoryCard
+import com.code7.kidsstories.content.Kit
+import com.code7.kidsstories.content.Story
+import com.code7.kidsstories.content.StoryMode
+import com.code7.kidsstories.help.HelpTimings
+import com.code7.kidsstories.narration.Narrator
+import com.code7.kidsstories.progress.ProgressStore
+import com.code7.kidsstories.sound.Sounds
+import com.code7.kidsstories.stage.SceneView
+import com.code7.kidsstories.stage.Stage
+import com.code7.kidsstories.stage.TargetRef
+import com.code7.kidsstories.stage.snowmanStartItems
+
+/** Tests (goldens) set this to false to freeze the scene's drift and entrance; the app leaves it on. */
+val LocalAnimateScene = compositionLocalOf { true }
+
+/**
+ * One story, start to end (docs/APP_ARCHITECTURE.md section 9). It drives a [com.code7.kidsstories.engine.StoryEngine]
+ * and lays out the stage: the scene, the help moment's overlay, the shared drawings and the hint, with the card at
+ * the bottom and the prompt banner at the top as in the prototype.
+ *
+ * A scene tap goes to the help moment first and to [onUnconsumedTap] when the moment does not use it. Every tap
+ * (scene, arrow, speaker, word) plays `Sfx.POP` and bounces what was touched. When the story ends, the path and the
+ * friends met go to [progress], then [onEnd] gets the path.
+ */
+@Suppress("LongParameterList", "LongMethod")
+@Composable
+fun StoryScreen(
+    story: Story,
+    kit: Kit,
+    narrator: Narrator,
+    sounds: Sounds,
+    progress: ProgressStore,
+    childName: String?,
+    timings: HelpTimings = HelpTimings(),
+    friendModifier: (String) -> Modifier = { Modifier },
+    onUnconsumedTap: (TargetRef?) -> Unit = {},
+    onEnd: (path: String) -> Unit,
+) {
+    val coroutines = rememberCoroutineScope()
+    val latestUnconsumed by rememberUpdatedState(onUnconsumedTap)
+    val latestEnd by rememberUpdatedState(onEnd)
+    val session =
+        remember(story, kit, childName, narrator, sounds, progress, timings) {
+            StorySession(
+                story,
+                kit,
+                childName,
+                narrator,
+                sounds,
+                progress,
+                timings,
+                coroutines,
+                onUnconsumedTap = { latestUnconsumed(it) },
+                onEnd = { latestEnd(it) },
+            ).also { it.showPage() }
+        }
+    DisposableEffect(session) { onDispose { session.stop() } }
+
+    val state by session.engine.state.collectAsState()
+    val host = session.host
+    val snowman = remember(story) { snowmanStartItems(story) }
+    val bedtime = story.mode == StoryMode.BEDTIME
+    val density = LocalDensity.current
+
+    Stage {
+        val stageScale = scale
+        val unitPx = with(density) { stageScale.dp.toPx() }
+        var lastUp = Offset.Zero
+        Box(
+            Modifier
+                .fillMaxSize()
+                .pointerInput(unitPx) {
+                    // Watches without consuming, to know where a tap landed (the scene reports only what it hit).
+                    awaitPointerEventScope {
+                        while (true) {
+                            val e = awaitPointerEvent(PointerEventPass.Initial)
+                            e.changes.firstOrNull { !it.pressed && it.previousPressed }?.let {
+                                lastUp = it.position / unitPx
+                            }
+                        }
+                    }
+                },
+        ) {
+            SceneView(
+                scene = state.page.scene,
+                memory = state.memory,
+                refs = session.refs,
+                modifier = Modifier.fillMaxSize(),
+                onTap = { target ->
+                    session.fx.ripple(lastUp)
+                    session.onSceneTap(target)
+                },
+                friendModifier = { id -> friendModifier(id).then(session.fx.friendModifier(id)) },
+                animate = LocalAnimateScene.current,
+                snowmanItems = snowman,
+                revealed = session.revealed,
+            )
+            Box(Modifier.fillMaxSize()) { host.moment.Overlay(host.scope) }
+            Box(Modifier.fillMaxSize()) { session.fx.Draw() }
+            Box(Modifier.fillMaxSize()) { host.hints.Overlay(host.scope) }
+            StoryCard(
+                text = state.text,
+                highlightedWord = session.highlight,
+                nextVisible = host.nextUnlocked && state.nextAvailable,
+                bedtime = bedtime,
+                onNext = session::next,
+                onSpeak = session::speak,
+                onWordTap = session::sayWord,
+            )
+            PromptBanner(host.banner, bedtime, stageScale)
+        }
+    }
+}

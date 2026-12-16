@@ -2,6 +2,7 @@ package com.code7.kidsstories.stage
 
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.art.generated.Pt
+import com.code7.kidsstories.art.generated.SettingGeo
 import com.code7.kidsstories.content.HelpSpec
 import com.code7.kidsstories.content.Pose
 import com.code7.kidsstories.content.Scene
@@ -39,7 +40,10 @@ internal class SceneLayout(
 )
 
 /** Port of player.js `renderScene`'s placement: prop slots (preferred, then zone, first free) and friend spots. */
-internal fun layoutScene(scene: Scene): SceneLayout {
+internal fun layoutScene(
+    scene: Scene,
+    revealed: Set<String> = emptySet(),
+): SceneLayout {
     val geo = requireNotNull(ArtGeometry.SETTINGS[scene.setting]) { "Unknown setting: ${scene.setting}" }
     val taken = HashSet<Pt>()
     val perKind = HashMap<String, Int>()
@@ -56,14 +60,20 @@ internal fun layoutScene(scene: Scene): SceneLayout {
             props += PlacedProp(placement.kind, index, slot.x, slot.y, zone)
         }
     }
+    val friendSpots =
+        scene.friends
+            .filter { it.spot != "hidden" }
+            .map { it.spot }
+            .toSet()
     val friends =
-        scene.friends.filter { it.spot != "hidden" }.map { f ->
-            val at = geo.spots[f.spot] ?: geo.spots.getValue("middle")
+        scene.friends.filter { it.spot != "hidden" || it.who in revealed }.map { f ->
+            val spot = if (f.spot == "hidden") revealedSpot(geo, props, friendSpots) else f.spot
+            val at = geo.spots[spot] ?: geo.spots.getValue("middle")
             val faces = requireNotNull(ArtGeometry.FRIENDS[f.who]) { "Unknown friend: ${f.who}" }.faces
             val mirror =
                 (faces == "left" && at.x < SceneConstants.FACE_SPLIT_LEFT) ||
                     (faces == "right" && at.x > SceneConstants.FACE_SPLIT_RIGHT)
-            PlacedFriend(f.who, f.pose, f.spot, at.x, at.y, mirror)
+            PlacedFriend(f.who, f.pose, spot, at.x, at.y, mirror)
         }
     return SceneLayout(props, friends)
 }
@@ -85,4 +95,19 @@ fun snowmanStartItems(story: Story): Set<String> {
         if (!noseLater) add("carrot")
         if (!scarfLater) add("scarf")
     }
+}
+
+/** Props a friend can hide behind (`kit.json` `hide: true`). */
+private val HIDE_KINDS = setOf("bush", "log", "leaf-pile", "snow-pile")
+
+/** player.js `reveal`: a revealed friend steps to the free spot nearest its hiding place (not water, tree, hilltop). */
+private fun revealedSpot(
+    geo: SettingGeo,
+    props: List<PlacedProp>,
+    taken: Set<String>,
+): String {
+    val hideX = props.firstOrNull { it.kind in HIDE_KINDS }?.x ?: geo.spots.getValue("middle").x
+    return geo.spots.keys
+        .filter { it !in taken && it !in setOf("water", "tree", "hilltop") }
+        .minByOrNull { kotlin.math.abs(geo.spots.getValue(it).x - hideX) } ?: "middle"
 }

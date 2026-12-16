@@ -22,10 +22,12 @@ import com.code7.kidsstories.card.StoryCard
 import com.code7.kidsstories.content.Kit
 import com.code7.kidsstories.content.Story
 import com.code7.kidsstories.content.StoryMode
+import com.code7.kidsstories.friends.FriendLife
 import com.code7.kidsstories.help.HelpTimings
 import com.code7.kidsstories.narration.Narrator
 import com.code7.kidsstories.progress.ProgressStore
 import com.code7.kidsstories.sound.Sounds
+import com.code7.kidsstories.stage.FriendLook
 import com.code7.kidsstories.stage.SceneView
 import com.code7.kidsstories.stage.Stage
 import com.code7.kidsstories.stage.TargetRef
@@ -42,6 +44,10 @@ val LocalAnimateScene = compositionLocalOf { true }
  * A scene tap goes to the help moment first and to [onUnconsumedTap] when the moment does not use it. Every tap
  * (scene, arrow, speaker, word) plays `Sfx.POP` and bounces what was touched. When the story ends, the path and the
  * friends met go to [progress], then [onEnd] gets the path.
+ *
+ * [life] (task 1335, null keeps the old behaviour) is the friends' own life: the screen binds it, lets it run the idle
+ * breath and blink, shows its poses, and tells it about a held press. The caller wires the rest through the
+ * contract's hooks: `friendModifier = { Modifier.friendLife(it, life) }` and `onUnconsumedTap = life::onTap`.
  */
 @Suppress("LongParameterList", "LongMethod")
 @Composable
@@ -56,12 +62,13 @@ fun StoryScreen(
     friendModifier: (String) -> Modifier = { Modifier },
     onUnconsumedTap: (TargetRef?) -> Unit = {},
     onEnd: (path: String) -> Unit,
+    life: FriendLife? = null,
 ) {
     val coroutines = rememberCoroutineScope()
     val latestUnconsumed by rememberUpdatedState(onUnconsumedTap)
     val latestEnd by rememberUpdatedState(onEnd)
     val session =
-        remember(story, kit, childName, narrator, sounds, progress, timings) {
+        remember(story, kit, childName, narrator, sounds, progress, timings, life) {
             StorySession(
                 story,
                 kit,
@@ -73,6 +80,7 @@ fun StoryScreen(
                 coroutines,
                 onUnconsumedTap = { latestUnconsumed(it) },
                 onEnd = { latestEnd(it) },
+                life = life,
             ).also { it.showPage() }
         }
     DisposableEffect(session) { onDispose { session.stop() } }
@@ -116,7 +124,11 @@ fun StoryScreen(
                 snowmanItems = snowman,
                 revealed = session.revealed,
                 hiddenProps = host.moment.hiddenProps,
+                onHold = { life?.pet(it.id) },
+                friendLook = { id -> life?.lookOf(id) ?: FriendLook.None },
+                celestialBliss = life?.celestialBliss == true,
             )
+            life?.RunIdle(LocalAnimateScene.current)
             Box(Modifier.fillMaxSize()) { host.moment.Overlay(host.scope) }
             Box(Modifier.fillMaxSize()) { session.fx.Draw() }
             Box(Modifier.fillMaxSize()) { host.hints.Overlay(host.scope) }

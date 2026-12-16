@@ -72,6 +72,7 @@ internal fun SkyLayer(
     scene: Scene,
     geo: SettingGeo,
     ctx: SceneCtx,
+    celestialBliss: Boolean = false,
 ) {
     val (top, bottom) = (geo.sky[scene.time] ?: geo.sky.values.first()).map { Color(it) }
     SceneLayer {
@@ -83,7 +84,7 @@ internal fun SkyLayer(
         if (ctx.night) Twinkles(ctx)
         if (geo.clouds && scene.time == "day") SceneConstants.CLOUDS.forEach { Cloud(it, ctx) }
         val sun = geo.celestial[scene.time]
-        if (sun != null && !ctx.night) Celestial(sun, ctx)
+        if (sun != null && !ctx.night) Celestial(sun, ctx, celestialBliss)
     }
 }
 
@@ -91,13 +92,40 @@ internal fun SkyLayer(
 private fun Celestial(
     c: CelestialGeo,
     ctx: SceneCtx,
+    bliss: Boolean,
 ) {
-    Image(
-        painterResource(if (c.kind == "sun") Art.sun else Art.moon),
-        null,
-        Modifier.offset(ctx.u(c.x - c.size / 2), ctx.u(c.y - c.size / 2)).size(ctx.u(c.size)),
-        contentScale = ContentScale.FillBounds,
-    )
+    val box = Modifier.offset(ctx.u(c.x - c.size / 2), ctx.u(c.y - c.size / 2)).size(ctx.u(c.size))
+    Box(box) {
+        if (c.kind == "sun" && ctx.animate) {
+            // player.css `.celestial .rays`: the rays turn once in 40 s about the sun's centre; the disc stays.
+            Image(
+                painterResource(Art.sunRays),
+                null,
+                Modifier.fillMaxSize().graphicsLayer {
+                    rotationZ =
+                        ctx.time.longValue % SceneConstants.SUN_SPIN_MS.toLong() / SceneConstants.SUN_SPIN_MS * 360f
+                },
+                contentScale = ContentScale.FillBounds,
+            )
+            Image(
+                painterResource(Art.sunDisc(bliss)),
+                null,
+                Modifier.fillMaxSize(),
+                contentScale = ContentScale.FillBounds,
+            )
+        } else {
+            val art =
+                if (c.kind != "sun") {
+                    Art.moon
+                } else if (bliss) {
+                    Art.sunBliss
+                } else {
+                    Art.sun
+                }
+            Image(painterResource(art), null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
+        }
+        TrackBounds(TargetRef.Celestial, SceneConstants.ORDER_CELESTIAL, ctx, Modifier.fillMaxSize())
+    }
 }
 
 @Composable
@@ -173,16 +201,24 @@ internal fun EmitLayer(
     layout: SceneLayout,
     snowmanItems: Set<String>,
     ctx: SceneCtx,
+    celestialBliss: Boolean = false,
 ) {
     SceneLayer {
         if (geo.snow) Snow(ctx)
         val moon = geo.celestial[scene.time]
-        if (moon != null && ctx.night) Celestial(moon, ctx)
+        if (moon != null && ctx.night) Celestial(moon, ctx, celestialBliss)
         layout.props.filter { it.inEmit }.forEachIndexed {
             i,
             p,
             ->
-            PropItem(p, SceneConstants.ORDER_EMIT + i, snowmanItems, ctx)
+            if (p.kind == "firefly" && ctx.animate) {
+                // player.css `float`: the firefly drifts 8 right and 14 up and back every 3 s.
+                Box(Modifier.fillMaxSize().graphicsLayer { translate(ctx, FireflyFloat.at(ctx.time.longValue)) }) {
+                    PropItem(p, SceneConstants.ORDER_EMIT + i, snowmanItems, ctx)
+                }
+            } else {
+                PropItem(p, SceneConstants.ORDER_EMIT + i, snowmanItems, ctx)
+            }
         }
         if (scene.time != "day") {
             if (ctx.night) geo.windowGlow?.let { Halo(it.x, it.y, ctx) }
@@ -260,4 +296,20 @@ private fun Snow(ctx: SceneCtx) {
             )
         }
     }
+}
+
+/** player.css `@keyframes float` (ease-in-out): 0 at the ends, 1 at the middle of the 3 s. */
+internal object FireflyFloat {
+    fun at(ms: Long): Float {
+        val cycle = ms / SceneConstants.FIREFLY_FLOAT_MS % 1f
+        return DriftEasing.transform(if (cycle < 0.5f) cycle * 2f else 2f - cycle * 2f)
+    }
+}
+
+private fun androidx.compose.ui.graphics.GraphicsLayerScope.translate(
+    ctx: SceneCtx,
+    p: Float,
+) {
+    translationX = SceneConstants.FIREFLY_DX * p * ctx.unitPx
+    translationY = SceneConstants.FIREFLY_DY * p * ctx.unitPx
 }

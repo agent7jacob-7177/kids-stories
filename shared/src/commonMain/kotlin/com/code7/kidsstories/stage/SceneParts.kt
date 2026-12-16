@@ -80,6 +80,8 @@ internal class SceneCtx(
     val pop: Animatable<Float, *>,
     val time: LongState,
     val night: Boolean,
+    /** False in goldens: nothing idles (no ray spin, no firefly float). */
+    val animate: Boolean = true,
 ) {
     fun u(v: Float): Dp = unit * v
 }

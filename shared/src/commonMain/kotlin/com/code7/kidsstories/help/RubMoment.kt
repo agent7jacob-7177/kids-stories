@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -23,7 +22,6 @@ import com.code7.kidsstories.content.HelpSpec
 import com.code7.kidsstories.engine.HelpResult
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.stage.TargetRef
-import kotlinx.coroutines.delay
 import kotlin.math.hypot
 
 private object RubConst {
@@ -32,7 +30,6 @@ private object RubConst {
     const val RUB_REACH = 30f
     const val RUB_AUTO_MS = 1700L
     const val RUB_AUTO_SWINGS = 8
-    const val RUB_BLISS_MS = 1300L
     const val RING_TOP_RISE = 40f
 }
 
@@ -46,7 +43,6 @@ class RubMoment(
     private var lastSpark = 0f
     private var rubbing = false
     private var finished by mutableStateOf(false)
-    private var completedAt: Offset? by mutableStateOf(null)
 
     @Composable
     override fun Overlay(scope: HelpScope) {
@@ -69,13 +65,6 @@ class RubMoment(
                         (dist / RubConst.RUB_GOAL).coerceIn(0f, 1f),
                     )
                 }
-            }
-        }
-        val at = completedAt
-        if (at != null && env.bedtime) {
-            LaunchedEffect(at) {
-                delay(RubConst.RUB_BLISS_MS)
-                env.fx.zzz(at)
             }
         }
     }
@@ -137,7 +126,7 @@ class RubMoment(
         if (r is TargetRef.Friend) {
             env.fx.centerOf(scope.refs, r)?.let { env.fx.hearts(it, 3) }
             scope.sounds.play(Sfx.PURR)
-            completedAt = env.fx.topOf(scope.refs, r)
+            env.fx.rubbed(r.id, env.bedtime)
         } else if (r is TargetRef.Prop) {
             env.poke(scope.refs, scope.sounds, r.kind, strong = true)
         }

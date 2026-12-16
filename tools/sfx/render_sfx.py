@@ -26,6 +26,15 @@ RECIPES: dict[str, str] = {
     "sparkle": "SFX.sparkle(): 4 sine tones at 1400 + i*300 Hz (t=0/0.06/0.12/0.18s, dur=0.12s, peak=0.07)",
     "splash": "SFX.splash(): lowpass noise sweeping 3000->400 Hz (dur=0.4s, peak=0.18)",
     "whoosh": "SFX.whoosh(): bandpass noise sweeping 400->2400 Hz (Q=0.8, dur=0.35s, peak=0.1)",
+    "voice_pip": "SFX.voice.pip(): two sawtooth sweeps 520->360 Hz and 500->340 Hz (bandpass 1100 Hz, Q=3, t=0/0.18s)",
+    "voice_fern": "SFX.voice.fern(): two square tones 170 and 145 Hz (lowpass 900 Hz, vibrato 60 Hz at 38 Hz, t=0/0.2s)",
+    "voice_tully": "SFX.voice.tully(): three sine sweeps 260->640, 320->720, 380->800 Hz (t=0/0.1/0.2s, dur=0.07s)",
+    "voice_olive": "SFX.voice.olive(): two sine tones 420->400 Hz and 370->350 Hz (vibrato 7 Hz at 5 Hz, t=0/0.42s)",
+    "voice_bo": "SFX.voice.bo(): two sine thumps 110->55 Hz with lowpass noise (t=0/0.18s, peak=0.5)",
+    "voice_hazel": "SFX.voice.hazel(): four bandpass noise bursts at 2200 Hz (Q=2, t=0/0.12/0.24/0.36s)",
+    "voice_luna": "SFX.voice.luna(): two triangle sweeps 480->820 and 820->560 Hz (vibrato 10 Hz at 6 Hz, lowpass 2000 Hz)",
+    "voice_matt": "SFX.voice.matt(): SFX.jingle()",
+    "voice_misha": "SFX.voice.misha(): SFX.jingle()",
     "yay": "SFX.yay(): 4 triangle tones [523, 659, 784, 1047] Hz (t=i*0.09s, dur=0.25s, peak=0.14)",
 }
 
@@ -125,6 +134,8 @@ def _add_tone(
     peak: float = 0.3,
     filt: tuple[str, float] | None = None,
     q: float = 1.0,
+    vib: float = 0.0,
+    vibf: float = 6.0,
     sr: int = SAMPLE_RATE,
 ) -> None:
     attack = min(0.03, dur / 4.0)
@@ -144,6 +155,8 @@ def _add_tone(
             freq = f0 * ((f1 / f0) ** frac)
         else:
             freq = f0
+        if vib:
+            freq += vib * math.sin(2.0 * math.pi * vibf * u)
         sample = _osc_sample(osc_type, phase)
         phase = (phase + freq / sr) % 1.0
         if biquad is not None:
@@ -179,6 +192,72 @@ def _add_noise(
         filtered = biquad.process(raw, u)
         gain = _env_gain(u, attack, dur, peak)
         buf[start + i] += filtered * gain
+
+
+def _voice_pip(buf: list[float], rng: random.Random, sr: int) -> None:
+    _add_tone(buf, osc_type="sawtooth", f0=520.0, f1=360.0, dur=0.14, peak=0.22, filt=("bandpass", 1100.0), q=3.0, sr=sr)
+    _add_tone(
+        buf, osc_type="sawtooth", f0=500.0, f1=340.0, t=0.18, dur=0.16, peak=0.22, filt=("bandpass", 1100.0), q=3.0, sr=sr
+    )
+
+
+def _voice_fern(buf: list[float], rng: random.Random, sr: int) -> None:
+    for i, t in enumerate((0.0, 0.2)):
+        _add_tone(
+            buf, osc_type="square", f0=170.0 - i * 25.0, dur=0.13, t=t, peak=0.16, filt=("lowpass", 900.0),
+            vib=60.0, vibf=38.0, sr=sr,
+        )
+
+
+def _voice_tully(buf: list[float], rng: random.Random, sr: int) -> None:
+    for i, t in enumerate((0.0, 0.1, 0.2)):
+        _add_tone(buf, f0=260.0 + i * 60.0, f1=640.0 + i * 80.0, t=t, dur=0.07, peak=0.25, sr=sr)
+
+
+def _voice_olive(buf: list[float], rng: random.Random, sr: int) -> None:
+    _add_tone(buf, f0=420.0, f1=400.0, dur=0.3, peak=0.3, vib=7.0, vibf=5.0, sr=sr)
+    _add_tone(buf, f0=370.0, f1=350.0, t=0.42, dur=0.38, peak=0.3, vib=7.0, vibf=5.0, sr=sr)
+
+
+def _voice_bo(buf: list[float], rng: random.Random, sr: int) -> None:
+    for t in (0.0, 0.18):
+        _add_tone(buf, f0=110.0, f1=55.0, t=t, dur=0.12, peak=0.5, sr=sr)
+        _add_noise(buf, rng, t=t, dur=0.06, peak=0.12, filt=("lowpass", 500.0), sr=sr)
+
+
+def _voice_hazel(buf: list[float], rng: random.Random, sr: int) -> None:
+    for t in (0.0, 0.12, 0.24, 0.36):
+        _add_noise(buf, rng, t=t, dur=0.06, peak=0.18, filt=("bandpass", 2200.0), q=2.0, sr=sr)
+
+
+def _voice_luna(buf: list[float], rng: random.Random, sr: int) -> None:
+    _add_tone(
+        buf, osc_type="triangle", f0=480.0, f1=820.0, dur=0.45, peak=0.25, vib=10.0, vibf=6.0,
+        filt=("lowpass", 2000.0), sr=sr,
+    )
+    _add_tone(
+        buf, osc_type="triangle", f0=820.0, f1=560.0, t=0.45, dur=0.5, peak=0.22, vib=10.0, vibf=6.0,
+        filt=("lowpass", 2000.0), sr=sr,
+    )
+
+
+def _voice_jingle(buf: list[float], rng: random.Random, sr: int) -> None:
+    for i, t in enumerate((0.0, 0.07, 0.14, 0.24, 0.31)):
+        _add_tone(buf, f0=2093.0 + (i % 3) * 310.0, dur=0.18, t=t, peak=0.08, sr=sr)
+        _add_noise(buf, rng, t=t, dur=0.08, peak=0.05, filt=("highpass", 6000.0), sr=sr)
+
+
+VOICES = {
+    "voice_pip": _voice_pip,
+    "voice_fern": _voice_fern,
+    "voice_tully": _voice_tully,
+    "voice_olive": _voice_olive,
+    "voice_bo": _voice_bo,
+    "voice_hazel": _voice_hazel,
+    "voice_luna": _voice_luna,
+    "voice_matt": _voice_jingle,
+    "voice_misha": _voice_jingle,
+}
 
 
 def render_clip(name: str, sr: int = SAMPLE_RATE) -> list[float]:
@@ -222,6 +301,8 @@ def render_clip(name: str, sr: int = SAMPLE_RATE) -> list[float]:
         _add_noise(buf, rng, dur=0.4, peak=0.18, filt=("lowpass", 3000.0), f1=400.0, sr=sr)
     elif name == "whoosh":
         _add_noise(buf, rng, dur=0.35, peak=0.1, filt=("bandpass", 400.0), q=0.8, f1=2400.0, sr=sr)
+    elif name in VOICES:
+        VOICES[name](buf, rng, sr)
     elif name == "yay":
         for i, freq in enumerate((523.0, 659.0, 784.0, 1047.0)):
             _add_tone(buf, osc_type="triangle", f0=freq, dur=0.25, t=i * 0.09, peak=0.14, sr=sr)
@@ -261,7 +342,7 @@ def build_parser() -> argparse.ArgumentParser:
     recipe_lines = "\n".join(f"  {name:<8} <- {desc}" for name, desc in RECIPES.items())
     epilog = f"Clips and their prototype/src/player.js SFX recipes:\n{recipe_lines}"
     parser = argparse.ArgumentParser(
-        description="Render the 11 Giggle Hollow SFX clips from prototype/src/player.js SFX to mono 22050 Hz 16-bit WAV.",
+        description="Render the Giggle Hollow SFX clips from prototype/src/player.js SFX to mono 22050 Hz 16-bit WAV.",
         epilog=epilog,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )

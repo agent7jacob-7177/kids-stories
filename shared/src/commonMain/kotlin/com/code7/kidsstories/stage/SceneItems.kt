@@ -58,6 +58,7 @@ import com.code7.kidsstories.art.SettingLayer
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.art.generated.CelestialGeo
 import com.code7.kidsstories.art.generated.SettingGeo
+import com.code7.kidsstories.content.Pose
 import com.code7.kidsstories.content.Scene
 import com.code7.kidsstories.engine.StoryMemory
 import org.jetbrains.compose.resources.painterResource
@@ -133,13 +134,22 @@ internal fun FriendItem(
     order: Int,
     extra: Modifier,
     ctx: SceneCtx,
+    look: FriendLook = FriendLook.None,
 ) {
     val w = ArtGeometry.FRIEND_BOX_W * f.scale
     val h = ArtGeometry.FRIEND_BOX_H * f.scale
     val box = ArtGeometry.FRIEND_VIEW_BOX
     val footFrac = -box[1] / box[3] // where the feet sit in the box, from the top
     val inWater = f.spot == "water"
-    val painter = painterResource(Art.friend(f.id, f.pose))
+    val pose = look.pose ?: f.pose
+    val painter =
+        painterResource(
+            when {
+                look.bliss -> Art.friendBliss(f.id)
+                look.blink && pose != Pose.SLEEPY -> Art.friendBlink(f.id, pose)
+                else -> Art.friend(f.id, pose)
+            },
+        )
     val nightFilter = remember(ctx.night) { if (ctx.night) nightFriendFilter() else null }
     Box(
         Modifier

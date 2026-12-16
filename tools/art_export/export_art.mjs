@@ -83,11 +83,34 @@ function finish(svg, defsSource) {
   return svg.replace(/\s+overflow="visible"/, '').replace(/>\s+</g, '><');
 }
 
+/**
+ * Eye variants for the friends' own life (task 1335, player.css `.eo` blink and `.bliss`): the open eyes squashed to
+ * scaleY .1 about the middle of the eyes (the blink), and the happy closed eyes `.eh` with `.eo`, `.es` and `.brow` gone.
+ */
+function blinkSvg(svg) {
+  const eo = extractGroup(svg, 'eo');
+  const xs = [], ys = [];
+  for (const m of eo.matchAll(/<circle cx="([-\d.]+)" cy="([-\d.]+)" r="([-\d.]+)"/g)) {
+    xs.push(+m[1] - +m[3], +m[1] + +m[3]);
+    ys.push(+m[2] - +m[3], +m[2] + +m[3]);
+  }
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  return svg.replace('<g class="eo"', `<g class="eo" transform="translate(${cx} ${cy}) scale(1 0.1) translate(${-cx} ${-cy})"`);
+}
+function blissSvg(svg) {
+  svg = removeShadow(svg).replace('overflow="visible"', '');
+  svg = removeGroup(svg, 'eo');
+  svg = removeGroup(svg, 'es');
+  return removeGroup(svg, 'brow');
+}
+
 const items = {};
 const add = (name, svg) => { items[name] = finish(svg, ART.DEFS); };
 
 for (const f of Object.keys(ART.FRIENDS)) {
   for (const pose of KIT.poses) add(`friend_${id(f)}_${pose}`, poseSvg(ART.friendSVG(f), pose));
+  for (const pose of ['happy', 'worried']) add(`friend_${id(f)}_${pose}_blink`, blinkSvg(poseSvg(ART.friendSVG(f), pose)));
+  add(`friend_${id(f)}_bliss`, blissSvg(ART.friendSVG(f)));
   if (ART.FRIENDS[f].pv) add(`friend_${id(f)}_portrait`, poseSvg(ART.friendSVG(f, true), 'happy'));
 }
 for (const k of Object.keys(ART.PROPS)) {
@@ -121,6 +144,11 @@ for (const [sid, set] of Object.entries(ART.SETTINGS)) {
 }
 add('sun', removeGroup(ART.SUN, 'eh'));
 add('moon', removeGroup(ART.MOON, 'eh'));
+// The sun's happy face (`.celestial.bliss`), and the rays apart from the disc so the rays can turn (player.css `.rays`).
+add('sun_bliss', removeGroup(ART.SUN, 'eo'));
+add('sun_rays', ART.SUN.replace(/(<\/g>)<circle[\s\S]*$/, '$1</svg>'));
+add('sun_disc', removeGroup(removeGroup(ART.SUN, 'eh'), 'rays'));
+add('sun_disc_bliss', removeGroup(removeGroup(ART.SUN, 'eo'), 'rays'));
 add('cloud', `<svg viewBox="-80 -60 160 100" width="160" height="100">${ART.cloud(0, 0, 1)}</svg>`);
 add('hand', ART.HAND);
 

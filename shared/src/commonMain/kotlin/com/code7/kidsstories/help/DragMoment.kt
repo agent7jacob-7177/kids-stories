@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import com.code7.kidsstories.art.Art
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.content.HelpSpec
+import com.code7.kidsstories.content.Pose
 import com.code7.kidsstories.engine.HelpResult
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.stage.SceneRefs
@@ -420,7 +421,11 @@ class DragMoment(
         scope.sounds.play(Sfx.PURR)
         env.fx.topOf(scope.refs, toRef)?.let { top ->
             env.fx.hearts(top, DragConst.HEARTS_DEFAULT)
-            if (env.bedtime) env.fx.zzz(top)
+            if (env.bedtime) {
+                // player.js `attach`: at bedtime the friend given the blanket is sleepy for the rest of the page.
+                (toRef as? TargetRef.Friend)?.let { env.fx.pose(it.id, Pose.SLEEPY) }
+                env.fx.zzz(top)
+            }
         }
     }
 

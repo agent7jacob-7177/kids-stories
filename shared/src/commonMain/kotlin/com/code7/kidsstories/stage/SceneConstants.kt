@@ -122,6 +122,15 @@ internal object SceneConstants {
     const val ORDER_EMIT = 1_000
     const val ORDER_FRIENDS = 2_000
 
+    /** The sun or moon sits behind everything, so anything else wins a tie. */
+    const val ORDER_CELESTIAL = -1
+
+    /** player.css `.rays` spin: one turn in 40 s. `float` on a firefly: 3 s, 8 right and 14 up at the middle. */
+    const val SUN_SPIN_MS = 40_000f
+    const val FIREFLY_FLOAT_MS = 3_000f
+    const val FIREFLY_DX = 8f
+    const val FIREFLY_DY = -14f
+
     /** Where the frozen clock stands for goldens and `animate = false`. */
     const val FROZEN_MS = 1400L
 

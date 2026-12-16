@@ -10,6 +10,8 @@ import com.code7.kidsstories.content.StoryMode
 import com.code7.kidsstories.engine.EngineState
 import com.code7.kidsstories.engine.HelpResult
 import com.code7.kidsstories.engine.StoryEngine
+import com.code7.kidsstories.friends.FriendLife
+import com.code7.kidsstories.friends.LifeStage
 import com.code7.kidsstories.help.HelpEnv
 import com.code7.kidsstories.help.HelpFx
 import com.code7.kidsstories.help.HelpHost
@@ -51,6 +53,7 @@ internal class StorySession(
     private val coroutines: CoroutineScope,
     private val onUnconsumedTap: (TargetRef?) -> Unit,
     private val onEnd: (path: String) -> Unit,
+    private val life: FriendLife? = null,
 ) {
     val engine = StoryEngine(story, childName)
     val fx = HelpFx()
@@ -60,6 +63,14 @@ internal class StorySession(
     private val env = HelpEnv(kit, story.mode == StoryMode.BEDTIME, childName, fx)
     private val rate = if (story.mode == StoryMode.BEDTIME) SessionConst.BEDTIME_RATE else 1f
     private val met = mutableSetOf<String>()
+
+    init {
+        life?.let {
+            it.bind(LifeStage({ refs }, fx, sounds, kit, coroutines))
+            fx.life = it
+        }
+    }
+
     private var pageJob: Job? = null
 
     /** The page's own stage references; a new one for every page. */
@@ -87,6 +98,7 @@ internal class StorySession(
     fun showPage() {
         currentHost?.cancel()
         pageJob?.cancel()
+        life?.newPage()
         val page = engine.state.value
         refs = SceneRefs()
         revealed = emptySet()

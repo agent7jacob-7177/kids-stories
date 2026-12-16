@@ -194,6 +194,6 @@ class EndTapTest {
         rule.onNodeWithTag("friend-cell-more").performClick()
         rule.onNodeWithTag("friends-back").performClick()
         assertEquals(1, backed)
-        assertEquals(listOf(Sfx.BOING, Sfx.JINGLE, Sfx.POP), played)
+        assertEquals(listOf(Sfx.VOICE_PIP, Sfx.VOICE_MATT, Sfx.POP), played)
     }
 }

@@ -77,6 +77,10 @@ class StoryEngine(
                         attached = memory.attached + (help.to to memory.attached[help.to].orEmpty() + help.item),
                     )
             }
+
+            help is HelpSpec.Tap && help.target == "lantern" -> {
+                memory = memory.copy(lanternDim = !memory.lanternDim)
+            }
         }
         if (page.end) ended = true
         publish()

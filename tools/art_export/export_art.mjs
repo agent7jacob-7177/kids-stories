@@ -104,8 +104,41 @@ function blissSvg(svg) {
   return removeGroup(svg, 'brow');
 }
 
+/** Applies CSS `brightness(b) saturate(s)` in sRGB using the CSS/SVG feColorMatrix luminance weights. */
+function dimColor(hex, brightness = 0.55, saturate = 0.6) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = ((n >> 16) & 0xff) * brightness;
+  const g = ((n >> 8) & 0xff) * brightness;
+  const b = (n & 0xff) * brightness;
+  const lum = 0.213 * r + 0.715 * g + 0.072 * b;
+  const mix = (c) => Math.min(255, Math.max(0, Math.round(lum * (1 - saturate) + c * saturate)));
+  const toHex = (c) => c.toString(16).padStart(2, '0').toUpperCase();
+  return `#${toHex(mix(r))}${toHex(mix(g))}${toHex(mix(b))}`;
+}
+
+/** Dims only `.lglass` shapes (and any gradients they reference) for `prop_lantern_dim`. */
+function dimLanternGlass(svg, defsSource) {
+  let extraDefs = '';
+  const dimmedSvg = svg.replace(/<[^>]*\bclass="[^"]*\blglass\b[^"]*"[^>]*>/g, (el) => {
+    const urlMatch = el.match(/\bfill="url\(#([\w-]+)\)"/);
+    if (urlMatch) {
+      const gid = urlMatch[1];
+      const def = defsSource.match(new RegExp(`<(linearGradient|radialGradient) id="${gid}"[\\s\\S]*?</\\1>`))[0];
+      const dimId = `${gid}-dim`;
+      if (!extraDefs.includes(`id="${dimId}"`)) {
+        extraDefs += def
+          .replace(`id="${gid}"`, `id="${dimId}"`)
+          .replace(/stop-color="(#[0-9A-Fa-f]{6})"/g, (_, c) => `stop-color="${dimColor(c)}"`);
+      }
+      return el.replace(`fill="url(#${gid})"`, `fill="url(#${dimId})"`);
+    }
+    return el.replace(/\bfill="(#[0-9A-Fa-f]{6})"/, (_, c) => `fill="${dimColor(c)}"`);
+  });
+  return { svg: dimmedSvg, defsSource: defsSource + extraDefs };
+}
+
 const items = {};
-const add = (name, svg) => { items[name] = finish(svg, ART.DEFS); };
+const add = (name, svg, defsSource = ART.DEFS) => { items[name] = finish(svg, defsSource); };
 
 for (const f of Object.keys(ART.FRIENDS)) {
   for (const pose of KIT.poses) add(`friend_${id(f)}_${pose}`, poseSvg(ART.friendSVG(f), pose));
@@ -128,6 +161,10 @@ for (const k of Object.keys(ART.PROPS)) {
     continue;
   }
   add(`prop_${id(k)}`, strip(ART.propSVG(k)));
+  if (k === 'lantern') {
+    const dim = dimLanternGlass(strip(ART.propSVG(k)), ART.DEFS);
+    add('prop_lantern_dim', dim.svg, dim.defsSource);
+  }
   if (KIT.props[k] && KIT.props[k].colorable) {
     for (const c of KIT.colors) add(`prop_${id(k)}_${c}`, strip(ART.propSVG(k, ART.PAINT[c])));
   }

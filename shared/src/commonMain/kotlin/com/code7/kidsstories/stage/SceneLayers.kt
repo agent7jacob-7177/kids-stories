@@ -227,6 +227,7 @@ internal fun EmitLayer(
                     it.x,
                     it.y - SceneConstants.HALO_LANTERN_RISE,
                     ctx,
+                    dim = ctx.memory.lanternDim,
                 )
             }
         }
@@ -238,8 +239,10 @@ private fun Halo(
     x: Float,
     y: Float,
     ctx: SceneCtx,
+    dim: Boolean = false,
 ) {
     val r = SceneConstants.HALO_SIZE
+    val alpha = if (dim) 0.3f else 1f
     Canvas(Modifier.offset(ctx.u(x - r / 2), ctx.u(y - r / 2)).size(ctx.u(r))) {
         val radius = size.width / 2
         // `radial-gradient(circle, ...)` on a square reaches its last stop at the far corner, so its radius is the
@@ -257,7 +260,7 @@ private fun Halo(
         // has
         // nothing to blend with and the browser draws it as ordinary alpha. Plain alpha matches what the prototype
         // shows.
-        drawCircle(brush, radius = radius)
+        drawCircle(brush, radius = radius, alpha = alpha)
     }
 }
 

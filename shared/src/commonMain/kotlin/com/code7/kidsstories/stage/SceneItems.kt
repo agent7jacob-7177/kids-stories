@@ -101,7 +101,13 @@ internal fun PropItem(
                     )
                 }
             }
-            PaperImage(painterResource(Art.prop(p.kind, color)), ctx)
+            val propRes =
+                if (p.kind == "lantern" && ctx.memory.lanternDim) {
+                    Art.lanternDim
+                } else {
+                    Art.prop(p.kind, color)
+                }
+            PaperImage(painterResource(propRes), ctx)
             if (p.kind == "snowman") {
                 if ("carrot" in
                     worn

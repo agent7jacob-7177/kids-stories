@@ -139,6 +139,14 @@ fun allPaths(story: Story): List<String>
 
 - **Tests:** walk all 12 paths of the three stories and compare the page sequences with `python3 prototype/render.py smoke` (pages listed in `docs/design/prototype/README.md`). Also test fill-ins, memory carry-over, and that `next()` is refused before the help is done.
 
+- **Decisions (task 1326, from `player.js`):**
+  - A choose page's pick is its help moment. `choose(i)` works without `helpDone()` first, and `helpDone(Chosen(i))` does the same as `choose(i)`. A plain `helpDone()` on a choose page does nothing.
+  - `nextAvailable` is false on choose pages and on the end page. `pageNumber` counts pages shown, from 1, so a choice moves it on by one, just as `next()` does.
+  - A second `helpDone()` on the same page is ignored, so an item is never attached twice. A `ColorPicked` colour that isn't one of the page's options is not remembered.
+  - `{color}` is the raw kit colour id (`red`), as in `afterHelp`, and it is empty before any pick. The prototype fills `{color}` only in `after`. The engine also fills it in `text` and `prompt`, though no bundled story uses it there.
+  - `{child}` is the name as given, or `friend` when it is null or blank. Narration clips (`files/voice/manifest.json`, task 1363) are looked up by these exact filled-in strings, so fill-ins must not change without re-rendering.
+  - A story that links to a missing page id throws.
+
 ## 6. Art (1324 ART)
 - **Export.** `tools/art_export/` (Node, no npm packages) loads `prototype/src/art.js` with a fake `window` and writes one SVG per item into `build/art-svg/`, which is not committed. The items are:
   - every friend in every pose: `friend_<id>_<pose>`, plus `friend_<id>_portrait` where the friend has a `pv` viewBox;
@@ -323,10 +331,10 @@ fun allPaths(story: Story): List<String>
 Run from the repo root, in the foreground:
 
 ```
-./gradlew --no-daemon --max-workers=3 -Dorg.gradle.jvmargs=-Xmx3g assembleDebug lintDebug ktlintCheck detekt testDebugUnitTest :shared:testAndroidHostTest verifyRoborazziDebug :shared:compileKotlinIosSimulatorArm64
+./gradlew --no-daemon --max-workers=3 -Dorg.gradle.jvmargs=-Xmx3g assembleDebug lintDebug ktlintCheck detekt testDebugUnitTest :shared:testAndroidHostTest verifyRoborazziDebug :shared:compileKotlinIosSimulatorArm64 :shared:compileTestKotlinIosSimulatorArm64
 ```
 
-- Run `ktlintFormat` first. `:shared:compileKotlinIosSimulatorArm64` works on Linux; it catches JVM-only APIs in `commonMain`.
+- Run `ktlintFormat` first. `:shared:compileKotlinIosSimulatorArm64` and `:shared:compileTestKotlinIosSimulatorArm64` work on Linux. They catch JVM-only APIs (`String.format`, `java.*`, `System.*`) in `commonMain` and `commonTest`, which CI's ios job (iOS tests on the Mac) would otherwise fail on after the PR is open (task 1326).
 - When a golden changes on purpose, record it with `recordRoborazziDebug`, look at it, and name it in the commit.
 - Branch `t<task>-<slug>` off origin/main. Commit with "(task <id>)" in the title, push, open a PR, and don't merge.
 - Never run `agent-task` on your tracked row.

@@ -263,4 +263,29 @@ class DragMomentTest {
             assertEquals(listOf<HelpResult>(HelpResult.Done), rig.results)
             assertEquals(listOf(Sfx.SPARKLE), rig.sounds.played)
         }
+
+    @Test
+    fun theSceneHidesItsCopyOnlyWhileTheItemIsCarriedOrGivenAway() {
+        val spec = HelpSpec.Drag("flower", "pip", "Can you give Pip a flower?")
+        val rig = Rig(spec)
+        val item = TargetRef.Prop("flower", 0)
+        rig.refs.put(item, Rect(100f, 600f, 154f, 674f))
+        rig.refs.put(TargetRef.Friend("pip"), Rect(540f, 520f, 680f, 660f))
+
+        // At rest the scene draws its own copy (with its ground shadow) under the overlay's.
+        assertTrue(rig.moment.hiddenProps.isEmpty())
+        // Pressed and carried: only the overlay's copy, or a second flower stays at home.
+        rig.moment.startDrag(rig.scope)
+        assertEquals(setOf(item), rig.moment.hiddenProps)
+        rig.moment.moveTo(rig.refs, Offset(300f, 300f))
+        assertEquals(setOf(item), rig.moment.hiddenProps)
+        // Dropped far away: it snaps home and the scene's copy shows again.
+        assertFalse(rig.moment.drop(rig.scope))
+        assertTrue(rig.moment.hiddenProps.isEmpty())
+        // Given to Pip: the scene's copy stays hidden for the rest of the page.
+        rig.moment.startDrag(rig.scope)
+        rig.moment.moveTo(rig.refs, Offset(600f, 590f))
+        assertTrue(rig.moment.drop(rig.scope))
+        assertEquals(setOf(item), rig.moment.hiddenProps)
+    }
 }

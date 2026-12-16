@@ -20,8 +20,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Golden for the drag help moment (`pips-big-paddle` page `p5`), showing the flower drawn at its start, ready to
- * drag to Pip.
+ * Goldens for the drag help moment (`pips-big-paddle` page `p5`): the flower at its start, ready to drag to Pip, and
+ * the flower carried halfway by the auto help (exactly one flower: none may stay behind at home).
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -42,8 +42,7 @@ class DragScreenshotTest {
         override fun stop() = Unit
     }
 
-    @Test
-    fun itemAtStartReadyToDrag() {
+    private fun show(autoMs: Long) {
         val story = runBlocking { repository.story("pips-big-paddle") }
         val kit = runBlocking { repository.kit() }
         rule.mainClock.autoAdvance = false
@@ -56,13 +55,27 @@ class DragScreenshotTest {
                     sounds = NoSounds,
                     progress = InMemoryProgressStore(),
                     childName = "Aditi",
-                    timings = HelpTimings(hintMs = 600_000, autoMs = 600_000),
+                    timings = HelpTimings(hintMs = 600_000, autoMs = autoMs),
                     onEnd = {},
                 )
             }
         }
         rule.mainClock.advanceTimeBy(1_000)
         rule.waitForIdle()
+    }
+
+    @Test
+    fun itemAtStartReadyToDrag() {
+        show(autoMs = 600_000)
         rule.onRoot().captureRoboImage("src/test/screenshots/drag_start.png")
+    }
+
+    @Test
+    fun itemCarriedHalfwayLeavesNoCopyAtHome() {
+        // The auto help starts 3 s in and glides the flower to Pip in 1.3 s: 0.7 s into the glide it is mid-air.
+        show(autoMs = 3_000)
+        rule.mainClock.advanceTimeBy(2_000 + 700)
+        rule.waitForIdle()
+        rule.onRoot().captureRoboImage("src/test/screenshots/drag_carried.png")
     }
 }

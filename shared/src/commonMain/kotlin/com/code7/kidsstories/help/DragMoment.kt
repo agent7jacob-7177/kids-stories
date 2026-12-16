@@ -109,6 +109,13 @@ class DragMoment(
     private var dragAnchor by mutableStateOf(Offset.Zero)
     private var springJob: Job? = null
 
+    /**
+     * At rest the overlay's copy sits exactly on the scene's (which keeps its ground shadow). Once the item is
+     * pressed, moved or given away, only the overlay's copy may show, or a second item stays behind at home.
+     */
+    override val hiddenProps: Set<TargetRef.Prop>
+        get() = if (dragging || finished || offsetFromHome != Offset.Zero) setOf(itemRef) else emptySet()
+
     @Composable
     override fun Overlay(scope: HelpScope) {
         var polledBounds by remember(scope.refs, itemRef) { mutableStateOf(scope.refs.bounds(itemRef)) }

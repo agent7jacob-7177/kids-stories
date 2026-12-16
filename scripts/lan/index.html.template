@@ -18,7 +18,7 @@ a{color:#3B2A1A}
 </head>
 <body>
 <h1>Giggle Hollow</h1>
-<p>test build · <span class="version"></span> · <span class="date"></span></p>
+<p>test build · {{VERSION}} · {{BUILD_DATE}}</p>
 <a class="btn" href="giggle-hollow.apk">Install on this tablet</a>
 <ol>
   <li>Tap the button and open the download.</li>

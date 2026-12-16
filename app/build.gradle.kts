@@ -44,13 +44,8 @@ android {
 
     buildTypes {
         release {
-            val ksStore = providers.environmentVariable("KS_KEYSTORE").orNull
-            signingConfig =
-                if (ksStore != null) {
-                    signingConfigs.findByName("release")
-                } else {
-                    signingConfigs.findByName("debug")
-                }
+            // Signed only when all four KS_* variables are set (scripts/publish_test_apk.sh); unsigned otherwise, as in CI.
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

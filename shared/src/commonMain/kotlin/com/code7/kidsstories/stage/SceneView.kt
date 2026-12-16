@@ -75,8 +75,9 @@ import kotlin.math.sqrt
  * A tap that a [friendModifier] consumes is not reported.
  *
  * Beyond the contract's parameters: [animate] false freezes the cloud drift, twinkles, snow and the pop-up entrance
- * (goldens use it); [snowmanItems] lists what the snowman wears from the start (`"carrot"`, `"scarf"`, see
- * [snowmanStartItems]) on top of what [memory] says was attached.
+ * (goldens use it); [revealed] lists hidden friends (by id) to draw, stepped out beside their hiding place
+ * (task 1329, for the find moment); [snowmanItems] lists what the snowman wears from the start (`"carrot"`,
+ * `"scarf"`, see [snowmanStartItems]) on top of what [memory] says was attached.
  */
 @Suppress("LongMethod", "LongParameterList")
 @Composable
@@ -90,8 +91,9 @@ fun SceneView(
     friendModifier: (id: String) -> Modifier = { Modifier },
     animate: Boolean = true,
     snowmanItems: Set<String> = emptySet(),
+    revealed: Set<String> = emptySet(),
 ) {
-    val layout = remember(scene) { layoutScene(scene) }
+    val layout = remember(scene, revealed) { layoutScene(scene, revealed) }
     val geo = requireNotNull(ArtGeometry.SETTINGS[scene.setting]) { "Unknown setting: ${scene.setting}" }
     val night = scene.time == "night"
     val animated = geo.snow || night || (geo.clouds && scene.time == "day")

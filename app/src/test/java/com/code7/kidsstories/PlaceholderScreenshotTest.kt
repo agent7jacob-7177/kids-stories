@@ -26,7 +26,7 @@ class PlaceholderScreenshotTest {
         rule.waitUntil(timeoutMillis = 10_000) {
             rule.onAllNodes(hasText("The Snowy Surprise")).fetchSemanticsNodes().isNotEmpty()
         }
-        rule.onNodeWithText("Pip & Friends").assertExists()
+        rule.onNodeWithText("Giggle Hollow").assertExists()
         rule.onRoot().captureRoboImage("src/test/screenshots/placeholder_tablet_landscape.png")
     }
 }

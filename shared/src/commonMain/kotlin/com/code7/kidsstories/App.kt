@@ -34,7 +34,7 @@ fun App() {
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("Pip & Friends", color = InkColor, fontSize = 56.sp, fontWeight = FontWeight.Bold)
+        Text("Giggle Hollow", color = InkColor, fontSize = 56.sp, fontWeight = FontWeight.Bold)
         titles.forEach { title -> Text(title, color = InkColor, fontSize = 28.sp) }
     }
 }

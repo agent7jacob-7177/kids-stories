@@ -1,0 +1,299 @@
+# Giggle Hollow app architecture (contract for phase 2)
+
+Every phase-2 brief points here. It fixes the modules, the files each task owns, the signatures that cross task boundaries, and the gate. If something you need is not covered here, stop and report it rather than inventing an interface. Task 1317 wrote this; changes go through agent07 main.
+
+## 1. Principles
+- **Port the prototype; don't redesign it.** `prototype/src` is the spec for layout, art, timings and interactions:
+  - `art.js` has the drawings, spots and zones.
+  - `player.js` has the flow, help moments, timings and voice.
+  - `player.css` has the sizes, the card and the paper look.
+  
+  Open `prototype/dist/player.html` (built by `python3 prototype/build.py`) to compare. `docs/STORY_FORMAT.md` and `kit/kit.json` are the data contract.
+- **Platforms.** Tablets only, landscape only, offline. No network calls, accounts, ads or analytics, and no new permissions. Nothing about the child leaves the device.
+- **Where the code lives.** All UI and logic are in `:shared` `commonMain` (Compose Multiplatform). Platform code goes in `androidMain`/`iosMain`, and only behind the `expect`/interface seams named below. `:app` and `iosApp/` stay thin shells.
+- **No new libraries.** No task adds a dependency or edits `gradle/libs.versions.toml`, `settings.gradle.kts` or a `build.gradle.kts`, except where section 3 names an owner. If you need one, stop and report it.
+- **Every tap must register.** In the browser prototype some taps were lost, so these rules apply to every task:
+  1. Every tappable thing has a hit area of at least 96 dp, larger than its drawing where needed (use `Modifier.minimumInteractiveComponentSize()` or explicit padding on the pointer target, not on the drawing).
+  2. Every tap gives visible feedback, even when it is not the answer: at least a small bounce on what was touched plus `Sfx.POP`. A tap on empty stage gives a soft ripple.
+  3. Taps are accepted while things animate. Never disable input during an animation; queue or merge the event instead.
+  4. Nothing invisible lies over the stage. The banner, card and overlays consume pointer events only inside their visible bounds.
+
+## 2. Modules and packages
+Package root `com.code7.kidsstories`, all under `shared/src/commonMain/kotlin/com/code7/kidsstories/` unless noted.
+
+| Package / file | Owner (task) | What |
+|---|---|---|
+| `App.kt` | 1318, then 1329, then 1337 (HOME) | Root composable. HELP1 makes the placeholder list open stories; HOME replaces it with navigation. No one else edits it. |
+| `content/` | 1325 MODEL | Story and kit models, JSON config, `ContentRepository`. Replaces `BundledContent.kt`. |
+| `engine/` | 1326 ENGINE | `StoryEngine`, fill-ins, paths. |
+| `progress/ProgressStore.kt` | 1326 ENGINE | Interface plus an in-memory implementation. |
+| `art/` + `composeResources/drawable/` + `tools/art_export/` | 1324 ART | Exported drawings, generated geometry, `Art` lookup. |
+| `stage/` | 1327 SCENE | Stage scaling, `SceneView`, layout, `SceneRefs`, `Look`. |
+| `card/`, `narration/` + `composeResources/font/` | 1328 CARD | Story card, `Narrator` and its platform implementations, fonts. |
+| `help/HelpMoment.kt`, `HelpHost.kt`, `HelpRegistry.kt`, `TapMoment.kt`, `SayMoment.kt`, `RubMoment.kt` | 1329 HELP1 | The help framework and three moments. |
+| `player/StoryScreen.kt` | 1329 HELP1 | Puts scene, card, help and the next arrow together. |
+| `help/FindMoment.kt` | 1330 FIND | Stub created by HELP1. |
+| `help/CountMoment.kt` | 1331 COUNT | Stub created by HELP1. |
+| `help/DragMoment.kt` | 1332 DRAG | Stub created by HELP1. |
+| `help/ColorMoment.kt`, `help/ChooseMoment.kt` | 1333 CHOOSE | Stubs created by HELP1. |
+| `help/Hints.kt` | 1334 HINTS | Stub created by HELP1. |
+| `friends/` | 1335 LIFE | Friend reactions and idle life. |
+| `sound/Sounds.kt` | 1317 (this contract) | Interface, `Sfx` and `NoSounds`. Don't change the API. |
+| `sound/PlatformSounds*.kt` + `composeResources/files/sfx/` + `tools/sfx/` | 1336 SOUND | Clips and the player. |
+| `nav/`, `home/` | 1337 HOME | Navigation and the home screen. Also creates the `end/` and `settings/` stubs. |
+| `end/` | 1338 END | End screen and the Animal Friends book. |
+| `bedtime/` | 1339 BED | Night palette and the bedtime switches. |
+| `settings/` | 1340 GATE | Grown-up gate, settings, persistent stores. |
+| `app/src/androidTest/`, the emulator job in `.github/workflows/ci.yml` | 1341 TESTS | Instrumented smoke over all paths. |
+
+Tests go next to the code they test: `shared/src/commonTest/kotlin/com/code7/kidsstories/<package>/...Test.kt`. Screenshot goldens are in `:app`, one file per feature: `app/src/test/java/com/code7/kidsstories/<Feature>ScreenshotTest.kt`, with goldens under `app/src/test/screenshots/<feature>_*.png`. Never append to another task's test file.
+
+UI strings stay inline in the composables for now (English only). Story text comes from the story files.
+
+## 3. Shared files with a single editor
+- `shared/build.gradle.kts`: only 1325 MODEL, to write the story index (section 4). Later tasks: report, don't edit.
+- `.editorconfig`, `config/detekt/detekt.yml`: only 1324 ART, to exclude `art/generated/`.
+- `app/build.gradle.kts`, `.github/workflows/ci.yml`: only 1341 TESTS.
+- `app/src/main/java/com/code7/kidsstories/MainActivity.kt`: only 1328 CARD, to hand the Android context to the narrator, and 1336 SOUND, for the same reason. These are one-line, additive changes.
+- Files owned by an earlier task: a later task may add an optional parameter whose default keeps today's behaviour, and must say so in its summary. Nothing else.
+
+## 4. Content (1325 MODEL)
+`content/StoryModels.kt`, `content/KitModels.kt` and `content/ContentJson.kt` decode every field of `docs/STORY_FORMAT.md` and `kit/kit.json`. `ContentJson` sets `classDiscriminator = "type"` and does not ignore unknown keys, so a field the models lack fails the test instead of vanishing. Help specs are a sealed class whose names don't clash with the UI moments:
+
+```kotlin
+@Serializable sealed class HelpSpec {
+    abstract val prompt: String
+    abstract val after: String?
+    @Serializable @SerialName("tap") data class Tap(val target: String, override val prompt: String, override val after: String? = null) : HelpSpec()
+    @Serializable @SerialName("find") data class Find(val target: String, @SerialName("hide_in") val hideIn: String, ...) : HelpSpec()
+    @Serializable @SerialName("count") data class Count(val kind: String, val n: Int, ...) : HelpSpec()
+    @Serializable @SerialName("say") data class Say(val target: String, val line: String, ...) : HelpSpec()
+    @Serializable @SerialName("rub") data class Rub(val target: String, ...) : HelpSpec()
+    @Serializable @SerialName("drag") data class Drag(val item: String, val to: String, ...) : HelpSpec()
+    @Serializable @SerialName("color") data class Color(val target: String, val options: List<String>, ...) : HelpSpec()
+    @Serializable @SerialName("choose") data class Choose(val options: List<ChooseOption>, ...) : HelpSpec()
+}
+```
+
+The other model types:
+- `Story`, `Page`, `Scene`, `FriendPlacement`, `PropPlacement`, `ChooseOption`.
+- The enums `StoryMode` (DAY, BEDTIME) and `Pose` (HAPPY, SLEEPY, WORRIED), with `@SerialName` values in lower case.
+- `Kit`, `KitSetting`, `KitProp`, `KitFriend`.
+- Times of day stay `String` (`day`, `sunset`, `night`, as the kit lists them).
+
+`content/ContentRepository.kt`:
+
+```kotlin
+class ContentRepository(private val read: suspend (path: String) -> ByteArray = { Res.readBytes(it) }) {
+    suspend fun kit(): Kit
+    suspend fun storyIds(): List<String>      // from files/stories/index.json
+    suspend fun story(id: String): Story
+}
+```
+
+The Gradle task `copyBundledContent` also writes `files/stories/index.json`, a sorted list of ids taken from the file names, so a new story needs no code change. Delete `BundledContent.kt` and move its test and its one use in `App.kt` to the repository.
+
+Done when the tests decode the kit and all three edited stories, and when they check one page of every help type field by field.
+
+## 5. Engine (1326 ENGINE)
+Pure Kotlin, no Compose. `engine/StoryEngine.kt`:
+
+```kotlin
+class StoryEngine(story: Story, childName: String?) {
+    val state: StateFlow<EngineState>
+    fun helpDone(result: HelpResult = HelpResult.Done)  // current page's moment finished
+    fun next()                                           // only when state.value.nextAvailable
+    fun choose(optionIndex: Int)                         // choose pages only; goes to option.next
+    fun restart()
+}
+data class EngineState(
+    val page: Page, val pageNumber: Int, val text: String, val prompt: String, val after: String?,
+    val helpDone: Boolean, val nextAvailable: Boolean, val ended: Boolean,
+    val memory: StoryMemory, val path: String,          // path = choice indexes so far, e.g. "01"
+)
+sealed interface HelpResult {
+    data object Done : HelpResult
+    data class ColorPicked(val color: String) : HelpResult
+    data class Chosen(val index: Int) : HelpResult
+}
+data class StoryMemory(
+    val colors: Map<String, String> = emptyMap(),           // target -> kit colour, kept on later pages
+    val attached: Map<String, List<String>> = emptyMap(),   // drag target -> items given to it (carrot nose, scarf)
+)
+fun allPaths(story: Story): List<String>
+```
+
+- **Fill-ins** (`engine/FillIns.kt`): `{child}` becomes the child's name, or `friend` when no name is set. `{color}` becomes the colour picked on the latest colour page. Both apply to `text`, `prompt` and `after`.
+- **Memory:** colours and attached items carry into later pages. The scene draws them (prototype `snowmanStart`, `afterHelp`).
+- **Progress:** `progress/ProgressStore.kt` holds this interface and `InMemoryProgressStore`. 1340 GATE adds the persistent one.
+
+  ```kotlin
+  interface ProgressStore {
+      suspend fun pathsFound(storyId: String): Set<String>
+      suspend fun addPathFound(storyId: String, path: String)
+      suspend fun friendsMet(): Set<String>
+      suspend fun addFriendsMet(ids: Collection<String>)
+  }
+  ```
+
+- **Tests:** walk all 12 paths of the three stories and compare the page sequences with `python3 prototype/render.py smoke` (pages listed in `docs/design/prototype/README.md`). Also test fill-ins, memory carry-over, and that `next()` is refused before the help is done.
+
+## 6. Art (1324 ART)
+- **Export.** `tools/art_export/` (Node, no npm packages) loads `prototype/src/art.js` with a fake `window` and writes one SVG per item into `build/art-svg/`, which is not committed. The items are:
+  - every friend in every pose: `friend_<id>_<pose>`, plus `friend_<id>_portrait` where the friend has a `pv` viewBox;
+  - every prop: `prop_<kind>`, plus `prop_<kind>_<color>` for colourable props in the 7 kit colours;
+  - each setting's far and mid layers per time: `setting_<id>_<time>_far` and `_mid`;
+  - `sun`, `moon`, `cloud`, `hand`.
+  
+  Resource names use underscores (`lily-pad` becomes `lily_pad`).
+- **Convert.** Phase 6 replaces this art, so a faithful copy matters more than an elegant one, and the cheapest route that passes is the right one. The converted files go under `shared/src/commonMain/composeResources/` and are committed, so builds need no Node or browser.
+  - Start with a spike on 3 items: `friend_pip_happy`, `prop_apple` and `setting_pond_day_far`. Render them on Android (Roborazzi) and compile for iOS. Take the first route that passes:
+    1. **Android-vector XML** in `drawable/`. Path data carries over as it is; circles, ellipses and rects become paths, transforms become groups, and gradients become `aapt:attr` gradients.
+    2. **PNG rasters** of the same SVGs, rendered by headless Chromium (Playwright, as `prototype/render.py` does) into `drawable-xxhdpi/`. A setting layer is 2360 x 1640 px, twice the stage, and friends and props are three times their stage size. This route keeps the prototype's gradients and filters exactly. Keep the whole set under 20 MB.
+  - Mixing routes is fine, e.g. vectors for friends and props and PNGs for setting layers.
+  - Write the choice and the reason into this section.
+  - Filters (blur, drop shadow) never go into vectors; SCENE draws the shadows.
+- **Geometry.** The same tool writes `art/generated/ArtGeometry.kt` from `art.js`: spots and zones per setting, `ZONE_OF`, prop sizes (`w`, `h`, origin bottom-centre), friend scale and facing, sky gradients, sun and moon positions per setting and time, and `PAINT` colours. Numbers are never typed by hand.
+- **API** (`art/Art.kt`):
+
+  ```kotlin
+  object Art {
+      fun friend(id: String, pose: Pose): DrawableResource
+      fun portrait(id: String): DrawableResource
+      fun prop(kind: String, color: String? = null): DrawableResource
+      fun settingLayer(setting: String, time: String, layer: SettingLayer): DrawableResource?   // FAR, MID
+      val sun: DrawableResource; val moon: DrawableResource; val cloud: DrawableResource; val hand: DrawableResource
+  }
+  ```
+
+- **Review.** `tools/art_export/contact_sheet.py` puts every exported item on one PNG next to the prototype's own rendering, for a vision check.
+
+## 7. Stage and scene (1327 SCENE)
+- **Stage** (`stage/Stage.kt`): a fixed stage of 1180 x 820 units (`kit.stage`), scaled to fit and centred, with letterbox bars in the look's paper colour.
+
+  ```kotlin
+  @Composable fun Stage(modifier: Modifier = Modifier, content: @Composable StageScope.() -> Unit)
+  interface StageScope : BoxScope { val scale: Float; fun Float.su(): Dp }   // stage units -> dp
+  ```
+
+- **Scene** (`stage/SceneView.kt`):
+
+  ```kotlin
+  @Composable fun SceneView(
+      scene: Scene, memory: StoryMemory, refs: SceneRefs, look: Look = Look.PAPER,
+      modifier: Modifier = Modifier,
+      onTap: (TargetRef?) -> Unit = {},                    // null = empty stage
+      friendModifier: (id: String) -> Modifier = { Modifier },
+  )
+  sealed interface TargetRef { data class Friend(val id: String) : TargetRef; data class Prop(val kind: String, val index: Int) : TargetRef }
+  class SceneRefs { fun bounds(ref: TargetRef): Rect? }  // stage units, updated as things move
+  ```
+
+  - **Layers**, back to front, follow `player.js` `renderScene` and `DEPTH`: the sky gradient for the time; the sun or moon; clouds drifting slowly; the setting's far layer; its mid layer; props laid out in their zones (`ZONE_OF`, in zone order, `count` copies); friends at their spots in their pose. A `hidden` friend is not drawn until its find moment reveals it.
+  - Colours and attached items from `memory` are drawn too.
+- **Paper look** (`stage/Look.kt`, `enum class Look { PAPER }`): match `player.css` `.look-paper`, i.e. soft drop shadows under props and friends, the pop-up lift, and the paper grain. Other looks come later.
+- **Done when** each setting and time matches the prototype screens (`prototype/render.py shots`), checked with vision on Roborazzi goldens in `SceneScreenshotTest.kt`.
+
+## 8. Card and narration (1328 CARD)
+- **Card** (`card/StoryCard.kt`) lays out as the prototype's `#card`:
+
+  ```kotlin
+  @Composable fun StoryCard(text: String, highlightedWord: Int, nextVisible: Boolean, bedtime: Boolean = false,
+                            onNext: () -> Unit, onSpeak: () -> Unit, onWordTap: (index: Int) -> Unit, modifier: Modifier = Modifier)
+  ```
+
+  - Text is set in Andika, and titles and buttons in Fredoka. Both fonts go in `composeResources/font/` from `prototype/fonts/`; the licences are in `docs/licenses/`.
+  - The next arrow appears only after the help moment, at least 96 dp.
+- **Narrator** (`narration/Narrator.kt`):
+
+  ```kotlin
+  interface Narrator { suspend fun say(text: String, rate: Float = 1f, onWord: (index: Int) -> Unit = {}); fun stop() }
+  expect fun platformNarrator(): Narrator
+  ```
+
+  - Android uses `TextToSpeech`, with `onRangeStart` giving the word index. iOS uses `AVSpeechSynthesizer`, with `willSpeakRangeOfSpeechString`. The Android context comes from a small holder that `MainActivity` sets.
+  - The prototype voice is rate 0.9 and pitch 1.1, and bedtime multiplies the rate by 0.82. Map these to each platform's scale; iOS's default rate is 0.5.
+  - With no voice, or with sound off, highlight words on a timer: 250 ms plus 22 ms per letter for each word, as in the prototype.
+  - Tapping a word says it.
+
+## 9. Help moments (1329 HELP1, then 1330-1334)
+- **The interface** (`help/HelpMoment.kt`):
+
+  ```kotlin
+  interface HelpMoment {
+      val spec: HelpSpec
+      @Composable fun Overlay(scope: HelpScope)                 // its own drawings and gestures on the stage (count numbers, drag item, swatches, choice cards)
+      fun onTap(target: TargetRef?, scope: HelpScope): Boolean   // true = consumed
+      fun hintTargets(scope: HelpScope): List<TargetRef>         // where the hint finger points, in order
+      suspend fun auto(scope: HelpScope)                         // do it by itself after the timeout
+  }
+  class HelpScope(val refs: SceneRefs, val sounds: Sounds, val narrator: Narrator, val complete: (HelpResult) -> Unit)
+  data class HelpTimings(val hintMs: Long = 5_500, val autoMs: Long = 16_000)   // player.js beginHelp
+  ```
+
+- **The host** (`help/HelpHost.kt`) shows the prompt banner and says the prompt. It starts the hint timer (`Hints`) and the auto timer, which shows and says "Let's do it together!" and then calls `auto()`. On completion it shows and says `after` (fill-ins applied) and unlocks the next arrow. On choose pages it goes straight on.
+- **The registry** (`help/HelpRegistry.kt`) maps each `HelpSpec` type to its moment. HELP1 writes Tap, Say and Rub, and creates `FindMoment`, `CountMoment`, `DragMoment`, `ColorMoment`, `ChooseMoment` and `Hints` as small stubs:
+  - each moment stub completes on any tap on its target;
+  - `ChooseMoment` picks the option tapped;
+  - `ColorMoment` picks the first option;
+  - `Hints` draws nothing.
+  
+  Every story then plays end to end from the first build. Tasks 1330-1334 replace only the stub file they own.
+- **Behaviour per type** is in `player.js` `HELPS.<type>` (tap, find, count, say, rub, drag, color, choose) and `hint()`. Match it, including the sounds and the "Peekaboo!" and number bubbles.
+- **Story screen** (`player/StoryScreen.kt`):
+
+  ```kotlin
+  @Composable fun StoryScreen(story: Story, kit: Kit, narrator: Narrator, sounds: Sounds, progress: ProgressStore,
+                              childName: String?, timings: HelpTimings = HelpTimings(),
+                              friendModifier: (String) -> Modifier = { Modifier },
+                              onUnconsumedTap: (TargetRef?) -> Unit = {}, onEnd: (path: String) -> Unit)
+  ```
+
+  It drives a `StoryEngine` and lays out `Stage { SceneView; help Overlay; Hints }`, with `StoryCard` and the banner placed as in the prototype.
+  - Tap routing: a scene tap goes first to the active moment; if it isn't consumed, to `onUnconsumedTap` (friend reactions, 1335). Every tap gets the bounce and pop from section 1.
+  - When it ends, it records the path and the friends seen in the `ProgressStore`.
+- **Until HOME lands,** HELP1 makes the placeholder titles in `App.kt` tappable so they open `StoryScreen`. That gives the "Pip playable" build.
+
+## 10. Friends come alive (1335 LIFE)
+`friends/FriendLife.kt` provides a `FriendLife` state holder and `Modifier.friendLife(id, life)`, which StoryScreen applies through `friendModifier`. It is wired in through `onUnconsumedTap`.
+- A tap plays the friend's sound and a move from `player.js` `MOVES` (hop, bighop, hop2, jump, bob).
+- Repeated taps give a bigger reaction, then the friend gets sleepy.
+- Holding pets the friend, and hearts float up.
+- Idle friends blink and breathe, and they doze at bedtime.
+
+## 11. Sounds (1336 SOUND)
+`sound/Sounds.kt` is fixed by this contract (`interface Sounds`, `enum class Sfx`, `object NoSounds`).
+- **Clips.** `tools/sfx/render_sfx.py` (stdlib `wave`/`math` only) renders the prototype's synthesised effects (`player.js` `SFX`) to `composeResources/files/sfx/<name>.wav`: short, mono, 22.05 kHz.
+- **Player.** `sound/PlatformSounds.kt` declares `expect fun platformSounds(): Sounds`, with the actuals in `androidMain` (SoundPool) and `iosMain` (AVAudioPlayer). Volume is capped at 0.6, and the sound-off setting is respected.
+
+## 12. Home, end, bedtime, settings
+- **1337 HOME.** HOME owns these files:
+  - `App.kt` (an `AppContainer` holding the repository, narrator, sounds, progress store and settings);
+  - `nav/AppNav.kt` (state-based navigation, no library: `Home`, `Story(id)`, `End(id, path)`, `FriendsBook`, `Settings`);
+  - `home/HomeScreen.kt`: today's story as a gift to open, the shelf of earlier stories, and tomorrow's silhouette, as in the prototype. Until daily stories arrive, today's story is the bundled story at index `epochDay % count`.
+  
+  HOME also creates the `end/` and `settings/` stubs with these signatures, which END and GATE then fill:
+
+  ```kotlin
+  @Composable fun EndScreen(story: Story, path: String, pathsFound: Set<String>, allPaths: List<String>, onReadAgain: () -> Unit, onHome: () -> Unit)
+  @Composable fun FriendsBook(kit: Kit, met: Set<String>, sounds: Sounds, onBack: () -> Unit)
+  @Composable fun GrownUpGate(onOpen: () -> Unit)        // hold 3 s
+  @Composable fun SettingsScreen(settings: AppSettings, onBack: () -> Unit)
+  ```
+
+- **1338 END** fills the end screen and the Animal Friends book: paths found as dots, read again, home, and the friends she has met (tap one to hear it).
+- **1339 BED** adds `bedtime/Bedtime.kt` (night palette and a dimmed ending) and `bedtime = false` parameters in the scene, card and story screen. Bedtime is `story.mode == BEDTIME`.
+- **1340 GATE** fills the gate and settings screens and adds `settings/AppSettings.kt` (child's name, sound on or off) and `settings/PersistentProgressStore.kt`. Both use DataStore preferences, already in the catalog; on iOS the file goes in the app's documents directory. GATE swaps them into `App.kt` with additive lines.
+
+## 13. Gate and finish (every task)
+Run from the repo root, in the foreground:
+
+```
+./gradlew --no-daemon --max-workers=3 -Dorg.gradle.jvmargs=-Xmx3g assembleDebug lintDebug ktlintCheck detekt testDebugUnitTest :shared:testAndroidHostTest verifyRoborazziDebug :shared:compileKotlinIosSimulatorArm64
+```
+
+- Run `ktlintFormat` first. `:shared:compileKotlinIosSimulatorArm64` works on Linux; it catches JVM-only APIs in `commonMain`.
+- When a golden changes on purpose, record it with `recordRoborazziDebug`, look at it, and name it in the commit.
+- Branch `t<task>-<slug>` off origin/main. Commit with "(task <id>)" in the title, push, open a PR, and don't merge.
+- Never run `agent-task` on your tracked row.
+- Start the final summary with what you did not do or did differently, and any gaps in this contract.

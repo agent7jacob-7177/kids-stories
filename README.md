@@ -22,3 +22,27 @@ a friend). Two choices per story change what happens.
 python3 -m pytest -q tests
 python3 tools/validate_story.py stories/samples/*.json
 ```
+
+## Build the app
+
+Kotlin Multiplatform with Compose Multiplatform: `:app` (Android shell), `:shared` (UI and logic for both
+platforms) and `iosApp/` (iPad shell, generated with XcodeGen). Needs JDK 21 and the Android SDK
+(`local.properties` with `sdk.dir`).
+
+Android (debug APK in `app/build/outputs/apk/debug/`):
+
+```
+./gradlew assembleDebug
+```
+
+iOS (on a Mac with Xcode and XcodeGen; iPad only, landscape):
+
+```
+cd iosApp && xcodegen && open iosApp.xcodeproj
+```
+
+The sample stories (`stories/samples/edited/`) and `kit/kit.json` are copied into the app at build time
+by the `copyBundledContent` task in `:shared`; there is no second copy in git.
+
+Checks (same as CI): `./gradlew assembleDebug lintDebug ktlintCheck detekt testDebugUnitTest :shared:testAndroidHostTest verifyRoborazziDebug`.
+Re-record the screenshot goldens with `./gradlew recordRoborazziDebug`.

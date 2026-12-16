@@ -97,8 +97,6 @@ val copyBundledContent =
         from(rootProject.layout.projectDirectory.file("kit/kit.json")) {
             into("files")
         }
-        // customDirectory below replaces the default composeResources folder, so merge it in (art, fonts, sfx).
-        from(layout.projectDirectory.dir("src/commonMain/composeResources"))
         into(layout.buildDirectory.dir("generated/bundledContent"))
         doLast {
             val storiesOut = destinationDir.resolve("files/stories")

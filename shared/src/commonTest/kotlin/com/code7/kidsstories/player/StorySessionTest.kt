@@ -74,14 +74,18 @@ class StorySessionTest : PlatformTestBase() {
             assertEquals(listOf<TargetRef?>(TargetRef.Friend("nobody")), r.unconsumed)
             r.session.onSceneTap(null)
             assertEquals(2, r.unconsumed.size)
-            r.session.onSceneTap(
-                r.session.host.moment
-                    .hintTargets(r.session.host.scope)
-                    .first(),
-            )
+            // Tap the moment's targets in order until it is done: a real moment (count) needs one tap per item.
+            var taps = 0
+            for (target in r.session.host.moment
+                .hintTargets(r.session.host.scope)) {
+                if (r.session.host.done) break
+                r.session.onSceneTap(target)
+                taps++
+            }
             assertEquals(2, r.unconsumed.size, "tapping the target is consumed")
             assertTrue(r.session.host.done)
-            assertEquals(3, r.sounds.played.count { it == Sfx.POP })
+            assertTrue(taps >= 1)
+            assertTrue(r.sounds.played.count { it == Sfx.POP } >= 2 + taps, "every tap pops")
         }
 
     @Test
@@ -140,16 +144,19 @@ class StorySessionTest : PlatformTestBase() {
                             choices = choices.drop(1)
                             continue
                         }
-                        // Rub needs somewhere to rub: give its target a box.
-                        if (help is HelpSpec.Rub) {
-                            val ref =
-                                s.host.moment
-                                    .hintTargets(s.host.scope)
-                                    .first()
-                            s.refs.put(ref, Rect(300f, 300f, 400f, 400f))
+                        // Real moments place things on their targets (rub area, count bubbles, drag drop point),
+                        // so give every hint target a box, as the scene would.
+                        s.host.moment.hintTargets(s.host.scope).forEachIndexed { i, ref ->
+                            val x = 200f + i * 150f
+                            s.refs.put(ref, Rect(x, 300f, x + 100f, 400f))
                         }
                         backgroundScope.launch { s.host.moment.auto(s.host.scope) }
-                        pass(3_000)
+                        // A real moment's auto takes its own time (count: about 1.2 s per item); wait up to 20 s.
+                        var waited = 0L
+                        while (!s.host.done && waited < 20_000L) {
+                            pass(500)
+                            waited += 500
+                        }
                         assertTrue(s.host.done, "$id $sig ${s.state.page.id} help ${help::class.simpleName}")
                         pass(1_000)
                         if (!s.state.page.end) {

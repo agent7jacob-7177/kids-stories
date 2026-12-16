@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.code7.kidsstories.content.ContentRepository
 import com.code7.kidsstories.content.Story
+import com.code7.kidsstories.content.StoryMode
 import com.code7.kidsstories.end.EndScreen
 import com.code7.kidsstories.end.FriendsBook
 import com.code7.kidsstories.engine.allPaths
@@ -162,5 +163,9 @@ private fun EndRoute(
         allPaths = allPaths(story),
         onReadAgain = nav::readAgain,
         onHome = nav::home,
+        sounds = container.sounds,
+        childName = container.settings.childName,
+        bedtime = story.mode == StoryMode.BEDTIME,
+        kit = library.kit,
     )
 }

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giggle Hollow (test build)</title>
+<style>
+body{background:#FFF5DF;color:#3B2A1A;font-family:sans-serif;
+     margin:2rem;padding:1rem;text-align:center}
+h1{margin-bottom:.3rem}
+.btn{display:inline-block;margin:1.5rem 0;padding:.8rem 2rem;
+     background:#3B2A1A;color:#FFF5DF;border-radius:.5rem;
+     text-decoration:none;font-size:1.2rem}
+ol{text-align:left;max-width:28rem;margin:1.5rem auto;line-height:1.8}
+small{color:#665544;margin-top:1.5rem;display:block}
+a{color:#3B2A1A}
+</style>
+</head>
+<body>
+<h1>Giggle Hollow</h1>
+<p>test build · {{VERSION}} · {{BUILD_DATE}}</p>
+<a class="btn" href="giggle-hollow.apk">Install on this tablet</a>
+<ol>
+  <li>Tap the button and open the download.</li>
+  <li>If Android asks, allow this browser to install unknown apps
+      (only once), then go back.</li>
+  <li>Tap Install, then Open.</li>
+</ol>
+<small>For grown-ups at a computer:<br>
+<code>adb install -r giggle-hollow.apk</code></small>
+<br>
+<a href="player.html">Try the browser version</a>
+</body>
+</html>

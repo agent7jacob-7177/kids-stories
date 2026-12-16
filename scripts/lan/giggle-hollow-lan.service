@@ -1,0 +1,15 @@
+# Serves the Giggle Hollow test install page and APK on the home network (agent07, wired LAN address only).
+# Install: cp scripts/lan/giggle-hollow-lan.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+#          && systemctl --user enable --now giggle-hollow-lan.service
+[Unit]
+Description=Giggle Hollow test build page on the LAN (http://10.131.1.40:8790/)
+After=network-online.target
+
+[Service]
+ExecStartPre=/usr/bin/mkdir -p %h/srv/giggle-hollow
+ExecStart=/usr/bin/python3 -m http.server 8790 --bind 10.131.1.40 --directory %h/srv/giggle-hollow
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

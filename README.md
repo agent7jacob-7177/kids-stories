@@ -46,3 +46,16 @@ by the `copyBundledContent` task in `:shared`; there is no second copy in git.
 
 Checks (same as CI): `./gradlew assembleDebug lintDebug ktlintCheck detekt testDebugUnitTest :shared:testAndroidHostTest verifyRoborazziDebug`.
 Re-record the screenshot goldens with `./gradlew recordRoborazziDebug`.
+
+## Android test build
+
+On agent07, `scripts/publish_test_apk.sh` builds a release APK signed with the test keystore and publishes it. The keystore and its passwords are in `~/.config/kids-stories/` (mode 600, never in git). The script writes:
+- `giggle-hollow.apk`, plus a versioned copy under `apk/`;
+- the browser prototype as `player.html`;
+- `index.html`, a one-button install page;
+
+all into `~/srv/giggle-hollow/`. The versionCode is the commit count, so each new build installs over the last one.
+
+The user service `scripts/lan/giggle-hollow-lan.service` serves that folder on the wired LAN at http://10.131.1.40:8790/. Install steps are at the top of the unit file. Open that address on the tablet and tap **Install on this tablet**. Android asks once to allow the browser to install apps.
+
+**ADB fallback:** `adb install -r ~/srv/giggle-hollow/giggle-hollow.apk`.

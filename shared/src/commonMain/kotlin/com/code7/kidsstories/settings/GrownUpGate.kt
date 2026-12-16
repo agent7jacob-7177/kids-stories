@@ -3,7 +3,6 @@
 package com.code7.kidsstories.settings
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -24,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
@@ -84,11 +84,18 @@ fun GrownUpGate(onOpen: () -> Unit) {
                     holding = true
                     banner = true
                     bannerTimer?.cancel()
-                    // One clock for the ring and the 3 s: when the ring is full the gate opens.
+                    // The ring follows the real time held, frame by frame, and the gate opens at 3 s. An animation
+                    // can't time this: with the system's "remove animations" setting it ends on its first frame,
+                    // and any press then opened settings (found on the tablet emulator in review).
                     val hold =
                         coroutines.launch {
                             ring.snapTo(0f)
-                            ring.animateTo(1f, tween(GateConst.HOLD_MS, easing = LinearEasing))
+                            val start = withFrameMillis { it }
+                            var held = 0L
+                            while (held < GateConst.HOLD_MS) {
+                                held = withFrameMillis { it } - start
+                                ring.snapTo((held.toFloat() / GateConst.HOLD_MS).coerceAtMost(1f))
+                            }
                             latest.value()
                         }
                     waitForUpOrCancellation()

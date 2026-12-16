@@ -6,6 +6,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.job
 import okio.FileSystem
 import okio.Path.Companion.toPath
 import kotlin.random.Random
@@ -18,15 +20,18 @@ internal class TempStore {
 
     fun open(): DataStore<Preferences> = createPreferencesDataStore(path, scope)
 
-    /** Stops the current DataStore, as when the app closes. */
-    fun closeApp() {
-        scope.cancel()
+    /**
+     * Stops the current DataStore, as when the app closes, and waits until it has let go of the file. DataStore
+     * refuses a second instance on a file another one still holds, so a plain cancel made the reopen race it.
+     */
+    suspend fun closeApp() {
+        scope.coroutineContext.job.cancelAndJoin()
         scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     }
 
     fun scope(): CoroutineScope = scope
 
-    fun delete() {
+    suspend fun delete() {
         closeApp()
         scope.cancel()
         FileSystem.SYSTEM.delete(path.toPath())

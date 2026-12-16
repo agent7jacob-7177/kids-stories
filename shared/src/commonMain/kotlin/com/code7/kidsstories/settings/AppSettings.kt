@@ -6,11 +6,9 @@ import androidx.compose.runtime.setValue
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /** The limits on the child's name. */
@@ -71,7 +69,7 @@ class AppSettings(
 
     /** Reads the saved values. Call it once before showing anything that reads the settings. */
     suspend fun load() {
-        val saved = store?.data?.first() ?: return
+        val saved = store?.readOrEmpty() ?: return
         saved[NAME_KEY]?.let { name = cleanChildName(it) }
         saved[SOUND_KEY]?.let { sound = it }
     }
@@ -83,7 +81,7 @@ class AppSettings(
 
     private fun write(change: (androidx.datastore.preferences.core.MutablePreferences) -> Unit) {
         val target = store ?: return
-        lastWrite = scope?.launch { target.edit(change) }
+        lastWrite = scope?.launch { target.editOrSkip(change) }
     }
 
     companion object {

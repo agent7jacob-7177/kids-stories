@@ -3,7 +3,15 @@ package com.code7.kidsstories.settings
 import com.code7.kidsstories.narration.Narrator
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.sound.Sounds
+import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.test.runTest
+import okio.FileSystem
+import okio.Path.Companion.toPath
+import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -72,6 +80,57 @@ class SettingsPersistenceTest {
                 assertEquals(setOf("a"), progress.pathsFound("bo"))
             } finally {
                 temp.delete()
+            }
+        }
+
+    @Test
+    fun aDamagedFileReadsAsEmptyAndIsReplaced() =
+        runTest {
+            val temp = TempStore()
+            try {
+                FileSystem.SYSTEM.write(temp.path.toPath()) { writeUtf8("this is not a preferences file") }
+                val store = temp.open()
+                val settings = AppSettings(store = store, scope = temp.scope())
+                settings.load()
+                assertEquals("Aditi", settings.childName)
+                val progress = PersistentProgressStore(store)
+                assertEquals(emptySet(), progress.pathsFound("bo"))
+                progress.addPathFound("bo", "a")
+                temp.closeApp()
+                assertEquals(setOf("a"), PersistentProgressStore(temp.open()).pathsFound("bo"))
+            } finally {
+                temp.delete()
+            }
+        }
+
+    @Test
+    fun aFileThatCannotBeWrittenNeverThrows() =
+        runTest {
+            // The file's folder is a plain file, so every write fails, as on a full disk.
+            val blocker = FileSystem.SYSTEM_TEMPORARY_DIRECTORY / "gh-test-blocker-${Random.nextLong().toULong()}"
+            FileSystem.SYSTEM.write(blocker) { writeUtf8("x") }
+            val failures = mutableListOf<Throwable>()
+            val scope =
+                CoroutineScope(
+                    SupervisorJob() + Dispatchers.Default + CoroutineExceptionHandler { _, e -> failures += e },
+                )
+            try {
+                val store = createPreferencesDataStore((blocker / "sub" / "x.preferences_pb").toString(), scope)
+                val progress = PersistentProgressStore(store)
+                progress.addPathFound("bo", "a")
+                progress.addFriendsMet(listOf("bo"))
+                assertEquals(emptySet(), progress.pathsFound("bo"))
+                assertEquals(emptySet(), progress.friendsMet())
+                val settings = AppSettings(store = store, scope = scope)
+                settings.load()
+                settings.childName = "Zoe"
+                settings.soundOn = false
+                settings.awaitSaved()
+                assertEquals("Zoe", settings.childName, "kept for this session")
+                assertEquals(emptyList(), failures)
+            } finally {
+                scope.cancel()
+                FileSystem.SYSTEM.delete(blocker)
             }
         }
 

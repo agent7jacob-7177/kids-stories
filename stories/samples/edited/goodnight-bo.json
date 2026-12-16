@@ -1,0 +1,439 @@
+{
+ "format": "kids-stories/0.1",
+ "id": "goodnight-bo",
+ "title": "Goodnight, Bo",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "forest",
+ "theme": "Winding down for sleep: slow breaths, cosy things, a lullaby, the stars saying good night.",
+ "refrain": "Hush, little Bo, the stars shine bright.",
+ "cast": [
+  "bo",
+  "olive",
+  "hazel"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "mushroom",
+      "count": 3
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The sun went down, but Bo the bunny could not sleep. Hush, little Bo, the stars shine bright.",
+   "help": {
+    "type": "count",
+    "kind": "mushroom",
+    "n": 3,
+    "prompt": "Can you count the mushrooms?",
+    "after": "One, two, three soft mushrooms."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive brought Bo a cozy blanket.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "blue",
+     "green",
+     "purple"
+    ],
+    "prompt": "Which color should the blanket be?",
+    "after": "A soft {color} blanket for Bo. So warm!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Bo’s friends want to help him feel calm.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will help Bo relax?",
+    "options": [
+     {
+      "who": "olive",
+      "label": "Olive the owl",
+      "next": "p4a"
+     },
+     {
+      "who": "hazel",
+      "label": "Hazel the hedgehog",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive says, “Let’s take slow, sleepy breaths.” Hush, little Bo, the stars shine bright.",
+   "help": {
+    "type": "rub",
+    "target": "bo",
+    "prompt": "Can you rub Bo’s back gently?",
+    "after": "Bo breathes in... and out. So calm."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Hazel snuggles close and counts, “One breath, two breaths.” Hush, little Bo, the stars shine bright.",
+   "help": {
+    "type": "rub",
+    "target": "bo",
+    "prompt": "Can you rub Bo’s back gently?",
+    "after": "Bo breathes in... and out. So calm."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "sleepy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Now it is night. The lantern is too bright for sleeping.",
+   "help": {
+    "type": "tap",
+    "target": "lantern",
+    "prompt": "Can you tap the lantern to turn it down?",
+    "after": "The light is soft and low now."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "sleepy"
+     },
+     {
+      "who": "hazel",
+      "spot": "hidden",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Hazel is playing a sleepy game of hide-and-seek.",
+   "help": {
+    "type": "find",
+    "target": "hazel",
+    "hide_in": "bush",
+    "prompt": "Can you find Hazel?",
+    "after": "Peekaboo! Hazel gives a sleepy smile."
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "sleepy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Bo yawns a great big yawn. It is time for a lullaby.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will sing the lullaby?",
+    "options": [
+     {
+      "who": "olive",
+      "label": "Olive the owl",
+      "next": "p8a"
+     },
+     {
+      "who": "hazel",
+      "label": "Hazel the hedgehog",
+      "next": "p8b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "sleepy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive sings, “Hoo-hoo, hush now.” Hush, little Bo, the stars shine bright.",
+   "help": {
+    "type": "tap",
+    "target": "bo",
+    "prompt": "Can you tap Bo to say good night?",
+    "after": "Bo closes his eyes. Good night, little Bo."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "sleepy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Hazel hums a soft little tune. Hush, little Bo, the stars shine bright.",
+   "help": {
+    "type": "tap",
+    "target": "bo",
+    "prompt": "Can you tap Bo to say good night?",
+    "after": "Bo snuggles in and falls asleep. Good night, little Bo."
+   },
+   "end": true
+  }
+ ]
+}

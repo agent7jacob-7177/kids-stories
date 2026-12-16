@@ -174,10 +174,16 @@ def validate(story: dict, kit: dict) -> tuple[list[str], list[str]]:
                 if w.lower().strip("'") in BANNED:
                     fail(f"{at}: {field} uses a banned word {w!r}")
             for ph in re.findall(r"\{[^}]*\}", s or ""):
+                if ph == kit.get("color_placeholder", "{color}") and field == "after" and h.get("type") == "color":
+                    continue  # the player fills in the colour the child picked
                 if ph != placeholder:
                     fail(f"{at}: unknown placeholder {ph}")
                 elif pack != "family":
                     fail(f"{at}: {placeholder} only allowed in the family pack")
+        if time == "day" and re.search(r"\b(stars?|moon|night)\b", text, re.I) and not re.search(r"good ?night", text, re.I):
+            warn(f"{at}: text mentions stars/moon/night but the scene is day")
+        if time == "night" and re.search(r"\bsun (is )?(shin|up)", text, re.I):
+            warn(f"{at}: text mentions the sun but the scene is night")
 
         # help moment
         t = h.get("type")

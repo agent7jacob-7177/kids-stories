@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pop-Up Pals · story player prototype</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<div id="proto"><b>Pop-Up Pals · prototype</b><span>Look:</span>
+  <div class="seg"><button data-look="paper">Paper pop-up</button><button data-look="flat">Soft flat</button><button data-look="water">Watercolour</button></div>
+  <span>Text:</span><div class="seg"><button data-text="edited">Edited</button><button data-text="draft">Qwen draft</button></div>
+  <div class="seg"><button class="mute on">Sound on</button></div>
+</div>
+<div id="stage">
+  <div id="scene">
+    <div class="layer sky"></div><div class="layer far"></div><div class="layer mid"></div><div class="layer props"></div>
+    <div class="layer tint"></div><div class="layer emit"></div><div class="layer friends"></div><div class="layer fx"></div>
+  </div>
+  <div id="grain"></div>
+  <div id="banner" class="hidden"><div class="bicon"></div><div class="btext"></div></div>
+  <div id="card" class="away"><span class="badge"></span>
+    <button class="btn speak" aria-label="Read this page again"><svg viewBox="0 0 40 40" width="38" height="38"><path d="M6 15 H13 L22 7 V33 L13 25 H6Z" fill="#4D96FF"/><path d="M27 13 Q32 20 27 27 M31 9 Q39 20 31 31" stroke="#4D96FF" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></button>
+    <div class="text"></div>
+    <button class="btn next" aria-label="Next page"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M8 20 H30 M20 9 L31 20 L20 31" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div id="hud">
+    <button class="hbtn home" aria-label="Home"><svg viewBox="0 0 40 40" width="32" height="32"><path d="M6 19 L20 7 L34 19 V34 H24 V25 H16 V34 H6Z" fill="#FF9F43" stroke="#D9782A" stroke-width="2.5" stroke-linejoin="round"/></svg></button>
+    <button class="hbtn lock" aria-label="Grown-ups"><svg viewBox="0 0 40 40" width="28" height="28"><rect x="9" y="17" width="22" height="17" rx="4" fill="#8E8AA6"/><path d="M13 17 V12 A7 7 0 0 1 27 12 V17" stroke="#8E8AA6" stroke-width="4" fill="none"/></svg></button>
+  </div>
+  <div id="home" class="screen"><div class="hills"></div><div class="title"></div><div class="friendsbtn"></div><div class="gift"></div><div class="tomorrow"></div>
+    <div class="shelf"><div class="books"></div><div class="plank"></div></div></div>
+  <div id="friends" class="screen"><button class="hbtn back" aria-label="Back"><svg viewBox="0 0 40 40" width="30" height="30"><path d="M32 20 H10 M20 9 L9 20 L20 31" stroke="#E8590C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h2>Animal Friends</h2><div class="grid"></div></div>
+  <div id="end" class="screen"><div class="card2"><div class="theend"></div><div class="row"></div><div class="paths"></div>
+      <div class="btns"><button class="bigbtn again">Read again</button><button class="bigbtn orange home">Home</button></div></div>
+    <div class="tomorrow"><div class="silhouette" style="width:150px;height:156px;margin:0 auto"></div><div class="tl">Who's coming tomorrow?</div></div></div>
+  <div id="finger"></div>
+</div>
+<script id="ks-data" type="application/json">/*DATA*/</script>
+<script>/*ART*/</script>
+<script>/*PLAYER*/</script>
+</body>
+</html>

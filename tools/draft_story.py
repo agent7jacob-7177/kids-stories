@@ -53,7 +53,15 @@ WRITING RULES
   scary, bad, hurt, fight, monster, dead.
 - text: 1-2 sentences, at most 30 words. prompt: one question to the child, at most 14 words, ending with "?".
   after: one sentence, at most 16 words, saying what happened.
-- Call friends by their kit names. Friends help, share and say thank you.
+- Call friends by their kit names and use each friend's kit pronoun (Misha is "she", Matt is "he").
+  Friends help, share and say thank you.
+- The refrain comes back about 3 times on each path, not on every page, and only where it still makes sense.
+- The text, the prompt and the after line describe the same action (if the child pats the snowman, the text is about
+  patting the snowman). The scene time matches the text (no stars or moon on a day page).
+- In a color moment the child picks the colour, so the after line uses {color} where the picked colour goes
+  ("A {color} scarf, warm and cozy!"). Never name a colour there yourself.
+- The two options of a choice must lead to pages that are really different (a different friend doing a different
+  thing), not the same words with another name.
 - Bedtime stories: calm and slow, quieter page by page; every ending is at night, with the friend falling asleep
   and a "Good night"; the last help moment is a calm tap or rub.
 - {child} is a placeholder for the child's name, allowed only in family-pack stories; use it 2-4 times

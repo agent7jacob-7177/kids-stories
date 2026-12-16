@@ -1,0 +1,69 @@
+{
+ "brief": "tools/briefs/pips-big-paddle.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 163,
+   "usage": {
+    "completion_tokens": 12067,
+    "prompt_tokens": 2539,
+    "total_tokens": 14606,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p2: help.prompt must be a question ending with '?'",
+    "page p4a: help.prompt must be a question ending with '?'",
+    "page p4b: help.prompt must be a question ending with '?'",
+    "page p5: help.prompt must be a question ending with '?'",
+    "page p5: drag item 'lily-pad' must be a draggable prop on the page",
+    "page p7a: help.prompt must be a question ending with '?'",
+    "page p7b: help.prompt must be a question ending with '?'",
+    "page p8a: help.prompt must be a question ending with '?'",
+    "page p8b: help.prompt must be a question ending with '?'"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 126,
+   "usage": {
+    "completion_tokens": 9190,
+    "prompt_tokens": 5799,
+    "total_tokens": 14989,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "same help type 'rub' twice in a row (at p8a)",
+    "same help type 'rub' twice in a row (at p8a)"
+   ]
+  },
+  {
+   "kind": "polish",
+   "seconds": 68,
+   "usage": {
+    "completion_tokens": 6023,
+    "prompt_tokens": 8963,
+    "total_tokens": 14986,
+    "prompt_tokens_details": {
+     "cached_tokens": 5795
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "same help type 'rub' twice in a row (at p8a)",
+    "same help type 'rub' twice in a row (at p8a)"
+   ]
+  }
+ ],
+ "result": "ok",
+ "total_seconds": 357
+}

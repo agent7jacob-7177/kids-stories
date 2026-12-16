@@ -1,0 +1,59 @@
+{
+ "brief": "tools/briefs/goodnight-bo.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 113,
+   "usage": {
+    "completion_tokens": 10711,
+    "prompt_tokens": 2556,
+    "total_tokens": 13267,
+    "prompt_tokens_details": {
+     "cached_tokens": 2306
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p5: help.prompt must be a question ending with '?'",
+    "page p6: help.prompt must be a question ending with '?'",
+    "page p6: find target 'hazel' must be a friend with spot 'hidden' on the page",
+    "page p8a: help.prompt must be a question ending with '?'",
+    "page p8b: help.prompt must be a question ending with '?'"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 37,
+   "usage": {
+    "completion_tokens": 3431,
+    "prompt_tokens": 5245,
+    "total_tokens": 8676,
+    "prompt_tokens_details": {
+     "cached_tokens": 2552
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "kind": "polish",
+   "seconds": 99,
+   "usage": {
+    "completion_tokens": 8921,
+    "prompt_tokens": 7896,
+    "total_tokens": 16817,
+    "prompt_tokens_details": {
+     "cached_tokens": 5241
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "result": "ok",
+ "total_seconds": 249
+}

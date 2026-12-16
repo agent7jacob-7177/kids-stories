@@ -1,0 +1,458 @@
+{
+ "format": "kids-stories/0.1",
+ "id": "pips-big-paddle",
+ "title": "Pip's Big Pond Hopper",
+ "pack": "public",
+ "mode": "day",
+ "setting": "pond",
+ "theme": "It is brave to ask for help, and friends like helping.",
+ "refrain": "The water is wide, but friends help me cross.",
+ "cast": [
+  "pip",
+  "fern",
+  "tully",
+  "bo"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "worried"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lily-pad",
+      "count": 3
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "apple",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Pip the duckling wants to cross the big, blue pond. Oh, the water is wide! But friends help me cross.",
+   "help": {
+    "type": "count",
+    "kind": "lily-pad",
+    "n": 3,
+    "prompt": "Can you count the green lily pads?",
+    "after": "One, two, three! Three green pads float on the water."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "bo",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pip takes a tiny step forward. The water is wide, but friends help me cross.",
+   "help": {
+    "type": "tap",
+    "target": "pip",
+    "prompt": "Can you tap Pip to ask for help?",
+    "after": "Pip gives a happy little quack!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lily-pad",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Pip sees her friends waving. The water is wide, but friends help me cross.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will help Pip cross the water?",
+    "options": [
+     {
+      "who": "fern",
+      "label": "Fern the frog",
+      "next": "p4a"
+     },
+     {
+      "who": "tully",
+      "label": "Tully the turtle",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "lily-pad",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Fern the frog jumps high! The water is wide, but friends help me cross.",
+   "help": {
+    "type": "find",
+    "target": "fern",
+    "hide_in": "log",
+    "prompt": "Can you tap the log to find Fern?",
+    "after": "Pop goes Fern! He smiles bright and warm."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 3
+     },
+     {
+      "kind": "lily-pad",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Tully the turtle walks slow. The water is wide, but friends help me cross.",
+   "help": {
+    "type": "say",
+    "target": "tully",
+    "line": "Blub-blub!",
+    "prompt": "Can you tap Tully to hear his sound?",
+    "after": "Blub-blub! Tully splashes in the water."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Pip hops onto the green pad. The water is wide, but friends help me cross.",
+   "help": {
+    "type": "drag",
+    "item": "flower",
+    "to": "pip",
+    "prompt": "Can you drag the flower to Pip?",
+    "after": "The flower lands softly in Pip's wing."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pip reaches the grassy bank. The water is wide, but friends help me cross.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will Pip play with at the picnic?",
+    "options": [
+     {
+      "who": "bo",
+      "label": "Bo the bunny",
+      "next": "p7a"
+     },
+     {
+      "who": "tully",
+      "label": "Tully the turtle",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 2
+     },
+     {
+      "kind": "apple",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Bo the bunny brings cookies. The water is wide, but friends help me cross.",
+   "help": {
+    "type": "rub",
+    "target": "bo",
+    "prompt": "Can you rub Bo to say thank you?",
+    "after": "Bo thumps his paws with a happy sound."
+   },
+   "next": "p8a"
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Tully brings a bright flower. The water is wide, but friends help me cross.",
+   "help": {
+    "type": "color",
+    "target": "flower",
+    "options": [
+     "red",
+     "yellow",
+     "blue"
+    ],
+    "prompt": "Can you pick a colour for the flower?",
+    "after": "The flower glows red, yellow, or blue!"
+   },
+   "next": "p8b"
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bo",
+      "spot": "right",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The cookies are sweet and warm. The water is wide, but friends help me cross.",
+   "help": {
+    "type": "rub",
+    "target": "pip",
+    "prompt": "Can you rub Pip to tuck her in?",
+    "after": "Pip snuggles down for a cozy nap."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The sky turns purple and gold. The water is wide, but friends help me cross.",
+   "help": {
+    "type": "tap",
+    "target": "pip",
+    "prompt": "Can you tap Pip to wish her good night?",
+    "after": "Pip whispers a soft good night to you."
+   },
+   "end": true
+  }
+ ]
+}

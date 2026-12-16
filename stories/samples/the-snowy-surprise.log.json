@@ -1,0 +1,61 @@
+{
+ "brief": "tools/briefs/the-snowy-surprise.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 128,
+   "usage": {
+    "completion_tokens": 12104,
+    "prompt_tokens": 2617,
+    "total_tokens": 14721,
+    "prompt_tokens_details": {
+     "cached_tokens": 2306
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4a: help.prompt must be a question ending with '?'",
+    "page p4b: help.prompt must be a question ending with '?'",
+    "page p5: help.prompt must be a question ending with '?'",
+    "page p8a: help.prompt must be a question ending with '?'",
+    "page p8b: help.prompt must be a question ending with '?'",
+    "page p9a: help.prompt must be a question ending with '?'",
+    "page p9b: help.prompt must be a question ending with '?'"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 144,
+   "usage": {
+    "completion_tokens": 9564,
+    "prompt_tokens": 5793,
+    "total_tokens": 15357,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "kind": "polish",
+   "seconds": 233,
+   "usage": {
+    "completion_tokens": 5649,
+    "prompt_tokens": 8883,
+    "total_tokens": 14532,
+    "prompt_tokens_details": {
+     "cached_tokens": 5789
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "result": "ok",
+ "total_seconds": 505
+}

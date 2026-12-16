@@ -84,6 +84,9 @@ object Art {
         return named(if (color == null) "prop_snowman_scarf" else "prop_snowman_scarf_$color")
     }
 
+    /** The dimmed lantern glass (after the tap help on goodnight-bo p5). Not in the contract's list. */
+    val lanternDim: DrawableResource get() = named("prop_lantern_dim")
+
     val sun: DrawableResource get() = Res.drawable.sun
     val moon: DrawableResource get() = Res.drawable.moon
 

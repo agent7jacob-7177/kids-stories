@@ -1,38 +1,232 @@
-@file:Suppress("MagicNumber")
+@file:Suppress("MagicNumber", "TooManyFunctions")
 
 package com.code7.kidsstories.end
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.StartOffset
+import androidx.compose.animation.core.StartOffsetType
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.keyframes
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.code7.kidsstories.art.Art
+import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.card.fredokaFontFamily
+import com.code7.kidsstories.content.HelpSpec
+import com.code7.kidsstories.content.Kit
+import com.code7.kidsstories.content.Page
+import com.code7.kidsstories.content.Pose
 import com.code7.kidsstories.content.Story
-import com.code7.kidsstories.nav.BigButton
+import com.code7.kidsstories.content.StoryMode
+import com.code7.kidsstories.engine.StoryMemory
+import com.code7.kidsstories.home.bounceTap
+import com.code7.kidsstories.home.tomorrowFriend
 import com.code7.kidsstories.sound.NoSounds
+import com.code7.kidsstories.sound.Sfx
+import com.code7.kidsstories.sound.Sounds
+import com.code7.kidsstories.stage.Look
+import com.code7.kidsstories.stage.SceneRefs
+import com.code7.kidsstories.stage.SceneView
+import com.code7.kidsstories.stage.snowmanStartItems
+import kotlinx.coroutines.delay
+import org.jetbrains.compose.resources.painterResource
+
+/** Sizes, colours and timings of the prototype's `#end` (player.js `showEnd`, player.css:193-213). */
+private object EndConst {
+    const val CARD_CENTER_X = 0.44f
+    const val CARD_CENTER_Y = 0.48f
+    const val CARD_W = 600f
+    const val CARD_RADIUS = 40f
+    const val CARD_PAD_H = 30f
+    const val CARD_PAD_TOP = 28f
+    const val CARD_PAD_BOTTOM = 14f
+    const val TITLE_SIZE = 64f
+    const val ROW_H = 170f
+    const val ROW_GAP = 4f
+    const val ROW_FRIEND_SCALE = 0.9f
+    const val MAX_CAST = 4
+    const val PATHS_SIZE = 26f
+    const val PAW_SIZE = 26f
+    const val PAW_GAP = 8f
+    const val BTN_GAP = 22f
+    const val BTN_PAD_H = 34f
+    const val BTN_PAD_V = 16f
+    const val BTN_SIZE = 28f
+    const val BTN_SHADOW_DY = 7f
+    const val TOMORROW_RIGHT = 34f
+    const val TOMORROW_W = 200f
+    const val TOMORROW_PAD = 14f
+    const val TOMORROW_RADIUS = 30f
+    const val TOMORROW_SIL_W = 150f
+    const val TOMORROW_SIL_H = 156f
+    const val TOMORROW_TEXT_SIZE = 24f
+    const val TOMORROW_TEXT_LINE = 27.6f
+    const val SLEEP_DELAY_MS = 3_500L
+    const val SLEEP_FADE_MS = 5_000
+    const val CARD_POP_MS = 600
+    const val HOP_MS = 1_600
+    const val HOP_HEIGHT = 22f
+    const val SHADOW_STEPS = 5
+
+    val DayBackdrop = Color(0xFF19142D)
+    val DayScrim = Color(0x5919142D) // rgba(25,20,45,.35)
+    val BedtimeBackdrop = Color(0xFF0A0A23)
+    val BedtimeScrim = Color(0x8C0A0A23) // rgba(10,10,35,.55)
+    val BedtimeSleepScrim = Color(0xDB060616) // rgba(6,6,22,.86)
+    val CardDay = Color(0xFFFFFBF3)
+    val CardNight = Color(0xFF2E2A52)
+    val TitleDay = Color(0xFFE8590C)
+    val TitleNight = Color(0xFFFFE08A)
+    val PathsDay = Color(0xFF6B5A50)
+    val PathsNight = Color(0xFFCFC6F0)
+    val PawOff = Color(0xFFE8DFD3)
+    val PawOn = Color(0xFFFF9F43)
+    val BlueBtn = Color(0xFF4D96FF)
+    val BlueBtnShadow = Color(0xFF2F6FC8)
+    val OrangeBtn = Color(0xFFFF9F43)
+    val OrangeBtnShadow = Color(0xFFD9782A)
+    val Ink = Color(0xFF3B2F2F)
+    val GroundShadow = Color(0xFF2B1E10)
+}
+
+/** Scales stage units (1180 x 820) to the screen. */
+internal class EndUnits(
+    val k: Float,
+    private val density: Density,
+) {
+    fun dp(v: Float): Dp = (v * k).dp
+
+    fun sp(v: Float): TextUnit = with(density) { dp(v).toSp() }
+
+    fun px(v: Float): Float = v * k * density.density
+}
+
+/** Title shown at the top of [EndScreen], matching `player.js` `showEnd()`. */
+internal fun endTitle(
+    story: Story,
+    bedtime: Boolean,
+    childName: String,
+    kit: Kit? = null,
+): String =
+    when {
+        bedtime -> {
+            val first = story.cast.firstOrNull()
+            val name =
+                if (first == null) {
+                    ""
+                } else {
+                    kit?.friends?.get(first)?.name ?: first.replaceFirstChar { it.uppercaseChar() }
+                }
+            if (name.isEmpty()) "Good night!" else "Good night, $name!"
+        }
+
+        story.pack == "family" -> {
+            "The End · Merry Christmas, ${childName.ifBlank { "friend" }}!"
+        }
+
+        else -> {
+            "The End"
+        }
+    }
+
+/** Resolves the ending [Page] reached by following [path] from [Story.start], falling back to the last end page. */
+internal fun endPageFor(
+    story: Story,
+    path: String,
+): Page? {
+    val byId = story.pages.associateBy { it.id }
+    var current = byId[story.start]
+    var choiceIdx = 0
+    repeat(story.pages.size + 1) {
+        val page = current ?: return@repeat
+        if (page.end) return page
+        val help = page.help
+        current =
+            if (help is HelpSpec.Choose) {
+                val idx = path.getOrNull(choiceIdx)?.digitToIntOrNull()
+                choiceIdx++
+                idx?.let { help.options.getOrNull(it)?.next }?.let { byId[it] }
+            } else {
+                page.next?.let { byId[it] }
+            }
+    }
+    return story.pages.lastOrNull { it.end }
+}
+
+private fun scenePageCanRender(page: Page?): Boolean {
+    val scene = page?.scene
+    val geo = scene?.let { ArtGeometry.SETTINGS[it.setting] }
+    return scene != null &&
+        geo != null &&
+        scene.time in geo.sky &&
+        scene.friends.all { it.who in ArtGeometry.FRIENDS } &&
+        scene.props.all { it.kind in ArtGeometry.PROPS }
+}
 
 /**
- * The end of a story: "The End", how many ways it can go the child has found, read again and home. Stub from task
- * 1337 (no friends row, dots or tomorrow card); task 1338 fills it.
+ * The end of a story (prototype `#end`): plays [Sfx.YAY] once on appearance, shows the title (day, bedtime or family),
+ * the story's cast in their pop-up art, how many ways this story can go the child has found as paw dots, "Read again"
+ * and "Home" buttons, and tomorrow's silhouette card. At [bedtime], dims to `rgba(6,6,22,.86)` after 3.5 s.
  *
- * [path] is the way this reading went, [pathsFound] every way found so far (it includes [path]) and [allPaths] every
- * way the story can go, as in `engine/Paths.kt`.
+ * Beyond the contract's 6-argument signature (task 1337), adds defaulted parameters [sounds], [childName], [bedtime],
+ * [kit], and [animate] (false freezes transitions for goldens).
  */
-@Suppress("LongParameterList")
+@Suppress("LongParameterList", "LongMethod")
 @Composable
 fun EndScreen(
     story: Story,
@@ -41,43 +235,509 @@ fun EndScreen(
     allPaths: List<String>,
     onReadAgain: () -> Unit,
     onHome: () -> Unit,
+    sounds: Sounds = NoSounds,
+    childName: String = "",
+    bedtime: Boolean = story.mode == StoryMode.BEDTIME,
+    kit: Kit? = null,
+    animate: Boolean = true,
 ) {
+    LaunchedEffect(story.id, path) {
+        sounds.play(Sfx.YAY)
+    }
+
+    var sleep by remember(story.id, path, bedtime, animate) { mutableStateOf(false) }
+    LaunchedEffect(story.id, path, bedtime, animate) {
+        if (bedtime && animate) {
+            delay(EndConst.SLEEP_DELAY_MS)
+            sleep = true
+        }
+    }
+
+    val scrimColor by animateColorAsState(
+        targetValue =
+            when {
+                !bedtime -> EndConst.DayScrim
+                sleep -> EndConst.BedtimeSleepScrim
+                else -> EndConst.BedtimeScrim
+            },
+        animationSpec = tween(if (bedtime && animate) EndConst.SLEEP_FADE_MS else 0),
+        label = "endScrim",
+    )
+
     val fredoka = fredokaFontFamily()
-    Box(Modifier.fillMaxSize().background(Color(0xFF3A3354)), contentAlignment = Alignment.Center) {
-        Column(
-            Modifier
-                .width(600.dp)
-                .background(Color(0xFFFFFBF3), RoundedCornerShape(40.dp))
-                .padding(horizontal = 30.dp, vertical = 28.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            Text(
-                "The End",
-                fontFamily = fredoka,
-                fontWeight = FontWeight.Bold,
-                fontSize = 64.sp,
-                color = Color(0xFFE8590C),
-            )
-            Text(
-                story.title,
-                fontFamily = fredoka,
-                fontSize = 28.sp,
-                color = Color(0xFF3B2F2F),
-                textAlign = TextAlign.Center,
-            )
-            val found = (pathsFound + path).size
-            Text(
-                "You found $found of ${allPaths.size} ways this story can go",
-                fontFamily = fredoka,
-                fontSize = 24.sp,
-                color = Color(0xFF3B2F2F),
-                textAlign = TextAlign.Center,
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                BigButton("Read again", NoSounds, onReadAgain)
-                BigButton("Home", NoSounds, onHome, color = Color(0xFFFF9F43))
+    val endPage = remember(story, path) { endPageFor(story, path) }
+    val hasScene = remember(endPage) { scenePageCanRender(endPage) }
+    val snowman = remember(story) { snowmanStartItems(story) }
+    val foundSet = remember(pathsFound, path) { pathsFound + path }
+
+    BoxWithConstraints(
+        Modifier
+            .fillMaxSize()
+            .background(if (bedtime) EndConst.BedtimeBackdrop else EndConst.DayBackdrop),
+    ) {
+        val scale = minOf(maxWidth.value / ArtGeometry.STAGE_W, maxHeight.value / ArtGeometry.STAGE_H)
+        val units = EndUnits(scale, LocalDensity.current)
+
+        if (hasScene && endPage != null) {
+            Box(
+                Modifier
+                    .align(Alignment.Center)
+                    .size(units.dp(ArtGeometry.STAGE_W.toFloat()), units.dp(ArtGeometry.STAGE_H.toFloat())),
+            ) {
+                SceneView(
+                    scene = endPage.scene,
+                    memory = StoryMemory(),
+                    refs = remember { SceneRefs() },
+                    modifier = Modifier.fillMaxSize(),
+                    animate = false,
+                    snowmanItems = snowman,
+                )
             }
         }
+
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(scrimColor)
+                .testTag(if (sleep) "end-backdrop-sleep" else "end-backdrop"),
+        )
+
+        Box(
+            Modifier
+                .align(Alignment.Center)
+                .size(units.dp(ArtGeometry.STAGE_W.toFloat()), units.dp(ArtGeometry.STAGE_H.toFloat())),
+        ) {
+            with(units) {
+                EndCard(
+                    story = story,
+                    foundSet = foundSet,
+                    allPaths = allPaths,
+                    bedtime = bedtime,
+                    childName = childName,
+                    kit = kit,
+                    sounds = sounds,
+                    animate = animate,
+                    font = fredoka,
+                    onReadAgain = onReadAgain,
+                    onHome = onHome,
+                )
+                TomorrowCard(
+                    friend = tomorrowFriend(story),
+                    font = fredoka,
+                )
+            }
+        }
+    }
+}
+
+@Suppress("LongParameterList", "LongMethod")
+@Composable
+private fun EndUnits.EndCard(
+    story: Story,
+    foundSet: Set<String>,
+    allPaths: List<String>,
+    bedtime: Boolean,
+    childName: String,
+    kit: Kit?,
+    sounds: Sounds,
+    animate: Boolean,
+    font: FontFamily,
+    onReadAgain: () -> Unit,
+    onHome: () -> Unit,
+) {
+    val pop = remember(story.id, animate) { Animatable(if (animate) 0f else 1f) }
+    LaunchedEffect(story.id, animate) {
+        if (animate) {
+            pop.animateTo(1f, tween(EndConst.CARD_POP_MS, easing = CubicBezierEasing(0.3f, 1.5f, 0.5f, 1f)))
+        }
+    }
+    val cardPop = pop.value
+    val cardScale = 0.3f + 0.7f * cardPop
+    val cardLeft = ArtGeometry.STAGE_W * EndConst.CARD_CENTER_X - EndConst.CARD_W / 2f
+    // Approximate vertical centering at 48% of the 820 stage; wrapContentHeight centers nicely around this.
+    val cast = remember(story.cast) { story.cast.take(EndConst.MAX_CAST) }
+
+    Box(
+        Modifier
+            .fillMaxSize()
+            .padding(start = dp(cardLeft)),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Column(
+            Modifier
+                .offset(y = dp((EndConst.CARD_CENTER_Y - 0.5f) * ArtGeometry.STAGE_H))
+                .width(dp(EndConst.CARD_W))
+                .graphicsLayer {
+                    scaleX = cardScale
+                    scaleY = cardScale
+                    alpha = cardPop.coerceIn(0f, 1f)
+                }.endCardShadow(this@EndCard, EndConst.CARD_RADIUS)
+                .clip(RoundedCornerShape(dp(EndConst.CARD_RADIUS)))
+                .background(if (bedtime) EndConst.CardNight else EndConst.CardDay)
+                .padding(
+                    start = dp(EndConst.CARD_PAD_H),
+                    end = dp(EndConst.CARD_PAD_H),
+                    top = dp(EndConst.CARD_PAD_TOP),
+                    bottom = dp(EndConst.CARD_PAD_BOTTOM),
+                ),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                text = endTitle(story, bedtime, childName, kit),
+                modifier = Modifier.testTag("end-title"),
+                fontFamily = font,
+                fontWeight = FontWeight.Bold,
+                fontSize = sp(EndConst.TITLE_SIZE),
+                lineHeight = sp(EndConst.TITLE_SIZE),
+                color = if (bedtime) EndConst.TitleNight else EndConst.TitleDay,
+                textAlign = TextAlign.Center,
+            )
+
+            Spacer(Modifier.height(dp(4f)))
+            CastRow(cast = cast, bedtime = bedtime, animate = animate)
+
+            Spacer(Modifier.height(dp(6f)))
+            PathsRow(
+                foundSet = foundSet,
+                allPaths = allPaths,
+                bedtime = bedtime,
+                font = font,
+            )
+
+            Spacer(Modifier.height(dp(2f)))
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(dp(EndConst.BTN_GAP)),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                EndBigButton(
+                    label = "Read again",
+                    color = EndConst.BlueBtn,
+                    shadowColor = EndConst.BlueBtnShadow,
+                    sounds = sounds,
+                    font = font,
+                    onClick = onReadAgain,
+                )
+                EndBigButton(
+                    label = "Home",
+                    color = EndConst.OrangeBtn,
+                    shadowColor = EndConst.OrangeBtnShadow,
+                    sounds = sounds,
+                    font = font,
+                    onClick = onHome,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun EndUnits.CastRow(
+    cast: List<String>,
+    bedtime: Boolean,
+    animate: Boolean,
+) {
+    val innerW = EndConst.CARD_W - 2f * EndConst.CARD_PAD_H
+    val n = cast.size.coerceAtLeast(1)
+    val slotW = minOf(ArtGeometry.FRIEND_BOX_W, (innerW - (n - 1) * EndConst.ROW_GAP) / n)
+    val fitScale = minOf(slotW / ArtGeometry.FRIEND_BOX_W, 1f) * EndConst.ROW_FRIEND_SCALE
+    val drawW = ArtGeometry.FRIEND_BOX_W * fitScale
+    val drawH = ArtGeometry.FRIEND_BOX_H * fitScale
+    val rowH = minOf(EndConst.ROW_H, drawH + 8f)
+    val hopOffsets = listOf(0, -500, -1000, -250)
+    val transition = if (animate) rememberInfiniteTransition(label = "hopwave") else null
+
+    Row(
+        Modifier.fillMaxWidth().height(dp(rowH)),
+        horizontalArrangement = Arrangement.spacedBy(dp(EndConst.ROW_GAP), Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.Bottom,
+    ) {
+        cast.forEachIndexed { index, id ->
+            val pose = if (bedtime && index == 0) Pose.SLEEPY else Pose.HAPPY
+            val hop =
+                transition
+                    ?.animateFloat(
+                        initialValue = 0f,
+                        targetValue = 0f,
+                        animationSpec =
+                            infiniteRepeatable(
+                                keyframes {
+                                    durationMillis = EndConst.HOP_MS
+                                    0f at 0
+                                    1f at (EndConst.HOP_MS * 0.4f).toInt()
+                                    0f at (EndConst.HOP_MS * 0.6f).toInt()
+                                    0f at EndConst.HOP_MS
+                                },
+                                RepeatMode.Restart,
+                                StartOffset(hopOffsets[index % hopOffsets.size], StartOffsetType.FastForward),
+                            ),
+                        label = "hop$index",
+                    )?.value ?: 0f
+
+            Box(
+                Modifier
+                    .width(dp(slotW))
+                    .height(dp(rowH))
+                    .testTag("end-friend-$id-${pose.name.lowercase()}"),
+                contentAlignment = Alignment.BottomCenter,
+            ) {
+                if (id in ArtGeometry.FRIENDS) {
+                    PopUpFriend(
+                        id = id,
+                        pose = pose,
+                        unitDp = dp(1f),
+                        modifier =
+                            Modifier
+                                .size(dp(drawW), dp(drawH))
+                                .graphicsLayer { translationY = -px(EndConst.HOP_HEIGHT) * hop },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EndUnits.PathsRow(
+    foundSet: Set<String>,
+    allPaths: List<String>,
+    bedtime: Boolean,
+    font: FontFamily,
+) {
+    val foundCount = allPaths.count { it in foundSet }.let { if (allPaths.isEmpty()) foundSet.size else it }
+    Column(
+        Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(dp(6f)),
+    ) {
+        Text(
+            text = "You found $foundCount of ${allPaths.size} ways this story can go",
+            modifier = Modifier.testTag("end-paths-text"),
+            fontFamily = font,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = sp(EndConst.PATHS_SIZE),
+            color = if (bedtime) EndConst.PathsNight else EndConst.PathsDay,
+            textAlign = TextAlign.Center,
+        )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(dp(EndConst.PAW_GAP), Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            allPaths.forEachIndexed { index, p ->
+                val isFound = p in foundSet
+                Box(
+                    Modifier
+                        .size(dp(EndConst.PAW_SIZE))
+                        .clip(CircleShape)
+                        .background(if (isFound) EndConst.PawOn else EndConst.PawOff)
+                        .testTag("end-dot-$index")
+                        .semantics {
+                            contentDescription = if (isFound) "Path found" else "Path not found"
+                        },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun EndUnits.EndBigButton(
+    label: String,
+    color: Color,
+    shadowColor: Color,
+    sounds: Sounds,
+    font: FontFamily,
+    onClick: () -> Unit,
+) {
+    Box(
+        Modifier
+            .testTag("end-btn-${label.lowercase().replace(' ', '-')}")
+            .bounceTap(sounds, label, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            Modifier
+                .drawBehind {
+                    val r = CornerRadius(size.height / 2f)
+                    drawRoundRect(shadowColor, Offset(0f, px(EndConst.BTN_SHADOW_DY)), size, r)
+                }.background(color, RoundedCornerShape(50))
+                .padding(horizontal = dp(EndConst.BTN_PAD_H), vertical = dp(EndConst.BTN_PAD_V)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = label,
+                fontFamily = font,
+                fontWeight = FontWeight.Bold,
+                fontSize = sp(EndConst.BTN_SIZE),
+                color = Color.White,
+            )
+        }
+    }
+}
+
+@Composable
+private fun EndUnits.TomorrowCard(
+    friend: String,
+    font: FontFamily,
+) {
+    Box(
+        Modifier
+            .fillMaxSize()
+            .padding(end = dp(EndConst.TOMORROW_RIGHT)),
+        contentAlignment = Alignment.CenterEnd,
+    ) {
+        Column(
+            Modifier
+                .width(dp(EndConst.TOMORROW_W))
+                .tomorrowShadow(this@TomorrowCard, EndConst.TOMORROW_RADIUS)
+                .clip(RoundedCornerShape(dp(EndConst.TOMORROW_RADIUS)))
+                .background(Color.White)
+                .padding(dp(EndConst.TOMORROW_PAD))
+                .testTag("end-tomorrow-$friend"),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Box(Modifier.size(dp(EndConst.TOMORROW_SIL_W), dp(EndConst.TOMORROW_SIL_H))) {
+                FriendSilhouette(
+                    id = friend,
+                    font = font,
+                    questionSize = sp(64f),
+                    questionOffsetY = dp(EndConst.TOMORROW_SIL_H * 0.44f - 38f),
+                    shadowBlurPx = 0f,
+                    shadowDyPx = px(3f),
+                )
+            }
+            Text(
+                text = "Who's coming\ntomorrow?",
+                fontFamily = font,
+                fontWeight = FontWeight.Bold,
+                fontSize = sp(EndConst.TOMORROW_TEXT_SIZE),
+                lineHeight = sp(EndConst.TOMORROW_TEXT_LINE),
+                color = EndConst.Ink,
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
+}
+
+/** `box-shadow: 0 12px 0 rgba(0,0,0,.1), 0 30px 60px rgba(0,0,0,.35)` on `#end .card2`. */
+private fun Modifier.endCardShadow(
+    u: EndUnits,
+    radius: Float,
+): Modifier =
+    drawBehind {
+        val r = u.px(radius)
+        val steps = EndConst.SHADOW_STEPS
+        for (i in steps downTo 1) {
+            val grow = u.px(30f) * i / steps
+            drawRoundRect(
+                Color.Black.copy(alpha = 0.35f / steps),
+                Offset(-grow, u.px(30f) - grow),
+                Size(size.width + 2 * grow, size.height + 2 * grow),
+                CornerRadius(r + grow),
+            )
+        }
+        drawRoundRect(
+            Color.Black.copy(alpha = 0.10f),
+            Offset(0f, u.px(12f)),
+            size,
+            CornerRadius(r),
+        )
+    }
+
+/** `box-shadow: 0 10px 30px rgba(0,0,0,.25)` on `#end .tomorrow`. */
+private fun Modifier.tomorrowShadow(
+    u: EndUnits,
+    radius: Float,
+): Modifier =
+    drawBehind {
+        val r = u.px(radius)
+        val steps = EndConst.SHADOW_STEPS
+        for (i in steps downTo 1) {
+            val grow = u.px(15f) * i / steps
+            drawRoundRect(
+                Color.Black.copy(alpha = 0.25f / steps),
+                Offset(-grow, u.px(10f) - grow),
+                Size(size.width + 2 * grow, size.height + 2 * grow),
+                CornerRadius(r + grow),
+            )
+        }
+    }
+
+/**
+ * Draws a friend in its paper pop-up art: ground shadow ellipse at the feet, stacked paper drop shadow from
+ * [Look.PAPER], and the friend drawing on top. Shared with [FriendsBook].
+ */
+@Composable
+internal fun PopUpFriend(
+    id: String,
+    pose: Pose,
+    unitDp: Dp,
+    modifier: Modifier = Modifier,
+) {
+    val painter = painterResource(Art.friend(id, pose))
+    val box = ArtGeometry.FRIEND_VIEW_BOX
+    val tint = remember { ColorFilter.tint(Look.PAPER.shadowColor, BlendMode.SrcIn) }
+    Box(modifier) {
+        Canvas(Modifier.fillMaxSize()) {
+            val kx = size.width / box[2]
+            val ky = size.height / box[3]
+            val rx = 60f * kx
+            val ry = 9f * ky
+            drawOval(
+                EndConst.GroundShadow.copy(alpha = 0.16f),
+                Offset(size.width / 2f - rx, (-box[1] - 1f) * ky - ry),
+                Size(2f * rx, 2f * ry),
+            )
+        }
+        val k = (unitDp / 1.dp)
+        for (tap in Look.PAPER.shadowTaps) {
+            Image(
+                painter = painter,
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize().offset((tap.x * k).dp, (tap.y * k).dp),
+                contentScale = ContentScale.FillBounds,
+                alpha = Look.PAPER.shadowTapAlpha,
+                colorFilter = tint,
+            )
+        }
+        Image(
+            painter = painter,
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.FillBounds,
+        )
+    }
+}
+
+/** Dark silhouette of friend [id] with a centered white "?" overlay, matching Home's tomorrow silhouette. */
+@Composable
+internal fun FriendSilhouette(
+    id: String,
+    font: FontFamily,
+    questionSize: TextUnit,
+    questionOffsetY: Dp,
+    shadowBlurPx: Float,
+    shadowDyPx: Float,
+) {
+    val resolvedId = if (id in ArtGeometry.FRIENDS) id else "pip"
+    Box(Modifier.fillMaxSize()) {
+        Image(
+            painter = painterResource(Art.friend(resolvedId, Pose.HAPPY)),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Fit,
+            colorFilter = ColorFilter.tint(Color.Black.copy(alpha = 0.55f), BlendMode.SrcIn),
+        )
+        Text(
+            text = "?",
+            modifier = Modifier.align(Alignment.TopCenter).offset(y = questionOffsetY),
+            style =
+                TextStyle(
+                    fontFamily = font,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = questionSize,
+                    color = Color.White,
+                    shadow = Shadow(Color(0x40000000), Offset(0f, shadowDyPx), shadowBlurPx),
+                ),
+        )
     }
 }

@@ -12,7 +12,12 @@ This is a clickable tablet prototype that plays the three sample stories (`stori
 ## Using the player
 The bar at the top switches the **Look** (Paper pop-up, Soft flat or Watercolour), the **Text** (the edited story or Qwen's raw draft) and **Sound**. Sound plays the browser's own voice and simple effects, as stand-ins for the real narrator. Tap the glowing spot or the hand to do each page's help moment, and the arrow to turn the page.
 
-The URL accepts these parameters: `look=paper|flat|water`, `story=<id>&page=<page id>`, `screen=home|end|friends`, `text=edited|draft`, `demo=<id>&choices=1,0` (plays a story by itself), `speed=`, `mute=1`.
+The plain URL opens the home screen. Tap the gift for today's story, or a book on the shelf. These URL parameters are accepted:
+- `look=paper|flat|water` and `text=edited|draft` set the switches.
+- `demo=<id>&choices=1,0` plays a story by itself; add `speed=` or `mute=1` as needed.
+- `shot=1&story=<id>&page=<page id>` or `shot=1&screen=home|end|friends` shows one page as a still, with no animation (used for screenshots).
+
+To try it on another device, serve the folder on the LAN: `python3 -m http.server 8790 --bind 10.131.1.40 --directory prototype/dist`, then open `http://10.131.1.40:8790/player.html`.
 
 ## Limits
 - **The art is a stand-in drawn in code** (SVG shapes), so the looks can be compared on the same scenes. The three looks are different treatments of that one set of drawings. Who makes the final art is still undecided: AI-drawn, art packs or an illustrator.

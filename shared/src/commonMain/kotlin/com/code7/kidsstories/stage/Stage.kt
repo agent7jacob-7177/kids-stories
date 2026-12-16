@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.code7.kidsstories.art.generated.ArtGeometry
@@ -44,7 +45,10 @@ fun Stage(
     BoxWithConstraints(modifier.fillMaxSize().background(look.paperColor), contentAlignment = Alignment.Center) {
         val scale = minOf(maxWidth.value / ArtGeometry.STAGE_W, maxHeight.value / ArtGeometry.STAGE_H)
         Box(
-            Modifier.size((ArtGeometry.STAGE_W * scale).dp, (ArtGeometry.STAGE_H * scale).dp).clipToBounds(),
+            Modifier
+                .size((ArtGeometry.STAGE_W * scale).dp, (ArtGeometry.STAGE_H * scale).dp)
+                .clipToBounds()
+                .testTag("stage"),
         ) {
             StageScopeImpl(this, scale).content()
         }

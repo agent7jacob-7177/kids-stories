@@ -142,19 +142,27 @@ class AllPathsSmokeTest {
                     }
                     val nextPage = pages[index + 1]
                     val nextText = fillText(nextPage.text, pickedColor)
-                    advanceWithNextButton(nextText, "$label -> next='${nextPage.id}'")
+                    advanceWithNextButton(expectedCardText, nextText, "$label -> next='${nextPage.id}'")
                 }
             }
         }
     }
 
+    /**
+     * Clicks Next page until [nextPageText] shows. The hidden button ignores clicks until the help is done, so a click
+     * may need repeating; it is repeated only while [currentPageText] still shows, because on a slow device a click
+     * that did turn the page can take a while to render, and a second click could then skip the new page.
+     */
     private fun advanceWithNextButton(
+        currentPageText: String,
         nextPageText: String,
         context: String,
     ) {
         val deadline = SystemClock.uptimeMillis() + PAGE_TIMEOUT_MS
         while (true) {
-            composeRule.onNodeWithContentDescription(NEXT_PAGE_DESC).performClick()
+            if (composeRule.onAllNodesWithText(currentPageText).fetchSemanticsNodes().isNotEmpty()) {
+                composeRule.onNodeWithContentDescription(NEXT_PAGE_DESC).performClick()
+            }
             val remaining = deadline - SystemClock.uptimeMillis()
             val waitSlice = remaining.coerceIn(1L, CLICK_RETRY_WAIT_MS)
             try {
@@ -250,7 +258,11 @@ class AllPathsSmokeTest {
         const val CHILD_NAME = "Aditi"
         const val HINT_MS = 200L
         const val AUTO_MS = 600L
-        const val PAGE_TIMEOUT_MS = 15_000L
+
+        // Generous, because CI's software-rendered emulator can take over a second per frame. A passing run is not
+        // slowed: every wait returns as soon as its condition holds.
+        const val PAGE_TIMEOUT_MS = 60_000L
+
         const val CLICK_RETRY_WAIT_MS = 1_500L
         const val NEXT_PAGE_DESC = "Next page"
     }

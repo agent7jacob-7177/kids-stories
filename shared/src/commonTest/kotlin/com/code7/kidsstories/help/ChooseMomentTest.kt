@@ -52,7 +52,7 @@ class ChooseMomentTest : PlatformTestBase() {
 
             backgroundScope.launch { m.pick(1, scope) }
             runCurrent()
-            assertEquals(listOf(Sfx.YAY, Sfx.BOING), sounds.played)
+            assertEquals(listOf(Sfx.YAY, Sfx.VOICE_TULLY), sounds.played)
             assertTrue(results.isEmpty())
 
             // Second pick while the picked card animates is ignored.
@@ -64,7 +64,7 @@ class ChooseMomentTest : PlatformTestBase() {
             advanceTimeBy(1)
             runCurrent()
             assertEquals(listOf<HelpResult>(HelpResult.Chosen(1)), results)
-            assertEquals(listOf(Sfx.YAY, Sfx.BOING), sounds.played)
+            assertEquals(listOf(Sfx.YAY, Sfx.VOICE_TULLY), sounds.played)
         }
 
     @Test
@@ -83,7 +83,7 @@ class ChooseMomentTest : PlatformTestBase() {
             val sounds = FakeSounds()
             val results = mutableListOf<HelpResult>()
             m.pick(0, scopeWith(results, sounds))
-            assertEquals(listOf(Sfx.YAY, Sfx.JINGLE), sounds.played)
+            assertEquals(listOf(Sfx.YAY, Sfx.VOICE_MATT), sounds.played)
             assertEquals(listOf<HelpResult>(HelpResult.Chosen(0)), results)
         }
 
@@ -115,7 +115,7 @@ class ChooseMomentTest : PlatformTestBase() {
 
             advanceTimeBy(1)
             runCurrent()
-            assertEquals(listOf(Sfx.YAY, Sfx.BOING), sounds.played)
+            assertEquals(listOf(Sfx.YAY, Sfx.VOICE_FERN), sounds.played)
             assertTrue(results.isEmpty())
 
             advanceTimeBy(1_100)

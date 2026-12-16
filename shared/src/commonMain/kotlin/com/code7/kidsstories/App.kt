@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.code7.kidsstories.content.ContentRepository
@@ -15,6 +16,8 @@ import com.code7.kidsstories.content.StoryMode
 import com.code7.kidsstories.end.EndScreen
 import com.code7.kidsstories.end.FriendsBook
 import com.code7.kidsstories.engine.allPaths
+import com.code7.kidsstories.friends.FriendLife
+import com.code7.kidsstories.friends.friendLife
 import com.code7.kidsstories.home.DayClock
 import com.code7.kidsstories.home.HomeScreen
 import com.code7.kidsstories.home.Library
@@ -143,6 +146,8 @@ private fun StoryRoute(
         nav.home()
         return
     }
+    // The friends' own life (task 1335): tap, repeat, hold to pet, idle. One per story screen.
+    val life = remember(story.id) { FriendLife() }
     StoryScreen(
         story = story,
         kit = library.kit,
@@ -150,7 +155,10 @@ private fun StoryRoute(
         sounds = container.sounds,
         progress = container.progress,
         childName = container.settings.childName,
+        friendModifier = { id -> Modifier.friendLife(id, life) },
+        onUnconsumedTap = life::onTap,
         onEnd = { path -> nav.storyEnded(story.id, path) },
+        life = life,
     )
 }
 

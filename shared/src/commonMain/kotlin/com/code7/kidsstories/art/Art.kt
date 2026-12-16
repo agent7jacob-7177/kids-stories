@@ -20,6 +20,7 @@ enum class SettingLayer { FAR, MID }
  * Friends and props are drawn with their origin bottom-centre: see [ArtGeometry.FRIEND_VIEW_BOX] and
  * [ArtGeometry.PROP_PAD] for where that point sits in the drawing.
  */
+@Suppress("TooManyFunctions")
 object Art {
     fun friend(
         id: String,
@@ -27,6 +28,22 @@ object Art {
     ): DrawableResource {
         requireFriend(id)
         return named("friend_${key(id)}_${pose.name.lowercase()}")
+    }
+
+    /** The friend with its happy closed eyes, shown while it is petted (player.css `.friend.bliss`, task 1335). */
+    fun friendBliss(id: String): DrawableResource {
+        requireFriend(id)
+        return named("friend_${key(id)}_bliss")
+    }
+
+    /** The friend caught mid-blink: open eyes squashed to a tenth of their height. Only happy and worried blink. */
+    fun friendBlink(
+        id: String,
+        pose: Pose,
+    ): DrawableResource {
+        requireFriend(id)
+        require(pose != Pose.SLEEPY) { "A sleepy friend's eyes are already closed" }
+        return named("friend_${key(id)}_${pose.name.lowercase()}_blink")
     }
 
     /** The friend's portrait; friends without a portrait view box use their happy pose. */
@@ -69,6 +86,15 @@ object Art {
 
     val sun: DrawableResource get() = Res.drawable.sun
     val moon: DrawableResource get() = Res.drawable.moon
+
+    /** The sun with its happy face, for a tap on it (`.celestial.bliss`, task 1335). */
+    val sunBliss: DrawableResource get() = named("sun_bliss")
+
+    /** The sun split in two so the rays can turn: the rays alone, and the disc and face without them. */
+    val sunRays: DrawableResource get() = named("sun_rays")
+
+    fun sunDisc(bliss: Boolean = false): DrawableResource = named(if (bliss) "sun_disc_bliss" else "sun_disc")
+
     val cloud: DrawableResource get() = Res.drawable.cloud
     val hand: DrawableResource get() = Res.drawable.hand
 

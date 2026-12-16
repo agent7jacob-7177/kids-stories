@@ -99,6 +99,10 @@ internal fun HelpScope.spotFor(
             is TargetRef.Friend -> {
                 Size(box.width * HintConst.FRIEND_W, box.height * HintConst.FRIEND_H)
             }
+
+            TargetRef.Celestial -> {
+                box.size
+            }
         }
     return HintSpot(box.center, size, HintStyle.GLOW, done)
 }

@@ -142,7 +142,7 @@ class ColorChooseScreenshotTest {
         rule.onNodeWithContentDescription("Tully the turtle").performClick()
         advance(200)
         assertTrue(Sfx.YAY in sounds.played)
-        assertTrue(Sfx.BOING in sounds.played)
+        assertTrue(Sfx.VOICE_TULLY in sounds.played)
 
         advance(1_300)
         rule.onNodeWithText("Can you tap Tully to hear his sound?").assertIsDisplayed()

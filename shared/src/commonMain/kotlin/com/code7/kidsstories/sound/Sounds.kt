@@ -18,6 +18,17 @@ enum class Sfx(
     SPLASH("splash"),
     WHOOSH("whoosh"),
     YAY("yay"),
+
+    // Each friend's own voice (player.js SFX.voice, task 1335).
+    VOICE_PIP("voice_pip"),
+    VOICE_FERN("voice_fern"),
+    VOICE_TULLY("voice_tully"),
+    VOICE_OLIVE("voice_olive"),
+    VOICE_BO("voice_bo"),
+    VOICE_HAZEL("voice_hazel"),
+    VOICE_LUNA("voice_luna"),
+    VOICE_MATT("voice_matt"),
+    VOICE_MISHA("voice_misha"),
 }
 
 /** Plays short effects. Implementations never block the caller and stay silent while sound is off. */

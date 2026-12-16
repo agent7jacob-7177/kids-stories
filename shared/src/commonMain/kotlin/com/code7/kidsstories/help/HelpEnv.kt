@@ -21,8 +21,20 @@ class HelpEnv(
 internal fun HelpEnv.refOf(target: String): TargetRef =
     if (target in kit.friends) TargetRef.Friend(target) else TargetRef.Prop(target, 0)
 
-/** The sound of each friend's voice. The prototype synthesises one per friend; the sound set has no such clips yet. */
-internal fun friendVoice(id: String): Sfx = if (id == "matt" || id == "misha") Sfx.JINGLE else Sfx.BOING
+/** The sound of each friend's own voice (player.js `SFX.voice`); a friend the kit adds later gets a boing. */
+internal fun friendVoice(id: String): Sfx =
+    when (id) {
+        "pip" -> Sfx.VOICE_PIP
+        "fern" -> Sfx.VOICE_FERN
+        "tully" -> Sfx.VOICE_TULLY
+        "olive" -> Sfx.VOICE_OLIVE
+        "bo" -> Sfx.VOICE_BO
+        "hazel" -> Sfx.VOICE_HAZEL
+        "luna" -> Sfx.VOICE_LUNA
+        "matt" -> Sfx.VOICE_MATT
+        "misha" -> Sfx.VOICE_MISHA
+        else -> Sfx.BOING
+    }
 
 /** player.js `poke`'s sound for a prop. */
 internal fun propSound(kind: String): Sfx =
@@ -37,7 +49,8 @@ internal fun propSound(kind: String): Sfx =
 
 /**
  * player.js `react(el, id, big, word)`: the friend's voice, its word in a bubble above it, and a move; Matt and Misha
- * also sparkle. (The "too many taps and it rests" rule belongs to the friends' own life, task 1335.)
+ * also sparkle. A moment's own reaction is "big" and never counts toward the rest rule (that is the friends' own life,
+ * `friends/FriendLife.kt`).
  */
 internal fun HelpEnv.react(
     refs: SceneRefs,
@@ -74,4 +87,5 @@ internal fun HelpEnv.touch(
 ) = when (ref) {
     is TargetRef.Friend -> react(refs, sounds, ref.id, word)
     is TargetRef.Prop -> poke(refs, sounds, ref.kind, strong = true)
+    TargetRef.Celestial -> sounds.play(Sfx.SPARKLE)
 }

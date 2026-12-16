@@ -49,7 +49,10 @@ private class Key(
     val at: Float,
 )
 
-/** player.js `MOVES` and the rotation moves of `animMove`. Moves that need friend parts fall back to a hop. */
+/**
+ * player.js `MOVES` and `animMove`. Moves that need friend parts (flap, headspin, howl, wag) are whole-friend
+ * stand-ins.
+ */
 private val MOVES: Map<String, Pair<Long, List<Key>>> =
     mapOf(
         "hop" to
@@ -117,6 +120,71 @@ private val MOVES: Map<String, Pair<Long, List<Key>>> =
                         Key(0f, 0f, 1f, 1f, 9f, .4f),
                         Key(0f, 0f, 1f, 1f, -7f, .6f),
                         Key(0f, 0f, 1f, 1f, 5f, .8f),
+                        Key(0f, 0f, 1f, 1f, 0f, 1f),
+                    )
+            ),
+        "waddle" to
+            (
+                700L to
+                    listOf(
+                        Key(0f, 0f, 1f, 1f, 0f, 0f),
+                        Key(0f, 0f, 1f, 1f, -9f, .2f),
+                        Key(0f, 0f, 1f, 1f, 9f, .4f),
+                        Key(0f, 0f, 1f, 1f, -7f, .6f),
+                        Key(0f, 0f, 1f, 1f, 5f, .8f),
+                        Key(0f, 0f, 1f, 1f, 0f, 1f),
+                    )
+            ),
+        // Whole-friend stand-ins for the moves that need friend parts (task 1335): the art is one drawing per pose,
+        // so the wings, head and tail cannot move on their own.
+        // `flap` (wings 3 x 230 ms, with a hop): the body hops while it widens and narrows like beating wings.
+        "flap" to
+            (
+                700L to
+                    listOf(
+                        Key(0f, 0f, 1f, 1f, 0f, 0f),
+                        Key(0f, -20f, 1.14f, .95f, 0f, .16f),
+                        Key(0f, -42f, .9f, 1.05f, 0f, .32f),
+                        Key(0f, -50f, 1.14f, .95f, 0f, .48f),
+                        Key(0f, -30f, .9f, 1.05f, 0f, .64f),
+                        Key(0f, 0f, 1.06f, .94f, 0f, .84f),
+                        Key(0f, 0f, 1f, 1f, 0f, 1f),
+                    )
+            ),
+        // `headspin` (head turns 360 degrees over 900 ms, and the wings flap): the whole friend turns about its
+        // upright axis once, as a coin does, with a hop.
+        "headspin" to
+            (
+                900L to
+                    listOf(
+                        Key(0f, 0f, 1f, 1f, 0f, 0f),
+                        Key(0f, -30f, 0f, 1.05f, 0f, .25f),
+                        Key(0f, -45f, -1f, 1.08f, 0f, .5f),
+                        Key(0f, -30f, 0f, 1.05f, 0f, .75f),
+                        Key(0f, 0f, 1f, 1f, 0f, 1f),
+                    )
+            ),
+        // `howl` (head tips back 16 degrees for a second): the friend leans back and holds it.
+        "howl" to
+            (
+                1100L to
+                    listOf(
+                        Key(0f, 0f, 1f, 1f, 0f, 0f),
+                        Key(0f, -6f, 1f, 1.04f, -9f, .25f),
+                        Key(0f, -6f, 1f, 1.04f, -9f, .8f),
+                        Key(0f, 0f, 1f, 1f, 0f, 1f),
+                    )
+            ),
+        // `wag` (tail swings 4 times, body rises 10): small quick sways with a little rise.
+        "wag" to
+            (
+                500L to
+                    listOf(
+                        Key(0f, 0f, 1f, 1f, 0f, 0f),
+                        Key(0f, -10f, 1f, 1f, 5f, .2f),
+                        Key(0f, -5f, 1f, 1f, -5f, .4f),
+                        Key(0f, -10f, 1f, 1f, 4f, .6f),
+                        Key(0f, -3f, 1f, 1f, -3f, .8f),
                         Key(0f, 0f, 1f, 1f, 0f, 1f),
                     )
             ),
@@ -190,6 +258,58 @@ class HelpFx {
     private val poses = mutableStateMapOf<String, Key>()
     private var unitPx = 1f
 
+    /**
+     * The friends' own life (task 1335), set by the story screen. The pose calls below do nothing without it, so a
+     * bare [HelpFx] in a test works as before.
+     */
+    var life: com.code7.kidsstories.friends.FriendLife? = null
+
+    /** A pose for [friend] for [ms] (player.js `setPose(el, pose, true)`), or for the rest of the page when null. */
+    fun pose(
+        friend: String,
+        pose: com.code7.kidsstories.content.Pose,
+        ms: Long? = null,
+    ) {
+        life?.pose(friend, pose, ms)
+    }
+
+    /** The happy closed-eyes face for [ms] (player.js `.bliss`). */
+    fun bliss(
+        friend: String,
+        ms: Long,
+    ) {
+        life?.bliss(friend, ms)
+    }
+
+    /** The rub on [friend] is done: the happy face, and at bedtime the sleepy pose with z's after it. */
+    fun rubbed(
+        friend: String,
+        bedtime: Boolean,
+    ) {
+        life?.rubbed(friend, bedtime)
+    }
+
+    /** The names of the moves playing now, for tests. */
+    internal fun moveNames(): List<String> = moves.map { it.name }
+
+    /** Forget everything drawn and moving, for tests (there is no [Draw] to finish them). */
+    internal fun clearForTest() {
+        items.clear()
+        moves.clear()
+    }
+
+    /** What the names of the drawings on the stage now are, for tests: `HEART`, `ZZ`, ... and `bubble:<text>`. */
+    internal fun shown(): List<String> =
+        items.map {
+            if (it.kind ==
+                FxKind.BUBBLE
+            ) {
+                "BUBBLE:${it.text}"
+            } else {
+                it.kind.name
+            }
+        }
+
     private fun add(item: (Long) -> FxItem) {
         items += item(nextId++)
     }
@@ -253,6 +373,8 @@ class HelpFx {
         friend: String,
         name: String,
     ) {
+        // A new move takes over from one still running on the same friend, so two never fight over its pose.
+        moves.removeAll { it.friend == friend }
         moves += MoveReq(nextId++, friend, if (name in MOVES) name else "hop")
     }
 
@@ -294,8 +416,8 @@ class HelpFx {
                     tween(duration.toInt(), easing = LinearEasing),
                 ) { poses[m.friend] = sample(keys, value) }
             } finally {
-                poses.remove(m.friend)
                 moves.remove(m)
+                if (moves.none { it.friend == m.friend }) poses.remove(m.friend)
             }
         }
     }

@@ -15,6 +15,9 @@ sealed interface TargetRef {
         val kind: String,
         val index: Int,
     ) : TargetRef
+
+    /** The sun by day or the moon at night: a tap shows its happy face (task 1335). */
+    data object Celestial : TargetRef
 }
 
 /** A tappable thing for [pickTarget]: where it is drawn now, in stage units, and its draw order (higher is on top). */

@@ -9,7 +9,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -24,6 +23,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Modifier
@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -79,6 +80,10 @@ import kotlin.math.sqrt
  * (task 1329, for the find moment); [snowmanItems] lists what the snowman wears from the start (`"carrot"`,
  * `"scarf"`, see [snowmanStartItems]) on top of what [memory] says was attached; [hiddenProps] are laid out (their
  * bounds stay known) but not drawn, because a help moment draws them itself (the drag item, task 1332 review).
+ *
+ * Task 1335 added: [onHold] runs when a press on a friend has been held for 520 ms without moving more than 14 units
+ * (the release is then not a tap); [friendLook] says how a friend looks now (a pose of its own, closed happy eyes,
+ * mid-blink); [celestialBliss] draws the sun with its happy face (the moon has no face to change).
  */
 @Suppress("LongMethod", "LongParameterList")
 @Composable
@@ -94,20 +99,27 @@ fun SceneView(
     snowmanItems: Set<String> = emptySet(),
     revealed: Set<String> = emptySet(),
     hiddenProps: Set<TargetRef.Prop> = emptySet(),
+    onHold: (TargetRef.Friend) -> Unit = {},
+    friendLook: (id: String) -> FriendLook = { FriendLook.None },
+    celestialBliss: Boolean = false,
 ) {
     val layout = remember(scene, revealed) { layoutScene(scene, revealed) }
     val geo = requireNotNull(ArtGeometry.SETTINGS[scene.setting]) { "Unknown setting: ${scene.setting}" }
     val night = scene.time == "night"
-    val animated = geo.snow || night || (geo.clouds && scene.time == "day")
+    val animated =
+        geo.snow || night || (geo.clouds && scene.time == "day") ||
+            geo.celestial[scene.time]?.kind == "sun" || scene.props.any { it.kind == "firefly" }
     val (time, pop) = rememberSceneClocks(scene, animate, animated)
     val currentOnTap by rememberUpdatedState(onTap)
+    val currentOnHold by rememberUpdatedState(onHold)
+    val coroutines = rememberCoroutineScope()
 
     BoxWithConstraints(modifier) {
         val density = LocalDensity.current
         val unit = maxWidth / ArtGeometry.STAGE_W
         val unitPx = with(density) { unit.toPx() }
         SideEffect { refs.minHitUnits = with(density) { SceneConstants.HIT_MIN_DP.dp.toPx() } / unitPx }
-        val ctx = SceneCtx(unit, unitPx, look, refs, memory, pop, time, night)
+        val ctx = SceneCtx(unit, unitPx, look, refs, memory, pop, time, night, animate)
         val tapSlop = LocalViewConfiguration.current.touchSlop
         Box(
             Modifier
@@ -115,17 +127,9 @@ fun SceneView(
                 .clipToBounds()
                 .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                 .onGloballyPositioned { refs.attachRoot(it, unitPx) }
-                .pointerInput(refs, unitPx) {
-                    awaitEachGesture {
-                        val down = awaitFirstDown(requireUnconsumed = false)
-                        val up = waitForUpOrCancellation()
-                        if (up != null && (up.position - down.position).getDistance() <= tapSlop) {
-                            currentOnTap(refs.hitTest(up.position / unitPx))
-                        }
-                    }
-                },
+                .sceneGestures(refs, unitPx, tapSlop, coroutines, { currentOnTap(it) }, { currentOnHold(it) }),
         ) {
-            SkyLayer(scene, geo, ctx)
+            SkyLayer(scene, geo, ctx, celestialBliss)
             BackdropLayer(scene, SettingLayer.FAR, SceneConstants.POP_DELAY_FAR, ctx)
             BackdropLayer(scene, SettingLayer.MID, SceneConstants.POP_DELAY_MID, ctx)
             SceneLayer {
@@ -136,13 +140,13 @@ fun SceneView(
             tintFor(scene.time)?.let { tint ->
                 Box(Modifier.fillMaxSize().drawBehind { drawRect(tint, blendMode = BlendMode.Multiply) })
             }
-            EmitLayer(scene, geo, layout, snowmanItems, ctx)
+            EmitLayer(scene, geo, layout, snowmanItems, ctx, celestialBliss)
             SceneLayer {
                 layout.friends.forEachIndexed {
                     i,
                     f,
                     ->
-                    FriendItem(f, SceneConstants.ORDER_FRIENDS + i, friendModifier(f.id), ctx)
+                    FriendItem(f, SceneConstants.ORDER_FRIENDS + i, friendModifier(f.id), ctx, friendLook(f.id))
                 }
             }
             Box(Modifier.fillMaxSize().paperGrain(look))

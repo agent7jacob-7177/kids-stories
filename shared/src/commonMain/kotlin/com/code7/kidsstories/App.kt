@@ -31,7 +31,10 @@ import com.code7.kidsstories.player.StoryScreen
 import com.code7.kidsstories.progress.InMemoryProgressStore
 import com.code7.kidsstories.progress.ProgressStore
 import com.code7.kidsstories.settings.AppSettings
+import com.code7.kidsstories.settings.SettingsNarrator
 import com.code7.kidsstories.settings.SettingsScreen
+import com.code7.kidsstories.settings.SettingsSounds
+import com.code7.kidsstories.settings.persistentContainer
 import com.code7.kidsstories.sound.Sounds
 import com.code7.kidsstories.sound.platformSounds
 
@@ -45,21 +48,21 @@ internal val PaperColor = Color(0xFFFFF5DF)
  */
 class AppContainer(
     val repository: ContentRepository = ContentRepository(),
-    // Task 1340 swaps in the persistent settings (DataStore) here: `val settings: AppSettings = ...`.
+    // The real app passes DataStore-backed settings and progress (`persistentContainer()`, task 1340).
     val settings: AppSettings = AppSettings(),
-    // Task 1340 swaps in the persistent progress store (DataStore) here.
     val progress: ProgressStore = InMemoryProgressStore(),
     val clock: DayClock = DayClock.System,
     // Task 1362 swaps in the ClipNarrator here (pre-rendered clips with word timings).
     narratorFactory: () -> Narrator = ::platformNarrator,
     soundsFactory: () -> Sounds = ::platformSounds,
 ) {
-    val narrator: Narrator by lazy(narratorFactory)
-    val sounds: Sounds by lazy(soundsFactory)
+    // Both check the sound setting on every use (task 1340): off means no effects and a silent word highlight.
+    val narrator: Narrator by lazy { SettingsNarrator(settings, lazy(narratorFactory)) }
+    val sounds: Sounds by lazy { SettingsSounds(settings, lazy(soundsFactory)) }
 
     companion object {
         /** The app's one container: it lives as long as the process, so progress survives a rotation. */
-        val shared: AppContainer by lazy { AppContainer() }
+        val shared: AppContainer by lazy { persistentContainer() }
     }
 }
 
@@ -72,8 +75,13 @@ fun App(container: AppContainer = AppContainer.shared) {
         val kit = container.repository.kit()
         value = Library(kit, container.repository.storyIds().map { container.repository.story(it) })
     }
+    // The saved settings are read before anything shows, so Home never flashes the defaults.
+    val settingsLoaded by produceState(false, container) {
+        container.settings.load()
+        value = true
+    }
     val loaded = library
-    if (loaded == null) {
+    if (loaded == null || !settingsLoaded) {
         Box(Modifier.fillMaxSize().background(PaperColor))
         return
     }
@@ -96,7 +104,7 @@ fun App(container: AppContainer = AppContainer.shared) {
         }
 
         Destination.Settings -> {
-            SettingsScreen(container.settings, onBack = nav::home)
+            SettingsScreen(container.settings, onBack = nav::home, sounds = container.sounds)
         }
     }
 }

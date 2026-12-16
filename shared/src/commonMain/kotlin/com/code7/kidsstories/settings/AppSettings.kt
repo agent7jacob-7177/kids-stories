@@ -3,21 +3,92 @@ package com.code7.kidsstories.settings
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+
+/** The limits on the child's name. */
+object ChildNameRules {
+    /** A name holds at most this many characters. */
+    const val MAX_LENGTH = 20
+
+    /** What the story says when the grown-up leaves the name empty (the engine uses the same word for a blank). */
+    const val FALLBACK = "friend"
+}
+
+private fun Char.allowedInName() = isLetter() || this == ' ' || this == '-' || this == '\'' || this == '’'
+
+/** What the text field may show while typing: only allowed characters, at most [ChildNameRules.MAX_LENGTH] of them. */
+fun typedChildName(raw: String): String = raw.filter { it.allowedInName() }.take(ChildNameRules.MAX_LENGTH)
+
+/** The name that is saved: allowed characters only, trimmed, at most 20 of them, or "friend" when empty. */
+fun cleanChildName(raw: String): String =
+    raw
+        .filter { it.allowedInName() }
+        .trim()
+        .take(ChildNameRules.MAX_LENGTH)
+        .trimEnd()
+        .ifEmpty { ChildNameRules.FALLBACK }
 
 /**
  * What the grown-up can change: the child's name and whether sound is on.
  *
- * This is a plain in-memory holder (task 1337). Task 1340 replaces it with a DataStore-backed one that keeps the same
- * two properties, so screens read `settings.childName` and `settings.soundOn` and need no change.
+ * `childName` and `soundOn` are Compose state, so screens recompose when they change. With a [store] every change is
+ * also written to DataStore on [scope] (in order, so the last write wins); call [load] once before the first screen
+ * to read what was saved. Without a store (tests, previews) it only lives in memory.
  */
 class AppSettings(
     childName: String = DEFAULT_CHILD_NAME,
     soundOn: Boolean = true,
+    private val store: DataStore<Preferences>? = null,
+    private val scope: CoroutineScope? = null,
 ) {
-    var childName by mutableStateOf(childName)
-    var soundOn by mutableStateOf(soundOn)
+    private var name by mutableStateOf(childName)
+    private var sound by mutableStateOf(soundOn)
+    private var lastWrite: Job? = null
+
+    /** The saved name, already cleaned (see [cleanChildName]). */
+    var childName: String
+        get() = name
+        set(value) {
+            val clean = cleanChildName(value)
+            name = clean
+            write { it[NAME_KEY] = clean }
+        }
+
+    var soundOn: Boolean
+        get() = sound
+        set(value) {
+            sound = value
+            write { it[SOUND_KEY] = value }
+        }
+
+    /** Reads the saved values. Call it once before showing anything that reads the settings. */
+    suspend fun load() {
+        val saved = store?.data?.first() ?: return
+        saved[NAME_KEY]?.let { name = cleanChildName(it) }
+        saved[SOUND_KEY]?.let { sound = it }
+    }
+
+    /** Suspends until every change made so far is on disk. */
+    suspend fun awaitSaved() {
+        lastWrite?.join()
+    }
+
+    private fun write(change: (androidx.datastore.preferences.core.MutablePreferences) -> Unit) {
+        val target = store ?: return
+        lastWrite = scope?.launch { target.edit(change) }
+    }
 
     companion object {
         const val DEFAULT_CHILD_NAME = "Aditi"
+        private val NAME_KEY = stringPreferencesKey("child_name")
+        private val SOUND_KEY = booleanPreferencesKey("sound_on")
     }
 }

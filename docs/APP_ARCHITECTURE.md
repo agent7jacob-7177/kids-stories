@@ -146,11 +146,13 @@ fun allPaths(story: Story): List<String>
   - `sun`, `moon`, `cloud`, `hand`.
   
   Resource names use underscores (`lily-pad` becomes `lily_pad`).
-- **Convert.** The converted vectors go to `shared/src/commonMain/composeResources/drawable/` and are committed, so builds need no Node.
-  - Start with a spike on 3 items: `friend_pip_happy`, `prop_apple` and `setting_pond_day_far`. Render them on Android (Roborazzi) and compile for iOS.
-  - If Android-vector XML loses gradients or shapes, generate `ImageVector` Kotlin instead, under `art/generated/`.
+- **Convert.** Phase 6 replaces this art, so a faithful copy matters more than an elegant one, and the cheapest route that passes is the right one. The converted files go under `shared/src/commonMain/composeResources/` and are committed, so builds need no Node or browser.
+  - Start with a spike on 3 items: `friend_pip_happy`, `prop_apple` and `setting_pond_day_far`. Render them on Android (Roborazzi) and compile for iOS. Take the first route that passes:
+    1. **Android-vector XML** in `drawable/`. Path data carries over as it is; circles, ellipses and rects become paths, transforms become groups, and gradients become `aapt:attr` gradients.
+    2. **PNG rasters** of the same SVGs, rendered by headless Chromium (Playwright, as `prototype/render.py` does) into `drawable-xxhdpi/`. A setting layer is 2360 x 1640 px, twice the stage, and friends and props are three times their stage size. This route keeps the prototype's gradients and filters exactly. Keep the whole set under 20 MB.
+  - Mixing routes is fine, e.g. vectors for friends and props and PNGs for setting layers.
   - Write the choice and the reason into this section.
-  - Filters (blur, drop shadow) are not converted; SCENE draws shadows.
+  - Filters (blur, drop shadow) never go into vectors; SCENE draws the shadows.
 - **Geometry.** The same tool writes `art/generated/ArtGeometry.kt` from `art.js`: spots and zones per setting, `ZONE_OF`, prop sizes (`w`, `h`, origin bottom-centre), friend scale and facing, sky gradients, sun and moon positions per setting and time, and `PAINT` colours. Numbers are never typed by hand.
 - **API** (`art/Art.kt`):
 

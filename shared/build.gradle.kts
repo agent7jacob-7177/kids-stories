@@ -95,6 +95,18 @@ val copyBundledContent =
             into("files")
         }
         into(layout.buildDirectory.dir("generated/bundledContent"))
+        doLast {
+            val storiesOut = destinationDir.resolve("files/stories")
+            val ids =
+                storiesOut
+                    .listFiles { file -> file.extension == "json" && file.name != "index.json" }
+                    ?.map { it.nameWithoutExtension }
+                    ?.sorted()
+                    .orEmpty()
+            storiesOut.resolve("index.json").writeText(
+                ids.joinToString(prefix = "[\n", postfix = "\n]\n", separator = ",\n") { "  \"$it\"" },
+            )
+        }
     }
 
 compose.resources {

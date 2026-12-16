@@ -119,4 +119,39 @@ class SceneHitTest {
         val scene = Scene("snowy-hill", "day", props = listOf(PropPlacement("snowman")))
         assertEquals(528f to 614f, layoutScene(scene).props.single().let { it.x to it.y })
     }
+
+    @Test
+    fun aRevealedFriendStepsToTheFreeSpotNearestItsHidingPlaceAsInThePrototype() {
+        // pips-big-paddle p4a: the log is at x 800, so the hidden frog is at 810; the right spot (1010) is 200 away
+        // and the middle one (600) 210. The prototype reveals Fern on the right (measured in player.html).
+        val pond =
+            Scene(
+                setting = "pond",
+                time = "day",
+                friends =
+                    listOf(
+                        FriendPlacement("pip", "left", Pose.HAPPY),
+                        FriendPlacement("fern", "hidden", Pose.HAPPY),
+                    ),
+                props = listOf(PropPlacement("log", 1), PropPlacement("lily-pad", 1)),
+            )
+        assertEquals(800f, layoutScene(pond).props.first { it.kind == "log" }.x)
+        val fern = layoutScene(pond, revealed = setOf("fern")).friends.single { it.id == "fern" }
+        assertEquals(Triple("right", 1010f, 630f), Triple(fern.spot, fern.x, fern.y))
+        // the-snowy-surprise p2: Luna comes out of the snow pile to (650, 642), as in the prototype.
+        val hill =
+            Scene(
+                setting = "snowy-hill",
+                time = "day",
+                friends =
+                    listOf(
+                        FriendPlacement("matt", "left", Pose.HAPPY),
+                        FriendPlacement("misha", "right", Pose.HAPPY),
+                        FriendPlacement("luna", "hidden", Pose.HAPPY),
+                    ),
+                props = listOf(PropPlacement("snow-pile", 1)),
+            )
+        val luna = layoutScene(hill, revealed = setOf("luna")).friends.single { it.id == "luna" }
+        assertEquals(650f to 642f, luna.x to luna.y)
+    }
 }

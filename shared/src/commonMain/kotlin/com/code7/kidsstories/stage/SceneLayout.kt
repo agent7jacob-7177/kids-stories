@@ -106,7 +106,8 @@ private fun revealedSpot(
     props: List<PlacedProp>,
     taken: Set<String>,
 ): String {
-    val hideX = props.firstOrNull { it.kind in HIDE_KINDS }?.x ?: geo.spots.getValue("middle").x
+    val hideX =
+        (props.firstOrNull { it.kind in HIDE_KINDS }?.x ?: geo.spots.getValue("middle").x) + SceneConstants.HIDDEN_DX
     return geo.spots.keys
         .filter { it !in taken && it !in setOf("water", "tree", "hilltop") }
         .minByOrNull { kotlin.math.abs(geo.spots.getValue(it).x - hideX) } ?: "middle"

@@ -1,38 +1,80 @@
+@file:Suppress("MagicNumber")
+
 package com.code7.kidsstories.help
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
 import com.code7.kidsstories.content.HelpSpec
 import com.code7.kidsstories.engine.HelpResult
 import com.code7.kidsstories.stage.TargetRef
+import kotlinx.coroutines.delay
 
-/** Stub until task 1330: completes on a tap on the hiding prop. */
+private object FindConst {
+    /** player.js `reveal`: the "Peekaboo!" bubble shows 300 ms after the friend steps out. */
+    const val PEEKABOO_DELAY_MS = 300L
+
+    /** Frames to wait for the revealed friend's bounds before giving up on the bubble (about a second). */
+    const val BOUNDS_WAIT_FRAMES = 60
+}
+
+/** player.js `HELPS.find` and `reveal`: tap the hiding prop (or the hidden friend) and the friend pops out. */
 class FindMoment(
     override val spec: HelpSpec.Find,
-    env: HelpEnv,
+    private val env: HelpEnv,
 ) : HelpMoment {
-    private val ref: TargetRef = env.refOf(spec.hideIn)
+    private val targetRef = TargetRef.Friend(spec.target)
+    private val hideRef = env.refOf(spec.hideIn)
+    private var completed by mutableStateOf(false)
 
+    /**
+     * The bubble goes over the friend's new spot. The scene draws the friend (and learns its bounds) only after
+     * `scope.reveal`, so it is placed here once those bounds exist, not at the moment of the tap.
+     */
     @Composable
-    override fun Overlay(scope: HelpScope) = Unit
+    override fun Overlay(scope: HelpScope) {
+        if (!completed) return
+        LaunchedEffect(Unit) {
+            delay(FindConst.PEEKABOO_DELAY_MS)
+            var top = env.fx.topOf(scope.refs, targetRef)
+            var frames = 0
+            while (top == null && frames++ < FindConst.BOUNDS_WAIT_FRAMES) {
+                withFrameMillis { }
+                top = env.fx.topOf(scope.refs, targetRef)
+            }
+            top?.let { env.fx.bubble(it, "Peekaboo!", big = true) }
+        }
+    }
 
     override fun onTap(
         target: TargetRef?,
         scope: HelpScope,
     ): Boolean {
-        if (target?.let(::matches) != true) return false
-        // Task 1330 adds the sound, the move and the "Peekaboo!" bubble.
-        scope.reveal(spec.target)
-        scope.complete(HelpResult.Done)
-        return true
+        if (completed) return false
+        val isTarget = target == hideRef || target == targetRef
+        if (isTarget) doIt(scope)
+        return isTarget
     }
 
-    private fun matches(target: TargetRef) = target == ref || target == TargetRef.Friend(spec.target)
-
-    override fun hintTargets(scope: HelpScope): List<TargetRef> = listOf(ref)
+    override fun hintTargets(scope: HelpScope): List<TargetRef> = listOf(hideRef)
 
     override suspend fun auto(scope: HelpScope) {
-        // Task 1330 adds the sound, the move and the "Peekaboo!" bubble.
+        delay(MomentConst.AUTO_FINGER_MS)
+        doIt(scope)
+    }
+
+    private fun doIt(scope: HelpScope) {
+        if (completed) return
+        completed = true
+        // player.js: `poke(hide, hide_in)` (the prop's sound, no sparkles), then `reveal`: the friend steps out to
+        // the nearest free spot, jumps, and says its own voice.
+        env.poke(scope.refs, scope.sounds, spec.hideIn, strong = false)
         scope.reveal(spec.target)
+        env.fx.move(spec.target, "jump")
+        scope.sounds.play(friendVoice(spec.target))
         scope.complete(HelpResult.Done)
     }
 }

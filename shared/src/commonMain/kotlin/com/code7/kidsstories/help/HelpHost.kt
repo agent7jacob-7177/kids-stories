@@ -53,7 +53,7 @@ class HelpHost(
     reveal: (String) -> Unit = {},
     private val onEndReached: () -> Unit = {},
 ) {
-    val scope = HelpScope(refs, sounds, narrator, ::complete, reveal)
+    val scope = HelpScope(refs, sounds, narrator, ::complete, reveal, hints.finger)
 
     /** The banner now, or null when it is hidden. */
     var banner: BannerState? by mutableStateOf(null)
@@ -79,7 +79,7 @@ class HelpHost(
         jobs +=
             coroutines.launch {
                 delay(timings.hintMs)
-                if (!done) hints.show(moment, scope)
+                if (!done) hints.show(moment, scope, coroutines)
             }
         jobs +=
             coroutines.launch {

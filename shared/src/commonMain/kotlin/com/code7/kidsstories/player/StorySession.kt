@@ -15,6 +15,8 @@ import com.code7.kidsstories.help.HelpFx
 import com.code7.kidsstories.help.HelpHost
 import com.code7.kidsstories.help.HelpRegistry
 import com.code7.kidsstories.help.HelpTimings
+import com.code7.kidsstories.help.Hints
+import com.code7.kidsstories.help.StageFinger
 import com.code7.kidsstories.narration.Narrator
 import com.code7.kidsstories.narration.wordsOf
 import com.code7.kidsstories.progress.ProgressStore
@@ -52,6 +54,9 @@ internal class StorySession(
 ) {
     val engine = StoryEngine(story, childName)
     val fx = HelpFx()
+
+    /** The one finger on the stage: the hint taps and the auto help use it (task 1370). */
+    private val finger = StageFinger()
     private val env = HelpEnv(kit, story.mode == StoryMode.BEDTIME, childName, fx)
     private val rate = if (story.mode == StoryMode.BEDTIME) SessionConst.BEDTIME_RATE else 1f
     private val met = mutableSetOf<String>()
@@ -102,6 +107,7 @@ internal class StorySession(
                 helpDone = ::helpDone,
                 afterText = { engine.state.value.after },
                 isEnd = page.page.end,
+                hints = Hints(finger),
                 reveal = { id ->
                     revealed += id
                     met += id

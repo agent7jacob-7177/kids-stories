@@ -26,6 +26,7 @@ import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -57,7 +58,6 @@ private object DragConst {
     const val SPRING_BACK_MS = 350
     const val EAT_SHRINK_MS = 400
     const val AUTO_DRAG_MS = 1300L
-    const val AUTO_STEPS = 52
     const val AUTO_ARC_LIFT = 80f
     const val DRAG_SHADOW_DY = 16f
     const val DRAG_SHADOW_ALPHA = 0.25f
@@ -297,39 +297,42 @@ class DragMoment(
 
     override fun hintTargets(scope: HelpScope): List<TargetRef> = listOf(itemRef)
 
+    override fun hintSpots(scope: HelpScope): List<HintSpot> {
+        val item = env.fx.centerOf(scope.refs, itemRef) ?: return emptyList()
+        val size = ArtGeometry.PROPS[spec.item]?.let { Size(it.w + HintConst.PROP_PAD, it.h + HintConst.PROP_PAD) }
+        val first = scope.spotFor(itemRef)?.copy(center = item + offsetFromHome, size = size ?: Size(70f, 60f))
+        return listOfNotNull(first, scope.spotFor(toRef))
+    }
+
     override suspend fun auto(scope: HelpScope) {
         if (finished) return
         val start = env.fx.centerOf(scope.refs, itemRef)
         val target = env.fx.centerOf(scope.refs, toRef)
         if (start != null && target != null) {
-            glideAlongArc(start, target, scope)
+            carryAlongArc(start, target, scope)
         } else {
             delay(DragConst.AUTO_DRAG_MS)
         }
         if (!finished) finish(scope)
     }
 
-    private suspend fun glideAlongArc(
+    /** player.js `auto()`: the finger takes the item up, over an arc, to the target. */
+    private suspend fun carryAlongArc(
         start: Offset,
         target: Offset,
         scope: HelpScope,
     ) {
-        dragging = true
         val mid = Offset((start.x + target.x) / 2f, minOf(start.y, target.y) - DragConst.AUTO_ARC_LIFT)
-        val halfSteps = DragConst.AUTO_STEPS / 2
-        val stepMs = DragConst.AUTO_DRAG_MS / DragConst.AUTO_STEPS
-        val waypoints =
-            (1..halfSteps).map { lerpOffset(start, mid, it / halfSteps.toFloat()) } +
-                (1..halfSteps).map { lerpOffset(mid, target, it / halfSteps.toFloat()) }
-        for (point in waypoints) {
-            if (finished) {
-                dragging = false
-                return
+        try {
+            scope.finger.path(listOf(start, mid, target), DragConst.AUTO_DRAG_MS) { point ->
+                if (!finished) {
+                    dragging = true
+                    moveTo(scope.refs, point)
+                }
             }
-            moveTo(scope.refs, point)
-            delay(stepMs)
+        } finally {
+            dragging = false
         }
-        dragging = false
     }
 
     internal fun startDrag(scope: HelpScope) {
@@ -488,9 +491,3 @@ class DragMoment(
         return Offset(targetBounds.center.x + dx, baseY - propH / 2f)
     }
 }
-
-private fun lerpOffset(
-    a: Offset,
-    b: Offset,
-    t: Float,
-): Offset = Offset(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)

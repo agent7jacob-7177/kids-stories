@@ -32,6 +32,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathOperation
@@ -112,9 +113,9 @@ class ColorMoment(
             }
         }
 
-        val propH = ArtGeometry.PROPS[spec.target]?.h ?: 0f
-        val px = center.x.coerceIn(ColorConst.MIN_X, ColorConst.MAX_X)
-        val py = (center.y - propH / 2f - ColorConst.RISE_ABOVE_PROP).coerceAtLeast(ColorConst.MIN_Y)
+        val anchor = anchorFor(center)
+        val px = anchor.x
+        val py = anchor.y
 
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val unit = maxWidth / ArtGeometry.STAGE_W
@@ -202,6 +203,23 @@ class ColorMoment(
         }
     }
 
+    /** Where the pill's centre is for a target centred at [center] (player.js: `place(pal, ...)`). */
+    internal fun anchorFor(center: Offset): Offset {
+        val propH = ArtGeometry.PROPS[spec.target]?.h ?: 0f
+        return Offset(
+            center.x.coerceIn(ColorConst.MIN_X, ColorConst.MAX_X),
+            (center.y - propH / 2f - ColorConst.RISE_ABOVE_PROP).coerceAtLeast(ColorConst.MIN_Y),
+        )
+    }
+
+    /** The centre of each swatch, in stage units: the row is centred on the pill's anchor. */
+    internal fun swatchCenters(center: Offset): List<Offset> {
+        val anchor = anchorFor(center)
+        val step = ColorConst.DOT_SIZE + ColorConst.DOT_GAP
+        val count = spec.options.size
+        return List(count) { Offset(anchor.x + (it - (count - 1) / 2f) * step, anchor.y) }
+    }
+
     internal fun pick(
         color: String,
         scope: HelpScope,
@@ -221,9 +239,26 @@ class ColorMoment(
 
     override fun hintTargets(scope: HelpScope): List<TargetRef> = listOf(ref)
 
+    override fun hintSpots(scope: HelpScope): List<HintSpot> {
+        val center = scope.refs.bounds(ref)?.center
+        val box = Size(ColorConst.DOT_SIZE, ColorConst.DOT_SIZE)
+        return if (picked ||
+            center == null
+        ) {
+            emptyList()
+        } else {
+            swatchCenters(center).map { HintSpot(it, box, HintStyle.RING) }
+        }
+    }
+
     override suspend fun auto(scope: HelpScope) {
         val first = spec.options.firstOrNull() ?: return
-        delay(MomentConst.AUTO_FINGER_MS)
+        scope.fingerTap(
+            scope.refs
+                .bounds(ref)
+                ?.center
+                ?.let { swatchCenters(it).first() },
+        )
         pick(first, scope)
     }
 }

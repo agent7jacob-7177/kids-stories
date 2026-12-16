@@ -30,7 +30,6 @@ private object RubConst {
     const val RUB_GOAL = 650f
     const val RUB_SPARK_EVERY = 40f
     const val RUB_REACH = 30f
-    const val RUB_AUTO_STEPS = 48
     const val RUB_AUTO_MS = 1700L
     const val RUB_AUTO_SWINGS = 8
     const val RUB_BLISS_MS = 1300L
@@ -96,16 +95,17 @@ class RubMoment(
 
     override suspend fun auto(scope: HelpScope) {
         val c = scope.scopeCenter() ?: return
-        var last = Offset(c.x - 55f, c.y)
+        // player.js: one point at the left, then eight swings between x-55 and x+55 with a little up and down.
+        val points =
+            listOf(Offset(c.x - 55f, c.y)) +
+                List(RubConst.RUB_AUTO_SWINGS) { i ->
+                    Offset(c.x + (if (i % 2 == 1) -55f else 55f), c.y + (i % 3) * 10f - 10f)
+                }
+        var last = points.first()
         rubbing = true
-        for (i in 1..RubConst.RUB_AUTO_STEPS) {
-            if (finished) return
-            val phase = (i * RubConst.RUB_AUTO_SWINGS / RubConst.RUB_AUTO_STEPS.toFloat()) % 2f
-            val x = c.x - 55f + 110f * (if (phase < 1f) phase else 2f - phase)
-            val p = Offset(x, c.y)
-            rub(scope, p, hypot(p.x - last.x, p.y - last.y))
+        scope.finger.path(points, RubConst.RUB_AUTO_MS) { p ->
+            if (!finished) rub(scope, p, hypot(p.x - last.x, p.y - last.y))
             last = p
-            delay(RubConst.RUB_AUTO_MS / RubConst.RUB_AUTO_STEPS)
         }
         rubbing = false
         if (!finished) complete(scope)

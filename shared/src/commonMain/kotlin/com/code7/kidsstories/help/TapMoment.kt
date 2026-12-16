@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import com.code7.kidsstories.content.HelpSpec
 import com.code7.kidsstories.engine.HelpResult
 import com.code7.kidsstories.stage.TargetRef
-import kotlinx.coroutines.delay
 
 internal object MomentConst {
     /** How long the auto help lets the finger travel before it taps (the finger itself is the hints' job). */
@@ -33,7 +32,7 @@ class TapMoment(
     override fun hintTargets(scope: HelpScope): List<TargetRef> = listOf(ref)
 
     override suspend fun auto(scope: HelpScope) {
-        delay(MomentConst.AUTO_FINGER_MS)
+        scope.fingerTap(env.fx.centerOf(scope.refs, ref))
         doIt(scope)
     }
 

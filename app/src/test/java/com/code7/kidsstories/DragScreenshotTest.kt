@@ -74,7 +74,7 @@ class DragScreenshotTest {
     fun itemCarriedHalfwayLeavesNoCopyAtHome() {
         // The auto help starts 3 s in and glides the flower to Pip in 1.3 s: 0.7 s into the glide it is mid-air.
         show(autoMs = 3_000)
-        rule.mainClock.advanceTimeBy(2_000 + 700)
+        rule.mainClock.advanceTimeBy(2_000 + 600 + 700)
         rule.waitForIdle()
         rule.onRoot().captureRoboImage("src/test/screenshots/drag_carried.png")
     }

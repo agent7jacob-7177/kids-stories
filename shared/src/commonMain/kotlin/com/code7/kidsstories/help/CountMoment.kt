@@ -140,11 +140,15 @@ class CountMoment(
 
     override fun hintTargets(scope: HelpScope): List<TargetRef> = targets(scope.refs)
 
+    override fun hintSpots(scope: HelpScope): List<HintSpot> =
+        targets(scope.refs).mapNotNull { scope.spotFor(it, done = it.index in counted) }
+
     override suspend fun auto(scope: HelpScope) {
         for (target in targets(scope.refs)) {
             if (completed) break
             autoStep(target, scope)
         }
+        scope.finger.hide()
     }
 
     private suspend fun autoStep(
@@ -152,7 +156,7 @@ class CountMoment(
         scope: HelpScope,
     ) {
         if (target.index in counted) return
-        delay(MomentConst.AUTO_FINGER_MS)
+        scope.fingerTap(env.fx.centerOf(scope.refs, target), keep = true)
         if (completed) return
         hit(target, scope)
         if (!completed) delay(CountConst.AUTO_GAP_MS)

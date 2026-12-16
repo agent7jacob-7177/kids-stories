@@ -166,9 +166,30 @@ class ChooseMoment(
 
     override fun hintTargets(scope: HelpScope): List<TargetRef> = emptyList()
 
+    override fun hintSpots(scope: HelpScope): List<HintSpot> =
+        if (pickedIndex != null) {
+            emptyList()
+        } else {
+            val card = Size(ChooseConst.CARD_W, ChooseConst.CARD_H)
+            cardCenters(spec.options.size).map { HintSpot(it, card, HintStyle.RING, radius = ChooseConst.CARD_RADIUS) }
+        }
+
+    /** The centre of each card, in stage units: a centred row, lifted by [ChooseConst.BOTTOM_OFFSET]'s padding. */
+    internal fun cardCenters(count: Int): List<Offset> {
+        val rowW = count * ChooseConst.CARD_W + (count - 1) * ChooseConst.CARD_GAP
+        val top = (ArtGeometry.STAGE_H - (ChooseConst.CARD_H + ChooseConst.BOTTOM_OFFSET)) / 2f
+        return List(count) {
+            Offset(
+                (ArtGeometry.STAGE_W - rowW) / 2f + ChooseConst.CARD_W / 2f +
+                    it * (ChooseConst.CARD_W + ChooseConst.CARD_GAP),
+                top + ChooseConst.CARD_H / 2f,
+            )
+        }
+    }
+
     override suspend fun auto(scope: HelpScope) {
         if (spec.options.isEmpty()) return
-        delay(MomentConst.AUTO_FINGER_MS)
+        scope.fingerTap(cardCenters(spec.options.size).first())
         pick(0, scope)
     }
 }

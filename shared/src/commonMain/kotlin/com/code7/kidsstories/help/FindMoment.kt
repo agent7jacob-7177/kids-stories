@@ -62,7 +62,7 @@ class FindMoment(
     override fun hintTargets(scope: HelpScope): List<TargetRef> = listOf(hideRef)
 
     override suspend fun auto(scope: HelpScope) {
-        delay(MomentConst.AUTO_FINGER_MS)
+        scope.fingerTap(env.fx.centerOf(scope.refs, hideRef))
         doIt(scope)
     }
 

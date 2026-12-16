@@ -69,14 +69,18 @@ internal class StorySession(
     var highlight by mutableIntStateOf(-1)
         private set
 
-    lateinit var host: HelpHost
-        private set
+    // Snapshot state, so the screen recomposes with the new page's host (banner, overlay, hints, next arrow) on
+    // every page change. A plain lateinit var left the screen on an earlier page's host after the second change.
+    private var currentHost by mutableStateOf<HelpHost?>(null)
+
+    /** The help host of the page shown now. Set by [showPage]. */
+    val host: HelpHost get() = checkNotNull(currentHost) { "showPage() first" }
 
     val state: EngineState get() = engine.state.value
 
     /** Call once, and again after every page change that the session did not make itself. */
     fun showPage() {
-        if (::host.isInitialized) host.cancel()
+        currentHost?.cancel()
         pageJob?.cancel()
         val page = engine.state.value
         refs = SceneRefs()
@@ -104,7 +108,7 @@ internal class StorySession(
                 },
                 onEndReached = ::finish,
             )
-        host = thisHost
+        currentHost = thisHost
         pageJob =
             coroutines.launch {
                 narrator.say(page.text, rate) { highlight = it }
@@ -146,7 +150,7 @@ internal class StorySession(
     }
 
     fun stop() {
-        if (::host.isInitialized) host.cancel()
+        currentHost?.cancel()
         pageJob?.cancel()
     }
 

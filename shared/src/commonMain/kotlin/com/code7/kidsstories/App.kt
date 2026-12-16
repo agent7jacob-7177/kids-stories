@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.code7.kidsstories.content.ContentRepository
 
 /** Warm paper background of every screen. */
 internal val PaperColor = Color(0xFFFFF5DF)
@@ -27,7 +28,10 @@ private val InkColor = Color(0xFF3B2A1A)
 @Composable
 fun App() {
     var titles by remember { mutableStateOf<List<String>>(emptyList()) }
-    LaunchedEffect(Unit) { titles = BundledContent.storyIds.map { BundledContent.loadStory(it).title } }
+    LaunchedEffect(Unit) {
+        val repository = ContentRepository()
+        titles = repository.storyIds().map { repository.story(it).title }
+    }
 
     Column(
         modifier = Modifier.fillMaxSize().background(PaperColor).padding(32.dp),

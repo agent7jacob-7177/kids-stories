@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 env:
-  # Device type for the throwaway simulator the screenshot script creates.
+  # Device type of the simulator the screenshot script reuses (one per runner, scripts/ios-sim.sh).
   SIMULATOR: iPad Pro 13-inch (M5)
 
 jobs:
@@ -43,7 +43,7 @@ jobs:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
           # Same paths as ci.yml, plus iosApp/.
-          PATTERN: '^(app/|shared/|iosApp/|gradle/|config/|kit/|stories/samples/edited/|[^/]*\.gradle\.kts$|gradle\.properties$|gradlew$|scripts/ios-launch-screenshot\.sh$|\.github/workflows/ios\.yml$)'
+          PATTERN: '^(app/|shared/|iosApp/|gradle/|config/|kit/|stories/samples/edited/|[^/]*\.gradle\.kts$|gradle\.properties$|gradlew$|scripts/ios-launch-screenshot\.sh$|scripts/ios-sim\.sh$|\.github/workflows/ios\.yml$)'
           MODE: only-matching
         run: |
           set -euo pipefail

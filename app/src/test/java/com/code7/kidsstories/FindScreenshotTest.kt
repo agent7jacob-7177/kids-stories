@@ -96,8 +96,8 @@ class FindScreenshotTest {
         // Tap on the log (hiding prop) to reveal Fern
         val (lx, ly) = logPosition()
         tapStage(lx, ly)
-        // Wait for the reveal animation and bubble to appear
-        advance(1_500)
+        // Wait for the 650 ms arc, then the bubble (it starts when the friend lands) to settle as before
+        advance(1_850)
         rule.onRoot().captureRoboImage("src/test/screenshots/find_revealed.png")
     }
 }

@@ -21,6 +21,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.LongState
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -84,6 +85,11 @@ import kotlin.math.sqrt
  * Task 1335 added: [onHold] runs when a press on a friend has been held for 520 ms without moving more than 14 units
  * (the release is then not a tap); [friendLook] says how a friend looks now (a pose of its own, closed happy eyes,
  * mid-blink); [celestialBliss] draws the sun with its happy face (the moon has no face to change).
+ *
+ * Task 1482 added: a hidden friend that is not in [revealed] peeks from behind its hiding prop (player.css
+ * `.friend.hiding`); a friend that is revealed arcs from there to its spot; [glowProps] (and what a help moment sets
+ * in [SceneRefs.glowSource]) are drawn with a glow; the lantern and window halos and the firefly's glow pulse when
+ * [animate] is true.
  */
 @Suppress("LongMethod", "LongParameterList")
 @Composable
@@ -102,13 +108,15 @@ fun SceneView(
     onHold: (TargetRef.Friend) -> Unit = {},
     friendLook: (id: String) -> FriendLook = { FriendLook.None },
     celestialBliss: Boolean = false,
+    glowProps: Set<TargetRef.Prop> = emptySet(),
 ) {
     val layout = remember(scene, revealed) { layoutScene(scene, revealed) }
     val geo = requireNotNull(ArtGeometry.SETTINGS[scene.setting]) { "Unknown setting: ${scene.setting}" }
     val night = scene.time == "night"
     val animated =
         geo.snow || night || (geo.clouds && scene.time == "day") ||
-            geo.celestial[scene.time]?.kind == "sun" || scene.props.any { it.kind == "firefly" }
+            geo.celestial[scene.time]?.kind == "sun" || scene.props.any { it.kind == "firefly" } ||
+            layout.peeking.isNotEmpty() || (scene.time != "day" && scene.props.any { it.kind == "lantern" })
     val (time, pop) = rememberSceneClocks(scene, animate, animated)
     val currentOnTap by rememberUpdatedState(onTap)
     val currentOnHold by rememberUpdatedState(onHold)
@@ -133,8 +141,21 @@ fun SceneView(
             BackdropLayer(scene, SettingLayer.FAR, SceneConstants.POP_DELAY_FAR, ctx)
             BackdropLayer(scene, SettingLayer.MID, SceneConstants.POP_DELAY_MID, ctx)
             SceneLayer {
+                // player.js: a hiding friend is put in the prop layer just before its prop, so the prop hides it.
+                val glowing = glowProps + refs.glowSource()
                 layout.props.filterNot { it.inEmit }.forEachIndexed { i, p ->
-                    PropItem(p, i, snowmanItems, ctx, hidden = TargetRef.Prop(p.kind, p.index) in hiddenProps)
+                    layout.peeking.filter { it.behind == p }.forEach {
+                        key(
+                            it.friend.id,
+                        ) { PeekingFriendItem(it.friend, ctx) }
+                    }
+                    val ref = TargetRef.Prop(p.kind, p.index)
+                    PropItem(p, i, snowmanItems, ctx, hidden = ref in hiddenProps, glow = ref in glowing)
+                }
+                layout.peeking.filter { it.behind == null }.forEach {
+                    key(
+                        it.friend.id,
+                    ) { PeekingFriendItem(it.friend, ctx) }
                 }
             }
             tintFor(scene.time)?.let { tint ->
@@ -142,11 +163,16 @@ fun SceneView(
             }
             EmitLayer(scene, geo, layout, snowmanItems, ctx, celestialBliss)
             SceneLayer {
-                layout.friends.forEachIndexed {
-                    i,
-                    f,
-                    ->
-                    FriendItem(f, SceneConstants.ORDER_FRIENDS + i, friendModifier(f.id), ctx, friendLook(f.id))
+                layout.friends.forEachIndexed { i, f ->
+                    key(f.id) {
+                        FriendItem(
+                            f,
+                            SceneConstants.ORDER_FRIENDS + i,
+                            friendModifier(f.id).revealArc(f, ctx),
+                            ctx,
+                            friendLook(f.id),
+                        )
+                    }
                 }
             }
             Box(Modifier.fillMaxSize().paperGrain(look))

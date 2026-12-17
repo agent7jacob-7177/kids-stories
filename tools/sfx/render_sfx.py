@@ -15,10 +15,19 @@ MAX_DURATION_SECONDS = 1.5
 PEAK_LIMIT = 0.6
 MAX_INT16 = 32767
 
+# player.js SFX.chime: the note for each count, rising (counts above 6 replay the last one).
+CHIME_NOTES = (523.0, 587.0, 659.0, 784.0, 880.0, 1047.0)
+
 RECIPES: dict[str, str] = {
     "boing": "SFX.boing(): two sine sweeps (200->520 Hz over 0.18s, then 520->260 Hz at t=0.18s over 0.2s)",
     "brush": "SFX.brush(): bandpass-filtered noise at 3000 Hz (Q=0.7, dur=0.12s, peak=0.05)",
     "chime": "SFX.chime(n=0): triangle tone at notes[0]=523 Hz (dur=0.35s, peak=0.18)",
+    "chime_1": "SFX.chime(n) for the count 1: triangle tone at CHIME_NOTES[0]=523 Hz (dur=0.35s, peak=0.18)",
+    "chime_2": "SFX.chime(n) for the count 2: triangle tone at CHIME_NOTES[1]=587 Hz",
+    "chime_3": "SFX.chime(n) for the count 3: triangle tone at CHIME_NOTES[2]=659 Hz",
+    "chime_4": "SFX.chime(n) for the count 4: triangle tone at CHIME_NOTES[3]=784 Hz",
+    "chime_5": "SFX.chime(n) for the count 5: triangle tone at CHIME_NOTES[4]=880 Hz",
+    "chime_6": "SFX.chime(n) for the count 6 and up: triangle tone at CHIME_NOTES[5]=1047 Hz",
     "crunch": "SFX.crunch(): 3 bandpass noise bursts at 1800 Hz (Q=1.5, t=0/0.07/0.14s, dur=0.05s, peak=0.2)",
     "jingle": "SFX.jingle(): 5 sine tones (2093 + (i%3)*310 Hz) + highpass noise (6000 Hz) at t=0/0.07/0.14/0.24/0.31s",
     "pop": "SFX.pop(): sine sweep 300->900 Hz (dur=0.09s, peak=0.25)",
@@ -273,6 +282,8 @@ def render_clip(name: str, sr: int = SAMPLE_RATE) -> list[float]:
         _add_noise(buf, rng, dur=0.12, peak=0.05, filt=("bandpass", 3000.0), q=0.7, sr=sr)
     elif name == "chime":
         _add_tone(buf, osc_type="triangle", f0=523.0, dur=0.35, peak=0.18, sr=sr)
+    elif name.startswith("chime_"):
+        _add_tone(buf, osc_type="triangle", f0=CHIME_NOTES[int(name[6:]) - 1], dur=0.35, peak=0.18, sr=sr)
     elif name == "crunch":
         for t in (0.0, 0.07, 0.14):
             _add_noise(buf, rng, t=t, dur=0.05, peak=0.2, filt=("bandpass", 1800.0), q=1.5, sr=sr)

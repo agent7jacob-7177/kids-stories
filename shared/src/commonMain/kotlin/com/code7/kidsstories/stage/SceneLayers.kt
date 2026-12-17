@@ -243,7 +243,20 @@ private fun Halo(
 ) {
     val r = SceneConstants.HALO_SIZE
     val alpha = if (dim) 0.3f else 1f
-    Canvas(Modifier.offset(ctx.u(x - r / 2), ctx.u(y - r / 2)).size(ctx.u(r))) {
+    // player.css `glow`: scale 1 to 1.08 and back over 3.2 s, ease-in-out; a dimmed halo (`.halo.dim`) does not move.
+    val pulse =
+        if (ctx.animate && !dim) {
+            Modifier.graphicsLayer {
+                val c = ctx.time.longValue / SceneConstants.HALO_PULSE_MS % 1f
+                val p = DriftEasing.transform(if (c < 0.5f) c * 2f else 2f - c * 2f)
+                val scale = 1f + (SceneConstants.HALO_PULSE_SCALE - 1f) * p
+                scaleX = scale
+                scaleY = scale
+            }
+        } else {
+            Modifier
+        }
+    Canvas(Modifier.offset(ctx.u(x - r / 2), ctx.u(y - r / 2)).size(ctx.u(r)).then(pulse)) {
         val radius = size.width / 2
         // `radial-gradient(circle, ...)` on a square reaches its last stop at the far corner, so its radius is the
         // half-diagonal.

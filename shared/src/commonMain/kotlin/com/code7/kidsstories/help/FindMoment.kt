@@ -14,8 +14,11 @@ import com.code7.kidsstories.stage.TargetRef
 import kotlinx.coroutines.delay
 
 private object FindConst {
-    /** player.js `reveal`: the "Peekaboo!" bubble shows 300 ms after the friend steps out. */
-    const val PEEKABOO_DELAY_MS = 300L
+    /**
+     * player.js `reveal` shows the "Peekaboo!" bubble 300 ms after the friend steps out, over the spot it lands on.
+     * The friend's bounds are read while it is still in the air, so the bubble waits for the 650 ms arc to end.
+     */
+    const val PEEKABOO_DELAY_MS = 650L
 
     /** Frames to wait for the revealed friend's bounds before giving up on the bubble (about a second). */
     const val BOUNDS_WAIT_FRAMES = 60

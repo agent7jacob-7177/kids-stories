@@ -36,7 +36,7 @@ import com.code7.kidsstories.card.fredokaFontFamily
 import com.code7.kidsstories.content.HelpSpec
 import com.code7.kidsstories.engine.HelpResult
 import com.code7.kidsstories.player.LocalAnimateScene
-import com.code7.kidsstories.sound.Sfx
+import com.code7.kidsstories.sound.countChime
 import com.code7.kidsstories.stage.SceneRefs
 import com.code7.kidsstories.stage.TargetRef
 import kotlinx.coroutines.delay
@@ -55,8 +55,8 @@ private val NumberInk = Color(0xFFE8590C)
 
 /**
  * player.js `HELPS.count` and `numberAt`: tap each prop of [HelpSpec.Count.kind] in any order to count them up;
- * each new item gets its number badge (`1`, `2`, ...) and plays `Sfx.CHIME` plus the prop's poke sound. Completes
- * when every item is counted.
+ * each new item gets its number badge (`1`, `2`, ...) and plays the chime for its number (`countChime`, rising)
+ * plus the prop's poke sound. Completes when every item is counted.
  */
 class CountMoment(
     override val spec: HelpSpec.Count,
@@ -66,6 +66,10 @@ class CountMoment(
     private var completed by mutableStateOf(false)
 
     internal fun numberFor(propIndex: Int): Int? = counted[propIndex]
+
+    /** player.css `.prop.counted`: every counted prop glows. Snapshot state, so the scene redraws. */
+    override val glowProps: Set<TargetRef.Prop>
+        get() = counted.keys.mapTo(HashSet()) { TargetRef.Prop(spec.kind, it) }
 
     @Composable
     override fun Overlay(scope: HelpScope) {
@@ -183,7 +187,7 @@ class CountMoment(
         if (completed || target.index in counted) return
         val number = counted.size + 1
         counted[target.index] = number
-        scope.sounds.play(Sfx.CHIME)
+        scope.sounds.play(countChime(number))
         env.poke(scope.refs, scope.sounds, spec.kind, strong = false)
         if (counted.size >= targets(scope.refs).size) {
             completed = true

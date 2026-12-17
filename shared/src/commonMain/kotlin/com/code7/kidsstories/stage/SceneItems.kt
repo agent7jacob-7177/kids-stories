@@ -76,6 +76,7 @@ internal fun PropItem(
     snowmanItems: Set<String>,
     ctx: SceneCtx,
     hidden: Boolean = false,
+    glow: Boolean = false,
 ) {
     val geo = ArtGeometry.PROPS.getValue(p.kind)
     val pad = ArtGeometry.PROP_PAD
@@ -107,7 +108,9 @@ internal fun PropItem(
                 } else {
                     Art.prop(p.kind, color)
                 }
-            PaperImage(painterResource(propRes), ctx)
+            val painter = painterResource(propRes)
+            if (glow) CountedGlow(painter, ctx)
+            if (p.kind == "firefly" && ctx.animate) FireflyImage(painter, ctx) else PaperImage(painter, ctx)
             if (p.kind == "snowman") {
                 if ("carrot" in
                     worn
@@ -175,7 +178,7 @@ internal fun FriendItem(
 }
 
 /** player.css:71: friends are a little darker and greyer at night. */
-private fun nightFriendFilter(): ColorFilter {
+internal fun nightFriendFilter(): ColorFilter {
     val m = ColorMatrix()
     m.setToSaturation(SceneConstants.NIGHT_FRIEND_SATURATION)
     val b = SceneConstants.NIGHT_FRIEND_BRIGHTNESS

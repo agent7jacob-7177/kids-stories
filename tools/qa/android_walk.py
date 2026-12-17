@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Giggle Hollow device walk: for each of N days, set the emulator's date so a different bundled story is today's,
+open the gift, and let every page's help run by itself (the auto help), then tap Next until the end screen.
+Screenshots every page after its help. usage: python3 android_walk.py APK OUTDIR [AVD] [DAYS] [FIRST_DAY]
+KS_PAGE_S (default 150) is how long a page may take before the walk calls it stuck: a bedtime page at bedtime pace
+with its auto help (the breathing page of goodnight-bo) can take more than 60 s on the emulator."""
+import datetime as dt
+import os
+import re
+import subprocess
+import sys
+import time
+import io
+import xml.etree.ElementTree as ET
+
+from PIL import Image
+
+SDK = os.path.expanduser("~/Android/Sdk")
+ADB, EMU = f"{SDK}/platform-tools/adb", f"{SDK}/emulator/emulator"
+PKG = "com.code7.kidsstories"
+APK, OUT = sys.argv[1], sys.argv[2]
+AVD = sys.argv[3] if len(sys.argv) > 3 else "tu_tablet35"
+DAYS = int(sys.argv[4]) if len(sys.argv) > 4 else 3
+FIRST = int(sys.argv[5]) if len(sys.argv) > 5 else 0
+PAGE_S = int(os.environ.get("KS_PAGE_S", "150"))
+os.makedirs(OUT, exist_ok=True)
+problems = ["the walk did not finish"]  # cleared once every day has been walked
+
+
+def adb(*a, timeout=120):
+    r = subprocess.run([ADB, *a], capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
+    return r.stdout + r.stderr
+
+
+def shot(name):
+    png = subprocess.run([ADB, "exec-out", "screencap", "-p"], capture_output=True, stdin=subprocess.DEVNULL, timeout=60).stdout
+    with open(f"{OUT}/{name}.png", "wb") as f:
+        f.write(png)
+
+
+def nodes():
+    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+    xml = adb("shell", "cat", "/sdcard/ui.xml")
+    xml = xml[xml.find("<?xml"):] if "<?xml" in xml else ""
+    out = []
+    try:
+        for n in ET.fromstring(xml).iter("node"):
+            b = [int(v) for v in re.findall(r"\d+", n.get("bounds", ""))]
+            if len(b) == 4:
+                out.append((n.get("text", ""), n.get("content-desc", ""), ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)))
+    except ET.ParseError:
+        pass
+    return out
+
+
+def find(want):
+    for t, d, xy in nodes():
+        if want in (t, d):
+            return xy
+    return None
+
+
+def tap(xy):
+    adb("shell", "input", "tap", str(xy[0]), str(xy[1]))
+
+
+def arrow_visible(xy):
+    """The card's Next button is in the tree even while hidden, so look for its orange face (#FF9F43) instead."""
+    if not xy:
+        return False
+    png = subprocess.run([ADB, "exec-out", "screencap", "-p"], capture_output=True, stdin=subprocess.DEVNULL, timeout=60).stdout
+    try:
+        im = Image.open(io.BytesIO(png)).convert("RGB")
+    except Exception:
+        return False
+    x0, y0 = xy
+    hits = 0
+    for dx in range(-40, 41, 8):
+        for dy in range(-40, 41, 8):
+            x, y = x0 + dx, y0 + dy
+            if 0 <= x < im.width and 0 <= y < im.height:
+                r, g, b = im.getpixel((x, y))
+                if r > 225 and 130 < g < 185 and b < 100:
+                    hits += 1
+    return hits >= 6
+
+
+def texts():
+    return [t for t, _, _ in nodes() if t]
+
+
+emu = subprocess.Popen([EMU, "-avd", AVD, "-no-window", "-no-audio", "-no-snapshot", "-no-boot-anim"],
+                       stdin=subprocess.DEVNULL, stdout=open(f"{OUT}/emulator.log", "w"), stderr=subprocess.STDOUT)
+try:
+    adb("wait-for-device", timeout=180)
+    for _ in range(120):
+        if adb("shell", "getprop", "sys.boot_completed").strip() == "1":
+            break
+        time.sleep(2)
+    print("root:", adb("root").strip()[:80])
+    time.sleep(3)
+    adb("wait-for-device", timeout=60)
+    adb("shell", "settings", "put", "global", "auto_time", "0")
+    for s in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
+        adb("shell", "settings", "put", "global", s, "0")
+    adb("uninstall", PKG)
+    print("install:", adb("install", "-r", APK, timeout=300).strip().splitlines()[-1])
+    adb("logcat", "-b", "crash", "-c")
+    base = dt.date.today()
+    for day in range(FIRST, DAYS):
+        d = base + dt.timedelta(days=day)
+        adb("shell", "date", d.strftime("%m%d") + "1200" + d.strftime("%Y") + ".00")
+        print(f"\n== day {day}: device date", adb("shell", "date").strip())
+        adb("shell", "am", "force-stop", PKG)
+        adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
+        time.sleep(7)
+        shot(f"d{day}_00_home")
+        gift = find("Today's story")
+        print("gift:", gift)
+        if not gift:
+            problems.append(f"day {day}: no gift on Home")
+            continue
+        tap(gift)
+        page = 0
+        while page < 16:
+            page += 1
+            t0 = time.time()
+            nxt, end = None, False
+            mid_done = False
+            while time.time() - t0 < PAGE_S:
+                time.sleep(2)
+                if not mid_done and time.time() - t0 > 19:
+                    shot(f"d{day}_{page:02d}a_help")  # the auto help (16 s) is under way
+                    mid_done = True
+                end = find("The End") is not None or find("Read again") is not None
+                xy = find("Next page")
+                if end:
+                    break
+                if arrow_visible(xy):
+                    nxt = xy
+                    break
+            card = [t for t in texts() if len(t) > 25][:2]
+            shot(f"d{day}_{page:02d}b_after")
+            print(f"page {page}: {round(time.time() - t0)} s, arrow={'yes' if nxt else 'no'}, end={end}, text={card}")
+            if end or not nxt:
+                if not end:
+                    print(f"  stuck: no arrow after {PAGE_S} s; buttons:", [d_ for _, d_, _ in nodes() if d_])
+                    problems.append(f"day {day} page {page}: stuck")
+                break
+            tap(nxt)
+            time.sleep(2)
+    problems.remove("the walk did not finish")
+    crash = adb("logcat", "-b", "crash", "-d").strip()
+    print("\ncrash buffer:", crash[:3000] or "empty")
+    if crash:
+        problems.append("crash buffer not empty")
+finally:
+    adb("shell", "settings", "put", "global", "auto_time", "1")
+    adb("emu", "kill")
+    try:
+        emu.wait(timeout=60)
+    except Exception:
+        emu.kill()
+if problems:
+    print("FAIL:", "; ".join(problems))
+sys.exit(1 if problems else 0)

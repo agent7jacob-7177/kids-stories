@@ -216,6 +216,31 @@ class AndroidClipPlayerTest : PlatformTestBase() {
             assertEquals(before, after, "No leftover clip temp files should remain in cacheDir")
         }
 
+    @Test
+    fun speedReachesThePlayerAtBedtimeRateAndStartsOnce() =
+        runBlocking {
+            val fake = FakeClipMediaPlayer(positionsMs = listOf(10))
+            val engine = AndroidClipPlayerEngine(cacheDirProvider = { tempCacheDir }, playerFactory = { fake })
+
+            engine.play(byteArrayOf(1), listOf(listOf(0.0, 0.5)), 0.85f) {}
+
+            assertEquals(listOf(0.85f), fake.speeds)
+            assertEquals(0, fake.startCalls, "setSpeed starts a prepared player, so start() must not follow it")
+            assertEquals(1, fake.releaseCalls)
+        }
+
+    @Test
+    fun speedIsNotSetAtNormalRate() =
+        runBlocking {
+            val fake = FakeClipMediaPlayer(positionsMs = listOf(10))
+            val engine = AndroidClipPlayerEngine(cacheDirProvider = { tempCacheDir }, playerFactory = { fake })
+
+            engine.play(byteArrayOf(1), listOf(listOf(0.0, 0.5))) {}
+
+            assertTrue(fake.speeds.isEmpty())
+            assertEquals(1, fake.startCalls)
+        }
+
     private class FakeClipMediaPlayer(
         private val positionsMs: List<Int> = emptyList(),
         private val stayPlayingUntilStopped: Boolean = false,
@@ -231,6 +256,9 @@ class AndroidClipPlayerTest : PlatformTestBase() {
             private set
         var releaseCalls = 0
             private set
+        var startCalls = 0
+            private set
+        val speeds = mutableListOf<Float>()
 
         override fun setDataSource(path: String) {
             onSetDataSource(path)
@@ -242,6 +270,13 @@ class AndroidClipPlayerTest : PlatformTestBase() {
         }
 
         override fun start() {
+            startCalls += 1
+            playing = true
+            onStart()
+        }
+
+        override fun setSpeed(speed: Float) {
+            speeds += speed
             playing = true
             onStart()
         }

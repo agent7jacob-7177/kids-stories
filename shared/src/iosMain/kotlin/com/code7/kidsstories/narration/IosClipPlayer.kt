@@ -31,6 +31,7 @@ internal object IosClipPlayer : ClipPlayer {
     override suspend fun play(
         clipBytes: ByteArray,
         wordTimings: List<List<Double>>,
+        rate: Float,
         onWord: (index: Int) -> Unit,
     ) {
         stop()
@@ -38,6 +39,10 @@ internal object IosClipPlayer : ClipPlayer {
         val data = clipBytes.toNSData()
         val mp = AVAudioPlayer(data = data, error = null)
         player = mp
+        if (rate != 1f) {
+            mp.enableRate = true
+            mp.rate = rate
+        }
         mp.prepareToPlay()
         mp.play()
         var lastWord = END_OF_LINE

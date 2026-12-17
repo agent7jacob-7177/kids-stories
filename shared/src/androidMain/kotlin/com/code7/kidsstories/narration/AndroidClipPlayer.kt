@@ -22,6 +22,12 @@ internal interface ClipMediaPlayer {
 
     fun start()
 
+    /**
+     * Sets the playback speed. On a prepared [MediaPlayer] a non-zero speed also starts playback (same as [start]),
+     * so call this instead of [start], never as well.
+     */
+    fun setSpeed(speed: Float)
+
     fun stop()
 
     fun release()
@@ -38,6 +44,10 @@ private class PlatformClipMediaPlayer : ClipMediaPlayer {
     override fun prepare() = mediaPlayer.prepare()
 
     override fun start() = mediaPlayer.start()
+
+    override fun setSpeed(speed: Float) {
+        mediaPlayer.playbackParams = mediaPlayer.playbackParams.setSpeed(speed)
+    }
 
     override fun stop() = mediaPlayer.stop()
 
@@ -64,6 +74,7 @@ internal class AndroidClipPlayerEngine(
     override suspend fun play(
         clipBytes: ByteArray,
         wordTimings: List<List<Double>>,
+        rate: Float,
         onWord: (index: Int) -> Unit,
     ) {
         stop()
@@ -76,7 +87,8 @@ internal class AndroidClipPlayerEngine(
             tmp.writeBytes(clipBytes)
             val mp = preparePlayer(session, tmp.absolutePath)
             if (mp != null && !session.stopped) {
-                mp.start()
+                // After prepare(): setSpeed on a prepared player starts it, so it replaces start() (exactly one start).
+                if (rate == 1f) mp.start() else mp.setSpeed(rate)
                 emitWordTimings(session, mp, wordTimings, onWord)
                 if (!session.stopped) onWord(END_OF_LINE)
             }

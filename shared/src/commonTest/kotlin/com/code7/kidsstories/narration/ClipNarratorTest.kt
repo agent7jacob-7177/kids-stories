@@ -13,13 +13,16 @@ private class FakeClipPlayer : ClipPlayer {
     var played = false
     var lastTimings = emptyList<List<Double>>()
     var lastOnWord: ((Int) -> Unit)? = null
+    var lastRate = -1f
 
     override suspend fun play(
         clipBytes: ByteArray,
         wordTimings: List<List<Double>>,
+        rate: Float,
         onWord: (index: Int) -> Unit,
     ) {
         played = true
+        lastRate = rate
         lastTimings = wordTimings
         lastOnWord = onWord
     }
@@ -182,6 +185,7 @@ class ClipNarratorTest {
                     override suspend fun play(
                         clipBytes: ByteArray,
                         wordTimings: List<List<Double>>,
+                        rate: Float,
                         onWord: (index: Int) -> Unit,
                     ): Unit = error("player broken")
 
@@ -210,6 +214,7 @@ class ClipNarratorTest {
                     override suspend fun play(
                         clipBytes: ByteArray,
                         wordTimings: List<List<Double>>,
+                        rate: Float,
                         onWord: (index: Int) -> Unit,
                     ): Unit = throw CancellationException("cancelled")
 
@@ -267,4 +272,34 @@ class ClipNarratorTest {
             assertEquals(listOf(0, 1, -1), wordCalls1)
             assertEquals(listOf(0, 1, -1), wordCalls2)
         }
+
+    private fun manifestWith(file: String) =
+        """
+        {"version": 1, "clips": {"Hi there": {"file": "$file", "duration": 1.0, "words": [[0.1, 0.3], [0.5, 0.8]]}}}
+        """.trimIndent()
+
+    private suspend fun rateFor(
+        file: String,
+        sayRate: Float,
+    ): Float {
+        val player = FakeClipPlayer()
+        val manifest = manifestWith(file)
+        ClipNarrator(
+            inner = { FakeInnerNarrator() },
+            clipPlayer = { player },
+            loadManifest = { manifest },
+            readClip = fakeReadClip,
+        ).say("Hi there", rate = sayRate)
+        assertTrue(player.played)
+        return player.lastRate
+    }
+
+    @Test
+    fun bedtimeCommonClipPlaysAtPointEightFive() = runTest { assertEquals(0.85f, rateFor("common/abc.m4a", 0.82f)) }
+
+    @Test
+    fun bedtimeStoryClipPlaysAtNormalSpeed() = runTest { assertEquals(1f, rateFor("story/abc.m4a", 0.82f)) }
+
+    @Test
+    fun normalCommonClipPlaysAtNormalSpeed() = runTest { assertEquals(1f, rateFor("common/abc.m4a", 1f)) }
 }

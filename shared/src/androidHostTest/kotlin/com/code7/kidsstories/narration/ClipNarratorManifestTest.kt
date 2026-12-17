@@ -80,6 +80,7 @@ private class RecordingPlayer(
     override suspend fun play(
         clipBytes: ByteArray,
         wordTimings: List<List<Double>>,
+        rate: Float,
         onWord: (index: Int) -> Unit,
     ) {
         played += wordTimings

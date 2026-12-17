@@ -182,10 +182,16 @@ class Hints(
 
     private fun friendBounds(): List<Rect> {
         val scope = momentScope ?: return emptyList()
-        return targets.filterIsInstance<TargetRef.Friend>().mapNotNull { scope.refs.bounds(it) }
+        // Every friend on stage, not only the hint targets: a drag's destination friend is a spot too (DragMoment),
+        // and friendGlow draws it behind that friend, so the overlay must skip it (one glow, not two).
+        return scope.refs
+            .all()
+            .filterIsInstance<TargetRef.Friend>()
+            .mapNotNull { scope.refs.bounds(it) }
     }
 
-    private fun isFriendSpot(spot: HintSpot): Boolean =
+    /** True when [spot] sits on a friend, whose glow [friendGlow] draws behind the friend instead of the overlay. */
+    internal fun isFriendSpot(spot: HintSpot): Boolean =
         friendBounds().any {
             (it.center - spot.center).getDistance() <
                 1f

@@ -173,7 +173,7 @@ fun StoryCard(
                 edge = NextEdge,
                 edgeDrop = 6f * unit,
                 nudge = true,
-                tag = NEXT_PAGE_SLOT_TAG,
+                tag = CardTags.NEXT_PAGE_SLOT,
                 onClick = onNext,
             ) { ArrowIcon(su(40f)) }
         }
@@ -335,8 +335,11 @@ private fun DrawScope.drawWordPill(
     }
 }
 
-/** Test tag of the next-page arrow's touch slot; present whether or not the arrow shows (layout tests). */
-const val NEXT_PAGE_SLOT_TAG = "next-page-slot"
+/** Test tags on the card. */
+object CardTags {
+    /** The next-page arrow's touch slot; present whether or not the arrow shows (layout tests). */
+    const val NEXT_PAGE_SLOT = "next-page-slot"
+}
 
 /** A round 72-unit button in a touch [slot] of at least 96 dp. Does nothing, and is not hit, while not [visible]. */
 @Composable

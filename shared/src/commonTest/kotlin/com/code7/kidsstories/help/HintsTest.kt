@@ -292,6 +292,26 @@ class HintsTest {
     }
 
     @Test
+    fun aDragDestinationFriendGlowsOnceBehindTheFriendNotAlsoOverIt() =
+        runTest {
+            val refs =
+                SceneRefs().apply {
+                    put(TargetRef.Prop("flower", 0), Rect(100f, 600f, 154f, 674f))
+                    put(TargetRef.Friend("pip"), Rect(540f, 520f, 680f, 660f))
+                }
+            val rig = Rig(refs)
+            val hints = Hints()
+            val moment = DragMoment(HelpSpec.Drag("flower", "pip", "Give!"), env)
+            hints.show(moment, rig.scope, this)
+            val (item, friend) = moment.hintSpots(rig.scope)
+            // The friend is the drop target, not a hint target, yet friendGlow draws its ring behind it: the overlay
+            // must leave that spot out, or the ring shows twice (review of task 1483).
+            assertTrue(hints.isFriendSpot(friend))
+            assertFalse(hints.isFriendSpot(item))
+            hints.clear()
+        }
+
+    @Test
     fun countSpotsMarkTheCountedOnesDone() {
         val rig = Rig(mushrooms())
         val moment = CountMoment(countSpec, env)

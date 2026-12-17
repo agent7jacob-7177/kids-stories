@@ -55,7 +55,6 @@ class AppContainer(
     val settings: AppSettings = AppSettings(),
     val progress: ProgressStore = InMemoryProgressStore(),
     val clock: DayClock = DayClock.System,
-    // Task 1362 swaps in the ClipNarrator here (pre-rendered clips with word timings).
     narratorFactory: () -> Narrator = ::platformNarrator,
     soundsFactory: () -> Sounds = ::platformSounds,
 ) {

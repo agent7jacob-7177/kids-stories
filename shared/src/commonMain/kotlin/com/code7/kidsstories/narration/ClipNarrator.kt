@@ -3,23 +3,22 @@ package com.code7.kidsstories.narration
 import com.code7.kidsstories.narration.internal.ClipPlayerProvider
 import com.code7.kidsstories.resources.Res
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * Pre-rendered narration with word timings. [manifest] is a JSON blob in compose resources keyed by the exact
+ * Pre-rendered narration with word timings. The manifest is a JSON blob in compose resources keyed by the exact
  * spoken text (normalised: trim, collapse whitespace runs). [inner] is the platform narrator for any text
  * without a clip.
  *
- * Bedtime story clips are already slowed to 0.85× and aligned after the stretch, so play them at 1.0.
+ * Bedtime story clips are already slowed to 0.85x and aligned after the stretch, so play them at 1.0.
  * The common hint clip is at normal pace.
  */
 class ClipNarrator(
     private val inner: () -> Narrator = { platformNarrator() },
+    private val clipPlayer: () -> ClipPlayer = { ClipPlayerProvider.provide() },
+    private val loadManifest: suspend () -> String = { Res.readBytes("files/voice/manifest.json").decodeToString() },
+    private val readClip: suspend (String) -> ByteArray = { path -> Res.readBytes(path) },
 ) : Narrator {
     /** Loaded once, cached. */
     private var index: Map<String, ClipEntry>? = null
@@ -35,16 +34,14 @@ class ClipNarrator(
         onWord: (index: Int) -> Unit,
     ) {
         stop()
-        val current = index
         val idx: Map<String, ClipEntry> =
-            if (current != null) {
-                current
-            } else {
+            index ?: run {
                 val loaded = loadManifest()
-                index = loaded
-                loaded
+                val parsed = Json.decodeFromString(Manifest.serializer(), loaded).clips
+                index = parsed
+                parsed
             }
-        val entry = idx[text]
+        val entry = idx[normalise(text)]
         if (entry == null) {
             inner().say(text, rate, onWord)
             return
@@ -55,7 +52,7 @@ class ClipNarrator(
             inner().say(text, rate, onWord)
             return
         }
-        val clipBytes = Res.readBytes("files/voice/${entry.file}")
+        val clipBytes = readClip("files/voice/${entry.file}")
         try {
             clipPlayer().play(clipBytes, words, onWord)
         } catch (ce: CancellationException) {
@@ -71,14 +68,10 @@ class ClipNarrator(
     }
 
     /**
-     * Read the manifest from compose resources and parse it into a map keyed by the spoken text.
+     * Normalise [text] the same way the manifest keys are built: trim leading/trailing whitespace, then collapse
+     * every run of internal whitespace to a single space.
      */
-    private suspend fun loadManifest(): Map<String, ClipEntry> {
-        val bytes = Res.readBytes("files/voice/manifest.json")
-        val json = bytes.decodeToString()
-        val root = Json.decodeFromString(Manifest.serializer(), json)
-        return root.clips
-    }
+    private fun normalise(text: String): String = text.trim().replace(Regex("\\s+"), " ")
 
     /** What a clip entry looks like. */
     @Serializable

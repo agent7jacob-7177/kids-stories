@@ -297,7 +297,7 @@
      }
     ]
    },
-   "text": "Now the scarf. Which colour would {child} like?",
+   "text": "Now the scarf. Which color would {child} like?",
    "help": {
     "type": "color",
     "target": "scarf",
@@ -306,7 +306,7 @@
      "blue",
      "green"
     ],
-    "prompt": "Which colour should the scarf be?",
+    "prompt": "Which color should the scarf be?",
     "after": "A {color} scarf, warm and cozy!"
    },
    "next": "p7"

@@ -25,6 +25,7 @@ small{display:block;color:#666;font-size:13px;margin-top:4px}
 <div class="card"><div class="letter">B</div><div class="body"><audio controls preload="metadata" src="samples/B-kokoro-af_bella.m4a"></audio><small>Kokoro-82M, voice af_bella</small></div></div>
 <div class="card"><div class="letter">C</div><div class="body"><audio controls preload="metadata" src="samples/C-chatterbox-default.m4a"></audio><small>Chatterbox, built-in default voice</small></div></div>
 <div class="card"><div class="letter">D</div><div class="body"><audio controls preload="metadata" src="samples/D-qwen3tts-voicedesign.m4a"></audio><small>Qwen3-TTS VoiceDesign, "warm gentle storyteller" description</small></div></div>
+<div class="card"><div class="letter">D2</div><div class="body"><audio controls preload="metadata" src="samples/D2-locked.m4a"></audio><small>D locked by cloning (task 1363): the same four lines from the Base model cloned from D's first line. This is the voice the app narrates with; <a href="narration.html">hear every line</a>.</small></div></div>
 <script>
 // only one voice plays at a time
 document.addEventListener('play',e=>{document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})},true);

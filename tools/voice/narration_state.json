@@ -1,0 +1,6128 @@
+{
+ "clips": {
+  "00abd1c773": {
+   "aligned": true,
+   "conf": 0.921,
+   "cos": 0.9829,
+   "cps": 19.101,
+   "duration": 1.96,
+   "file": "pips-big-paddle/00abd1c773.m4a",
+   "first": {
+    "conf": 0.948,
+    "cos": 0.9803,
+    "cps": 18.994,
+    "wer": 0.143
+   },
+   "hyp": "who will help pip cross the water",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1365,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Who will help Pip cross the water?",
+   "tries": 3,
+   "wer": 0.0,
+   "words": [
+    [
+     0.141,
+     0.242
+    ],
+    [
+     0.303,
+     0.465
+    ],
+    [
+     0.505,
+     0.647
+    ],
+    [
+     0.768,
+     0.929
+    ],
+    [
+     1.031,
+     1.273
+    ],
+    [
+     1.374,
+     1.435
+    ],
+    [
+     1.475,
+     1.879
+    ]
+   ]
+  },
+  "0608452834": {
+   "aligned": true,
+   "conf": 0.968,
+   "cos": 0.9857,
+   "cps": 14.604,
+   "duration": 4.22,
+   "file": "the-snowy-surprise/0608452834.m4a",
+   "first": {
+    "conf": 0.968,
+    "cos": 0.9857,
+    "cps": 14.604,
+    "wer": 0.0
+   },
+   "hyp": "misha pats the snow nice and smooth she hums a happy song",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Misha pats the snow nice and smooth. She hums a happy song.",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.141,
+     0.402
+    ],
+    [
+     0.502,
+     0.764
+    ],
+    [
+     0.844,
+     0.924
+    ],
+    [
+     0.985,
+     1.206
+    ],
+    [
+     1.366,
+     1.628
+    ],
+    [
+     1.748,
+     1.829
+    ],
+    [
+     1.909,
+     2.271
+    ],
+    [
+     2.632,
+     2.753
+    ],
+    [
+     2.833,
+     3.075
+    ],
+    [
+     3.175,
+     3.215
+    ],
+    [
+     3.276,
+     3.597
+    ],
+    [
+     3.718,
+     4.039
+    ]
+   ]
+  },
+  "0700b86412": {
+   "aligned": true,
+   "conf": 0.917,
+   "cos": 0.99,
+   "cps": 16.699,
+   "duration": 5.4,
+   "file": "the-snowy-surprise/0700b86412.m4a",
+   "first": {
+    "conf": 0.917,
+    "cos": 0.99,
+    "cps": 16.699,
+    "wer": 0.062
+   },
+   "hyp": "matt and mitha are building a snow friend for friend a special surprise just for you",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Matt and Misha are building a snow friend for friend. A special surprise, just for you!",
+   "tries": 1,
+   "wer": 0.062,
+   "words": [
+    [
+     0.161,
+     0.361
+    ],
+    [
+     0.462,
+     0.562
+    ],
+    [
+     0.622,
+     0.923
+    ],
+    [
+     1.064,
+     1.164
+    ],
+    [
+     1.204,
+     1.506
+    ],
+    [
+     1.586,
+     1.626
+    ],
+    [
+     1.706,
+     1.947
+    ],
+    [
+     2.108,
+     2.309
+    ],
+    [
+     2.369,
+     2.469
+    ],
+    [
+     2.549,
+     2.81
+    ],
+    [
+     3.272,
+     3.312
+    ],
+    [
+     3.372,
+     3.754
+    ],
+    [
+     3.834,
+     4.276
+    ],
+    [
+     4.517,
+     4.758
+    ],
+    [
+     4.838,
+     4.938
+    ],
+    [
+     5.019,
+     5.32
+    ]
+   ]
+  },
+  "09a07a7737": {
+   "aligned": true,
+   "conf": 0.961,
+   "cos": 0.9887,
+   "cps": 13.55,
+   "duration": 3.89,
+   "file": "pips-big-paddle/09a07a7737.m4a",
+   "first": {
+    "conf": 0.961,
+    "cos": 0.9887,
+    "cps": 13.55,
+    "wer": 0.0
+   },
+   "hyp": "the sun is going down pip feels sleepy and happy",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "The sun is going down. Pip feels sleepy and happy.",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.1,
+     0.18
+    ],
+    [
+     0.261,
+     0.421
+    ],
+    [
+     0.521,
+     0.602
+    ],
+    [
+     0.662,
+     0.922
+    ],
+    [
+     1.003,
+     1.263
+    ],
+    [
+     2.005,
+     2.166
+    ],
+    [
+     2.246,
+     2.506
+    ],
+    [
+     2.587,
+     3.028
+    ],
+    [
+     3.108,
+     3.188
+    ],
+    [
+     3.268,
+     3.77
+    ]
+   ]
+  },
+  "0c3a220bc2": {
+   "aligned": true,
+   "conf": 0.942,
+   "cos": 0.9883,
+   "cps": 12.162,
+   "duration": 3.14,
+   "file": "pips-big-paddle/0c3a220bc2.m4a",
+   "first": {
+    "conf": 0.942,
+    "cos": 0.9883,
+    "cps": 12.162,
+    "wer": 0.0
+   },
+   "hyp": "a blue flower for pip she loves it",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "A blue flower for Pip! She loves it.",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.161,
+     0.201
+    ],
+    [
+     0.282,
+     0.543
+    ],
+    [
+     0.644,
+     0.986
+    ],
+    [
+     1.067,
+     1.188
+    ],
+    [
+     1.288,
+     1.51
+    ],
+    [
+     2.134,
+     2.254
+    ],
+    [
+     2.395,
+     2.697
+    ],
+    [
+     2.858,
+     2.979
+    ]
+   ]
+  },
+  "123755c3fb": {
+   "aligned": true,
+   "conf": 0.98,
+   "cos": 0.9928,
+   "cps": 14.751,
+   "duration": 4.81,
+   "file": "pips-big-paddle/123755c3fb.m4a",
+   "first": {
+    "conf": 0.98,
+    "cos": 0.9928,
+    "cps": 14.751,
+    "wer": 0.0
+   },
+   "hyp": "here come her friends the pond is wide but friends help pip cross",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Here come her friends! The pond is wide, but friends help Pip cross!",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.12,
+     0.281
+    ],
+    [
+     0.381,
+     0.541
+    ],
+    [
+     0.601,
+     0.701
+    ],
+    [
+     0.782,
+     1.142
+    ],
+    [
+     1.663,
+     1.744
+    ],
+    [
+     1.824,
+     2.084
+    ],
+    [
+     2.164,
+     2.245
+    ],
+    [
+     2.325,
+     2.625
+    ],
+    [
+     3.006,
+     3.127
+    ],
+    [
+     3.247,
+     3.527
+    ],
+    [
+     3.587,
+     3.748
+    ],
+    [
+     3.868,
+     4.048
+    ],
+    [
+     4.189,
+     4.59
+    ]
+   ]
+  },
+  "131aa7cffa": {
+   "aligned": true,
+   "conf": 0.956,
+   "cos": 0.9847,
+   "cps": 14.644,
+   "duration": 2.54,
+   "file": "the-snowy-surprise/131aa7cffa.m4a",
+   "first": {
+    "conf": 0.956,
+    "cos": 0.9847,
+    "cps": 14.644,
+    "wer": 0.143
+   },
+   "hyp": "mat pats the snow nice and smooth",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Matt pats the snow nice and smooth.",
+   "tries": 1,
+   "wer": 0.143,
+   "words": [
+    [
+     0.161,
+     0.423
+    ],
+    [
+     0.585,
+     0.867
+    ],
+    [
+     0.947,
+     1.028
+    ],
+    [
+     1.089,
+     1.33
+    ],
+    [
+     1.512,
+     1.774
+    ],
+    [
+     1.875,
+     1.955
+    ],
+    [
+     2.056,
+     2.419
+    ]
+   ]
+  },
+  "18edd10b4f": {
+   "aligned": true,
+   "conf": 0.979,
+   "cos": 0.9853,
+   "cps": 13.901,
+   "duration": 2.35,
+   "file": "the-snowy-surprise/18edd10b4f.m4a",
+   "first": {
+    "conf": 0.979,
+    "cos": 0.9853,
+    "cps": 13.901,
+    "wer": 0.0
+   },
+   "hyp": "can you give luna a gentle pat",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Can you give Luna a gentle pat?",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.1,
+     0.201
+    ],
+    [
+     0.301,
+     0.382
+    ],
+    [
+     0.522,
+     0.703
+    ],
+    [
+     0.824,
+     1.125
+    ],
+    [
+     1.265,
+     1.305
+    ],
+    [
+     1.386,
+     1.747
+    ],
+    [
+     1.848,
+     2.209
+    ]
+   ]
+  },
+  "1bbcffbb26": {
+   "aligned": true,
+   "conf": 0.988,
+   "cos": 0.986,
+   "cps": 18.182,
+   "duration": 1.97,
+   "file": "pips-big-paddle/1bbcffbb26.m4a",
+   "first": {
+    "conf": 0.988,
+    "cos": 0.986,
+    "cps": 18.182,
+    "wer": 0.0
+   },
+   "hyp": "can you count the green lily pads",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Can you count the green lily pads?",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.101,
+     0.181
+    ],
+    [
+     0.261,
+     0.342
+    ],
+    [
+     0.422,
+     0.663
+    ],
+    [
+     0.744,
+     0.804
+    ],
+    [
+     0.864,
+     1.106
+    ],
+    [
+     1.206,
+     1.447
+    ],
+    [
+     1.508,
+     1.89
+    ]
+   ]
+  },
+  "1f272ec180": {
+   "aligned": true,
+   "conf": 0.813,
+   "cos": 0.9845,
+   "cps": 15.349,
+   "duration": 2.3,
+   "file": "the-snowy-surprise/1f272ec180.m4a",
+   "first": {
+    "conf": 0.813,
+    "cos": 0.9845,
+    "cps": 15.349,
+    "wer": 0.167
+   },
+   "hyp": "which color should the scarf be",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Which colour should the scarf be?",
+   "tries": 1,
+   "wer": 0.167,
+   "words": [
+    [
+     0.182,
+     0.363
+    ],
+    [
+     0.504,
+     0.807
+    ],
+    [
+     0.888,
+     1.069
+    ],
+    [
+     1.11,
+     1.19
+    ],
+    [
+     1.271,
+     1.594
+    ],
+    [
+     2.078,
+     2.118
+    ]
+   ]
+  },
+  "218449acbe": {
+   "aligned": true,
+   "conf": 0.92,
+   "cos": 0.9912,
+   "cps": 9.859,
+   "duration": 3.978,
+   "file": "goodnight-bo/218449acbe.m4a",
+   "first": {
+    "conf": 0.92,
+    "cos": 0.9912,
+    "cps": 9.859,
+    "wer": 0.125
+   },
+   "hyp": "a soft green blanket for beaw so warm",
+   "kinds": [
+    "after"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "A soft green blanket for Bo. So warm!",
+   "tries": 1,
+   "wer": 0.125,
+   "words": [
+    [
+     0.141,
+     0.181
+    ],
+    [
+     0.301,
+     0.643
+    ],
+    [
+     0.783,
+     1.045
+    ],
+    [
+     1.185,
+     1.647
+    ],
+    [
+     1.748,
+     1.868
+    ],
+    [
+     1.969,
+     2.19
+    ],
+    [
+     2.913,
+     3.094
+    ],
+    [
+     3.295,
+     3.837
+    ]
+   ]
+  },
+  "243fb03c39": {
+   "aligned": true,
+   "conf": 0.942,
+   "cos": 0.9883,
+   "cps": 10.938,
+   "duration": 2.76,
+   "file": "the-snowy-surprise/243fb03c39.m4a",
+   "first": {
+    "conf": 0.942,
+    "cos": 0.9883,
+    "cps": 10.938,
+    "wer": 0.0
+   },
+   "hyp": "a blue scarf warm and cozy",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "A blue scarf, warm and cozy!",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.161,
+     0.201
+    ],
+    [
+     0.262,
+     0.544
+    ],
+    [
+     0.645,
+     1.027
+    ],
+    [
+     1.39,
+     1.733
+    ],
+    [
+     1.833,
+     1.914
+    ],
+    [
+     1.994,
+     2.538
+    ]
+   ]
+  },
+  "263e1ad7b4": {
+   "aligned": true,
+   "conf": 0.88,
+   "cos": 0.9888,
+   "cps": 16.319,
+   "duration": 5.47,
+   "file": "the-snowy-surprise/263e1ad7b4.m4a",
+   "first": {
+    "conf": 0.88,
+    "cos": 0.9888,
+    "cps": 16.319,
+    "wer": 0.188
+   },
+   "hyp": "matt and micha are building a snow friend for edditi e special surprise just for you",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Matt and Misha are building a snow friend for Aditi. A special surprise, just for you!",
+   "tries": 1,
+   "wer": 0.188,
+   "words": [
+    [
+     0.16,
+     0.381
+    ],
+    [
+     0.461,
+     0.561
+    ],
+    [
+     0.601,
+     0.922
+    ],
+    [
+     1.062,
+     1.162
+    ],
+    [
+     1.202,
+     1.503
+    ],
+    [
+     1.583,
+     1.623
+    ],
+    [
+     1.703,
+     1.924
+    ],
+    [
+     2.044,
+     2.264
+    ],
+    [
+     2.324,
+     2.424
+    ],
+    [
+     2.525,
+     2.885
+    ],
+    [
+     3.406,
+     3.446
+    ],
+    [
+     3.506,
+     3.867
+    ],
+    [
+     3.927,
+     4.368
+    ],
+    [
+     4.528,
+     4.749
+    ],
+    [
+     4.829,
+     4.929
+    ],
+    [
+     5.009,
+     5.33
+    ]
+   ]
+  },
+  "2754c0780a": {
+   "aligned": true,
+   "conf": 0.973,
+   "cos": 0.9838,
+   "cps": 14.008,
+   "duration": 2.77,
+   "file": "the-snowy-surprise/2754c0780a.m4a",
+   "first": {
+    "conf": 0.973,
+    "cos": 0.9838,
+    "cps": 14.008,
+    "wer": 0.0
+   },
+   "hyp": "three bells jingle jingle jingle",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Three bells! Jingle, jingle, jingle!",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.181,
+     0.442
+    ],
+    [
+     0.542,
+     0.863
+    ],
+    [
+     1.325,
+     1.706
+    ],
+    [
+     1.786,
+     2.148
+    ],
+    [
+     2.228,
+     2.589
+    ]
+   ]
+  },
+  "2934ef21c0": {
+   "aligned": true,
+   "conf": 0.828,
+   "cos": 0.9864,
+   "cps": 15.622,
+   "duration": 2.392,
+   "file": "goodnight-bo/2934ef21c0.m4a",
+   "first": {
+    "conf": 0.825,
+    "cos": 0.9833,
+    "cps": 15.967,
+    "wer": 0.0
+   },
+   "hyp": "which color should the blanket be",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1364,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Which color should the blanket be?",
+   "tries": 2,
+   "wer": 0.0,
+   "words": [
+    [
+     0.141,
+     0.342
+    ],
+    [
+     0.482,
+     0.844
+    ],
+    [
+     0.925,
+     1.106
+    ],
+    [
+     1.166,
+     1.226
+    ],
+    [
+     1.307,
+     1.709
+    ],
+    [
+     2.111,
+     2.151
+    ]
+   ]
+  },
+  "2d03f5da01": {
+   "aligned": true,
+   "conf": 0.899,
+   "cos": 0.987,
+   "cps": 10.556,
+   "duration": 3.831,
+   "file": "goodnight-bo/2d03f5da01.m4a",
+   "first": {
+    "conf": 0.899,
+    "cos": 0.987,
+    "cps": 10.556,
+    "wer": 0.125
+   },
+   "hyp": "a soft purple blanket for beau so warm",
+   "kinds": [
+    "after"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "A soft purple blanket for Bo. So warm!",
+   "tries": 1,
+   "wer": 0.125,
+   "words": [
+    [
+     0.14,
+     0.18
+    ],
+    [
+     0.281,
+     0.602
+    ],
+    [
+     0.782,
+     1.123
+    ],
+    [
+     1.224,
+     1.665
+    ],
+    [
+     1.745,
+     1.885
+    ],
+    [
+     1.986,
+     2.186
+    ],
+    [
+     2.908,
+     3.089
+    ],
+    [
+     3.229,
+     3.711
+    ]
+   ]
+  },
+  "310eaf5580": {
+   "aligned": true,
+   "conf": 0.956,
+   "cos": 0.9863,
+   "cps": 15.888,
+   "duration": 2.684,
+   "file": "goodnight-bo/310eaf5580.m4a",
+   "first": {
+    "conf": 0.956,
+    "cos": 0.9863,
+    "cps": 15.888,
+    "wer": 0.0
+   },
+   "hyp": "can you tap the lantern to turn it down",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Can you tap the lantern to turn it down?",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.101,
+     0.222
+    ],
+    [
+     0.303,
+     0.383
+    ],
+    [
+     0.484,
+     0.767
+    ],
+    [
+     0.868,
+     0.969
+    ],
+    [
+     1.029,
+     1.473
+    ],
+    [
+     1.594,
+     1.655
+    ],
+    [
+     1.715,
+     1.917
+    ],
+    [
+     2.018,
+     2.079
+    ],
+    [
+     2.16,
+     2.583
+    ]
+   ]
+  },
+  "343787f009": {
+   "aligned": true,
+   "conf": 0.973,
+   "cos": 0.99,
+   "cps": 14.596,
+   "duration": 3.42,
+   "file": "pips-big-paddle/343787f009.m4a",
+   "first": {
+    "conf": 0.973,
+    "cos": 0.99,
+    "cps": 14.596,
+    "wer": 0.0
+   },
+   "hyp": "pip whispers thank you friends good night",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Pip whispers, “Thank you, friends. Good night!”",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.101,
+     0.282
+    ],
+    [
+     0.422,
+     0.925
+    ],
+    [
+     1.509,
+     1.69
+    ],
+    [
+     1.77,
+     1.871
+    ],
+    [
+     1.972,
+     2.273
+    ],
+    [
+     2.716,
+     2.877
+    ],
+    [
+     2.937,
+     3.199
+    ]
+   ]
+  },
+  "37ade02fc0": {
+   "aligned": true,
+   "conf": 0.947,
+   "cos": 0.9881,
+   "cps": 16.279,
+   "duration": 2.78,
+   "file": "pips-big-paddle/37ade02fc0.m4a",
+   "first": {
+    "conf": 0.904,
+    "cos": 0.9851,
+    "cps": 18.502,
+    "wer": 0.333
+   },
+   "hyp": "till he finds a flower by the water for pip",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1366,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Tully finds a flower by the water for Pip.",
+   "tries": 4,
+   "wer": 0.222,
+   "words": [
+    [
+     0.121,
+     0.403
+    ],
+    [
+     0.504,
+     0.745
+    ],
+    [
+     0.826,
+     0.866
+    ],
+    [
+     0.927,
+     1.249
+    ],
+    [
+     1.33,
+     1.43
+    ],
+    [
+     1.511,
+     1.591
+    ],
+    [
+     1.632,
+     1.914
+    ],
+    [
+     1.994,
+     2.095
+    ],
+    [
+     2.196,
+     2.438
+    ]
+   ]
+  },
+  "39bc2ebdd7": {
+   "aligned": true,
+   "conf": 0.968,
+   "cos": 0.9894,
+   "cps": 15.878,
+   "duration": 3.16,
+   "file": "pips-big-paddle/39bc2ebdd7.m4a",
+   "first": {
+    "conf": 0.968,
+    "cos": 0.9894,
+    "cps": 15.878,
+    "wer": 0.0
+   },
+   "hyp": "pip tucks the flower under her wing so pretty",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Pip tucks the flower under her wing. So pretty!",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.101,
+     0.302
+    ],
+    [
+     0.423,
+     0.644
+    ],
+    [
+     0.704,
+     0.785
+    ],
+    [
+     0.845,
+     1.167
+    ],
+    [
+     1.288,
+     1.449
+    ],
+    [
+     1.51,
+     1.61
+    ],
+    [
+     1.691,
+     1.892
+    ],
+    [
+     2.355,
+     2.496
+    ],
+    [
+     2.657,
+     3.059
+    ]
+   ]
+  },
+  "3b9d5579f5": {
+   "aligned": true,
+   "conf": 0.975,
+   "cos": 0.9908,
+   "cps": 16.106,
+   "duration": 4.31,
+   "file": "the-snowy-surprise/3b9d5579f5.m4a",
+   "first": {
+    "conf": 0.975,
+    "cos": 0.9908,
+    "cps": 16.106,
+    "wer": 0.071
+   },
+   "hyp": "the snow friend needs a cosy scarf and a nose who will help first",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "The snow friend needs a cozy scarf and a nose. Who will help first?",
+   "tries": 1,
+   "wer": 0.071,
+   "words": [
+    [
+     0.12,
+     0.2
+    ],
+    [
+     0.261,
+     0.481
+    ],
+    [
+     0.601,
+     0.822
+    ],
+    [
+     0.882,
+     1.062
+    ],
+    [
+     1.123,
+     1.163
+    ],
+    [
+     1.243,
+     1.644
+    ],
+    [
+     1.724,
+     2.065
+    ],
+    [
+     2.205,
+     2.285
+    ],
+    [
+     2.325,
+     2.365
+    ],
+    [
+     2.446,
+     2.746
+    ],
+    [
+     3.288,
+     3.388
+    ],
+    [
+     3.448,
+     3.608
+    ],
+    [
+     3.648,
+     3.789
+    ],
+    [
+     3.929,
+     4.21
+    ]
+   ]
+  },
+  "3eb56c8ea2": {
+   "aligned": true,
+   "conf": 0.927,
+   "cos": 0.9849,
+   "cps": 17.416,
+   "duration": 1.95,
+   "file": "the-snowy-surprise/3eb56c8ea2.m4a",
+   "first": {
+    "conf": 0.927,
+    "cos": 0.9849,
+    "cps": 17.416,
+    "wer": 0.143
+   },
+   "hyp": "can you give mad a gentle pat",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Can you give Matt a gentle pat?",
+   "tries": 1,
+   "wer": 0.143,
+   "words": [
+    [
+     0.101,
+     0.201
+    ],
+    [
+     0.302,
+     0.382
+    ],
+    [
+     0.442,
+     0.603
+    ],
+    [
+     0.684,
+     0.945
+    ],
+    [
+     0.965,
+     1.005
+    ],
+    [
+     1.086,
+     1.407
+    ],
+    [
+     1.488,
+     1.809
+    ]
+   ]
+  },
+  "3ebf4e3969": {
+   "aligned": true,
+   "conf": 0.927,
+   "cos": 0.9905,
+   "cps": 13.352,
+   "duration": 3.72,
+   "file": "pips-big-paddle/3ebf4e3969.m4a",
+   "first": {
+    "conf": 0.885,
+    "cos": 0.9898,
+    "cps": 13.824,
+    "wer": 0.5
+   },
+   "hyp": "blub blub till e gives pip a ride on his shell",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1366,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Blub-blub! Tully gives Pip a ride on his shell.",
+   "tries": 4,
+   "wer": 0.2,
+   "words": [
+    [
+     0.08,
+     0.965
+    ],
+    [
+     1.528,
+     1.83
+    ],
+    [
+     1.91,
+     2.111
+    ],
+    [
+     2.212,
+     2.393
+    ],
+    [
+     2.493,
+     2.533
+    ],
+    [
+     2.594,
+     2.855
+    ],
+    [
+     2.936,
+     2.976
+    ],
+    [
+     3.056,
+     3.157
+    ],
+    [
+     3.237,
+     3.599
+    ]
+   ]
+  },
+  "3eccb3d3dc": {
+   "aligned": true,
+   "conf": 0.962,
+   "cos": 0.9873,
+   "cps": 17.677,
+   "duration": 2.18,
+   "file": "the-snowy-surprise/3eccb3d3dc.m4a",
+   "first": {
+    "conf": 0.968,
+    "cos": 0.986,
+    "cps": 20.0,
+    "wer": 0.0
+   },
+   "hyp": "who carries the gift to the window",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1364,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Who carries the gift to the window?",
+   "tries": 2,
+   "wer": 0.0,
+   "words": [
+    [
+     0.161,
+     0.242
+    ],
+    [
+     0.363,
+     0.747
+    ],
+    [
+     0.848,
+     0.929
+    ],
+    [
+     0.989,
+     1.211
+    ],
+    [
+     1.272,
+     1.352
+    ],
+    [
+     1.413,
+     1.474
+    ],
+    [
+     1.554,
+     2.059
+    ]
+   ]
+  },
+  "3fb6a4ef46": {
+   "aligned": true,
+   "conf": 0.975,
+   "cos": 0.9858,
+   "cps": 14.245,
+   "duration": 3.71,
+   "file": "the-snowy-surprise/3fb6a4ef46.m4a",
+   "first": {
+    "conf": 0.975,
+    "cos": 0.9858,
+    "cps": 14.245,
+    "wer": 0.0
+   },
+   "hyp": "luna loves to jump in the snow now she is hiding",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Luna loves to jump in the snow. Now she is hiding!",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.16,
+     0.461
+    ],
+    [
+     0.541,
+     0.762
+    ],
+    [
+     0.822,
+     0.902
+    ],
+    [
+     0.983,
+     1.143
+    ],
+    [
+     1.223,
+     1.263
+    ],
+    [
+     1.324,
+     1.404
+    ],
+    [
+     1.464,
+     1.745
+    ],
+    [
+     2.487,
+     2.667
+    ],
+    [
+     2.788,
+     2.888
+    ],
+    [
+     2.968,
+     3.028
+    ],
+    [
+     3.108,
+     3.61
+    ]
+   ]
+  },
+  "4928fb86b6": {
+   "aligned": true,
+   "conf": 0.97,
+   "cos": 0.9894,
+   "cps": 10.86,
+   "duration": 4.996,
+   "file": "goodnight-bo/4928fb86b6.m4a",
+   "first": {
+    "conf": 0.97,
+    "cos": 0.9894,
+    "cps": 10.86,
+    "wer": 0.083
+   },
+   "hyp": "bow yawns a great big yawn it is time for a lullaby",
+   "kinds": [
+    "text"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Bo yawns a great big yawn. It is time for a lullaby.",
+   "tries": 1,
+   "wer": 0.083,
+   "words": [
+    [
+     0.161,
+     0.341
+    ],
+    [
+     0.522,
+     0.883
+    ],
+    [
+     0.983,
+     1.023
+    ],
+    [
+     1.164,
+     1.505
+    ],
+    [
+     1.625,
+     1.826
+    ],
+    [
+     1.946,
+     2.307
+    ],
+    [
+     3.11,
+     3.15
+    ],
+    [
+     3.25,
+     3.311
+    ],
+    [
+     3.411,
+     3.672
+    ],
+    [
+     3.772,
+     3.913
+    ],
+    [
+     4.033,
+     4.073
+    ],
+    [
+     4.153,
+     4.896
+    ]
+   ]
+  },
+  "4c462dba7a": {
+   "aligned": true,
+   "conf": 0.966,
+   "cos": 0.9873,
+   "cps": 12.573,
+   "duration": 5.813,
+   "file": "goodnight-bo/4c462dba7a.m4a",
+   "first": {
+    "conf": 0.966,
+    "cos": 0.9873,
+    "cps": 12.573,
+    "wer": 0.077
+   },
+   "hyp": "hazel hums a soft little tune hush little bou the stars shine bright",
+   "kinds": [
+    "text"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Hazel hums a soft little tune. Hush, little Bo, the stars shine bright.",
+   "tries": 1,
+   "wer": 0.077,
+   "words": [
+    [
+     0.14,
+     0.501
+    ],
+    [
+     0.621,
+     0.922
+    ],
+    [
+     1.022,
+     1.062
+    ],
+    [
+     1.163,
+     1.503
+    ],
+    [
+     1.624,
+     1.864
+    ],
+    [
+     1.944,
+     2.305
+    ],
+    [
+     2.886,
+     3.147
+    ],
+    [
+     3.307,
+     3.548
+    ],
+    [
+     3.608,
+     3.768
+    ],
+    [
+     4.189,
+     4.269
+    ],
+    [
+     4.35,
+     4.75
+    ],
+    [
+     4.871,
+     5.171
+    ],
+    [
+     5.272,
+     5.733
+    ]
+   ]
+  },
+  "4da4660834": {
+   "aligned": true,
+   "conf": 0.938,
+   "cos": 0.982,
+   "cps": 16.667,
+   "duration": 2.12,
+   "file": "the-snowy-surprise/4da4660834.m4a",
+   "first": {
+    "conf": 0.938,
+    "cos": 0.982,
+    "cps": 16.667,
+    "wer": 0.0
+   },
+   "hyp": "how many shiny bells do you see",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "How many shiny bells do you see?",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.162,
+     0.262
+    ],
+    [
+     0.323,
+     0.525
+    ],
+    [
+     0.626,
+     0.929
+    ],
+    [
+     1.03,
+     1.312
+    ],
+    [
+     1.373,
+     1.454
+    ],
+    [
+     1.494,
+     1.595
+    ],
+    [
+     1.716,
+     2.019
+    ]
+   ]
+  },
+  "5627295dd6": {
+   "aligned": true,
+   "conf": 0.943,
+   "cos": 0.9863,
+   "cps": 18.14,
+   "duration": 2.3,
+   "file": "the-snowy-surprise/5627295dd6.m4a",
+   "first": {
+    "conf": 0.943,
+    "cos": 0.9863,
+    "cps": 18.14,
+    "wer": 0.125
+   },
+   "hyp": "can you help micha pat the snow friend",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Can you help Misha pat the snow friend?",
+   "tries": 1,
+   "wer": 0.125,
+   "words": [
+    [
+     0.101,
+     0.202
+    ],
+    [
+     0.303,
+     0.404
+    ],
+    [
+     0.484,
+     0.646
+    ],
+    [
+     0.767,
+     1.049
+    ],
+    [
+     1.17,
+     1.372
+    ],
+    [
+     1.432,
+     1.513
+    ],
+    [
+     1.574,
+     1.796
+    ],
+    [
+     1.896,
+     2.139
+    ]
+   ]
+  },
+  "581917e264": {
+   "aligned": true,
+   "conf": 0.95,
+   "cos": 0.9812,
+   "cps": 18.261,
+   "duration": 1.35,
+   "file": "common/581917e264.m4a",
+   "first": {
+    "conf": 0.95,
+    "cos": 0.9812,
+    "cps": 18.261,
+    "wer": 0.0
+   },
+   "hyp": "let's do it together",
+   "kinds": [
+    "hint"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "common",
+   "text": "Let's do it together!",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.101,
+     0.322
+    ],
+    [
+     0.403,
+     0.504
+    ],
+    [
+     0.604,
+     0.645
+    ],
+    [
+     0.705,
+     1.209
+    ]
+   ]
+  },
+  "5ec70074d2": {
+   "aligned": true,
+   "conf": 0.955,
+   "cos": 0.9846,
+   "cps": 16.425,
+   "duration": 2.27,
+   "file": "pips-big-paddle/5ec70074d2.m4a",
+   "first": {
+    "conf": 0.955,
+    "cos": 0.9846,
+    "cps": 16.425,
+    "wer": 0.0
+   },
+   "hyp": "can you tap pip to say good night",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Can you tap Pip to say good night?",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.08,
+     0.201
+    ],
+    [
+     0.301,
+     0.382
+    ],
+    [
+     0.502,
+     0.743
+    ],
+    [
+     0.884,
+     1.105
+    ],
+    [
+     1.225,
+     1.286
+    ],
+    [
+     1.366,
+     1.527
+    ],
+    [
+     1.607,
+     1.748
+    ],
+    [
+     1.808,
+     2.049
+    ]
+   ]
+  },
+  "5f7d39ae3d": {
+   "aligned": true,
+   "conf": 0.994,
+   "cos": 0.9872,
+   "cps": 15.814,
+   "duration": 3.261,
+   "file": "goodnight-bo/5f7d39ae3d.m4a",
+   "first": {
+    "conf": 0.994,
+    "cos": 0.9872,
+    "cps": 15.814,
+    "wer": 0.0
+   },
+   "hyp": "hazel is playing a sleepy game of hide and seek",
+   "kinds": [
+    "text"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Hazel is playing a sleepy game of hide-and-seek.",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.181,
+     0.604
+    ],
+    [
+     0.745,
+     0.805
+    ],
+    [
+     0.886,
+     1.188
+    ],
+    [
+     1.248,
+     1.288
+    ],
+    [
+     1.369,
+     1.771
+    ],
+    [
+     1.852,
+     2.094
+    ],
+    [
+     2.174,
+     2.214
+    ],
+    [
+     2.315,
+     3.02
+    ]
+   ]
+  },
+  "5f8522ac79": {
+   "aligned": true,
+   "conf": 0.946,
+   "cos": 0.9905,
+   "cps": 14.286,
+   "duration": 3.63,
+   "file": "pips-big-paddle/5f8522ac79.m4a",
+   "first": {
+    "conf": 0.946,
+    "cos": 0.9905,
+    "cps": 14.286,
+    "wer": 0.0
+   },
+   "hyp": "tully the turtle swims up slowly then he says",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Tully the turtle swims up slowly. Then he says...",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.12,
+     0.401
+    ],
+    [
+     0.461,
+     0.541
+    ],
+    [
+     0.642,
+     0.923
+    ],
+    [
+     1.003,
+     1.304
+    ],
+    [
+     1.444,
+     1.504
+    ],
+    [
+     1.604,
+     2.086
+    ],
+    [
+     2.667,
+     2.768
+    ],
+    [
+     2.888,
+     2.988
+    ],
+    [
+     3.129,
+     3.51
+    ]
+   ]
+  },
+  "6187fcd7a0": {
+   "aligned": true,
+   "conf": 0.963,
+   "cos": 0.9892,
+   "cps": 12.178,
+   "duration": 4.39,
+   "file": "pips-big-paddle/6187fcd7a0.m4a",
+   "first": {
+    "conf": 0.963,
+    "cos": 0.9892,
+    "cps": 12.178,
+    "wer": 0.0
+   },
+   "hyp": "peekaboo fern hops out and shows pip the lily pads",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Peekaboo! Fern hops out and shows Pip the lily pads.",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.1,
+     0.561
+    ],
+    [
+     1.403,
+     1.644
+    ],
+    [
+     1.744,
+     2.045
+    ],
+    [
+     2.225,
+     2.305
+    ],
+    [
+     2.526,
+     2.606
+    ],
+    [
+     2.706,
+     2.987
+    ],
+    [
+     3.127,
+     3.308
+    ],
+    [
+     3.448,
+     3.528
+    ],
+    [
+     3.608,
+     3.849
+    ],
+    [
+     3.909,
+     4.27
+    ]
+   ]
+  },
+  "6572dec17b": {
+   "aligned": true,
+   "conf": 0.936,
+   "cos": 0.9834,
+   "cps": 16.94,
+   "duration": 2.03,
+   "file": "pips-big-paddle/6572dec17b.m4a",
+   "first": {
+    "conf": 0.936,
+    "cos": 0.9834,
+    "cps": 16.94,
+    "wer": 0.167
+   },
+   "hyp": "who should pit play with first",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Who should Pip play with first?",
+   "tries": 1,
+   "wer": 0.167,
+   "words": [
+    [
+     0.121,
+     0.221
+    ],
+    [
+     0.281,
+     0.462
+    ],
+    [
+     0.523,
+     0.683
+    ],
+    [
+     0.784,
+     0.985
+    ],
+    [
+     1.065,
+     1.186
+    ],
+    [
+     1.306,
+     1.688
+    ]
+   ]
+  },
+  "69d3fbcbf4": {
+   "aligned": true,
+   "conf": 0.981,
+   "cos": 0.9856,
+   "cps": 12.585,
+   "duration": 3.14,
+   "file": "pips-big-paddle/69d3fbcbf4.m4a",
+   "first": {
+    "conf": 0.995,
+    "cos": 0.9809,
+    "cps": 12.416,
+    "wer": 0.0
+   },
+   "hyp": "quack quack pip calls out for help",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1364,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Quack, quack! Pip calls out for help.",
+   "tries": 2,
+   "wer": 0.0,
+   "words": [
+    [
+     0.181,
+     0.463
+    ],
+    [
+     0.845,
+     1.147
+    ],
+    [
+     1.872,
+     2.033
+    ],
+    [
+     2.134,
+     2.375
+    ],
+    [
+     2.456,
+     2.556
+    ],
+    [
+     2.617,
+     2.737
+    ],
+    [
+     2.818,
+     3.039
+    ]
+   ]
+  },
+  "6fa527eb80": {
+   "aligned": true,
+   "conf": 0.892,
+   "cos": 0.9877,
+   "cps": 9.839,
+   "duration": 3.878,
+   "file": "goodnight-bo/6fa527eb80.m4a",
+   "first": {
+    "conf": 0.892,
+    "cos": 0.9877,
+    "cps": 9.839,
+    "wer": 0.125
+   },
+   "hyp": "a soft blue blanket for beau so warm",
+   "kinds": [
+    "after"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "A soft blue blanket for Bo. So warm!",
+   "tries": 1,
+   "wer": 0.125,
+   "words": [
+    [
+     0.141,
+     0.181
+    ],
+    [
+     0.281,
+     0.643
+    ],
+    [
+     0.764,
+     1.005
+    ],
+    [
+     1.085,
+     1.527
+    ],
+    [
+     1.607,
+     1.748
+    ],
+    [
+     1.849,
+     2.07
+    ],
+    [
+     2.853,
+     3.014
+    ],
+    [
+     3.195,
+     3.757
+    ]
+   ]
+  },
+  "712d2bc208": {
+   "aligned": true,
+   "conf": 0.94,
+   "cos": 0.991,
+   "cps": 11.307,
+   "duration": 7.912,
+   "file": "goodnight-bo/712d2bc208.m4a",
+   "first": {
+    "conf": 0.94,
+    "cos": 0.991,
+    "cps": 11.307,
+    "wer": 0.071
+   },
+   "hyp": "olive says let's take slow sleepy breaths hush little beau the stars shine bright",
+   "kinds": [
+    "text"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Olive says, “Let’s take slow, sleepy breaths.” Hush, little Bo, the stars shine bright.",
+   "tries": 1,
+   "wer": 0.071,
+   "words": [
+    [
+     0.24,
+     0.501
+    ],
+    [
+     0.561,
+     0.841
+    ],
+    [
+     1.622,
+     1.863
+    ],
+    [
+     1.943,
+     2.163
+    ],
+    [
+     2.323,
+     2.764
+    ],
+    [
+     2.964,
+     3.385
+    ],
+    [
+     3.505,
+     3.866
+    ],
+    [
+     4.647,
+     4.907
+    ],
+    [
+     5.047,
+     5.288
+    ],
+    [
+     5.348,
+     5.528
+    ],
+    [
+     6.129,
+     6.229
+    ],
+    [
+     6.329,
+     6.77
+    ],
+    [
+     6.89,
+     7.191
+    ],
+    [
+     7.331,
+     7.671
+    ]
+   ]
+  },
+  "7204291e75": {
+   "aligned": true,
+   "conf": 0.894,
+   "cos": 0.9892,
+   "cps": 15.55,
+   "duration": 4.38,
+   "file": "the-snowy-surprise/7204291e75.m4a",
+   "first": {
+    "conf": 0.894,
+    "cos": 0.9892,
+    "cps": 15.55,
+    "wer": 0.0
+   },
+   "hyp": "they wrap a present for friend a special surprise just for you",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "They wrap a present for friend. A special surprise, just for you!",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.141,
+     0.241
+    ],
+    [
+     0.362,
+     0.563
+    ],
+    [
+     0.663,
+     0.703
+    ],
+    [
+     0.763,
+     1.125
+    ],
+    [
+     1.185,
+     1.286
+    ],
+    [
+     1.406,
+     1.688
+    ],
+    [
+     2.27,
+     2.31
+    ],
+    [
+     2.351,
+     2.692
+    ],
+    [
+     2.773,
+     3.255
+    ],
+    [
+     3.436,
+     3.637
+    ],
+    [
+     3.717,
+     3.838
+    ],
+    [
+     3.918,
+     4.259
+    ]
+   ]
+  },
+  "756bc4c4d5": {
+   "aligned": true,
+   "conf": 0.963,
+   "cos": 0.989,
+   "cps": 14.964,
+   "duration": 4.36,
+   "file": "the-snowy-surprise/756bc4c4d5.m4a",
+   "first": {
+    "conf": 0.963,
+    "cos": 0.989,
+    "cps": 14.964,
+    "wer": 0.0
+   },
+   "hyp": "now for a bright orange nose a special surprise just for you",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Now for a bright orange nose. A special surprise, just for you!",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.141,
+     0.301
+    ],
+    [
+     0.402,
+     0.502
+    ],
+    [
+     0.583,
+     0.623
+    ],
+    [
+     0.703,
+     0.964
+    ],
+    [
+     1.125,
+     1.386
+    ],
+    [
+     1.527,
+     1.808
+    ],
+    [
+     2.351,
+     2.391
+    ],
+    [
+     2.431,
+     2.773
+    ],
+    [
+     2.833,
+     3.315
+    ],
+    [
+     3.516,
+     3.737
+    ],
+    [
+     3.818,
+     3.938
+    ],
+    [
+     3.998,
+     4.28
+    ]
+   ]
+  },
+  "767a3986ca": {
+   "aligned": true,
+   "conf": 0.986,
+   "cos": 0.9877,
+   "cps": 14.97,
+   "duration": 3.54,
+   "file": "the-snowy-surprise/767a3986ca.m4a",
+   "first": {
+    "conf": 0.986,
+    "cos": 0.9877,
+    "cps": 14.97,
+    "wer": 0.0
+   },
+   "hyp": "luna gives a tiny awoo merry christmas friend",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Luna gives a tiny “Awoo!” Merry Christmas, friend!",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.141,
+     0.402
+    ],
+    [
+     0.483,
+     0.664
+    ],
+    [
+     0.744,
+     0.784
+    ],
+    [
+     0.845,
+     1.247
+    ],
+    [
+     1.408,
+     1.73
+    ],
+    [
+     2.152,
+     2.414
+    ],
+    [
+     2.494,
+     2.937
+    ],
+    [
+     3.057,
+     3.319
+    ]
+   ]
+  },
+  "76a5a4d813": {
+   "aligned": true,
+   "conf": 0.927,
+   "cos": 0.9879,
+   "cps": 14.241,
+   "duration": 3.34,
+   "file": "the-snowy-surprise/76a5a4d813.m4a",
+   "first": {
+    "conf": 0.927,
+    "cos": 0.9879,
+    "cps": 14.241,
+    "wer": 0.25
+   },
+   "hyp": "now the scarf which colour would a deety like",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Now the scarf. Which colour would Aditi like?",
+   "tries": 4,
+   "wer": 0.25,
+   "words": [
+    [
+     0.181,
+     0.302
+    ],
+    [
+     0.382,
+     0.483
+    ],
+    [
+     0.543,
+     0.905
+    ],
+    [
+     1.529,
+     1.71
+    ],
+    [
+     1.831,
+     2.133
+    ],
+    [
+     2.173,
+     2.314
+    ],
+    [
+     2.374,
+     2.777
+    ],
+    [
+     2.857,
+     3.119
+    ]
+   ]
+  },
+  "78f70b7174": {
+   "aligned": true,
+   "conf": 0.972,
+   "cos": 0.9889,
+   "cps": 13.35,
+   "duration": 4.14,
+   "file": "the-snowy-surprise/78f70b7174.m4a",
+   "first": {
+    "conf": 0.972,
+    "cos": 0.9889,
+    "cps": 13.35,
+    "wer": 0.0
+   },
+   "hyp": "matt whispers merry christmas friend good night",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Matt whispers, “Merry Christmas, friend! Good night!”",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.181,
+     0.402
+    ],
+    [
+     0.502,
+     0.985
+    ],
+    [
+     1.648,
+     1.949
+    ],
+    [
+     2.09,
+     2.532
+    ],
+    [
+     2.613,
+     2.894
+    ],
+    [
+     3.517,
+     3.658
+    ],
+    [
+     3.718,
+     4.04
+    ]
+   ]
+  },
+  "799f2a4dd3": {
+   "aligned": true,
+   "conf": 0.986,
+   "cos": 0.9856,
+   "cps": 12.698,
+   "duration": 2.65,
+   "file": "pips-big-paddle/799f2a4dd3.m4a",
+   "first": {
+    "conf": 0.986,
+    "cos": 0.9856,
+    "cps": 12.698,
+    "wer": 0.0
+   },
+   "hyp": "bo thumps his paws thump thump",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Bo thumps his paws. Thump-thump!",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.141,
+     0.301
+    ],
+    [
+     0.502,
+     0.783
+    ],
+    [
+     0.823,
+     0.944
+    ],
+    [
+     1.024,
+     1.385
+    ],
+    [
+     1.967,
+     2.55
+    ]
+   ]
+  },
+  "79f77d4070": {
+   "aligned": true,
+   "conf": 0.968,
+   "cos": 0.9907,
+   "cps": 11.173,
+   "duration": 5.57,
+   "file": "pips-big-paddle/79f77d4070.m4a",
+   "first": {
+    "conf": 0.968,
+    "cos": 0.9907,
+    "cps": 11.173,
+    "wer": 0.0
+   },
+   "hyp": "pip takes a tiny step wibble wobble the water is so wide",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Pip takes a tiny step. Wibble, wobble! The water is so wide.",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.1,
+     0.26
+    ],
+    [
+     0.361,
+     0.601
+    ],
+    [
+     0.661,
+     0.701
+    ],
+    [
+     0.781,
+     1.162
+    ],
+    [
+     1.242,
+     1.503
+    ],
+    [
+     2.084,
+     2.424
+    ],
+    [
+     2.805,
+     3.206
+    ],
+    [
+     3.927,
+     4.027
+    ],
+    [
+     4.087,
+     4.428
+    ],
+    [
+     4.528,
+     4.588
+    ],
+    [
+     4.668,
+     4.809
+    ],
+    [
+     4.949,
+     5.45
+    ]
+   ]
+  },
+  "81399a2531": {
+   "aligned": true,
+   "conf": 0.94,
+   "cos": 0.9863,
+   "cps": 12.881,
+   "duration": 3.15,
+   "file": "pips-big-paddle/81399a2531.m4a",
+   "first": {
+    "conf": 0.94,
+    "cos": 0.9863,
+    "cps": 12.881,
+    "wer": 0.0
+   },
+   "hyp": "a yellow flower for pip she loves it",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "A yellow flower for Pip! She loves it.",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.14,
+     0.18
+    ],
+    [
+     0.221,
+     0.482
+    ],
+    [
+     0.582,
+     0.903
+    ],
+    [
+     0.983,
+     1.083
+    ],
+    [
+     1.164,
+     1.384
+    ],
+    [
+     2.187,
+     2.307
+    ],
+    [
+     2.468,
+     2.749
+    ],
+    [
+     2.889,
+     3.03
+    ]
+   ]
+  },
+  "8498bef99c": {
+   "aligned": true,
+   "conf": 0.95,
+   "cos": 0.9879,
+   "cps": 11.417,
+   "duration": 2.73,
+   "file": "the-snowy-surprise/8498bef99c.m4a",
+   "first": {
+    "conf": 0.95,
+    "cos": 0.9879,
+    "cps": 11.417,
+    "wer": 0.0
+   },
+   "hyp": "a green scarf warm and cozy",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "A green scarf, warm and cozy!",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.161,
+     0.201
+    ],
+    [
+     0.281,
+     0.602
+    ],
+    [
+     0.743,
+     1.144
+    ],
+    [
+     1.365,
+     1.686
+    ],
+    [
+     1.867,
+     1.967
+    ],
+    [
+     2.068,
+     2.63
+    ]
+   ]
+  },
+  "8569619a56": {
+   "aligned": true,
+   "conf": 0.968,
+   "cos": 0.9861,
+   "cps": 20.283,
+   "duration": 2.23,
+   "file": "the-snowy-surprise/8569619a56.m4a",
+   "first": {
+    "conf": 0.908,
+    "cos": 0.9844,
+    "cps": 21.393,
+    "wer": 0.222
+   },
+   "hyp": "can you give the snow friend a carrot nose",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1365,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Can you give the snow friend a carrot nose?",
+   "tries": 4,
+   "wer": 0.0,
+   "words": [
+    [
+     0.1,
+     0.181
+    ],
+    [
+     0.261,
+     0.342
+    ],
+    [
+     0.402,
+     0.542
+    ],
+    [
+     0.623,
+     0.703
+    ],
+    [
+     0.804,
+     0.984
+    ],
+    [
+     1.085,
+     1.306
+    ],
+    [
+     1.386,
+     1.426
+    ],
+    [
+     1.487,
+     1.788
+    ],
+    [
+     1.868,
+     2.089
+    ]
+   ]
+  },
+  "912afd351b": {
+   "aligned": true,
+   "conf": 0.992,
+   "cos": 0.976,
+   "cps": 15.789,
+   "duration": 1.34,
+   "file": "the-snowy-surprise/912afd351b.m4a",
+   "first": {
+    "conf": 0.992,
+    "cos": 0.976,
+    "cps": 15.789,
+    "wer": 0.0
+   },
+   "hyp": "can you find luna",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Can you find Luna?",
+   "tries": 4,
+   "wer": 0.0,
+   "words": [
+    [
+     0.102,
+     0.223
+    ],
+    [
+     0.305,
+     0.386
+    ],
+    [
+     0.487,
+     0.69
+    ],
+    [
+     0.832,
+     1.117
+    ]
+   ]
+  },
+  "940f68d4c9": {
+   "aligned": true,
+   "conf": 0.93,
+   "cos": 0.9903,
+   "cps": 10.571,
+   "duration": 7.217,
+   "file": "goodnight-bo/940f68d4c9.m4a",
+   "first": {
+    "conf": 0.93,
+    "cos": 0.9903,
+    "cps": 10.571,
+    "wer": 0.231
+   },
+   "hyp": "olive sings ho ho hush now hush little bau the stars shine bright",
+   "kinds": [
+    "text"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Olive sings, “Hoo-hoo, hush now.” Hush, little Bo, the stars shine bright.",
+   "tries": 4,
+   "wer": 0.231,
+   "words": [
+    [
+     0.2,
+     0.481
+    ],
+    [
+     0.561,
+     0.902
+    ],
+    [
+     1.423,
+     1.844
+    ],
+    [
+     2.506,
+     2.766
+    ],
+    [
+     2.927,
+     3.147
+    ],
+    [
+     3.829,
+     4.069
+    ],
+    [
+     4.21,
+     4.47
+    ],
+    [
+     4.551,
+     4.731
+    ],
+    [
+     5.372,
+     5.453
+    ],
+    [
+     5.573,
+     6.014
+    ],
+    [
+     6.134,
+     6.455
+    ],
+    [
+     6.615,
+     6.956
+    ]
+   ]
+  },
+  "9990d49dc9": {
+   "aligned": true,
+   "conf": 0.989,
+   "cos": 0.9916,
+   "cps": 14.331,
+   "duration": 3.33,
+   "file": "pips-big-paddle/9990d49dc9.m4a",
+   "first": {
+    "conf": 0.989,
+    "cos": 0.9916,
+    "cps": 14.331,
+    "wer": 0.0
+   },
+   "hyp": "hooray it is picnic time on the grassy bank",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Hooray! It is picnic time on the grassy bank.",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.12,
+     0.522
+    ],
+    [
+     1.123,
+     1.163
+    ],
+    [
+     1.244,
+     1.304
+    ],
+    [
+     1.404,
+     1.745
+    ],
+    [
+     1.825,
+     2.046
+    ],
+    [
+     2.126,
+     2.167
+    ],
+    [
+     2.247,
+     2.307
+    ],
+    [
+     2.367,
+     2.788
+    ],
+    [
+     2.869,
+     3.129
+    ]
+   ]
+  },
+  "9a1915ba3b": {
+   "aligned": true,
+   "conf": 0.928,
+   "cos": 0.9885,
+   "cps": 18.009,
+   "duration": 2.3,
+   "file": "the-snowy-surprise/9a1915ba3b.m4a",
+   "first": {
+    "conf": 0.955,
+    "cos": 0.9872,
+    "cps": 21.111,
+    "wer": 0.125
+   },
+   "hyp": "can you help mat pat the snow friend",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1364,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Can you help Matt pat the snow friend?",
+   "tries": 2,
+   "wer": 0.125,
+   "words": [
+    [
+     0.101,
+     0.202
+    ],
+    [
+     0.303,
+     0.383
+    ],
+    [
+     0.484,
+     0.625
+    ],
+    [
+     0.746,
+     0.968
+    ],
+    [
+     1.049,
+     1.251
+    ],
+    [
+     1.291,
+     1.372
+    ],
+    [
+     1.453,
+     1.695
+    ],
+    [
+     1.836,
+     2.098
+    ]
+   ]
+  },
+  "a1af1b61db": {
+   "aligned": true,
+   "conf": 0.95,
+   "cos": 0.9868,
+   "cps": 11.232,
+   "duration": 3.511,
+   "file": "goodnight-bo/a1af1b61db.m4a",
+   "first": {
+    "conf": 0.95,
+    "cos": 0.9868,
+    "cps": 11.232,
+    "wer": 0.167
+   },
+   "hyp": "pekaboo hazel gives a sleepy smile",
+   "kinds": [
+    "after"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Peekaboo! Hazel gives a sleepy smile.",
+   "tries": 1,
+   "wer": 0.167,
+   "words": [
+    [
+     0.1,
+     0.642
+    ],
+    [
+     1.384,
+     1.785
+    ],
+    [
+     1.886,
+     2.086
+    ],
+    [
+     2.186,
+     2.226
+    ],
+    [
+     2.327,
+     2.748
+    ],
+    [
+     2.848,
+     3.41
+    ]
+   ]
+  },
+  "a4179c0a5d": {
+   "aligned": true,
+   "conf": 0.968,
+   "cos": 0.9867,
+   "cps": 15.493,
+   "duration": 2.33,
+   "file": "pips-big-paddle/a4179c0a5d.m4a",
+   "first": {
+    "conf": 0.968,
+    "cos": 0.9867,
+    "cps": 15.493,
+    "wer": 0.0
+   },
+   "hyp": "can you tap the log to find fern",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Can you tap the log to find Fern?",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.1,
+     0.201
+    ],
+    [
+     0.281,
+     0.362
+    ],
+    [
+     0.442,
+     0.683
+    ],
+    [
+     0.763,
+     0.844
+    ],
+    [
+     0.904,
+     1.125
+    ],
+    [
+     1.245,
+     1.326
+    ],
+    [
+     1.406,
+     1.627
+    ],
+    [
+     1.768,
+     2.189
+    ]
+   ]
+  },
+  "a524a0c26c": {
+   "aligned": true,
+   "conf": 0.975,
+   "cos": 0.9767,
+   "cps": 11.433,
+   "duration": 2.134,
+   "file": "goodnight-bo/a524a0c26c.m4a",
+   "first": {
+    "conf": 0.93,
+    "cos": 0.9779,
+    "cps": 11.707,
+    "wer": 0.2
+   },
+   "hyp": "who will help bow relax",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1366,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Who will help Bo relax?",
+   "tries": 4,
+   "wer": 0.2,
+   "words": [
+    [
+     0.141,
+     0.262
+    ],
+    [
+     0.362,
+     0.543
+    ],
+    [
+     0.624,
+     0.825
+    ],
+    [
+     0.986,
+     1.127
+    ],
+    [
+     1.308,
+     1.832
+    ]
+   ]
+  },
+  "a56dfd14fb": {
+   "aligned": true,
+   "conf": 0.891,
+   "cos": 0.9864,
+   "cps": 12.906,
+   "duration": 2.451,
+   "file": "goodnight-bo/a56dfd14fb.m4a",
+   "first": {
+    "conf": 0.891,
+    "cos": 0.9864,
+    "cps": 12.906,
+    "wer": 0.167
+   },
+   "hyp": "can you rub bows back gently",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Can you rub Bo’s back gently?",
+   "tries": 1,
+   "wer": 0.167,
+   "words": [
+    [
+     0.1,
+     0.241
+    ],
+    [
+     0.362,
+     0.462
+    ],
+    [
+     0.623,
+     0.824
+    ],
+    [
+     0.944,
+     1.266
+    ],
+    [
+     1.386,
+     1.587
+    ],
+    [
+     1.788,
+     2.351
+    ]
+   ]
+  },
+  "a64b0562fa": {
+   "aligned": true,
+   "conf": 0.958,
+   "cos": 0.9844,
+   "cps": 14.379,
+   "duration": 3.26,
+   "file": "the-snowy-surprise/a64b0562fa.m4a",
+   "first": {
+    "conf": 0.958,
+    "cos": 0.9844,
+    "cps": 14.379,
+    "wer": 0.125
+   },
+   "hyp": "pekaboo luna shakes the snow off her ears",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Peekaboo! Luna shakes the snow off her ears.",
+   "tries": 1,
+   "wer": 0.125,
+   "words": [
+    [
+     0.101,
+     0.563
+    ],
+    [
+     1.328,
+     1.57
+    ],
+    [
+     1.67,
+     1.932
+    ],
+    [
+     2.012,
+     2.093
+    ],
+    [
+     2.153,
+     2.375
+    ],
+    [
+     2.475,
+     2.576
+    ],
+    [
+     2.636,
+     2.737
+    ],
+    [
+     2.837,
+     3.039
+    ]
+   ]
+  },
+  "a92bfed611": {
+   "aligned": true,
+   "conf": 0.884,
+   "cos": 0.9815,
+   "cps": 14.539,
+   "duration": 2.003,
+   "file": "goodnight-bo/a92bfed611.m4a",
+   "first": {
+    "conf": 0.854,
+    "cos": 0.9799,
+    "cps": 15.137,
+    "wer": 0.4
+   },
+   "hyp": "who will sing the lullabi",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1364,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Who will sing the lullaby?",
+   "tries": 2,
+   "wer": 0.2,
+   "words": [
+    [
+     0.142,
+     0.263
+    ],
+    [
+     0.344,
+     0.546
+    ],
+    [
+     0.688,
+     0.91
+    ],
+    [
+     1.011,
+     1.113
+    ],
+    [
+     1.194,
+     1.922
+    ]
+   ]
+  },
+  "aad5b90972": {
+   "aligned": true,
+   "conf": 0.974,
+   "cos": 0.9882,
+   "cps": 17.037,
+   "duration": 2.86,
+   "file": "the-snowy-surprise/aad5b90972.m4a",
+   "first": {
+    "conf": 0.974,
+    "cos": 0.9882,
+    "cps": 17.037,
+    "wer": 0.125
+   },
+   "hyp": "now the scarf which color would friend like",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Now the scarf. Which colour would friend like?",
+   "tries": 1,
+   "wer": 0.125,
+   "words": [
+    [
+     0.181,
+     0.302
+    ],
+    [
+     0.383,
+     0.483
+    ],
+    [
+     0.544,
+     0.906
+    ],
+    [
+     1.45,
+     1.631
+    ],
+    [
+     1.712,
+     1.954
+    ],
+    [
+     2.014,
+     2.135
+    ],
+    [
+     2.195,
+     2.397
+    ],
+    [
+     2.477,
+     2.699
+    ]
+   ]
+  },
+  "ade0f5d531": {
+   "aligned": true,
+   "conf": 0.951,
+   "cos": 0.9912,
+   "cps": 12.756,
+   "duration": 4.59,
+   "file": "pips-big-paddle/ade0f5d531.m4a",
+   "first": {
+    "conf": 0.951,
+    "cos": 0.9912,
+    "cps": 12.756,
+    "wer": 0.0
+   },
+   "hyp": "the sky turns pink and gold pip feels sleepy and happy",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "The sky turns pink and gold. Pip feels sleepy and happy.",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.12,
+     0.2
+    ],
+    [
+     0.261,
+     0.541
+    ],
+    [
+     0.702,
+     0.982
+    ],
+    [
+     1.122,
+     1.403
+    ],
+    [
+     1.603,
+     1.704
+    ],
+    [
+     1.764,
+     2.044
+    ],
+    [
+     2.666,
+     2.846
+    ],
+    [
+     2.926,
+     3.167
+    ],
+    [
+     3.267,
+     3.748
+    ],
+    [
+     3.888,
+     3.969
+    ],
+    [
+     4.049,
+     4.49
+    ]
+   ]
+  },
+  "b3371bd3ac": {
+   "aligned": true,
+   "conf": 0.995,
+   "cos": 0.9869,
+   "cps": 16.438,
+   "duration": 1.63,
+   "file": "the-snowy-surprise/b3371bd3ac.m4a",
+   "first": {
+    "conf": 0.995,
+    "cos": 0.9869,
+    "cps": 16.438,
+    "wer": 0.0
+   },
+   "hyp": "can you tap the present",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Can you tap the present?",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.08,
+     0.221
+    ],
+    [
+     0.302,
+     0.402
+    ],
+    [
+     0.523,
+     0.825
+    ],
+    [
+     0.926,
+     0.986
+    ],
+    [
+     1.067,
+     1.469
+    ]
+   ]
+  },
+  "b47e7f83f3": {
+   "aligned": true,
+   "conf": 0.994,
+   "cos": 0.9776,
+   "cps": 13.803,
+   "duration": 1.594,
+   "file": "goodnight-bo/b47e7f83f3.m4a",
+   "first": {
+    "conf": 0.994,
+    "cos": 0.9776,
+    "cps": 13.803,
+    "wer": 0.0
+   },
+   "hyp": "can you find hazel",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Can you find Hazel?",
+   "tries": 4,
+   "wer": 0.0,
+   "words": [
+    [
+     0.101,
+     0.222
+    ],
+    [
+     0.343,
+     0.444
+    ],
+    [
+     0.565,
+     0.827
+    ],
+    [
+     0.948,
+     1.352
+    ]
+   ]
+  },
+  "b59fcbfd12": {
+   "aligned": true,
+   "conf": 0.955,
+   "cos": 0.9872,
+   "cps": 17.143,
+   "duration": 2.3,
+   "file": "pips-big-paddle/b59fcbfd12.m4a",
+   "first": {
+    "conf": 0.955,
+    "cos": 0.9872,
+    "cps": 17.143,
+    "wer": 0.125
+   },
+   "hyp": "can you tep tully to hear his sound",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Can you tap Tully to hear his sound?",
+   "tries": 1,
+   "wer": 0.125,
+   "words": [
+    [
+     0.101,
+     0.202
+    ],
+    [
+     0.282,
+     0.363
+    ],
+    [
+     0.444,
+     0.646
+    ],
+    [
+     0.767,
+     1.089
+    ],
+    [
+     1.19,
+     1.251
+    ],
+    [
+     1.311,
+     1.473
+    ],
+    [
+     1.554,
+     1.654
+    ],
+    [
+     1.755,
+     2.078
+    ]
+   ]
+  },
+  "b8427c9bef": {
+   "aligned": true,
+   "conf": 0.953,
+   "cos": 0.9886,
+   "cps": 14.748,
+   "duration": 2.98,
+   "file": "the-snowy-surprise/b8427c9bef.m4a",
+   "first": {
+    "conf": 0.953,
+    "cos": 0.9886,
+    "cps": 14.748,
+    "wer": 0.0
+   },
+   "hyp": "jingle the present sparkles in the snow",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Jingle! The present sparkles in the snow.",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.141,
+     0.564
+    ],
+    [
+     1.107,
+     1.168
+    ],
+    [
+     1.269,
+     1.631
+    ],
+    [
+     1.711,
+     2.195
+    ],
+    [
+     2.275,
+     2.316
+    ],
+    [
+     2.376,
+     2.436
+    ],
+    [
+     2.517,
+     2.899
+    ]
+   ]
+  },
+  "ba625ea749": {
+   "aligned": true,
+   "conf": 0.935,
+   "cos": 0.9951,
+   "cps": 16.14,
+   "duration": 6.13,
+   "file": "pips-big-paddle/ba625ea749.m4a",
+   "first": {
+    "conf": 0.935,
+    "cos": 0.9951,
+    "cps": 16.14,
+    "wer": 0.105
+   },
+   "hyp": "pip the duckling once to cross the big blue pond the pond is wide but friends help hip cross",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Pip the duckling wants to cross the big, blue pond. The pond is wide, but friends help Pip cross!",
+   "tries": 1,
+   "wer": 0.105,
+   "words": [
+    [
+     0.1,
+     0.3
+    ],
+    [
+     0.421,
+     0.501
+    ],
+    [
+     0.561,
+     0.962
+    ],
+    [
+     1.042,
+     1.242
+    ],
+    [
+     1.322,
+     1.402
+    ],
+    [
+     1.482,
+     1.763
+    ],
+    [
+     1.843,
+     1.923
+    ],
+    [
+     2.003,
+     2.204
+    ],
+    [
+     2.324,
+     2.564
+    ],
+    [
+     2.644,
+     3.005
+    ],
+    [
+     3.646,
+     3.726
+    ],
+    [
+     3.786,
+     4.067
+    ],
+    [
+     4.147,
+     4.207
+    ],
+    [
+     4.287,
+     4.567
+    ],
+    [
+     4.648,
+     4.748
+    ],
+    [
+     4.848,
+     5.108
+    ],
+    [
+     5.168,
+     5.329
+    ],
+    [
+     5.409,
+     5.549
+    ],
+    [
+     5.669,
+     6.01
+    ]
+   ]
+  },
+  "ba792059ef": {
+   "aligned": true,
+   "conf": 0.927,
+   "cos": 0.9859,
+   "cps": 12.5,
+   "duration": 3.0,
+   "file": "pips-big-paddle/ba792059ef.m4a",
+   "first": {
+    "conf": 0.927,
+    "cos": 0.9859,
+    "cps": 12.5,
+    "wer": 0.0
+   },
+   "hyp": "a red flower for pip she loves it",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "A red flower for Pip! She loves it.",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.161,
+     0.201
+    ],
+    [
+     0.302,
+     0.503
+    ],
+    [
+     0.644,
+     0.987
+    ],
+    [
+     1.067,
+     1.168
+    ],
+    [
+     1.268,
+     1.51
+    ],
+    [
+     2.114,
+     2.235
+    ],
+    [
+     2.356,
+     2.678
+    ],
+    [
+     2.839,
+     2.96
+    ]
+   ]
+  },
+  "bb6df794c0": {
+   "aligned": true,
+   "conf": 0.932,
+   "cos": 0.9837,
+   "cps": 12.95,
+   "duration": 4.425,
+   "file": "goodnight-bo/bb6df794c0.m4a",
+   "first": {
+    "conf": 0.932,
+    "cos": 0.9837,
+    "cps": 12.95,
+    "wer": 0.1
+   },
+   "hyp": "both snuggles in and falls asleep good night little bo",
+   "kinds": [
+    "after"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Bo snuggles in and falls asleep. Good night, little Bo.",
+   "tries": 1,
+   "wer": 0.1,
+   "words": [
+    [
+     0.16,
+     0.3
+    ],
+    [
+     0.541,
+     1.041
+    ],
+    [
+     1.201,
+     1.262
+    ],
+    [
+     1.462,
+     1.562
+    ],
+    [
+     1.642,
+     1.922
+    ],
+    [
+     2.022,
+     2.403
+    ],
+    [
+     3.144,
+     3.304
+    ],
+    [
+     3.384,
+     3.604
+    ],
+    [
+     3.684,
+     3.945
+    ],
+    [
+     4.005,
+     4.365
+    ]
+   ]
+  },
+  "bc0fa8c824": {
+   "aligned": true,
+   "conf": 0.97,
+   "cos": 0.9866,
+   "cps": 16.623,
+   "duration": 3.97,
+   "file": "the-snowy-surprise/bc0fa8c824.m4a",
+   "first": {
+    "conf": 0.97,
+    "cos": 0.9866,
+    "cps": 16.623,
+    "wer": 0.091
+   },
+   "hyp": "night comes mat tiptoes to the little house with the present",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Night comes. Matt tiptoes to the little house with the present.",
+   "tries": 1,
+   "wer": 0.091,
+   "words": [
+    [
+     0.18,
+     0.401
+    ],
+    [
+     0.521,
+     0.822
+    ],
+    [
+     1.323,
+     1.544
+    ],
+    [
+     1.664,
+     2.186
+    ],
+    [
+     2.266,
+     2.326
+    ],
+    [
+     2.386,
+     2.466
+    ],
+    [
+     2.526,
+     2.747
+    ],
+    [
+     2.807,
+     3.048
+    ],
+    [
+     3.108,
+     3.228
+    ],
+    [
+     3.288,
+     3.348
+    ],
+    [
+     3.409,
+     3.79
+    ]
+   ]
+  },
+  "bea43531b4": {
+   "aligned": true,
+   "conf": 0.947,
+   "cos": 0.9831,
+   "cps": 13.421,
+   "duration": 2.36,
+   "file": "goodnight-bo/bea43531b4.m4a",
+   "first": {
+    "conf": 0.947,
+    "cos": 0.9831,
+    "cps": 13.421,
+    "wer": 0.0
+   },
+   "hyp": "the light is soft and low now",
+   "kinds": [
+    "after"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "The light is soft and low now.",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.121,
+     0.202
+    ],
+    [
+     0.303,
+     0.545
+    ],
+    [
+     0.686,
+     0.726
+    ],
+    [
+     0.867,
+     1.251
+    ],
+    [
+     1.392,
+     1.493
+    ],
+    [
+     1.594,
+     1.836
+    ],
+    [
+     1.977,
+     2.28
+    ]
+   ]
+  },
+  "c05d73150a": {
+   "aligned": true,
+   "conf": 0.959,
+   "cos": 0.9891,
+   "cps": 12.121,
+   "duration": 4.46,
+   "file": "the-snowy-surprise/c05d73150a.m4a",
+   "first": {
+    "conf": 0.959,
+    "cos": 0.9891,
+    "cps": 12.121,
+    "wer": 0.0
+   },
+   "hyp": "matt whispers merry christmas aditi good night",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Matt whispers, “Merry Christmas, Aditi! Good night!”",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.161,
+     0.402
+    ],
+    [
+     0.502,
+     0.984
+    ],
+    [
+     1.788,
+     2.069
+    ],
+    [
+     2.15,
+     2.632
+    ],
+    [
+     2.973,
+     3.335
+    ],
+    [
+     3.777,
+     3.958
+    ],
+    [
+     4.038,
+     4.279
+    ]
+   ]
+  },
+  "c114000754": {
+   "aligned": true,
+   "conf": 0.983,
+   "cos": 0.9767,
+   "cps": 15.238,
+   "duration": 1.17,
+   "file": "the-snowy-surprise/c114000754.m4a",
+   "first": {
+    "conf": 0.957,
+    "cos": 0.9736,
+    "cps": 16.327,
+    "wer": 0.0
+   },
+   "hyp": "who helps first",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1364,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Who helps first?",
+   "tries": 4,
+   "wer": 0.0,
+   "words": [
+    [
+     0.141,
+     0.242
+    ],
+    [
+     0.343,
+     0.585
+    ],
+    [
+     0.706,
+     1.029
+    ]
+   ]
+  },
+  "c2039f9811": {
+   "aligned": true,
+   "conf": 0.954,
+   "cos": 0.9923,
+   "cps": 11.244,
+   "duration": 6.86,
+   "file": "pips-big-paddle/c2039f9811.m4a",
+   "first": {
+    "conf": 0.954,
+    "cos": 0.9923,
+    "cps": 11.244,
+    "wer": 0.133
+   },
+   "hyp": "hap hap pip made it across the pond is wide but friends help pip cross",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Hop, hop! Pip made it across. The pond is wide, but friends help Pip cross!",
+   "tries": 1,
+   "wer": 0.133,
+   "words": [
+    [
+     0.14,
+     0.381
+    ],
+    [
+     1.023,
+     1.324
+    ],
+    [
+     1.765,
+     1.966
+    ],
+    [
+     2.086,
+     2.267
+    ],
+    [
+     2.327,
+     2.367
+    ],
+    [
+     2.447,
+     2.929
+    ],
+    [
+     3.47,
+     3.55
+    ],
+    [
+     3.631,
+     3.931
+    ],
+    [
+     4.012,
+     4.092
+    ],
+    [
+     4.192,
+     4.533
+    ],
+    [
+     4.914,
+     5.015
+    ],
+    [
+     5.155,
+     5.476
+    ],
+    [
+     5.556,
+     5.737
+    ],
+    [
+     5.877,
+     6.058
+    ],
+    [
+     6.218,
+     6.619
+    ]
+   ]
+  },
+  "c235d91fa2": {
+   "aligned": true,
+   "conf": 0.963,
+   "cos": 0.9849,
+   "cps": 21.512,
+   "duration": 1.87,
+   "file": "pips-big-paddle/c235d91fa2.m4a",
+   "first": {
+    "conf": 0.963,
+    "cos": 0.9849,
+    "cps": 21.512,
+    "wer": 0.125
+   },
+   "hyp": "can you pick a color for the flower",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Can you pick a colour for the flower?",
+   "tries": 4,
+   "wer": 0.125,
+   "words": [
+    [
+     0.101,
+     0.201
+    ],
+    [
+     0.282,
+     0.362
+    ],
+    [
+     0.442,
+     0.583
+    ],
+    [
+     0.643,
+     0.683
+    ],
+    [
+     0.764,
+     1.046
+    ],
+    [
+     1.126,
+     1.206
+    ],
+    [
+     1.267,
+     1.327
+    ],
+    [
+     1.387,
+     1.79
+    ]
+   ]
+  },
+  "c4ebf79226": {
+   "aligned": true,
+   "conf": 0.976,
+   "cos": 0.9823,
+   "cps": 11.763,
+   "duration": 2.795,
+   "file": "goodnight-bo/c4ebf79226.m4a",
+   "first": {
+    "conf": 0.982,
+    "cos": 0.9846,
+    "cps": 9.149,
+    "wer": 0.0
+   },
+   "hyp": "one two three soft mushrooms",
+   "kinds": [
+    "after"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1366,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "One, two, three soft mushrooms.",
+   "tries": 4,
+   "wer": 0.0,
+   "words": [
+    [
+     0.261,
+     0.382
+    ],
+    [
+     0.603,
+     0.845
+    ],
+    [
+     1.106,
+     1.388
+    ],
+    [
+     1.508,
+     1.85
+    ],
+    [
+     1.971,
+     2.614
+    ]
+   ]
+  },
+  "c4ef55f9b3": {
+   "aligned": true,
+   "conf": 0.977,
+   "cos": 0.9847,
+   "cps": 17.45,
+   "duration": 1.69,
+   "file": "pips-big-paddle/c4ef55f9b3.m4a",
+   "first": {
+    "conf": 0.977,
+    "cos": 0.9847,
+    "cps": 17.45,
+    "wer": 0.0
+   },
+   "hyp": "can you give pip a flower",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Can you give Pip a flower?",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.101,
+     0.201
+    ],
+    [
+     0.282,
+     0.362
+    ],
+    [
+     0.422,
+     0.563
+    ],
+    [
+     0.684,
+     0.845
+    ],
+    [
+     0.946,
+     0.986
+    ],
+    [
+     1.046,
+     1.529
+    ]
+   ]
+  },
+  "c516d2d67d": {
+   "aligned": true,
+   "conf": 0.951,
+   "cos": 0.9916,
+   "cps": 11.789,
+   "duration": 8.638,
+   "file": "goodnight-bo/c516d2d67d.m4a",
+   "first": {
+    "conf": 0.951,
+    "cos": 0.9916,
+    "cps": 11.789,
+    "wer": 0.062
+   },
+   "hyp": "hazel snuggles close and counts one breath two breaths hush little bau the stars shine bright",
+   "kinds": [
+    "text"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Hazel snuggles close and counts, “One breath, two breaths.” Hush, little Bo, the stars shine bright.",
+   "tries": 1,
+   "wer": 0.062,
+   "words": [
+    [
+     0.16,
+     0.521
+    ],
+    [
+     0.641,
+     1.102
+    ],
+    [
+     1.223,
+     1.543
+    ],
+    [
+     1.684,
+     1.784
+    ],
+    [
+     1.864,
+     2.265
+    ],
+    [
+     3.086,
+     3.207
+    ],
+    [
+     3.307,
+     3.628
+    ],
+    [
+     4.149,
+     4.309
+    ],
+    [
+     4.429,
+     4.87
+    ],
+    [
+     5.532,
+     5.812
+    ],
+    [
+     5.972,
+     6.213
+    ],
+    [
+     6.273,
+     6.433
+    ],
+    [
+     7.075,
+     7.175
+    ],
+    [
+     7.255,
+     7.636
+    ],
+    [
+     7.736,
+     8.037
+    ],
+    [
+     8.157,
+     8.498
+    ]
+   ]
+  },
+  "c9ae1634d9": {
+   "aligned": true,
+   "conf": 0.983,
+   "cos": 0.9883,
+   "cps": 13.486,
+   "duration": 2.664,
+   "file": "goodnight-bo/c9ae1634d9.m4a",
+   "first": {
+    "conf": 0.983,
+    "cos": 0.9883,
+    "cps": 13.486,
+    "wer": 0.125
+   },
+   "hyp": "can you tap bow to say good night",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Can you tap Bo to say good night?",
+   "tries": 1,
+   "wer": 0.125,
+   "words": [
+    [
+     0.101,
+     0.242
+    ],
+    [
+     0.343,
+     0.444
+    ],
+    [
+     0.585,
+     0.868
+    ],
+    [
+     1.029,
+     1.191
+    ],
+    [
+     1.372,
+     1.433
+    ],
+    [
+     1.534,
+     1.715
+    ],
+    [
+     1.796,
+     1.958
+    ],
+    [
+     2.079,
+     2.401
+    ]
+   ]
+  },
+  "ca7bbc880d": {
+   "aligned": true,
+   "conf": 0.997,
+   "cos": 0.9843,
+   "cps": 15.556,
+   "duration": 1.931,
+   "file": "goodnight-bo/ca7bbc880d.m4a",
+   "first": {
+    "conf": 0.967,
+    "cos": 0.9813,
+    "cps": 19.194,
+    "wer": 0.0
+   },
+   "hyp": "can you count the mushrooms",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1364,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Can you count the mushrooms?",
+   "tries": 2,
+   "wer": 0.0,
+   "words": [
+    [
+     0.101,
+     0.221
+    ],
+    [
+     0.322,
+     0.422
+    ],
+    [
+     0.563,
+     0.825
+    ],
+    [
+     0.905,
+     0.986
+    ],
+    [
+     1.086,
+     1.73
+    ]
+   ]
+  },
+  "d3a0800a05": {
+   "aligned": true,
+   "conf": 0.902,
+   "cos": 0.9853,
+   "cps": 11.369,
+   "duration": 3.893,
+   "file": "goodnight-bo/d3a0800a05.m4a",
+   "first": {
+    "conf": 0.902,
+    "cos": 0.9853,
+    "cps": 11.369,
+    "wer": 0.0
+   },
+   "hyp": "bo closes his eyes good night little bo",
+   "kinds": [
+    "after"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Bo closes his eyes. Good night, little Bo.",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.08,
+     0.261
+    ],
+    [
+     0.522,
+     0.983
+    ],
+    [
+     1.064,
+     1.184
+    ],
+    [
+     1.405,
+     1.565
+    ],
+    [
+     2.408,
+     2.609
+    ],
+    [
+     2.729,
+     2.97
+    ],
+    [
+     3.071,
+     3.331
+    ],
+    [
+     3.412,
+     3.793
+    ]
+   ]
+  },
+  "d8fdbefa90": {
+   "aligned": true,
+   "conf": 0.835,
+   "cos": 0.9886,
+   "cps": 12.651,
+   "duration": 2.744,
+   "file": "goodnight-bo/d8fdbefa90.m4a",
+   "first": {
+    "conf": 0.835,
+    "cos": 0.9886,
+    "cps": 12.651,
+    "wer": 0.5
+   },
+   "hyp": "allive brought beau a cosy blanket",
+   "kinds": [
+    "text"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Olive brought Bo a cozy blanket.",
+   "tries": 4,
+   "wer": 0.5,
+   "words": [
+    [
+     0.202,
+     0.504
+    ],
+    [
+     0.585,
+     0.827
+    ],
+    [
+     0.968,
+     1.17
+    ],
+    [
+     1.392,
+     1.432
+    ],
+    [
+     1.513,
+     1.917
+    ],
+    [
+     2.018,
+     2.542
+    ]
+   ]
+  },
+  "d95e0c654e": {
+   "aligned": true,
+   "conf": 0.917,
+   "cos": 0.9884,
+   "cps": 9.917,
+   "duration": 3.699,
+   "file": "goodnight-bo/d95e0c654e.m4a",
+   "first": {
+    "conf": 0.968,
+    "cos": 0.9874,
+    "cps": 8.623,
+    "wer": 0.286
+   },
+   "hyp": "boat breathes in and out so calme",
+   "kinds": [
+    "after"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1364,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Bo breathes in... and out. So calm.",
+   "tries": 4,
+   "wer": 0.286,
+   "words": [
+    [
+     0.08,
+     0.221
+    ],
+    [
+     0.422,
+     0.824
+    ],
+    [
+     1.126,
+     1.186
+    ],
+    [
+     1.729,
+     1.829
+    ],
+    [
+     2.131,
+     2.231
+    ],
+    [
+     2.673,
+     2.834
+    ],
+    [
+     2.995,
+     3.518
+    ]
+   ]
+  },
+  "e01ecc4e98": {
+   "aligned": true,
+   "conf": 0.99,
+   "cos": 0.9849,
+   "cps": 19.712,
+   "duration": 2.2,
+   "file": "pips-big-paddle/e01ecc4e98.m4a",
+   "first": {
+    "conf": 0.99,
+    "cos": 0.9849,
+    "cps": 19.712,
+    "wer": 0.0
+   },
+   "hyp": "bo the bunny shares his cookies with pip",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Bo the bunny shares his cookies with Pip.",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.081,
+     0.202
+    ],
+    [
+     0.323,
+     0.383
+    ],
+    [
+     0.464,
+     0.686
+    ],
+    [
+     0.807,
+     1.05
+    ],
+    [
+     1.11,
+     1.211
+    ],
+    [
+     1.292,
+     1.615
+    ],
+    [
+     1.675,
+     1.776
+    ],
+    [
+     1.877,
+     2.079
+    ]
+   ]
+  },
+  "e625092f6c": {
+   "aligned": true,
+   "conf": 0.979,
+   "cos": 0.9919,
+   "cps": 11.39,
+   "duration": 8.383,
+   "file": "goodnight-bo/e625092f6c.m4a",
+   "first": {
+    "conf": 0.979,
+    "cos": 0.9919,
+    "cps": 11.39,
+    "wer": 0.056
+   },
+   "hyp": "the sun went down but bo the bunny could not sleep hush little bow the stars shine bright",
+   "kinds": [
+    "text"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "The sun went down, but Bo the bunny could not sleep. Hush, little Bo, the stars shine bright.",
+   "tries": 1,
+   "wer": 0.056,
+   "words": [
+    [
+     0.14,
+     0.221
+    ],
+    [
+     0.321,
+     0.562
+    ],
+    [
+     0.682,
+     0.882
+    ],
+    [
+     1.003,
+     1.324
+    ],
+    [
+     1.885,
+     2.005
+    ],
+    [
+     2.226,
+     2.447
+    ],
+    [
+     2.647,
+     2.727
+    ],
+    [
+     2.828,
+     3.149
+    ],
+    [
+     3.249,
+     3.429
+    ],
+    [
+     3.51,
+     3.75
+    ],
+    [
+     3.911,
+     4.272
+    ],
+    [
+     4.853,
+     5.214
+    ],
+    [
+     5.776,
+     6.056
+    ],
+    [
+     6.137,
+     6.337
+    ],
+    [
+     6.558,
+     6.658
+    ],
+    [
+     6.758,
+     7.2
+    ],
+    [
+     7.34,
+     7.661
+    ],
+    [
+     7.801,
+     8.262
+    ]
+   ]
+  },
+  "e784eadcbf": {
+   "aligned": true,
+   "conf": 0.893,
+   "cos": 0.9884,
+   "cps": 15.059,
+   "duration": 4.45,
+   "file": "the-snowy-surprise/e784eadcbf.m4a",
+   "first": {
+    "conf": 0.845,
+    "cos": 0.9891,
+    "cps": 13.502,
+    "wer": 0.25
+   },
+   "hyp": "they rap a present for a dity a special surprise just for you",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1366,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "They wrap a present for Aditi. A special surprise, just for you!",
+   "tries": 4,
+   "wer": 0.25,
+   "words": [
+    [
+     0.08,
+     0.2
+    ],
+    [
+     0.301,
+     0.521
+    ],
+    [
+     0.621,
+     0.661
+    ],
+    [
+     0.742,
+     1.102
+    ],
+    [
+     1.163,
+     1.263
+    ],
+    [
+     1.343,
+     1.724
+    ],
+    [
+     2.265,
+     2.305
+    ],
+    [
+     2.345,
+     2.706
+    ],
+    [
+     2.806,
+     3.327
+    ],
+    [
+     3.468,
+     3.668
+    ],
+    [
+     3.748,
+     3.869
+    ],
+    [
+     3.929,
+     4.31
+    ]
+   ]
+  },
+  "efff7a00f6": {
+   "aligned": true,
+   "conf": 0.943,
+   "cos": 0.9923,
+   "cps": 15.504,
+   "duration": 5.34,
+   "file": "the-snowy-surprise/efff7a00f6.m4a",
+   "first": {
+    "conf": 0.943,
+    "cos": 0.9923,
+    "cps": 15.504,
+    "wer": 0.0
+   },
+   "hyp": "matt leaves the present by the glowing window a special surprise just for you",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Matt leaves the present by the glowing window. A special surprise, just for you!",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.181,
+     0.422
+    ],
+    [
+     0.562,
+     0.843
+    ],
+    [
+     0.903,
+     0.984
+    ],
+    [
+     1.064,
+     1.425
+    ],
+    [
+     1.486,
+     1.566
+    ],
+    [
+     1.626,
+     1.706
+    ],
+    [
+     1.767,
+     2.148
+    ],
+    [
+     2.228,
+     2.55
+    ],
+    [
+     3.152,
+     3.192
+    ],
+    [
+     3.252,
+     3.634
+    ],
+    [
+     3.714,
+     4.236
+    ],
+    [
+     4.497,
+     4.718
+    ],
+    [
+     4.798,
+     4.918
+    ],
+    [
+     4.979,
+     5.26
+    ]
+   ]
+  },
+  "f0faa0e056": {
+   "aligned": true,
+   "conf": 0.957,
+   "cos": 0.9898,
+   "cps": 13.865,
+   "duration": 5.97,
+   "file": "the-snowy-surprise/f0faa0e056.m4a",
+   "first": {
+    "conf": 0.957,
+    "cos": 0.9898,
+    "cps": 13.865,
+    "wer": 0.0
+   },
+   "hyp": "luna leaves the present by the glowing window a special surprise just for you",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Luna leaves the present by the glowing window. A special surprise, just for you!",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.14,
+     0.461
+    ],
+    [
+     0.581,
+     0.881
+    ],
+    [
+     0.942,
+     1.022
+    ],
+    [
+     1.102,
+     1.462
+    ],
+    [
+     1.523,
+     1.603
+    ],
+    [
+     1.683,
+     1.743
+    ],
+    [
+     1.843,
+     2.284
+    ],
+    [
+     2.364,
+     2.705
+    ],
+    [
+     3.346,
+     3.386
+    ],
+    [
+     3.466,
+     3.887
+    ],
+    [
+     3.967,
+     4.548
+    ],
+    [
+     4.968,
+     5.209
+    ],
+    [
+     5.329,
+     5.449
+    ],
+    [
+     5.529,
+     5.85
+    ]
+   ]
+  },
+  "f102cc13c8": {
+   "aligned": true,
+   "conf": 0.933,
+   "cos": 0.9881,
+   "cps": 13.26,
+   "duration": 3.82,
+   "file": "pips-big-paddle/f102cc13c8.m4a",
+   "first": {
+    "conf": 0.933,
+    "cos": 0.9881,
+    "cps": 13.26,
+    "wer": 0.1
+   },
+   "hyp": "furn the frog loves hide and seek where is she",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Fern the frog loves hide-and-seek. Where is she?",
+   "tries": 1,
+   "wer": 0.1,
+   "words": [
+    [
+     0.161,
+     0.382
+    ],
+    [
+     0.462,
+     0.543
+    ],
+    [
+     0.623,
+     0.905
+    ],
+    [
+     1.066,
+     1.367
+    ],
+    [
+     1.468,
+     2.232
+    ],
+    [
+     2.795,
+     3.016
+    ],
+    [
+     3.177,
+     3.257
+    ],
+    [
+     3.378,
+     3.699
+    ]
+   ]
+  },
+  "f17970b268": {
+   "aligned": true,
+   "conf": 0.943,
+   "cos": 0.9858,
+   "cps": 11.203,
+   "duration": 2.61,
+   "file": "the-snowy-surprise/f17970b268.m4a",
+   "first": {
+    "conf": 0.943,
+    "cos": 0.9858,
+    "cps": 11.203,
+    "wer": 0.0
+   },
+   "hyp": "a red scarf warm and cozy",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "A red scarf, warm and cozy!",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.161,
+     0.201
+    ],
+    [
+     0.281,
+     0.482
+    ],
+    [
+     0.622,
+     1.004
+    ],
+    [
+     1.285,
+     1.606
+    ],
+    [
+     1.787,
+     1.867
+    ],
+    [
+     1.947,
+     2.51
+    ]
+   ]
+  },
+  "f5e25c7699": {
+   "aligned": true,
+   "conf": 0.962,
+   "cos": 0.9833,
+   "cps": 17.062,
+   "duration": 2.31,
+   "file": "the-snowy-surprise/f5e25c7699.m4a",
+   "first": {
+    "conf": 0.962,
+    "cos": 0.9833,
+    "cps": 17.062,
+    "wer": 0.143
+   },
+   "hyp": "the snow frend is round and smooth",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "The snow friend is round and smooth.",
+   "tries": 1,
+   "wer": 0.143,
+   "words": [
+    [
+     0.121,
+     0.201
+    ],
+    [
+     0.301,
+     0.502
+    ],
+    [
+     0.603,
+     0.844
+    ],
+    [
+     0.924,
+     0.984
+    ],
+    [
+     1.085,
+     1.386
+    ],
+    [
+     1.547,
+     1.627
+    ],
+    [
+     1.748,
+     2.129
+    ]
+   ]
+  },
+  "f675eeecc6": {
+   "aligned": true,
+   "conf": 0.975,
+   "cos": 0.9871,
+   "cps": 15.99,
+   "duration": 4.13,
+   "file": "the-snowy-surprise/f675eeecc6.m4a",
+   "first": {
+    "conf": 0.975,
+    "cos": 0.9871,
+    "cps": 15.99,
+    "wer": 0.0
+   },
+   "hyp": "night comes luna tiptoes to the little house with the present",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Night comes. Luna tiptoes to the little house with the present.",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.18,
+     0.401
+    ],
+    [
+     0.521,
+     0.862
+    ],
+    [
+     1.383,
+     1.624
+    ],
+    [
+     1.744,
+     2.245
+    ],
+    [
+     2.306,
+     2.386
+    ],
+    [
+     2.446,
+     2.526
+    ],
+    [
+     2.586,
+     2.807
+    ],
+    [
+     2.867,
+     3.128
+    ],
+    [
+     3.208,
+     3.328
+    ],
+    [
+     3.368,
+     3.428
+    ],
+    [
+     3.508,
+     3.93
+    ]
+   ]
+  },
+  "f8dfcc3d96": {
+   "aligned": true,
+   "conf": 0.987,
+   "cos": 0.9886,
+   "cps": 11.498,
+   "duration": 5.087,
+   "file": "goodnight-bo/f8dfcc3d96.m4a",
+   "first": {
+    "conf": 0.987,
+    "cos": 0.9886,
+    "cps": 11.498,
+    "wer": 0.0
+   },
+   "hyp": "now it is night the lantern is too bright for sleeping",
+   "kinds": [
+    "text"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Now it is night. The lantern is too bright for sleeping.",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.22,
+     0.461
+    ],
+    [
+     0.741,
+     0.781
+    ],
+    [
+     0.901,
+     0.961
+    ],
+    [
+     1.202,
+     1.502
+    ],
+    [
+     2.283,
+     2.383
+    ],
+    [
+     2.483,
+     2.944
+    ],
+    [
+     3.064,
+     3.124
+    ],
+    [
+     3.344,
+     3.585
+    ],
+    [
+     3.745,
+     4.065
+    ],
+    [
+     4.165,
+     4.286
+    ],
+    [
+     4.386,
+     4.946
+    ]
+   ]
+  },
+  "f925909bed": {
+   "aligned": true,
+   "conf": 0.932,
+   "cos": 0.9896,
+   "cps": 13.573,
+   "duration": 3.81,
+   "file": "the-snowy-surprise/f925909bed.m4a",
+   "first": {
+    "conf": 0.932,
+    "cos": 0.9896,
+    "cps": 13.573,
+    "wer": 0.125
+   },
+   "hyp": "luna gives a tiny awoo merry christmas adidi",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Luna gives a tiny “Awoo!” Merry Christmas, Aditi!",
+   "tries": 1,
+   "wer": 0.125,
+   "words": [
+    [
+     0.14,
+     0.401
+    ],
+    [
+     0.481,
+     0.682
+    ],
+    [
+     0.762,
+     0.802
+    ],
+    [
+     0.882,
+     1.263
+    ],
+    [
+     1.484,
+     1.805
+    ],
+    [
+     2.326,
+     2.607
+    ],
+    [
+     2.707,
+     3.128
+    ],
+    [
+     3.208,
+     3.71
+    ]
+   ]
+  },
+  "f93e12d7ec": {
+   "aligned": true,
+   "conf": 0.957,
+   "cos": 0.9888,
+   "cps": 12.1,
+   "duration": 4.58,
+   "file": "pips-big-paddle/f93e12d7ec.m4a",
+   "first": {
+    "conf": 0.957,
+    "cos": 0.9888,
+    "cps": 12.1,
+    "wer": 0.1
+   },
+   "hyp": "one two three three green pats float on the water",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "One, two, three! Three green pads float on the water.",
+   "tries": 1,
+   "wer": 0.1,
+   "words": [
+    [
+     0.241,
+     0.341
+    ],
+    [
+     0.804,
+     1.004
+    ],
+    [
+     1.527,
+     1.788
+    ],
+    [
+     2.35,
+     2.591
+    ],
+    [
+     2.712,
+     2.933
+    ],
+    [
+     3.013,
+     3.314
+    ],
+    [
+     3.415,
+     3.656
+    ],
+    [
+     3.797,
+     3.837
+    ],
+    [
+     3.917,
+     3.977
+    ],
+    [
+     4.038,
+     4.459
+    ]
+   ]
+  },
+  "f967516f9d": {
+   "aligned": true,
+   "conf": 0.947,
+   "cos": 0.9895,
+   "cps": 13.025,
+   "duration": 2.58,
+   "file": "the-snowy-surprise/f967516f9d.m4a",
+   "first": {
+    "conf": 0.947,
+    "cos": 0.9895,
+    "cps": 13.025,
+    "wer": 0.167
+   },
+   "hyp": "loop what a happy snow friend",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Boop! What a happy snow friend.",
+   "tries": 1,
+   "wer": 0.167,
+   "words": [
+    [
+     0.141,
+     0.383
+    ],
+    [
+     0.705,
+     0.826
+    ],
+    [
+     0.887,
+     0.927
+    ],
+    [
+     1.068,
+     1.391
+    ],
+    [
+     1.512,
+     1.754
+    ],
+    [
+     1.854,
+     2.137
+    ]
+   ]
+  },
+  "fa78dd06f8": {
+   "aligned": true,
+   "conf": 0.912,
+   "cos": 0.9856,
+   "cps": 19.048,
+   "duration": 1.88,
+   "file": "pips-big-paddle/fa78dd06f8.m4a",
+   "first": {
+    "conf": 0.776,
+    "cos": 0.9844,
+    "cps": 16.754,
+    "wer": 0.375
+   },
+   "hyp": "can you rub bow to say thank you",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1366,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Can you rub Bo to say thank you?",
+   "tries": 4,
+   "wer": 0.125,
+   "words": [
+    [
+     0.101,
+     0.182
+    ],
+    [
+     0.263,
+     0.323
+    ],
+    [
+     0.445,
+     0.586
+    ],
+    [
+     0.728,
+     0.869
+    ],
+    [
+     0.991,
+     1.051
+    ],
+    [
+     1.112,
+     1.253
+    ],
+    [
+     1.314,
+     1.496
+    ],
+    [
+     1.577,
+     1.759
+    ]
+   ]
+  },
+  "fcd2be32f4": {
+   "aligned": true,
+   "conf": 0.908,
+   "cos": 0.9878,
+   "cps": 15.888,
+   "duration": 2.744,
+   "file": "goodnight-bo/fcd2be32f4.m4a",
+   "first": {
+    "conf": 0.908,
+    "cos": 0.9878,
+    "cps": 15.888,
+    "wer": 0.125
+   },
+   "hyp": "botth friends want to help him feel calm",
+   "kinds": [
+    "text"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Bo’s friends want to help him feel calm.",
+   "tries": 1,
+   "wer": 0.125,
+   "words": [
+    [
+     0.101,
+     0.403
+    ],
+    [
+     0.565,
+     0.867
+    ],
+    [
+     0.928,
+     1.109
+    ],
+    [
+     1.17,
+     1.21
+    ],
+    [
+     1.271,
+     1.452
+    ],
+    [
+     1.533,
+     1.634
+    ],
+    [
+     1.715,
+     1.936
+    ],
+    [
+     2.078,
+     2.582
+    ]
+   ]
+  },
+  "fd51159a87": {
+   "aligned": true,
+   "conf": 0.987,
+   "cos": 0.9848,
+   "cps": 19.731,
+   "duration": 2.38,
+   "file": "pips-big-paddle/fd51159a87.m4a",
+   "first": {
+    "conf": 0.987,
+    "cos": 0.9848,
+    "cps": 19.731,
+    "wer": 0.0
+   },
+   "hyp": "can you tap pip so she can call her friends",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "pips-big-paddle",
+   "text": "Can you tap Pip so she can call her friends?",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.101,
+     0.202
+    ],
+    [
+     0.282,
+     0.363
+    ],
+    [
+     0.444,
+     0.645
+    ],
+    [
+     0.746,
+     0.948
+    ],
+    [
+     1.049,
+     1.129
+    ],
+    [
+     1.23,
+     1.311
+    ],
+    [
+     1.372,
+     1.472
+    ],
+    [
+     1.533,
+     1.694
+    ],
+    [
+     1.735,
+     1.835
+    ],
+    [
+     1.896,
+     2.219
+    ]
+   ]
+  }
+ },
+ "d2": {
+  "cos_lines": [
+   0.9959,
+   0.9614,
+   0.9817,
+   0.9649
+  ],
+  "cos_lines_mean": 0.976,
+  "cos_whole": 0.9937
+ },
+ "frozen": true,
+ "thresholds": {
+  "cos_min": 0.9802,
+  "cos_p5": 0.9802,
+  "cps": {
+   "bedtime": 11.789,
+   "day": 14.967
+  },
+  "n_first_pass": 97
+ }
+}

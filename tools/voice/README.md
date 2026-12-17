@@ -52,3 +52,39 @@ Each render writes a WAV at the model's rate (24 kHz), normalises to -16 LUFS
 with ffmpeg `loudnorm`, and encodes AAC 96 kbps `.m4a`. The text is read from
 `stories/samples/edited/pips-big-paddle.json` (page 1 text, help prompt, help
 after) plus "Let's do it together!", one take per line with a 0.7 s pause.
+
+## Narration clips (`narrate.py`, task 1363)
+
+Renders the clips the app plays, with word timings. One venv (`qwen3tts`) is
+enough; add nothing. The Base model must be in the HF cache once
+(`huggingface_hub.snapshot_download("Qwen/Qwen3-TTS-12Hz-1.7B-Base")`); after that
+it runs offline (`HF_HUB_OFFLINE=1`).
+
+```sh
+n() { HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=8 env -u PYTHONPATH \
+  systemd-run --user --scope -q -p MemoryMax=12G -p MemorySwapMax=2G \
+  ~/.cache/kids-stories-voice/qwen3tts/.venv/bin/python -u tools/voice/narrate.py "$@"; }
+n render                # new/changed lines only; QA + re-render; rebuilds manifest.json
+n render --story ID     # one story (plus the common lines)
+n fix                   # re-QA all clips against the frozen thresholds
+n samples && n report && n page
+```
+
+- **Voice lock**: `reference/narrator_d.flac` (7.3 s, cut from D's raw sample) and
+  its transcript `narrator_d.txt`; `generate_voice_clone` in ICL mode with one
+  `create_voice_clone_prompt`.
+- **What is spoken**: see `collect()`; it mirrors every `VOICE.say` in
+  `prototype/src/player.js` (page text, help prompt, after line with `{child}`
+  = Aditi/friend and `{color}` = each offered colour, "Let's do it together!").
+  Not rendered because the player never speaks them: choose labels (card text only),
+  count numbers (`numberAt` draws digits; `NUMBERS` is unused), bubbles
+  ("Yum!", "Peekaboo!", `help.line`; animal sounds are SFX), the end screen and home screen.
+- **Cache**: clip file = `<story>/<sha1(text, reference, settings, tempo)[:10]>.m4a`;
+  `narration_state.json` keeps the QA numbers and thresholds. Change the reference
+  or `SETTINGS` and everything re-renders.
+- **QA** (re-render up to 3 more seeds): WER <= 0.2 with no skipped/repeated word;
+  alignment confidence >= 0.75; chars/s within the median +-35 % (bedtime median for
+  bedtime); speaker-embedding cosine >= max(0.75, 5th percentile of the first pass).
+  wav2vec2 does not know names ("Tully" reads as "till he"), so a name can fail the
+  content check however good the take is; those are listed in the report as flagged.
+- Bedtime clips are slowed with `atempo=0.85` before alignment.

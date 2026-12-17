@@ -129,9 +129,14 @@ fun StoryCard(
         val unit = maxWidth.value / CardMetrics.STAGE_W
         val su = { v: Float -> (v * unit).dp }
         // Buttons are drawn 72 stage units wide but their touch slot is at least 96 dp. The extra size is taken out of
-        // the padding and gap beside the button, so the text keeps the prototype's width.
+        // the padding and gap beside the button, so the text keeps the prototype's width. On a stage under about
+        // 1011 dp wide (a phone, split screen, a larger display size) the padding and gap are used up: they stop at 0,
+        // and the text gives up the rest. A negative padding throws, which crashed every story page (task 1387).
         val slot = max(su(72f), CardMetrics.MIN_HIT_DP.dp)
         val extra = slot - su(72f)
+        val side = (su(20f) - extra / 2).coerceAtLeast(0.dp)
+        val gap = (su(18f) - extra / 2).coerceAtLeast(0.dp)
+        val vertical = (su(16f) - extra / 2).coerceAtLeast(0.dp)
         Row(
             Modifier
                 .align(Alignment.BottomCenter)
@@ -139,14 +144,9 @@ fun StoryCard(
                 .fillMaxWidth()
                 .heightIn(min = su(128f))
                 .drawBehind { drawCardBackground(colors, unit) }
-                .padding(
-                    start = su(20f) - extra / 2,
-                    end = su(20f) - extra / 2,
-                    top = (su(16f) - extra / 2).coerceAtLeast(0.dp),
-                    bottom = (su(16f) - extra / 2).coerceAtLeast(0.dp),
-                ),
+                .padding(start = side, end = side, top = vertical, bottom = vertical),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(su(18f) - extra / 2),
+            horizontalArrangement = Arrangement.spacedBy(gap),
         ) {
             CardButton(
                 slot = slot,

@@ -73,3 +73,16 @@ good enough for highlighting a 5-year-old's picture book.
 Jacob picks by ear in `index.html`. If A or B wins, it is cheapest by far (fast, small,
 native timings, no watermark). C and D are heavier (3-5 GB, 4-8x slower than real
 time on CPU), which is fine offline, but they need the aligner.
+
+## Narration (task 1363)
+
+Jacob picked D. VoiceDesign invents a new voice on every call, so the app clips
+are rendered with the **Base** model (`Qwen/Qwen3-TTS-12Hz-1.7B-Base`, Apache-2.0)
+cloning the first line of D (`tools/voice/reference/narrator_d.flac` + `.txt`),
+one reusable clone prompt for every line. `samples/D2-locked.m4a` is D's four
+sample lines through the clone. Every clip, its QA numbers and the list of
+anything still flagged are in [`narration_report.md`](narration_report.md);
+**listen to all of it, words lighting up, in [`narration.html`](narration.html)**.
+The clips and `manifest.json` are in
+`shared/src/commonMain/composeResources/files/voice/`; see
+[`tools/voice/README.md`](../../../tools/voice/README.md) for the tool.

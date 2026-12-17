@@ -1,0 +1,40 @@
+# Checking a build
+
+Before a build goes to TestFlight and the LAN page, it is walked on the Android tablet emulator and the iPad simulator, and the narration is checked on both and in the browser prototype. The tools are in `tools/qa/`, and each script's header has its usage. The Android scripts run on a Linux host with the Android SDK and the `tu_tablet35` AVD (agent007). The iPad scripts run on a build Mac as the login user (agentaa7), with Maestro. Screenshots are reviewed with vision as contact sheets, and every finding is checked against the story files and the code before it is called a bug.
+
+| Tool | What it checks |
+|---|---|
+| `android_walk.py` | Sets the emulator's date so each bundled story is today's, opens the gift, lets every page's auto help finish, taps Next, and screenshots every page and the end screen. `KS_PAGE_S` (default 150) is how long a page may take. |
+| `ios_walk.sh` | The same walk on the iPad simulator, with Maestro. `KS_DAY_SHIFT` 0, 1 and 2 give the three stories. |
+| `narration_check.py` | Android. Page 1 of each story plays its clip (AudioFlinger frames against the manifest), with no TTS. A word tap plays a short span of the clip. Bedtime plays the shared clip about 1/0.85 slower. With the name set to Zoe, the snowy story's first line (no clip) goes to the TTS engine. |
+| `highlight_check.py` | Android. A screen recording while page 1 is read. The word pill moves in reading order, every move is within 0.25 s of a word start in the clip, and every word a frame of the recording falls on is visited. |
+| `ios_tap_check.sh` | iPad. The speaker button and word taps, told apart in the app's audio queue log (a pop, then a short span of the clip). |
+| `pill_timing.py` | The pill's moves and their timing in any recording (`xcrun simctl io recordVideo`, `adb shell screenrecord`). |
+| `proto_check.py` | The browser prototype as published: the LAN page, or a checkout laid out the same way (`--repo`). It checks that the manifest is fetched, the clip plays, the highlight moves, there are no page errors, a line with no clip goes to speechSynthesis, and clips play without a speech voice. Headless Chromium through Playwright. |
+
+## Pitfalls
+- The iPad simulator runs on the Mac's clock, and a time zone moves it by at most a day. Open other days' stories with `SIMCTL_CHILD_KS_DAY_SHIFT` (task 1541).
+- Maestro writes `takeScreenshot` files under `~/.maestro/tests/<run>/`, never into the working directory. Quote any flow value that contains `: ` (a JavaScript ternary), or the flow fails to parse.
+- The emulator's `screenrecord` gives about 5 real frames a second, so short words fall between frames. The iPad simulator records at about 60.
+- A word tap bounces the word and plays it, but does not move the pill, so check it by its audio.
+- A bedtime page with its auto help can take more than a minute on the emulator.
+- The landscape app is drawn sideways in the simulator's portrait framebuffer. Turn recordings and screenshots upright before reading them.
+
+## Build 2 (2026-12-16, main f9889ed, APK 0.1.48)
+### Narration (task 1396)
+| Check | Android emulator | iPad simulator | Browser prototype |
+|---|---|---|---|
+| Page 1 plays its clip, not the TTS voice | PASS for all three stories, in the debug APK and the 0.1.48 release APK. AudioFlinger frames against the manifest: 147456/147120, 132096/131280, 201728/201192. | PASS: 6.16 s of audio for Pip's 6.13 s clip. | PASS on the LAN page (0.1.48). Before task 1533 it was 0 of 6: the clip code was only in `dist/`, and it threw on any browser with a speech voice. |
+| The highlight follows the clip | PASS. Every move is within 0.17 s of a word start. Release: 0.15, 0.10 and 0.17 s. | PASS: 19 of 19 words, worst 0.08 s. | PASS |
+| A word tap plays that word | PASS: a pop, then 0.36 s (release) or 0.45 s (debug) of the clip. | PASS: a pop, then 0.27 s ("Pip" is 0.32 s in the clip). The speaker button replays the whole line (6.16 s). | |
+| Bedtime pace (shared clips at 0.85) | PASS: 1.68 s against 1.46 s, a ratio of 1.166 (1/0.85 = 1.176). | Same shared code. | |
+| A line with no clip (name set to Zoe) | PASS: the TTS engine speaks it, and the pill moves through it in order. | PASS: the platform voice reads it (the text-to-speech bundles load only then), and 16 of 16 words light up in order. | PASS: it goes to speechSynthesis. |
+| No crash or page error | PASS | PASS | PASS |
+
+Sizes, from 0529451 (before narration) to f9889ed:
+- **Android:** the release APK (unsigned both times) grew from 3,504,269 to 6,608,402 bytes (+3.1 MB). The narration clips are 2,958,731 bytes of that. The signed LAN APK is 6,620,694 bytes.
+- **iPad:** the release IPA grew from 12,365,137 to 15,449,161 bytes (+3.1 MB).
+
+### Walks (task 1342)
+- **Android emulator (debug build of the same code):** all three stories ran from the gift to the end screen, with no crash: Pip 6 screens, the snowy story 7, the bedtime story 6. Review of the 43 screenshots found no app defects. Story-content nits (sky time, props carried from page to page) went to task 1544.
+- **iPad simulator (iPad Pro 13-inch (M5), iOS 27.2, main f9889ed):** with Maestro and `KS_DAY_SHIFT` 0, 1 and 2, all three stories ran from the gift to the end screen with no failed step. They took the same paths as on Android: Pip 5 pages, the snowy story 6, the bedtime story 5, each followed by its end screen. Review of the 20 screenshots found no app defects: the app is full screen, nothing is cut off, and every story page has its Next arrow. On the 4:3 screen the stage keeps its aspect ratio, on paper-coloured bands above and below; the Android tablet has the same bands at its sides.

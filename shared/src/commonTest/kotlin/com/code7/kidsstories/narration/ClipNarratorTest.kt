@@ -5,6 +5,8 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 /** Fake ClipPlayer that records what it was told to play. */
 private class FakeClipPlayer : ClipPlayer {
@@ -54,7 +56,7 @@ class ClipNarratorTest {
             """
             {
               "version": 1,
-              "voice": {},
+              "voice": {"name": "D", "settings": {"seed": 1363, "tempo": {"bedtime": 0.85}}},
               "notes": "test",
               "clips": {
                 "$key": {"file": "$file", "duration": 1.0, "words": $words}
@@ -108,13 +110,16 @@ class ClipNarratorTest {
                     loadManifest = { manifest },
                     readClip = fakeReadClip,
                 )
-            val wordCalls = mutableListOf<Int>()
-            // Multiple spaces between words
-            narrator.say("Hello  world", rate = 1.0f) { wordCalls += it }
-            player.lastOnWord?.invoke(0)
-            player.lastOnWord?.invoke(1)
-            player.lastOnWord?.invoke(-1)
-            assertEquals(listOf(0, 1, -1), wordCalls)
+            for (variant in listOf("Hello  world", "  Hello world ", "Hello\tworld", "Hello\n world")) {
+                player.played = false
+                val wordCalls = mutableListOf<Int>()
+                narrator.say(variant, rate = 1.0f) { wordCalls += it }
+                player.lastOnWord?.invoke(0)
+                player.lastOnWord?.invoke(1)
+                player.lastOnWord?.invoke(-1)
+                assertTrue(player.played, "no clip for ${variant.replace("\n", "\\n").replace("\t", "\\t")}")
+                assertEquals(listOf(0, 1, -1), wordCalls)
+            }
             assertEquals(0, inner.said.size)
         }
 
@@ -145,22 +150,25 @@ class ClipNarratorTest {
                 """
                 {
                   "version": 1,
-                  "voice": {},
+                  "voice": {"name": "D", "settings": {"seed": 1363}},
                   "notes": "test",
                   "clips": {
                     "empty clip": {"file": "empty.m4a", "duration": 0.0, "words": []}
                   }
                 }
                 """.trimIndent()
+            val player = FakeClipPlayer()
             val inner = FakeInnerNarrator()
             val narrator =
                 ClipNarrator(
                     inner = { inner },
+                    clipPlayer = { player },
                     loadManifest = { json },
                     readClip = fakeReadClip,
                 )
             narrator.say("empty clip", rate = 1.0f)
             assertEquals(listOf("empty clip"), inner.said)
+            assertFalse(player.played)
         }
 
     /** Test that player throwing goes to the inner narrator. */
@@ -256,5 +264,7 @@ class ClipNarratorTest {
             player.lastOnWord?.invoke(1)
             player.lastOnWord?.invoke(-1)
             assertEquals(1, loadCount)
+            assertEquals(listOf(0, 1, -1), wordCalls1)
+            assertEquals(listOf(0, 1, -1), wordCalls2)
         }
 }

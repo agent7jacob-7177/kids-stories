@@ -34,13 +34,7 @@ class ClipNarrator(
         onWord: (index: Int) -> Unit,
     ) {
         stop()
-        val idx: Map<String, ClipEntry> =
-            index ?: run {
-                val loaded = loadManifest()
-                val parsed = Json.decodeFromString(Manifest.serializer(), loaded).clips
-                index = parsed
-                parsed
-            }
+        val idx = index ?: loadIndex().also { index = it }
         val entry = idx[normalise(text)]
         if (entry == null) {
             inner().say(text, rate, onWord)
@@ -52,16 +46,29 @@ class ClipNarrator(
             inner().say(text, rate, onWord)
             return
         }
-        val clipBytes = readClip("files/voice/${entry.file}")
         try {
+            val clipBytes = readClip("files/voice/${entry.file}")
             clipPlayer().play(clipBytes, words, onWord)
         } catch (ce: CancellationException) {
             throw ce
         } catch (_: Throwable) {
-            // Playback failed — fall back to platform narrator.
+            // A missing clip or failed playback — fall back to platform narrator.
             inner().say(text, rate, onWord)
         }
     }
+
+    /**
+     * The manifest's clips, keyed by normalised spoken text. A missing or unreadable manifest gives an empty map, so
+     * every line falls back to the platform voice instead of failing; it is not retried.
+     */
+    private suspend fun loadIndex(): Map<String, ClipEntry> =
+        try {
+            MANIFEST_JSON.decodeFromString(Manifest.serializer(), loadManifest()).clips
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (_: Exception) {
+            emptyMap()
+        }
 
     override fun stop() {
         clipPlayer().stop()
@@ -81,17 +88,19 @@ class ClipNarrator(
         val words: List<List<Double>>,
     )
 
+    /** Only the clips are read; `voice` (with its nested render settings) and `notes` are for people. */
     @Serializable
     private data class Manifest(
-        val version: Int,
-        val voice: Map<String, String>,
-        val notes: String,
+        val version: Int = 1,
         val clips: Map<String, ClipEntry>,
     )
 
     private companion object {
         /** Any run of whitespace, collapsed to one space as in the manifest keys. */
         val WHITESPACE_RUN = Regex("\\s+")
+
+        /** Lenient about the fields the app does not read, so a richer `voice` block never breaks narration. */
+        val MANIFEST_JSON = Json { ignoreUnknownKeys = true }
     }
 }
 

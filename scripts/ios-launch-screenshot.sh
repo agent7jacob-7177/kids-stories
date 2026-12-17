@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Launches the iOS app (built by ios.yml into build/dd) on a throwaway iPad simulator and screenshots it.
+# Launches the iOS app (built by ios.yml into build/dd) on this runner's own iPad simulator (kept between runs,
+# see scripts/ios-sim.sh) and screenshots it.
 # Runs on a Mac. Usage: scripts/ios-launch-screenshot.sh [out-dir] [device-type]
 # Fails when there is no app, or the app is not running after launch.
 set -euo pipefail
@@ -9,18 +10,22 @@ OUT="$(mkdir -p "${1:-$ROOT/build/ios-screenshots}" && cd "${1:-$ROOT/build/ios-
 DEVICE_TYPE="${2:-iPad Pro 13-inch (M5)}"
 BUNDLE_ID="com.code7.kidsstories"
 APP="$ROOT/build/dd/Build/Products/Debug-iphonesimulator/iosApp.app"
-SIM_NAME="kids-stories-shots-$$"
 
 [ -d "$APP" ] || { echo "FAIL: no app at $APP" >&2; exit 1; }
 
-UDID="$(xcrun simctl create "$SIM_NAME" "$DEVICE_TYPE")"
+# This runner's own simulator of DEVICE_TYPE, kept between runs: a new simulator downloads about 650 MB of
+# Siri assets on its first boot (task 1476). One per runner, so parallel jobs on one Mac never share a device.
+# shellcheck source=scripts/ios-sim.sh
+. "$ROOT/scripts/ios-sim.sh"
+UDID="$(ios_sim_reuse kids-stories "$DEVICE_TYPE")" || { echo "FAIL: no '$DEVICE_TYPE' simulator" >&2; exit 1; }
 cleanup() {
-  xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true
-  xcrun simctl delete "$UDID" >/dev/null 2>&1 || true
+  ios_sim_release "$UDID"
 }
 trap cleanup EXIT
 xcrun simctl boot "$UDID"
 xcrun simctl bootstatus "$UDID" -b >/dev/null
+# Fresh install every run: the simulator is reused, so remove the last run's app and its data first.
+xcrun simctl uninstall "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
 xcrun simctl install "$UDID" "$APP"
 # Prints "<bundle id>: <pid>"; simulator apps are processes on the Mac itself.
 pid="$(xcrun simctl launch "$UDID" "$BUNDLE_ID" | awk '{print $NF}')"

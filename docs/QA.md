@@ -32,10 +32,10 @@ Before a build goes to TestFlight and the LAN page, it is walked on the Android 
 | A line with no clip (name set to Zoe) | PASS: the TTS engine speaks it, and the pill moves through it in order. | PASS: the platform voice reads it (the text-to-speech bundles load only then), and 16 of 16 words light up in order. | PASS: it goes to speechSynthesis. |
 | No crash or page error | PASS | PASS | PASS |
 
-Sizes, from 0529451 (before narration) to f9889ed:
+Sizes, from 0529451 (before narration) to 171c3d5 (main when measured; the two later commits change only the prototype and an iOS test hook):
 - **Android:** the release APK (unsigned both times) grew from 3,504,269 to 6,608,402 bytes (+3.1 MB). The narration clips are 2,958,731 bytes of that. The signed LAN APK is 6,620,694 bytes.
 - **iPad:** the release IPA grew from 12,365,137 to 15,449,161 bytes (+3.1 MB).
 
 ### Walks (task 1342)
-- **Android emulator (debug build of the same code):** all three stories ran from the gift to the end screen, with no crash: Pip 6 screens, the snowy story 7, the bedtime story 6. Review of the 43 screenshots found no app defects. Story-content nits (sky time, props carried from page to page) went to task 1544.
+- **Android emulator (the debug APK of 171c3d5; the 0.1.48 release APK of f9889ed then passed `narration_check.py` and `highlight_check.py`):** all three stories ran from the gift to the end screen, with no crash: Pip 6 screens, the snowy story 7, the bedtime story 6. Review of the 43 screenshots found no app defects. Story-content nits (sky time, props carried from page to page) went to task 1544.
 - **iPad simulator (iPad Pro 13-inch (M5), iOS 27.2, main f9889ed):** with Maestro and `KS_DAY_SHIFT` 0, 1 and 2, all three stories ran from the gift to the end screen with no failed step. They took the same paths as on Android: Pip 5 pages, the snowy story 6, the bedtime story 5, each followed by its end screen. Review of the 20 screenshots found no app defects: the app is full screen, nothing is cut off, and every story page has its Next arrow. On the 4:3 screen the stage keeps its aspect ratio, on paper-coloured bands above and below; the Android tablet has the same bands at its sides.

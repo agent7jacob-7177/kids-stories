@@ -45,6 +45,12 @@ interface HelpMoment {
      * composition, so a moment backs it with snapshot state. Added by the task 1332 review; default: none.
      */
     val hiddenProps: Set<TargetRef.Prop> get() = emptySet()
+
+    /**
+     * Props that glow right now (player.css `.prop.counted`: the count moment's counted props). The scene reads it
+     * through [SceneRefs.glowSource], which the host sets, so it should be backed by snapshot state. Default: none.
+     */
+    val glowProps: Set<TargetRef.Prop> get() = emptySet()
 }
 
 /**

@@ -29,14 +29,23 @@ internal data class PlacedFriend(
     val x: Float,
     val y: Float,
     val mirror: Boolean,
+    /** Set on a revealed friend: where it hid, so the scene can animate its arc to ([x], [y]). */
+    val arcFrom: Pt? = null,
 ) {
     val scale: Float
         get() = ArtGeometry.FRIENDS.getValue(id).scale * if (spot == "tree") ArtGeometry.IN_TREE_SCALE else 1f
 }
 
+/** A hidden friend that is still hiding: drawn behind [behind] (null: after every prop), peeking over it. */
+internal class PeekingFriend(
+    val friend: PlacedFriend,
+    val behind: PlacedProp?,
+)
+
 internal class SceneLayout(
     val props: List<PlacedProp>,
     val friends: List<PlacedFriend>,
+    val peeking: List<PeekingFriend> = emptyList(),
 )
 
 /** Port of player.js `renderScene`'s placement: prop slots (preferred, then zone, first free) and friend spots. */
@@ -65,17 +74,8 @@ internal fun layoutScene(
             .filter { it.spot != "hidden" }
             .map { it.spot }
             .toSet()
-    val friends =
-        scene.friends.filter { it.spot != "hidden" || it.who in revealed }.map { f ->
-            val spot = if (f.spot == "hidden") revealedSpot(geo, props, friendSpots) else f.spot
-            val at = geo.spots[spot] ?: geo.spots.getValue("middle")
-            val faces = requireNotNull(ArtGeometry.FRIENDS[f.who]) { "Unknown friend: ${f.who}" }.faces
-            val mirror =
-                (faces == "left" && at.x < SceneConstants.FACE_SPLIT_LEFT) ||
-                    (faces == "right" && at.x > SceneConstants.FACE_SPLIT_RIGHT)
-            PlacedFriend(f.who, f.pose, spot, at.x, at.y, mirror)
-        }
-    return SceneLayout(props, friends)
+    val (friends, peeking) = placeFriends(scene, geo, props, friendSpots, revealed)
+    return SceneLayout(props, friends, peeking)
 }
 
 /**
@@ -103,12 +103,42 @@ private val HIDE_KINDS = setOf("bush", "log", "leaf-pile", "snow-pile")
 /** player.js `reveal`: a revealed friend steps to the free spot nearest its hiding place (not water, tree, hilltop). */
 private fun revealedSpot(
     geo: SettingGeo,
-    props: List<PlacedProp>,
+    hideX: Float,
     taken: Set<String>,
-): String {
-    val hideX =
-        (props.firstOrNull { it.kind in HIDE_KINDS }?.x ?: geo.spots.getValue("middle").x) + SceneConstants.HIDDEN_DX
-    return geo.spots.keys
+): String =
+    geo.spots.keys
         .filter { it !in taken && it !in setOf("water", "tree", "hilltop") }
         .minByOrNull { kotlin.math.abs(geo.spots.getValue(it).x - hideX) } ?: "middle"
+
+/** Standing friends, revealed ones (with their arc) and the ones still hiding behind the first hide prop. */
+private fun placeFriends(
+    scene: Scene,
+    geo: SettingGeo,
+    props: List<PlacedProp>,
+    friendSpots: Set<String>,
+    revealed: Set<String>,
+): Pair<List<PlacedFriend>, List<PeekingFriend>> {
+    val hideProp = props.firstOrNull { it.kind in HIDE_KINDS }
+    // player.js: a hiding friend stands 10 units right of its prop and 2 up.
+    val hideBase = hideProp?.let { Pt(it.x, it.y) } ?: geo.spots.getValue("middle")
+    val hideAt = Pt(hideBase.x + SceneConstants.HIDDEN_DX, hideBase.y - 2f)
+    val peeking = ArrayList<PeekingFriend>()
+    val friends = ArrayList<PlacedFriend>()
+    for (f in scene.friends) {
+        val faces = requireNotNull(ArtGeometry.FRIENDS[f.who]) { "Unknown friend: ${f.who}" }.faces
+
+        fun mirrorAt(x: Float) =
+            (faces == "left" && x < SceneConstants.FACE_SPLIT_LEFT) ||
+                (faces == "right" && x > SceneConstants.FACE_SPLIT_RIGHT)
+        if (f.spot == "hidden" && f.who !in revealed) {
+            val hiding = PlacedFriend(f.who, f.pose, "hidden", hideAt.x, hideAt.y, mirrorAt(hideAt.x))
+            peeking += PeekingFriend(hiding, hideProp)
+        } else {
+            val revealedNow = f.spot == "hidden"
+            val spot = if (revealedNow) revealedSpot(geo, hideAt.x, friendSpots) else f.spot
+            val at = geo.spots[spot] ?: geo.spots.getValue("middle")
+            friends += PlacedFriend(f.who, f.pose, spot, at.x, at.y, mirrorAt(at.x), if (revealedNow) hideAt else null)
+        }
+    }
+    return friends to peeking
 }

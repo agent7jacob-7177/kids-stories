@@ -55,6 +55,11 @@ class HelpHost(
 ) {
     val scope = HelpScope(refs, sounds, narrator, ::complete, reveal, hints.finger)
 
+    init {
+        // The scene draws the glow for the props the moment marks (task 1482); StoryScreen need not pass them.
+        refs.glowSource = { moment.glowProps }
+    }
+
     /** The banner now, or null when it is hidden. */
     var banner: BannerState? by mutableStateOf(null)
         private set

@@ -87,6 +87,13 @@ private class RecordingPlayer(
         onWord(-1)
     }
 
+    override suspend fun playSpan(
+        clipBytes: ByteArray,
+        startS: Double,
+        endS: Double,
+        rate: Float,
+    ) = Unit
+
     override fun stop() = Unit
 }
 

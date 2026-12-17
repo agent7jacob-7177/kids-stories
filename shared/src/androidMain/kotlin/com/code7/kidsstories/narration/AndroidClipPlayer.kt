@@ -20,6 +20,8 @@ internal interface ClipMediaPlayer {
 
     fun prepare()
 
+    fun seekTo(positionMs: Int)
+
     fun start()
 
     /**
@@ -42,6 +44,8 @@ private class PlatformClipMediaPlayer : ClipMediaPlayer {
     override fun setDataSource(path: String) = mediaPlayer.setDataSource(path)
 
     override fun prepare() = mediaPlayer.prepare()
+
+    override fun seekTo(positionMs: Int) = mediaPlayer.seekTo(positionMs)
 
     override fun start() = mediaPlayer.start()
 
@@ -77,6 +81,36 @@ internal class AndroidClipPlayerEngine(
         rate: Float,
         onWord: (index: Int) -> Unit,
     ) {
+        playSession(clipBytes, rate, startMs = null) { session, mp ->
+            emitWordTimings(session, mp, wordTimings, onWord)
+            if (!session.stopped) onWord(END_OF_LINE)
+        }
+    }
+
+    override suspend fun playSpan(
+        clipBytes: ByteArray,
+        startS: Double,
+        endS: Double,
+        rate: Float,
+    ) {
+        val endMs = (endS * MS_PER_S).toInt()
+        playSession(clipBytes, rate, startMs = (startS * MS_PER_S).toInt()) { session, mp ->
+            while (!session.stopped && mp.isPlaying && mp.currentPositionMs < endMs) delay(POLL_MS)
+            // Stop at the end of the span (or the clip, if that comes first).
+            tearDownSession(expected = session, stopPlayback = true)
+        }
+    }
+
+    /**
+     * Writes the clip to a temp file, prepares a player (seeking to [startMs] if given), starts it exactly once and
+     * runs [track] while it plays. The temp file and the player are always cleaned up.
+     */
+    private suspend fun playSession(
+        clipBytes: ByteArray,
+        rate: Float,
+        startMs: Int?,
+        track: suspend (ActivePlayback, ClipMediaPlayer) -> Unit,
+    ) {
         stop()
         val tmp = File(cacheDirProvider(), "clip_${System.nanoTime()}_${nextFileId.incrementAndGet()}.m4a")
         val session = ActivePlayback()
@@ -87,10 +121,10 @@ internal class AndroidClipPlayerEngine(
             tmp.writeBytes(clipBytes)
             val mp = preparePlayer(session, tmp.absolutePath)
             if (mp != null && !session.stopped) {
+                if (startMs != null) mp.seekTo(startMs)
                 // After prepare(): setSpeed on a prepared player starts it, so it replaces start() (exactly one start).
                 if (rate == 1f) mp.start() else mp.setSpeed(rate)
-                emitWordTimings(session, mp, wordTimings, onWord)
-                if (!session.stopped) onWord(END_OF_LINE)
+                track(session, mp)
             }
         } catch (ce: CancellationException) {
             throw ce

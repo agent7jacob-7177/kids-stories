@@ -59,6 +59,33 @@ class ClipNarrator(
         }
     }
 
+    /**
+     * Plays word [wordIndex] of a line that has a clip as just that word's span of the clip; any other line (no clip,
+     * no timing for that word, unreadable clip or failed playback) goes to the platform narrator's [sayWord].
+     */
+    override suspend fun sayWord(
+        text: String,
+        wordIndex: Int,
+        rate: Float,
+    ) {
+        stop()
+        val idx = index ?: loadIndex().also { index = it }
+        val entry = idx[normalise(text)]
+        val span = entry?.words?.getOrNull(wordIndex)
+        if (entry == null || span == null || span.size < 2) {
+            inner().sayWord(text, wordIndex, rate)
+            return
+        }
+        try {
+            val clipBytes = readClip("files/voice/${entry.file}")
+            clipPlayer().playSpan(clipBytes, span[0], span[1], clipRate(entry, rate))
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (_: Throwable) {
+            inner().sayWord(text, wordIndex, rate)
+        }
+    }
+
     /** 0.85 for a `common/` clip in a bedtime story, else 1.0. */
     private fun clipRate(
         entry: ClipEntry,
@@ -129,6 +156,17 @@ interface ClipPlayer {
         wordTimings: List<List<Double>>,
         rate: Float = 1f,
         onWord: (index: Int) -> Unit,
+    )
+
+    /**
+     * Play only the part of [clipBytes] from [startS] to [endS] (clip seconds), then stop; no word callbacks.
+     * [rate] is as in [play]. Returns when the span has played, or on [stop].
+     */
+    suspend fun playSpan(
+        clipBytes: ByteArray,
+        startS: Double,
+        endS: Double,
+        rate: Float = 1f,
     )
 
     /** Cancel playback immediately. */

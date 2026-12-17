@@ -17,6 +17,20 @@ interface Narrator {
         onWord: (index: Int) -> Unit = {},
     )
 
+    /**
+     * Says word [wordIndex] of [text] (indexes as in [wordRanges]) on its own, as a tap on that word. The default has
+     * the voice speak the word; an out-of-range index says nothing. A narrator with recordings may play the word's
+     * part of the recording instead.
+     */
+    suspend fun sayWord(
+        text: String,
+        wordIndex: Int,
+        rate: Float = 1f,
+    ) {
+        val word = wordsOf(text).getOrNull(wordIndex) ?: return
+        say(word, rate)
+    }
+
     /** Cancels speech at once. A suspended [say] returns. */
     fun stop()
 }

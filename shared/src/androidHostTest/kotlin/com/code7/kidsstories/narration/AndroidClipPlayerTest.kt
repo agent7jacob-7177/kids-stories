@@ -241,6 +241,35 @@ class AndroidClipPlayerTest : PlatformTestBase() {
             assertEquals(1, fake.startCalls)
         }
 
+    @Test
+    fun spanSeeksToStartStopsAtEndAndDeletesTempFile() =
+        runBlocking {
+            val fake =
+                FakeClipMediaPlayer(positionsMs = listOf(500, 600, 700, 800, 900), stayPlayingUntilStopped = true)
+            val engine = AndroidClipPlayerEngine(cacheDirProvider = { tempCacheDir }, playerFactory = { fake })
+
+            engine.playSpan(byteArrayOf(1, 2), startS = 0.5, endS = 0.8)
+
+            assertEquals(listOf(500), fake.seeks)
+            assertEquals(1, fake.startCalls)
+            assertEquals(1, fake.stopCalls, "the span must be stopped at its end")
+            assertEquals(1, fake.releaseCalls)
+            assertTrue(tempCacheDir.listFiles().orEmpty().isEmpty(), "Temp clip file should be deleted after a span")
+        }
+
+    @Test
+    fun spanAtBedtimeRateSetsSpeedAndSeeksBeforeStarting() =
+        runBlocking {
+            val fake = FakeClipMediaPlayer(positionsMs = listOf(100, 300))
+            val engine = AndroidClipPlayerEngine(cacheDirProvider = { tempCacheDir }, playerFactory = { fake })
+
+            engine.playSpan(byteArrayOf(1), startS = 0.1, endS = 0.2, rate = 0.85f)
+
+            assertEquals(listOf(100), fake.seeks)
+            assertEquals(listOf(0.85f), fake.speeds)
+            assertEquals(0, fake.startCalls)
+        }
+
     private class FakeClipMediaPlayer(
         private val positionsMs: List<Int> = emptyList(),
         private val stayPlayingUntilStopped: Boolean = false,
@@ -259,6 +288,11 @@ class AndroidClipPlayerTest : PlatformTestBase() {
         var startCalls = 0
             private set
         val speeds = mutableListOf<Float>()
+        val seeks = mutableListOf<Int>()
+
+        override fun seekTo(positionMs: Int) {
+            seeks += positionMs
+        }
 
         override fun setDataSource(path: String) {
             onSetDataSource(path)

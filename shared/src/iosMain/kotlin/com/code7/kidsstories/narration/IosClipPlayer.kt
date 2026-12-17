@@ -61,6 +61,27 @@ internal object IosClipPlayer : ClipPlayer {
         if (!stopped) onWord(END_OF_LINE)
     }
 
+    override suspend fun playSpan(
+        clipBytes: ByteArray,
+        startS: Double,
+        endS: Double,
+        rate: Float,
+    ) {
+        stop()
+        stopped = false
+        val mp = AVAudioPlayer(data = clipBytes.toNSData(), error = null)
+        player = mp
+        if (rate != 1f) {
+            mp.enableRate = true
+            mp.rate = rate
+        }
+        mp.prepareToPlay()
+        mp.currentTime = startS
+        mp.play()
+        while (!stopped && mp.playing && mp.currentTime < endS) delay(POLL_MS)
+        if (!stopped) stop()
+    }
+
     override fun stop() {
         stopped = true
         player?.stop()

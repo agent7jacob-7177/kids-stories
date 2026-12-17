@@ -14,6 +14,7 @@ private class FakeClipPlayer : ClipPlayer {
     var lastTimings = emptyList<List<Double>>()
     var lastOnWord: ((Int) -> Unit)? = null
     var lastRate = -1f
+    val spans = mutableListOf<Triple<Double, Double, Float>>()
 
     override suspend fun play(
         clipBytes: ByteArray,
@@ -27,6 +28,15 @@ private class FakeClipPlayer : ClipPlayer {
         lastOnWord = onWord
     }
 
+    override suspend fun playSpan(
+        clipBytes: ByteArray,
+        startS: Double,
+        endS: Double,
+        rate: Float,
+    ) {
+        spans += Triple(startS, endS, rate)
+    }
+
     override fun stop() = Unit
 }
 
@@ -34,6 +44,15 @@ private class FakeClipPlayer : ClipPlayer {
 private class FakeInnerNarrator : Narrator {
     val said = mutableListOf<String>()
     var stops = 0
+    val wordsSaid = mutableListOf<Pair<String, Int>>()
+
+    override suspend fun sayWord(
+        text: String,
+        wordIndex: Int,
+        rate: Float,
+    ) {
+        wordsSaid += text to wordIndex
+    }
 
     override suspend fun say(
         text: String,
@@ -189,6 +208,13 @@ class ClipNarratorTest {
                         onWord: (index: Int) -> Unit,
                     ): Unit = error("player broken")
 
+                    override suspend fun playSpan(
+                        clipBytes: ByteArray,
+                        startS: Double,
+                        endS: Double,
+                        rate: Float,
+                    ): Unit = error("player broken")
+
                     override fun stop() = Unit
                 }
             val inner = FakeInnerNarrator()
@@ -217,6 +243,13 @@ class ClipNarratorTest {
                         rate: Float,
                         onWord: (index: Int) -> Unit,
                     ): Unit = throw CancellationException("cancelled")
+
+                    override suspend fun playSpan(
+                        clipBytes: ByteArray,
+                        startS: Double,
+                        endS: Double,
+                        rate: Float,
+                    ): Unit = error("player broken")
 
                     override fun stop() = Unit
                 }
@@ -302,4 +335,80 @@ class ClipNarratorTest {
 
     @Test
     fun normalCommonClipPlaysAtNormalSpeed() = runTest { assertEquals(1f, rateFor("common/abc.m4a", 1f)) }
+
+    @Test
+    fun tappedWordPlaysItsSpanOfTheClip() =
+        runTest {
+            val player = FakeClipPlayer()
+            val inner = FakeInnerNarrator()
+            val manifest = manifestWith("story/abc.m4a")
+            val narrator = ClipNarrator({ inner }, { player }, { manifest }, fakeReadClip)
+            narrator.sayWord("Hi  there", 1, 1f)
+            assertEquals(listOf(Triple(0.5, 0.8, 1f)), player.spans)
+            assertFalse(player.played)
+            assertEquals(0, inner.wordsSaid.size)
+        }
+
+    @Test
+    fun tappedWordInBedtimeCommonClipUsesTheBedtimeRate() =
+        runTest {
+            val player = FakeClipPlayer()
+            val manifest = manifestWith("common/abc.m4a")
+            val narrator = ClipNarrator({ FakeInnerNarrator() }, { player }, { manifest }, fakeReadClip)
+            narrator.sayWord("Hi there", 0, 0.82f)
+            assertEquals(listOf(Triple(0.1, 0.3, 0.85f)), player.spans)
+        }
+
+    @Test
+    fun tappedWordWithoutAClipOrTimingFallsBackToInner() =
+        runTest {
+            val player = FakeClipPlayer()
+            val inner = FakeInnerNarrator()
+            val manifest = manifestWith("story/abc.m4a")
+            val narrator = ClipNarrator({ inner }, { player }, { manifest }, fakeReadClip)
+            narrator.sayWord("No clip here", 1, 1f)
+            narrator.sayWord("Hi there", 5, 1f)
+            assertEquals(listOf("No clip here" to 1, "Hi there" to 5), inner.wordsSaid)
+            assertTrue(player.spans.isEmpty())
+        }
+
+    @Test
+    fun tappedWordFallsBackToInnerWhenSpanPlaybackFails() =
+        runTest {
+            val inner = FakeInnerNarrator()
+            val manifest = manifestWith("story/abc.m4a")
+            val failing =
+                object : ClipPlayer by FakeClipPlayer() {
+                    override suspend fun playSpan(
+                        clipBytes: ByteArray,
+                        startS: Double,
+                        endS: Double,
+                        rate: Float,
+                    ): Unit = error("broken")
+                }
+            ClipNarrator({ inner }, { failing }, { manifest }, fakeReadClip).sayWord("Hi there", 0, 1f)
+            assertEquals(listOf("Hi there" to 0), inner.wordsSaid)
+        }
+
+    @Test
+    fun defaultSayWordSpeaksJustThatWord() =
+        runTest {
+            // The interface default, through a narrator that does not override it.
+            val spoken = mutableListOf<String>()
+            val narrator =
+                object : Narrator {
+                    override suspend fun say(
+                        text: String,
+                        rate: Float,
+                        onWord: (index: Int) -> Unit,
+                    ) {
+                        spoken += text
+                    }
+
+                    override fun stop() = Unit
+                }
+            narrator.sayWord("one two three", 1)
+            narrator.sayWord("one two three", 9)
+            assertEquals(listOf("two"), spoken)
+        }
 }

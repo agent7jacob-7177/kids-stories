@@ -42,6 +42,32 @@ class SettingsPersistenceTest {
         }
 
     @Test
+    fun quickEditsAreSavedInOrderAndAwaitSavedCoversThemAll() =
+        runTest {
+            // A name typed letter by letter, then the sound switch: every save must land, the last name last.
+            // Repeated, because the saves run on Dispatchers.Default and a lost or reordered save is a race.
+            repeat(QUICK_EDIT_ROUNDS) { round ->
+                val temp = TempStore()
+                try {
+                    val first = AppSettings(store = temp.open(), scope = temp.scope())
+                    first.load()
+                    val typed = "Mia-Rose"
+                    for (n in 1..typed.length) first.childName = typed.take(n)
+                    first.soundOn = false
+                    first.awaitSaved()
+                    temp.closeApp()
+
+                    val second = AppSettings(store = temp.open(), scope = temp.scope())
+                    second.load()
+                    assertEquals(typed, second.childName, "round $round")
+                    assertFalse(second.soundOn, "round $round")
+                } finally {
+                    temp.delete()
+                }
+            }
+        }
+
+    @Test
     fun progressSurvivesANewInstance() =
         runTest {
             val temp = TempStore()
@@ -226,4 +252,8 @@ class SettingsPersistenceTest {
             narrator.say("one two three")
             assertEquals(1, voice.said)
         }
+
+    private companion object {
+        const val QUICK_EDIT_ROUNDS = 100
+    }
 }

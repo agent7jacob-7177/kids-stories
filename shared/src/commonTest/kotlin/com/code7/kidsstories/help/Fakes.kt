@@ -15,6 +15,7 @@ class FakeNarrator(
     private val lineMs: Long = 400,
 ) : Narrator {
     val said = mutableListOf<String>()
+    val rates = mutableListOf<Float>()
     var stops = 0
 
     override suspend fun say(
@@ -23,6 +24,7 @@ class FakeNarrator(
         onWord: (index: Int) -> Unit,
     ) {
         said += text
+        rates += rate
         try {
             wordsOf(text).indices.forEach { onWord(it) }
             delay(lineMs)

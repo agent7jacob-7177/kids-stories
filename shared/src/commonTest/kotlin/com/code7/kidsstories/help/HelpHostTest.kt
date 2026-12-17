@@ -22,6 +22,7 @@ class HelpHostTest {
         val moment: FakeMoment = FakeMoment(),
         isEnd: Boolean = false,
         after: String? = "Hello, Pip!",
+        rate: Float = 1f,
     ) {
         val narrator = FakeNarrator()
         val sounds = FakeSounds()
@@ -39,6 +40,7 @@ class HelpHostTest {
                 afterText = { after },
                 isEnd = isEnd,
                 onEndReached = { ended++ },
+                rate = rate,
             )
     }
 
@@ -83,6 +85,20 @@ class HelpHostTest {
             pass(400)
             assertTrue(rig.moment.autoRan)
             assertEquals(listOf<HelpResult>(HelpResult.Done), rig.results)
+        }
+
+    @Test
+    fun aBedtimeHostSaysEveryLineAtTheStorysRate() =
+        runTest {
+            // The shared "Let's do it together!" clip only slows to 0.85 when the bedtime rate reaches the narrator
+            // (ClipNarrator, task 1394); the host used to say its lines at 1f (review of tasks 1394-1395).
+            val rig = Rig(this, rate = 0.82f)
+            rig.host.start("Tap Pip!")
+            pass(16_000) // the auto help says the shared line, then the fake moment completes
+            pass(400)
+            pass(400) // the after line
+            assertEquals(listOf("Tap Pip!", HostConst.LETS_DO_IT_TOGETHER, "Hello, Pip!"), rig.narrator.said)
+            assertEquals(listOf(0.82f, 0.82f, 0.82f), rig.narrator.rates)
         }
 
     @Test

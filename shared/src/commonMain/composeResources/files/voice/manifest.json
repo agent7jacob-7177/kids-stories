@@ -1015,41 +1015,41 @@
     ]
    ]
   },
-  "Can you pick a colour for the flower?": {
-   "file": "pips-big-paddle/c235d91fa2.m4a",
-   "duration": 1.87,
+  "Can you pick a color for the flower?": {
+   "file": "pips-big-paddle/782350d7c9.m4a",
+   "duration": 1.89,
    "words": [
     [
      0.101,
-     0.201
+     0.181
     ],
     [
-     0.282,
-     0.362
+     0.261,
+     0.322
     ],
     [
-     0.442,
-     0.583
+     0.402,
+     0.543
     ],
     [
-     0.643,
-     0.683
+     0.623,
+     0.663
     ],
     [
-     0.764,
-     1.046
+     0.724,
+     0.985
     ],
     [
-     1.126,
-     1.206
+     1.066,
+     1.146
     ],
     [
-     1.267,
-     1.327
+     1.206,
+     1.267
     ],
     [
-     1.387,
-     1.79
+     1.347,
+     1.789
     ]
    ]
   },
@@ -2597,54 +2597,54 @@
     ]
    ]
   },
-  "Now the scarf. Which colour would Aditi like?": {
-   "file": "the-snowy-surprise/76a5a4d813.m4a",
-   "duration": 3.34,
+  "Now the scarf. Which color would Aditi like?": {
+   "file": "the-snowy-surprise/617f5ee12c.m4a",
+   "duration": 3.3,
    "words": [
     [
-     0.181,
-     0.302
+     0.402,
+     0.543
     ],
     [
-     0.382,
-     0.483
+     0.644,
+     0.724
     ],
     [
-     0.543,
-     0.905
+     0.785,
+     1.167
     ],
     [
-     1.529,
-     1.71
+     1.67,
+     1.851
     ],
     [
-     1.831,
-     2.133
+     1.972,
+     2.274
     ],
     [
-     2.173,
-     2.314
+     2.314,
+     2.455
     ],
     [
-     2.374,
-     2.777
+     2.495,
+     2.837
     ],
     [
-     2.857,
-     3.119
+     2.918,
+     3.139
     ]
    ]
   },
-  "Now the scarf. Which colour would friend like?": {
-   "file": "the-snowy-surprise/aad5b90972.m4a",
-   "duration": 2.86,
+  "Now the scarf. Which color would friend like?": {
+   "file": "the-snowy-surprise/0519795045.m4a",
+   "duration": 2.94,
    "words": [
     [
      0.181,
      0.302
     ],
     [
-     0.383,
+     0.403,
      0.483
     ],
     [
@@ -2657,19 +2657,19 @@
     ],
     [
      1.712,
-     1.954
+     1.973
     ],
     [
      2.014,
-     2.135
+     2.155
     ],
     [
-     2.195,
-     2.397
+     2.215,
+     2.437
     ],
     [
-     2.477,
-     2.699
+     2.517,
+     2.759
     ]
    ]
   },
@@ -3803,33 +3803,33 @@
     ]
    ]
   },
-  "Which colour should the scarf be?": {
-   "file": "the-snowy-surprise/1f272ec180.m4a",
-   "duration": 2.3,
+  "Which color should the scarf be?": {
+   "file": "the-snowy-surprise/795789ff60.m4a",
+   "duration": 2.02,
    "words": [
     [
      0.182,
-     0.363
+     0.364
     ],
     [
-     0.504,
-     0.807
+     0.485,
+     0.808
     ],
     [
-     0.888,
-     1.069
+     0.889,
+     1.05
     ],
     [
-     1.11,
-     1.19
+     1.091,
+     1.151
     ],
     [
-     1.271,
-     1.594
+     1.212,
+     1.535
     ],
     [
-     2.078,
-     2.118
+     1.677,
+     1.919
     ]
    ]
   },

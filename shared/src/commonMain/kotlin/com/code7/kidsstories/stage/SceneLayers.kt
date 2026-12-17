@@ -202,6 +202,7 @@ internal fun EmitLayer(
     snowmanItems: Set<String>,
     ctx: SceneCtx,
     celestialBliss: Boolean = false,
+    glowProps: Set<TargetRef.Prop> = emptySet(),
 ) {
     SceneLayer {
         if (geo.snow) Snow(ctx)
@@ -211,13 +212,15 @@ internal fun EmitLayer(
             i,
             p,
             ->
+            // A counted star or firefly glows like any counted prop (player.css `.prop.counted .pp`).
+            val glow = TargetRef.Prop(p.kind, p.index) in glowProps
             if (p.kind == "firefly" && ctx.animate) {
                 // player.css `float`: the firefly drifts 8 right and 14 up and back every 3 s.
                 Box(Modifier.fillMaxSize().graphicsLayer { translate(ctx, FireflyFloat.at(ctx.time.longValue)) }) {
-                    PropItem(p, SceneConstants.ORDER_EMIT + i, snowmanItems, ctx)
+                    PropItem(p, SceneConstants.ORDER_EMIT + i, snowmanItems, ctx, glow = glow)
                 }
             } else {
-                PropItem(p, SceneConstants.ORDER_EMIT + i, snowmanItems, ctx)
+                PropItem(p, SceneConstants.ORDER_EMIT + i, snowmanItems, ctx, glow = glow)
             }
         }
         if (scene.time != "day") {
@@ -243,7 +246,18 @@ private fun Halo(
 ) {
     val r = SceneConstants.HALO_SIZE
     val alpha = if (dim) 0.3f else 1f
-    Canvas(Modifier.offset(ctx.u(x - r / 2), ctx.u(y - r / 2)).size(ctx.u(r))) {
+    // A dimmed halo (`.halo.dim`) does not move.
+    val pulse =
+        if (ctx.animate && !dim) {
+            Modifier.graphicsLayer {
+                val scale = haloPulseScale(ctx.time.longValue)
+                scaleX = scale
+                scaleY = scale
+            }
+        } else {
+            Modifier
+        }
+    Canvas(Modifier.offset(ctx.u(x - r / 2), ctx.u(y - r / 2)).size(ctx.u(r)).then(pulse)) {
         val radius = size.width / 2
         // `radial-gradient(circle, ...)` on a square reaches its last stop at the far corner, so its radius is the
         // half-diagonal.

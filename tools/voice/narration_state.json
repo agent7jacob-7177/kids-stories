@@ -56,6 +56,66 @@
     ]
    ]
   },
+  "0519795045": {
+   "aligned": true,
+   "conf": 0.969,
+   "cos": 0.9883,
+   "cps": 16.423,
+   "duration": 2.94,
+   "file": "the-snowy-surprise/0519795045.m4a",
+   "first": {
+    "conf": 0.969,
+    "cos": 0.9883,
+    "cps": 16.423,
+    "wer": 0.0
+   },
+   "hyp": "now the scarf which color would friend like",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Now the scarf. Which color would friend like?",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.181,
+     0.302
+    ],
+    [
+     0.403,
+     0.483
+    ],
+    [
+     0.544,
+     0.906
+    ],
+    [
+     1.45,
+     1.631
+    ],
+    [
+     1.712,
+     1.973
+    ],
+    [
+     2.014,
+     2.155
+    ],
+    [
+     2.215,
+     2.437
+    ],
+    [
+     2.517,
+     2.759
+    ]
+   ]
+  },
   "0608452834": {
    "aligned": true,
    "conf": 0.968,
@@ -597,58 +657,6 @@
     [
      1.508,
      1.89
-    ]
-   ]
-  },
-  "1f272ec180": {
-   "aligned": true,
-   "conf": 0.813,
-   "cos": 0.9845,
-   "cps": 15.349,
-   "duration": 2.3,
-   "file": "the-snowy-surprise/1f272ec180.m4a",
-   "first": {
-    "conf": 0.813,
-    "cos": 0.9845,
-    "cps": 15.349,
-    "wer": 0.167
-   },
-   "hyp": "which color should the scarf be",
-   "kinds": [
-    "prompt"
-   ],
-   "mode": "day",
-   "repeated": 0,
-   "seed": 1363,
-   "skipped": 0,
-   "story": "the-snowy-surprise",
-   "text": "Which colour should the scarf be?",
-   "tries": 1,
-   "wer": 0.167,
-   "words": [
-    [
-     0.182,
-     0.363
-    ],
-    [
-     0.504,
-     0.807
-    ],
-    [
-     0.888,
-     1.069
-    ],
-    [
-     1.11,
-     1.19
-    ],
-    [
-     1.271,
-     1.594
-    ],
-    [
-     2.078,
-     2.118
     ]
    ]
   },
@@ -2096,6 +2104,66 @@
     ]
    ]
   },
+  "617f5ee12c": {
+   "aligned": true,
+   "conf": 0.939,
+   "cos": 0.9886,
+   "cps": 14.194,
+   "duration": 3.3,
+   "file": "the-snowy-surprise/617f5ee12c.m4a",
+   "first": {
+    "conf": 0.905,
+    "cos": 0.9877,
+    "cps": 15.884,
+    "wer": 0.375
+   },
+   "hyp": "now the scarf which colour would a deety like",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1366,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Now the scarf. Which color would Aditi like?",
+   "tries": 4,
+   "wer": 0.375,
+   "words": [
+    [
+     0.402,
+     0.543
+    ],
+    [
+     0.644,
+     0.724
+    ],
+    [
+     0.785,
+     1.167
+    ],
+    [
+     1.67,
+     1.851
+    ],
+    [
+     1.972,
+     2.274
+    ],
+    [
+     2.314,
+     2.455
+    ],
+    [
+     2.495,
+     2.837
+    ],
+    [
+     2.918,
+     3.139
+    ]
+   ]
+  },
   "6187fcd7a0": {
    "aligned": true,
    "conf": 0.963,
@@ -2628,63 +2696,63 @@
     ]
    ]
   },
-  "76a5a4d813": {
+  "782350d7c9": {
    "aligned": true,
-   "conf": 0.927,
-   "cos": 0.9879,
-   "cps": 14.241,
-   "duration": 3.34,
-   "file": "the-snowy-surprise/76a5a4d813.m4a",
+   "conf": 0.979,
+   "cos": 0.985,
+   "cps": 20.571,
+   "duration": 1.89,
+   "file": "pips-big-paddle/782350d7c9.m4a",
    "first": {
-    "conf": 0.927,
-    "cos": 0.9879,
-    "cps": 14.241,
-    "wer": 0.25
+    "conf": 0.969,
+    "cos": 0.9837,
+    "cps": 20.69,
+    "wer": 0.0
    },
-   "hyp": "now the scarf which colour would a deety like",
+   "hyp": "can you pick a color for the flower",
    "kinds": [
-    "text"
+    "prompt"
    ],
    "mode": "day",
    "repeated": 0,
-   "seed": 1363,
+   "seed": 1366,
    "skipped": 0,
-   "story": "the-snowy-surprise",
-   "text": "Now the scarf. Which colour would Aditi like?",
+   "story": "pips-big-paddle",
+   "text": "Can you pick a color for the flower?",
    "tries": 4,
-   "wer": 0.25,
+   "wer": 0.0,
    "words": [
     [
-     0.181,
-     0.302
+     0.101,
+     0.181
     ],
     [
-     0.382,
-     0.483
+     0.261,
+     0.322
     ],
     [
-     0.543,
-     0.905
+     0.402,
+     0.543
     ],
     [
-     1.529,
-     1.71
+     0.623,
+     0.663
     ],
     [
-     1.831,
-     2.133
+     0.724,
+     0.985
     ],
     [
-     2.173,
-     2.314
+     1.066,
+     1.146
     ],
     [
-     2.374,
-     2.777
+     1.206,
+     1.267
     ],
     [
-     2.857,
-     3.119
+     1.347,
+     1.789
     ]
    ]
   },
@@ -2741,6 +2809,58 @@
     [
      3.718,
      4.04
+    ]
+   ]
+  },
+  "795789ff60": {
+   "aligned": true,
+   "conf": 0.924,
+   "cos": 0.9831,
+   "cps": 17.582,
+   "duration": 2.02,
+   "file": "the-snowy-surprise/795789ff60.m4a",
+   "first": {
+    "conf": 0.924,
+    "cos": 0.9831,
+    "cps": 17.582,
+    "wer": 0.167
+   },
+   "hyp": "which colour should the scarf be",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Which color should the scarf be?",
+   "tries": 1,
+   "wer": 0.167,
+   "words": [
+    [
+     0.182,
+     0.364
+    ],
+    [
+     0.485,
+     0.808
+    ],
+    [
+     0.889,
+     1.05
+    ],
+    [
+     1.091,
+     1.151
+    ],
+    [
+     1.212,
+     1.535
+    ],
+    [
+     1.677,
+     1.919
     ]
    ]
   },
@@ -3608,66 +3728,6 @@
     ]
    ]
   },
-  "aad5b90972": {
-   "aligned": true,
-   "conf": 0.974,
-   "cos": 0.9882,
-   "cps": 17.037,
-   "duration": 2.86,
-   "file": "the-snowy-surprise/aad5b90972.m4a",
-   "first": {
-    "conf": 0.974,
-    "cos": 0.9882,
-    "cps": 17.037,
-    "wer": 0.125
-   },
-   "hyp": "now the scarf which color would friend like",
-   "kinds": [
-    "text"
-   ],
-   "mode": "day",
-   "repeated": 0,
-   "seed": 1363,
-   "skipped": 0,
-   "story": "the-snowy-surprise",
-   "text": "Now the scarf. Which colour would friend like?",
-   "tries": 1,
-   "wer": 0.125,
-   "words": [
-    [
-     0.181,
-     0.302
-    ],
-    [
-     0.383,
-     0.483
-    ],
-    [
-     0.544,
-     0.906
-    ],
-    [
-     1.45,
-     1.631
-    ],
-    [
-     1.712,
-     1.954
-    ],
-    [
-     2.014,
-     2.135
-    ],
-    [
-     2.195,
-     2.397
-    ],
-    [
-     2.477,
-     2.699
-    ]
-   ]
-  },
   "ade0f5d531": {
    "aligned": true,
    "conf": 0.951,
@@ -4489,66 +4549,6 @@
     [
      6.218,
      6.619
-    ]
-   ]
-  },
-  "c235d91fa2": {
-   "aligned": true,
-   "conf": 0.963,
-   "cos": 0.9849,
-   "cps": 21.512,
-   "duration": 1.87,
-   "file": "pips-big-paddle/c235d91fa2.m4a",
-   "first": {
-    "conf": 0.963,
-    "cos": 0.9849,
-    "cps": 21.512,
-    "wer": 0.125
-   },
-   "hyp": "can you pick a color for the flower",
-   "kinds": [
-    "prompt"
-   ],
-   "mode": "day",
-   "repeated": 0,
-   "seed": 1363,
-   "skipped": 0,
-   "story": "pips-big-paddle",
-   "text": "Can you pick a colour for the flower?",
-   "tries": 4,
-   "wer": 0.125,
-   "words": [
-    [
-     0.101,
-     0.201
-    ],
-    [
-     0.282,
-     0.362
-    ],
-    [
-     0.442,
-     0.583
-    ],
-    [
-     0.643,
-     0.683
-    ],
-    [
-     0.764,
-     1.046
-    ],
-    [
-     1.126,
-     1.206
-    ],
-    [
-     1.267,
-     1.327
-    ],
-    [
-     1.387,
-     1.79
     ]
    ]
   },

@@ -201,11 +201,11 @@ class StoryEngineTest : PlatformTestBase() {
                 assertEquals(text.replace("%s", "friend"), StoryEngine(s, name).state.value.text, "name=$name")
             }
             assertEquals(
-                "Now the scarf. Which colour would Aditi like?",
+                "Now the scarf. Which color would Aditi like?",
                 advanceTo(StoryEngine(s, "Aditi"), "p6").state.value.text,
             )
             assertEquals(
-                "Now the scarf. Which colour would friend like?",
+                "Now the scarf. Which color would friend like?",
                 advanceTo(StoryEngine(s, null), "p6").state.value.text,
             )
         }

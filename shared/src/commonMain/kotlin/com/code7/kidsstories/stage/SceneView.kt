@@ -140,9 +140,9 @@ fun SceneView(
             SkyLayer(scene, geo, ctx, celestialBliss)
             BackdropLayer(scene, SettingLayer.FAR, SceneConstants.POP_DELAY_FAR, ctx)
             BackdropLayer(scene, SettingLayer.MID, SceneConstants.POP_DELAY_MID, ctx)
+            val glowing = glowProps + refs.glowSource()
             SceneLayer {
                 // player.js: a hiding friend is put in the prop layer just before its prop, so the prop hides it.
-                val glowing = glowProps + refs.glowSource()
                 layout.props.filterNot { it.inEmit }.forEachIndexed { i, p ->
                     layout.peeking.filter { it.behind == p }.forEach {
                         key(
@@ -161,7 +161,7 @@ fun SceneView(
             tintFor(scene.time)?.let { tint ->
                 Box(Modifier.fillMaxSize().drawBehind { drawRect(tint, blendMode = BlendMode.Multiply) })
             }
-            EmitLayer(scene, geo, layout, snowmanItems, ctx, celestialBliss)
+            EmitLayer(scene, geo, layout, snowmanItems, ctx, celestialBliss, glowProps = glowing)
             SceneLayer {
                 layout.friends.forEachIndexed { i, f ->
                     key(f.id) {

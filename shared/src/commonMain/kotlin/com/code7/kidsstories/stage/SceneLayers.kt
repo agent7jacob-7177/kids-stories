@@ -202,6 +202,7 @@ internal fun EmitLayer(
     snowmanItems: Set<String>,
     ctx: SceneCtx,
     celestialBliss: Boolean = false,
+    glowProps: Set<TargetRef.Prop> = emptySet(),
 ) {
     SceneLayer {
         if (geo.snow) Snow(ctx)
@@ -211,13 +212,15 @@ internal fun EmitLayer(
             i,
             p,
             ->
+            // A counted star or firefly glows like any counted prop (player.css `.prop.counted .pp`).
+            val glow = TargetRef.Prop(p.kind, p.index) in glowProps
             if (p.kind == "firefly" && ctx.animate) {
                 // player.css `float`: the firefly drifts 8 right and 14 up and back every 3 s.
                 Box(Modifier.fillMaxSize().graphicsLayer { translate(ctx, FireflyFloat.at(ctx.time.longValue)) }) {
-                    PropItem(p, SceneConstants.ORDER_EMIT + i, snowmanItems, ctx)
+                    PropItem(p, SceneConstants.ORDER_EMIT + i, snowmanItems, ctx, glow = glow)
                 }
             } else {
-                PropItem(p, SceneConstants.ORDER_EMIT + i, snowmanItems, ctx)
+                PropItem(p, SceneConstants.ORDER_EMIT + i, snowmanItems, ctx, glow = glow)
             }
         }
         if (scene.time != "day") {
@@ -243,13 +246,11 @@ private fun Halo(
 ) {
     val r = SceneConstants.HALO_SIZE
     val alpha = if (dim) 0.3f else 1f
-    // player.css `glow`: scale 1 to 1.08 and back over 3.2 s, ease-in-out; a dimmed halo (`.halo.dim`) does not move.
+    // A dimmed halo (`.halo.dim`) does not move.
     val pulse =
         if (ctx.animate && !dim) {
             Modifier.graphicsLayer {
-                val c = ctx.time.longValue / SceneConstants.HALO_PULSE_MS % 1f
-                val p = DriftEasing.transform(if (c < 0.5f) c * 2f else 2f - c * 2f)
-                val scale = 1f + (SceneConstants.HALO_PULSE_SCALE - 1f) * p
+                val scale = haloPulseScale(ctx.time.longValue)
                 scaleX = scale
                 scaleY = scale
             }

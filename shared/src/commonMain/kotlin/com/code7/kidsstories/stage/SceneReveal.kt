@@ -188,6 +188,13 @@ internal fun fireflyGlowAlpha(ms: Long): Float {
     return SceneConstants.FIREFLY_PULSE_MIN + (1f - SceneConstants.FIREFLY_PULSE_MIN) * p
 }
 
+/** player.css `glow` (ease-in-out): a lantern or window halo scales 1, 1.08, 1 over 3.2 s. */
+internal fun haloPulseScale(ms: Long): Float {
+    val c = ms / SceneConstants.HALO_PULSE_MS % 1f
+    val p = DriftEasing.transform(if (c < 0.5f) c * 2f else 2f - c * 2f)
+    return 1f + (SceneConstants.HALO_PULSE_SCALE - 1f) * p
+}
+
 // The firefly drawing has its glow baked in at full strength (art.js: a 20-unit circle at (0, -22)), and the export
 // does not give the glow on its own. So the whole drawing is drawn at the pulse's alpha, and over it the body only
 // (the same drawing through a soft round mask the size of the body) at full alpha.

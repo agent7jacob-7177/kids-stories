@@ -66,8 +66,9 @@ class PeekRevealTest : PlatformTestBase() {
             val peek = before.peeking.single()
             assertEquals(hidden, peek.friend.id)
             assertEquals("log", peek.behind?.kind)
-            assertNear(peek.behind!!.x + 10f, peek.friend.x)
-            assertNear(peek.behind!!.y - 2f, peek.friend.y)
+            val behind = checkNotNull(peek.behind)
+            assertNear(behind.x + 10f, peek.friend.x)
+            assertNear(behind.y - 2f, peek.friend.y)
         }
 
     @Test

@@ -16,11 +16,9 @@ import kotlin.concurrent.Volatile
  * iOS clip player using [AVAudioPlayer]. Reads the clip from bytes directly.
  */
 internal object IosClipPlayer : ClipPlayer {
+    /** The playback in progress; a call that finds another player here was stopped or replaced. */
     @Volatile
     private var player: AVAudioPlayer? = null
-
-    @Volatile
-    private var stopped: Boolean = false
 
     /** Word index for end-of-line notification. */
     private const val END_OF_LINE = -1
@@ -31,17 +29,21 @@ internal object IosClipPlayer : ClipPlayer {
     override suspend fun play(
         clipBytes: ByteArray,
         wordTimings: List<List<Double>>,
+        rate: Float,
         onWord: (index: Int) -> Unit,
     ) {
         stop()
-        stopped = false
         val data = clipBytes.toNSData()
         val mp = AVAudioPlayer(data = data, error = null)
         player = mp
+        if (rate != 1f) {
+            mp.enableRate = true
+            mp.rate = rate
+        }
         mp.prepareToPlay()
         mp.play()
         var lastWord = END_OF_LINE
-        while (!stopped && mp.playing) {
+        while (player === mp && mp.playing) {
             val pos = mp.currentTime
             for (i in wordTimings.indices) {
                 val start = wordTimings[i][0]
@@ -53,13 +55,35 @@ internal object IosClipPlayer : ClipPlayer {
             }
             delay(POLL_MS)
         }
-        if (!stopped) onWord(END_OF_LINE)
+        // Only the current playback ends its line; a replaced one must not clear the new line's highlight.
+        if (player === mp) onWord(END_OF_LINE)
+    }
+
+    override suspend fun playSpan(
+        clipBytes: ByteArray,
+        startS: Double,
+        endS: Double,
+        rate: Float,
+    ) {
+        stop()
+        val mp = AVAudioPlayer(data = clipBytes.toNSData(), error = null)
+        player = mp
+        if (rate != 1f) {
+            mp.enableRate = true
+            mp.rate = rate
+        }
+        mp.prepareToPlay()
+        mp.currentTime = startS
+        mp.play()
+        while (player === mp && mp.playing && mp.currentTime < endS) delay(POLL_MS)
+        // Stop at the span's end, but never a newer playback that replaced this one meanwhile (review of task 1395).
+        if (player === mp) stop()
     }
 
     override fun stop() {
-        stopped = true
-        player?.stop()
+        val mp = player
         player = null
+        mp?.stop()
     }
 }
 

@@ -20,7 +20,6 @@ import com.code7.kidsstories.help.HelpTimings
 import com.code7.kidsstories.help.Hints
 import com.code7.kidsstories.help.StageFinger
 import com.code7.kidsstories.narration.Narrator
-import com.code7.kidsstories.narration.wordsOf
 import com.code7.kidsstories.progress.ProgressStore
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.sound.Sounds
@@ -119,6 +118,7 @@ internal class StorySession(
                 helpDone = ::helpDone,
                 afterText = { engine.state.value.after },
                 isEnd = page.page.end,
+                rate = rate,
                 hints = Hints(finger),
                 reveal = { id ->
                     revealed += id
@@ -163,8 +163,7 @@ internal class StorySession(
     /** A tap on word [index] of the card. */
     fun sayWord(index: Int) {
         sounds.play(Sfx.POP)
-        val word = wordsOf(state.text).getOrNull(index) ?: return
-        coroutines.launch { narrator.say(word, rate) }
+        coroutines.launch { narrator.sayWord(state.text, index, rate) }
     }
 
     fun stop() {

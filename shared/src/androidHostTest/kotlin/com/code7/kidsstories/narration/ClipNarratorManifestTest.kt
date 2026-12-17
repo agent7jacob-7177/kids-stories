@@ -80,11 +80,19 @@ private class RecordingPlayer(
     override suspend fun play(
         clipBytes: ByteArray,
         wordTimings: List<List<Double>>,
+        rate: Float,
         onWord: (index: Int) -> Unit,
     ) {
         played += wordTimings
         onWord(-1)
     }
+
+    override suspend fun playSpan(
+        clipBytes: ByteArray,
+        startS: Double,
+        endS: Double,
+        rate: Float,
+    ) = Unit
 
     override fun stop() = Unit
 }

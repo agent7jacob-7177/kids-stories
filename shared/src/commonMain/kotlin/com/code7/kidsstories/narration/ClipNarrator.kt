@@ -12,7 +12,8 @@ import kotlinx.serialization.json.Json
  * without a clip.
  *
  * Bedtime story clips are already slowed to 0.85x and aligned after the stretch, so play them at 1.0.
- * The common hint clip is at normal pace.
+ * The `common/` clips are rendered once at normal pace, so in bedtime stories (a `rate` below 1f reaches [say]) the
+ * player slows them to [BEDTIME_COMMON_RATE].
  */
 class ClipNarrator(
     private val inner: () -> Narrator = { platformNarrator() },
@@ -24,7 +25,8 @@ class ClipNarrator(
     private var index: Map<String, ClipEntry>? = null
 
     /**
-     * Speak [text] at [rate] (ignored — clips are at their baked pace). Fires [onWord] with the index of each
+     * Speak [text]. [rate] only tells whether this is a bedtime story (below 1f): story clips are at their baked
+     * pace, `common/` clips are slowed to [BEDTIME_COMMON_RATE] then. Fires [onWord] with the index of each
      * word as it is spoken, and `-1` when the line ends. Falls back to the platform narrator for any text
      * without a clip.
      */
@@ -48,7 +50,7 @@ class ClipNarrator(
         }
         try {
             val clipBytes = readClip("files/voice/${entry.file}")
-            clipPlayer().play(clipBytes, words, onWord)
+            clipPlayer().play(clipBytes, words, clipRate(entry, rate), onWord)
         } catch (ce: CancellationException) {
             throw ce
         } catch (_: Throwable) {
@@ -56,6 +58,39 @@ class ClipNarrator(
             inner().say(text, rate, onWord)
         }
     }
+
+    /**
+     * Plays word [wordIndex] of a line that has a clip as just that word's span of the clip; any other line (no clip,
+     * no timing for that word, unreadable clip or failed playback) goes to the platform narrator's [sayWord].
+     */
+    override suspend fun sayWord(
+        text: String,
+        wordIndex: Int,
+        rate: Float,
+    ) {
+        stop()
+        val idx = index ?: loadIndex().also { index = it }
+        val entry = idx[normalise(text)]
+        val span = entry?.words?.getOrNull(wordIndex)
+        if (entry == null || span == null || span.size < 2) {
+            inner().sayWord(text, wordIndex, rate)
+            return
+        }
+        try {
+            val clipBytes = readClip("files/voice/${entry.file}")
+            clipPlayer().playSpan(clipBytes, span[0], span[1], clipRate(entry, rate))
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (_: Throwable) {
+            inner().sayWord(text, wordIndex, rate)
+        }
+    }
+
+    /** 0.85 for a `common/` clip in a bedtime story, else 1.0. */
+    private fun clipRate(
+        entry: ClipEntry,
+        rate: Float,
+    ): Float = if (rate < 1f && entry.file.startsWith(COMMON_PREFIX)) BEDTIME_COMMON_RATE else 1f
 
     /**
      * The manifest's clips, keyed by normalised spoken text. A missing or unreadable manifest gives an empty map, so
@@ -95,12 +130,17 @@ class ClipNarrator(
         val clips: Map<String, ClipEntry>,
     )
 
-    private companion object {
+    companion object {
+        /** Playback speed of the shared `common/` clips in bedtime stories. */
+        const val BEDTIME_COMMON_RATE = 0.85f
+
+        private const val COMMON_PREFIX = "common/"
+
         /** Any run of whitespace, collapsed to one space as in the manifest keys. */
-        val WHITESPACE_RUN = Regex("\\s+")
+        private val WHITESPACE_RUN = Regex("\\s+")
 
         /** Lenient about the fields the app does not read, so a richer `voice` block never breaks narration. */
-        val MANIFEST_JSON = Json { ignoreUnknownKeys = true }
+        private val MANIFEST_JSON = Json { ignoreUnknownKeys = true }
     }
 }
 
@@ -108,12 +148,25 @@ class ClipNarrator(
 interface ClipPlayer {
     /**
      * Play [clipBytes] (AAC-LC .m4a) and fire [onWord] with the index of each word as it is spoken,
-     * using [wordTimings] for the start/end seconds of each word.
+     * using [wordTimings] for the start/end seconds of each word (in clip time, whatever the [rate]).
+     * [rate] is the playback speed; `1f` leaves the player's speed untouched.
      */
     suspend fun play(
         clipBytes: ByteArray,
         wordTimings: List<List<Double>>,
+        rate: Float = 1f,
         onWord: (index: Int) -> Unit,
+    )
+
+    /**
+     * Play only the part of [clipBytes] from [startS] to [endS] (clip seconds), then stop; no word callbacks.
+     * [rate] is as in [play]. Returns when the span has played, or on [stop].
+     */
+    suspend fun playSpan(
+        clipBytes: ByteArray,
+        startS: Double,
+        endS: Double,
+        rate: Float = 1f,
     )
 
     /** Cancel playback immediately. */

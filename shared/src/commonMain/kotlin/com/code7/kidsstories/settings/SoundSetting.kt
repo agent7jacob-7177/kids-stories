@@ -39,6 +39,19 @@ class SettingsNarrator(
         }
     }
 
+    override suspend fun sayWord(
+        text: String,
+        wordIndex: Int,
+        rate: Float,
+    ) {
+        if (settings.soundOn) {
+            silent.stop()
+            voice.value.sayWord(text, wordIndex, rate)
+        } else {
+            super.sayWord(text, wordIndex, rate)
+        }
+    }
+
     override fun stop() {
         silent.stop()
         if (voice.isInitialized()) voice.value.stop()

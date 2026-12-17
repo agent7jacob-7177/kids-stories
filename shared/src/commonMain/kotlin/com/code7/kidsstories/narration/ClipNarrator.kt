@@ -71,7 +71,7 @@ class ClipNarrator(
      * Normalise [text] the same way the manifest keys are built: trim leading/trailing whitespace, then collapse
      * every run of internal whitespace to a single space.
      */
-    private fun normalise(text: String): String = text.trim().replace(Regex("\\s+"), " ")
+    private fun normalise(text: String): String = text.trim().replace(WHITESPACE_RUN, " ")
 
     /** What a clip entry looks like. */
     @Serializable
@@ -89,13 +89,9 @@ class ClipNarrator(
         val clips: Map<String, ClipEntry>,
     )
 
-    /**
-     * Platform-specific clip player: expect/actual for Android MediaPlayer and iOS AVAudioPlayer.
-     * Reads the clip from bytes, plays it, and fires onWord at each word timing.
-     */
-    companion object {
-        @Suppress("EXPECT_ACTUAL_CLASSIFIERS_ARE_IN_BETA_WARNING")
-        fun clipPlayer(): ClipPlayer = ClipPlayerProvider.provide()
+    private companion object {
+        /** Any run of whitespace, collapsed to one space as in the manifest keys. */
+        val WHITESPACE_RUN = Regex("\\s+")
     }
 }
 

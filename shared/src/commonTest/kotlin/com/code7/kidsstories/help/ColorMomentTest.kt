@@ -28,7 +28,7 @@ class ColorMomentTest : PlatformTestBase() {
         HelpSpec.Color(
             target = "flower",
             options = listOf("red", "yellow", "blue"),
-            prompt = "Can you pick a colour for the flower?",
+            prompt = "Can you pick a color for the flower?",
             after = "A {color} flower for Pip! She loves it.",
         )
 

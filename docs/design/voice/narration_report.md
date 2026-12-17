@@ -21,11 +21,11 @@ Speaker-embedding cosine (Base model's own speaker encoder), D sample vs D2-lock
 - `goodnight-bo` "Can you find Hazel?": **voice** after 4 tries (WER 0.0, conf 0.994, cos 0.9776, chars/s 13.803); wav2vec2 heard: "can you find hazel"
 - `goodnight-bo` "Olive sings, “Hoo-hoo, hush now.” Hush, little Bo, the stars shine bright.": **content** after 4 tries (WER 0.231, conf 0.93, cos 0.9903, chars/s 10.571); wav2vec2 heard: "olive sings ho ho hush now hush little bau the stars shine bright"
 - `pips-big-paddle` "Tully finds a flower by the water for Pip.": **content** after 4 tries (WER 0.222, conf 0.947, cos 0.9881, chars/s 16.279); wav2vec2 heard: "till he finds a flower by the water for pip"
-- `pips-big-paddle` "Can you pick a colour for the flower?": **pace** after 4 tries (WER 0.125, conf 0.963, cos 0.9849, chars/s 21.512); wav2vec2 heard: "can you pick a color for the flower"
+- `pips-big-paddle` "Can you pick a color for the flower?": **pace** after 4 tries (WER 0.0, conf 0.979, cos 0.985, chars/s 20.571); wav2vec2 heard: "can you pick a color for the flower"
 - `the-snowy-surprise` "Can you find Luna?": **voice** after 4 tries (WER 0.0, conf 0.992, cos 0.976, chars/s 15.789); wav2vec2 heard: "can you find luna"
 - `the-snowy-surprise` "Who helps first?": **voice** after 4 tries (WER 0.0, conf 0.983, cos 0.9767, chars/s 15.238); wav2vec2 heard: "who helps first"
 - `the-snowy-surprise` "Can you give the snow friend a carrot nose?": **pace** after 4 tries (WER 0.0, conf 0.968, cos 0.9861, chars/s 20.283); wav2vec2 heard: "can you give the snow friend a carrot nose"
-- `the-snowy-surprise` "Now the scarf. Which colour would Aditi like?": **content** after 4 tries (WER 0.25, conf 0.927, cos 0.9879, chars/s 14.241); wav2vec2 heard: "now the scarf which colour would a deety like"
+- `the-snowy-surprise` "Now the scarf. Which color would Aditi like?": **content** after 4 tries (WER 0.375, conf 0.939, cos 0.9886, chars/s 14.194); wav2vec2 heard: "now the scarf which colour would a deety like"
 - `the-snowy-surprise` "They wrap a present for Aditi. A special surprise, just for you!": **content** after 4 tries (WER 0.25, conf 0.893, cos 0.9884, chars/s 15.059); wav2vec2 heard: "they rap a present for a dity a special surprise just for you"
 
 No flagged clip has a skipped or repeated word. The content failures are wav2vec2 not knowing names or spellings (Tully, Aditi, Bo, cozy/cosy, colour/color), not the voice dropping words; the voice failures are within 0.004 of the 5th-percentile cosine.
@@ -85,7 +85,7 @@ No flagged clip has a skipped or repeated word. The content failures are wav2vec
 | Can you rub Bo to say thank you? | pips-big-paddle | 1.88 | 0.125 | 0.912 | 0.9856 | 19.048 | 1366 | 4 |
 | Bo thumps his paws. Thump-thump! | pips-big-paddle | 2.65 | 0.0 | 0.986 | 0.9856 | 12.698 | 1363 | 1 |
 | Tully finds a flower by the water for Pip. | pips-big-paddle | 2.78 | 0.222 | 0.947 | 0.9881 | 16.279 | 1366 | 4 |
-| Can you pick a colour for the flower? | pips-big-paddle | 1.87 | 0.125 | 0.963 | 0.9849 | 21.512 | 1363 | 4 |
+| Can you pick a color for the flower? | pips-big-paddle | 1.89 | 0.0 | 0.979 | 0.985 | 20.571 | 1366 | 4 |
 | A red flower for Pip! She loves it. | pips-big-paddle | 3.0 | 0.0 | 0.927 | 0.9859 | 12.5 | 1363 | 1 |
 | A yellow flower for Pip! She loves it. | pips-big-paddle | 3.15 | 0.0 | 0.94 | 0.9863 | 12.881 | 1363 | 1 |
 | A blue flower for Pip! She loves it. | pips-big-paddle | 3.14 | 0.0 | 0.942 | 0.9883 | 12.162 | 1363 | 1 |
@@ -110,12 +110,12 @@ No flagged clip has a skipped or repeated word. The content failures are wav2vec
 | Now for a bright orange nose. A special surprise, just for you! | the-snowy-surprise | 4.36 | 0.0 | 0.963 | 0.989 | 14.964 | 1363 | 1 |
 | Can you give the snow friend a carrot nose? | the-snowy-surprise | 2.23 | 0.0 | 0.968 | 0.9861 | 20.283 | 1365 | 4 |
 | Boop! What a happy snow friend. | the-snowy-surprise | 2.58 | 0.167 | 0.947 | 0.9895 | 13.025 | 1363 | 1 |
-| Now the scarf. Which colour would Aditi like? | the-snowy-surprise | 3.34 | 0.25 | 0.927 | 0.9879 | 14.241 | 1363 | 4 |
-| Which colour should the scarf be? | the-snowy-surprise | 2.3 | 0.167 | 0.813 | 0.9845 | 15.349 | 1363 | 1 |
+| Now the scarf. Which color would Aditi like? | the-snowy-surprise | 3.3 | 0.375 | 0.939 | 0.9886 | 14.194 | 1366 | 4 |
+| Which color should the scarf be? | the-snowy-surprise | 2.02 | 0.167 | 0.924 | 0.9831 | 17.582 | 1363 | 1 |
 | A red scarf, warm and cozy! | the-snowy-surprise | 2.61 | 0.0 | 0.943 | 0.9858 | 11.203 | 1363 | 1 |
 | A blue scarf, warm and cozy! | the-snowy-surprise | 2.76 | 0.0 | 0.942 | 0.9883 | 10.938 | 1363 | 1 |
 | A green scarf, warm and cozy! | the-snowy-surprise | 2.73 | 0.0 | 0.95 | 0.9879 | 11.417 | 1363 | 1 |
-| Now the scarf. Which colour would friend like? | the-snowy-surprise | 2.86 | 0.125 | 0.974 | 0.9882 | 17.037 | 1363 | 1 |
+| Now the scarf. Which color would friend like? | the-snowy-surprise | 2.94 | 0.0 | 0.969 | 0.9883 | 16.423 | 1363 | 1 |
 | They wrap a present for Aditi. A special surprise, just for you! | the-snowy-surprise | 4.45 | 0.25 | 0.893 | 0.9884 | 15.059 | 1366 | 4 |
 | Who carries the gift to the window? | the-snowy-surprise | 2.18 | 0.0 | 0.962 | 0.9873 | 17.677 | 1364 | 2 |
 | They wrap a present for friend. A special surprise, just for you! | the-snowy-surprise | 4.38 | 0.0 | 0.894 | 0.9892 | 15.55 | 1363 | 1 |

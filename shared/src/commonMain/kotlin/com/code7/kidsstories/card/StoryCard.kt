@@ -54,6 +54,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -172,6 +173,7 @@ fun StoryCard(
                 edge = NextEdge,
                 edgeDrop = 6f * unit,
                 nudge = true,
+                tag = NEXT_PAGE_SLOT_TAG,
                 onClick = onNext,
             ) { ArrowIcon(su(40f)) }
         }
@@ -333,6 +335,9 @@ private fun DrawScope.drawWordPill(
     }
 }
 
+/** Test tag of the next-page arrow's touch slot; present whether or not the arrow shows (layout tests). */
+const val NEXT_PAGE_SLOT_TAG = "next-page-slot"
+
 /** A round 72-unit button in a touch [slot] of at least 96 dp. Does nothing, and is not hit, while not [visible]. */
 @Composable
 private fun CardButton(
@@ -344,6 +349,7 @@ private fun CardButton(
     edge: Color,
     edgeDrop: Float,
     nudge: Boolean = false,
+    tag: String? = null,
     onClick: () -> Unit,
     icon: @Composable () -> Unit,
 ) {
@@ -409,10 +415,12 @@ private fun CardButton(
                             onClick()
                             true
                         }
+                        if (tag != null) testTag = tag
                     }
                 } else {
-                    // Hidden: not in the accessibility tree at all, so TalkBack and UI tests do not find it.
-                    Modifier.clearAndSetSemantics { }
+                    // Hidden: nothing for TalkBack to announce or press. Only the optional test tag stays, so layout
+                    // tests can still check where the slot sits (a node with just a tag is not focusable).
+                    Modifier.clearAndSetSemantics { if (tag != null) testTag = tag }
                 },
             ),
         contentAlignment = Alignment.Center,

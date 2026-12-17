@@ -38,6 +38,7 @@ SR = 24000
 os.makedirs(OUT, exist_ok=True)
 clips = json.load(open(MANIFEST))["clips"]
 results = []
+failed = True  # until every check has run and passed
 
 
 def frames_of(line):
@@ -353,6 +354,7 @@ try:
     crash = adb("logcat", "-b", "crash", "-d").strip()
     check("no crash", not crash, crash[:1500])
     print(f"\n{sum(ok for _, ok in results)}/{len(results)} checks passed")
+    failed = not results or not all(ok for _, ok in results)
 finally:
     adb("shell", "settings", "put", "global", "auto_time", "1")
     adb("emu", "kill")
@@ -360,3 +362,4 @@ finally:
         emu.wait(timeout=60)
     except Exception:
         emu.kill()
+sys.exit(1 if failed else 0)

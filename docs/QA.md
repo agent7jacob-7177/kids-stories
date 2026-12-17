@@ -1,6 +1,6 @@
 # Checking a build
 
-Before a build goes to TestFlight and the LAN page, it is walked on the Android tablet emulator and the iPad simulator, and the narration is checked on both and in the browser prototype. The tools are in `tools/qa/`, and each script's header has its usage. The Android scripts run on a Linux host with the Android SDK and the `tu_tablet35` AVD (agent007). The iPad scripts run on a build Mac as the login user (agentaa7), with Maestro. Screenshots are reviewed with vision as contact sheets, and every finding is checked against the story files and the code before it is called a bug.
+Before a build goes to TestFlight and the LAN page, it is walked on the Android tablet emulator and the iPad simulator, and the narration is checked on both and in the browser prototype. The tools are in `tools/qa/`, and each script's header has its usage. Every script exits non-zero when a check fails. The iPad scripts use a booted iPad Pro 13-inch simulator unless given a UDID. The Android scripts run on a Linux host with the Android SDK and the `tu_tablet35` AVD (agent007). The iPad scripts run on a build Mac as the login user (agentaa7), with Maestro. Screenshots are reviewed with vision as contact sheets, and every finding is checked against the story files and the code before it is called a bug.
 
 | Tool | What it checks |
 |---|---|
@@ -8,7 +8,7 @@ Before a build goes to TestFlight and the LAN page, it is walked on the Android 
 | `ios_walk.sh` | The same walk on the iPad simulator, with Maestro. `KS_DAY_SHIFT` 0, 1 and 2 give the three stories. |
 | `narration_check.py` | Android. Page 1 of each story plays its clip (AudioFlinger frames against the manifest), with no TTS. A word tap plays a short span of the clip. Bedtime plays the shared clip about 1/0.85 slower. With the name set to Zoe, the snowy story's first line (no clip) goes to the TTS engine. |
 | `highlight_check.py` | Android. A screen recording while page 1 is read. The word pill moves in reading order, every move is within 0.25 s of a word start in the clip, and every word a frame of the recording falls on is visited. |
-| `ios_tap_check.sh` | iPad. The speaker button and word taps, told apart in the app's audio queue log (a pop, then a short span of the clip). |
+| `ios_tap_check.sh` | iPad. The speaker button and a tap on the card's first word (`POINT`, for any day's story via `KS_DAY_SHIFT`), told apart in the app's audio queue log (a pop, then a short span of the clip). It fails when no word span plays. |
 | `pill_timing.py` | The pill's moves and their timing in any recording (`xcrun simctl io recordVideo`, `adb shell screenrecord`). |
 | `proto_check.py` | The browser prototype as published: the LAN page, or a checkout laid out the same way (`--repo`). It checks that the manifest is fetched, the clip plays, the highlight moves, there are no page errors, a line with no clip goes to speechSynthesis, and clips play without a speech voice. Headless Chromium through Playwright. |
 
@@ -16,6 +16,7 @@ Before a build goes to TestFlight and the LAN page, it is walked on the Android 
 - The iPad simulator runs on the Mac's clock, and a time zone moves it by at most a day. Open other days' stories with `SIMCTL_CHILD_KS_DAY_SHIFT` (task 1541).
 - Maestro writes `takeScreenshot` files under `~/.maestro/tests/<run>/`, never into the working directory. Quote any flow value that contains `: ` (a JavaScript ternary), or the flow fails to parse.
 - The emulator's `screenrecord` gives about 5 real frames a second, so short words fall between frames. The iPad simulator records at about 60.
+- `highlight_check.py` matches each pill move to the nearest word start. That catches a highlight that runs late or early by more than about half a word: with the clip's word times stretched by 1.4 it fails, worst 0.26 to 0.53 s. It does not catch a pill that is always exactly one word off. That is checked on the iPad recording, where every word is seen and the moves can be matched in order: 19 moves for 19 words, each within 0.08 s of its own word.
 - A word tap bounces the word and plays it, but does not move the pill, so check it by its audio.
 - A bedtime page with its auto help can take more than a minute on the emulator.
 - The landscape app is drawn sideways in the simulator's portrait framebuffer. Turn recordings and screenshots upright before reading them.

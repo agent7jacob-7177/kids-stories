@@ -3,12 +3,24 @@
 # Builds the app for the simulator from the kids-stories tree in SRC, then for each of the three bundled stories
 # (KS_DAY_SHIFT 0, 1, 2 = three consecutive days, so all three stories whatever today is; task 1541) installs it
 # fresh, opens today's gift and lets every page's help run by itself, screenshotting each page once its Next arrow
-# shows and the end screen. usage: ios_walk.sh SRC OUT [UDID]
+# shows and the end screen. usage: ios_walk.sh SRC OUT [UDID]   (UDID: default the first booted iPad)
+# Exits non-zero when the build fails or a story does not reach its end screen with screenshots.
 set -u
-SRC=$1 OUT=$2 U=${3:-37533047-CE9E-4BE4-9598-3DB879B5D5AA} B=com.code7.kidsstories
+[ -d "${1:-}/iosApp" ] || { echo "usage: ios_walk.sh SRC OUT [UDID] (SRC: a kids-stories checkout)"; exit 2; }
+SRC=$(cd "$1" && pwd) OUT=$(mkdir -p "$2" && cd "$2" && pwd) U=${3:-} B=com.code7.kidsstories
 export PATH=/opt/homebrew/bin:$HOME/.maestro/bin:$PATH MAESTRO_DISABLE_UPDATE_CHECK=true
+# Default: a booted iPad Pro 13-inch (the size the POINT and the goldens assume), else the first booted iPad.
+# (macOS ships bash 3.2: keep command substitutions out of ${...:-...}.)
+pick_ipad() {
+  local booted
+  booted=$(xcrun simctl list devices booted)
+  { echo "$booted" | grep -i 'iPad Pro 13'; echo "$booted" | grep -i 'iPad'; } |
+    grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}' | head -1
+}
+[ -n "$U" ] || U=$(pick_ipad)
+[ -n "$U" ] || { echo "FAIL: no booted iPad simulator (boot one, or pass its UDID)"; exit 1; }
+echo "simulator $U"
 export JAVA_HOME=$(/usr/libexec/java_home -v 21 2>/dev/null || /usr/libexec/java_home) GRADLE_OPTS="-Dorg.gradle.jvmargs=-Xmx3g"
-mkdir -p "$OUT"
 cd "$SRC/iosApp" && xcodegen -q && xcodebuild build -project iosApp.xcodeproj -scheme iosApp -configuration Debug \
   -destination 'generic/platform=iOS Simulator' -derivedDataPath build/sim ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
   CODE_SIGNING_ALLOWED=NO -quiet > "$OUT/build.log" 2>&1 || { echo "FAIL: simulator build (see $OUT/build.log)"; exit 1; }

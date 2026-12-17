@@ -29,6 +29,7 @@ GATE = "Grown-ups: hold for 3 seconds"
 os.makedirs(OUT, exist_ok=True)
 clips = json.load(open(MANIFEST))["clips"]
 results = []
+failed = True  # until every check has run and passed
 PTS = {}  # tag -> the recording's real frame times (s)
 GRACE_S = 0.1  # the pill's move from word to word; a frame this soon after a word starts may still show the last one
 
@@ -226,6 +227,7 @@ try:
     crash = adb("logcat", "-b", "crash", "-d").strip()
     check("no crash", not crash, crash[:1500])
     print(f"\n{sum(ok for _, ok in results)}/{len(results)} checks passed")
+    failed = not results or not all(ok for _, ok in results)
 finally:
     adb("shell", "settings", "put", "global", "auto_time", "1")
     adb("emu", "kill")
@@ -233,3 +235,4 @@ finally:
         emu.wait(timeout=60)
     except Exception:
         emu.kill()
+sys.exit(1 if failed else 0)

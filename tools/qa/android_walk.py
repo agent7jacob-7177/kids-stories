@@ -24,6 +24,7 @@ DAYS = int(sys.argv[4]) if len(sys.argv) > 4 else 3
 FIRST = int(sys.argv[5]) if len(sys.argv) > 5 else 0
 PAGE_S = int(os.environ.get("KS_PAGE_S", "150"))
 os.makedirs(OUT, exist_ok=True)
+problems = ["the walk did not finish"]  # cleared once every day has been walked
 
 
 def adb(*a, timeout=120):
@@ -117,6 +118,7 @@ try:
         gift = find("Today's story")
         print("gift:", gift)
         if not gift:
+            problems.append(f"day {day}: no gift on Home")
             continue
         tap(gift)
         page = 0
@@ -143,10 +145,15 @@ try:
             if end or not nxt:
                 if not end:
                     print(f"  stuck: no arrow after {PAGE_S} s; buttons:", [d_ for _, d_, _ in nodes() if d_])
+                    problems.append(f"day {day} page {page}: stuck")
                 break
             tap(nxt)
             time.sleep(2)
-    print("\ncrash buffer:", adb("logcat", "-b", "crash", "-d").strip()[:3000] or "empty")
+    problems.remove("the walk did not finish")
+    crash = adb("logcat", "-b", "crash", "-d").strip()
+    print("\ncrash buffer:", crash[:3000] or "empty")
+    if crash:
+        problems.append("crash buffer not empty")
 finally:
     adb("shell", "settings", "put", "global", "auto_time", "1")
     adb("emu", "kill")
@@ -154,3 +161,6 @@ finally:
         emu.wait(timeout=60)
     except Exception:
         emu.kill()
+if problems:
+    print("FAIL:", "; ".join(problems))
+sys.exit(1 if problems else 0)

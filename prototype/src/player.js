@@ -117,36 +117,134 @@
         vs.find(v => /^en[-_]US/i.test(v.lang) && /Google|Natural|Enhanced|Premium/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang)) || null;
     }
     if ('speechSynthesis' in window) { pick(); speechSynthesis.onvoiceschanged = pick; }
+
+    // Fetch the pre-rendered clip manifest once at startup; missing/invalid JSON means no clips.
+    const clipsP = (typeof fetch === 'function' ? fetch('voice/manifest.json') : Promise.resolve(null))
+      .then(r => (r && r.ok ? r.json() : null))
+      .then(m => (m && m.clips && typeof m.clips === 'object' ? m.clips : {}))
+      .catch(() => ({}));
+
+    // Single Audio element so one tap unlocks all subsequent clips on iPad Safari.
+    const audio = typeof Audio === 'function' ? new Audio() : null;
+    if (audio) {
+      document.addEventListener('pointerdown', () => {
+        try {
+          if (audio.paused) {
+            const p = audio.play();
+            if (p && p.catch) p.catch(() => {});
+            audio.pause();
+          }
+        } catch (e) { /* ignore */ }
+      }, { once: true, capture: true });
+    }
+
+    let seq = 0, cancelCurrent = null;
+
+    function stop() {
+      seq++;
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      if (audio) audio.pause();
+      if (cancelCurrent) cancelCurrent();
+    }
+
     function say(text, { onWord = null, token = S.token } = {}) {
+      if (token !== S.token) return Promise.resolve();
+      stop();
+      const mySeq = ++seq;
+      const isCurrent = () => mySeq === seq && token === S.token;
       return new Promise(resolve => {
         const words = text.split(/\s+/).filter(Boolean);
         const rate = S.story && S.story.mode === 'bedtime' ? 0.82 : 1;
-        let done = false;
-        const finish = () => { if (!done) { done = true; onWord && onWord(-1); resolve(); } };
+        let done = false, cleanup = null;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          if (cleanup) { const fn = cleanup; cleanup = null; fn(); }
+          if (cancelCurrent === finish) cancelCurrent = null;
+          onWord && onWord(-1);
+          resolve();
+        };
+        cancelCurrent = finish;
+
         const timed = () => {
           let i = 0;
           const step = () => {
-            if (done) return; if (token !== S.token) return finish();
+            if (done) return; if (!isCurrent()) return finish();
             if (i < words.length) { onWord && onWord(i); const w = words[i++]; setTimeout(step, (250 + w.length * 22) / rate / SPEED * (DEMO ? 0.85 : 1)); }
             else setTimeout(finish, 200 / SPEED);
           };
           step();
         };
-        if (!voice || S.muted || DEMO || SHOT) return timed();
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.voice = voice; u.lang = voice.lang; u.rate = 0.9 * rate; u.pitch = 1.1;
-        const starts = []; let pos = 0;
-        for (const w of words) { const i = text.indexOf(w, pos); starts.push(i); pos = i + w.length; }
-        let boundary = false;
-        u.onboundary = e => { if (e.name && e.name !== 'word') return; boundary = true; let wi = 0; for (let k = 0; k < starts.length; k++) if (starts[k] <= e.charIndex) wi = k; onWord && onWord(wi); };
-        u.onend = finish; u.onerror = finish;
-        speechSynthesis.speak(u);
-        setTimeout(() => { if (!boundary && !done) { let i = 0; const st = () => { if (done || token !== S.token) return; if (i < words.length) { onWord && onWord(i++); setTimeout(st, 380 / rate); } }; st(); } }, 700);
-        setTimeout(finish, 2500 + words.length * 650 / rate);
+
+        const sayNoClip = () => {
+          if (done || !isCurrent()) return finish();
+          if (!voice || S.muted || DEMO || SHOT) return timed();
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.voice = voice; u.lang = voice.lang; u.rate = 0.9 * rate; u.pitch = 1.1;
+          const starts = []; let pos = 0;
+          for (const w of words) { const i = text.indexOf(w, pos); starts.push(i); pos = i + w.length; }
+          let boundary = false;
+          u.onboundary = e => { if (e.name && e.name !== 'word') return; boundary = true; let wi = 0; for (let k = 0; k < starts.length; k++) if (starts[k] <= e.charIndex) wi = k; onWord && onWord(wi); };
+          u.onend = finish; u.onerror = finish;
+          speechSynthesis.speak(u);
+          setTimeout(() => { if (!boundary && !done && isCurrent()) { let i = 0; const st = () => { if (done || !isCurrent()) return; if (i < words.length) { onWord && onWord(i++); setTimeout(st, 380 / rate); } }; st(); } }, 700);
+          setTimeout(finish, 2500 + words.length * 650 / rate);
+        };
+
+        const playClip = entry => {
+          const timings = Array.isArray(entry.words) ? entry.words : [];
+          const bedtime = S.story && S.story.mode === 'bedtime';
+          const clipRate = bedtime && String(entry.file).startsWith('common/') ? 0.85 : 1.0;
+          let active = true, rafId = 0, lastWord = -1;
+          const cleanupClip = () => {
+            active = false;
+            if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+            audio.removeEventListener('ended', onEnded);
+            audio.removeEventListener('error', onError);
+          };
+          const fallback = () => {
+            if (!active || done || !isCurrent()) return;
+            cleanupClip();
+            cleanup = null;
+            sayNoClip();
+          };
+          const onEnded = () => { if (active && !done) finish(); };
+          const onError = () => fallback();
+          const tick = () => {
+            if (!active || done) return;
+            if (!isCurrent()) { audio.pause(); return finish(); }
+            const t = audio.currentTime;
+            for (let i = 0; i < timings.length; i++) {
+              const w = timings[i];
+              if (t >= w[0] && t < w[1]) {
+                if (i !== lastWord) { lastWord = i; onWord && onWord(i); }
+                break;
+              }
+            }
+            rafId = requestAnimationFrame(tick);
+          };
+          cleanup = () => { cleanupClip(); audio.pause(); };
+          audio.addEventListener('ended', onEnded);
+          audio.addEventListener('error', onError);
+          audio.defaultPlaybackRate = clipRate;
+          audio.src = 'voice/' + entry.file;
+          audio.playbackRate = clipRate;
+          const p = audio.play();
+          if (p && p.catch) p.catch(() => fallback());
+          rafId = requestAnimationFrame(tick);
+        };
+
+        if (S.muted || DEMO || SHOT) return sayNoClip();
+        clipsP.then(clips => {
+          if (done || !isCurrent()) return finish();
+          const entry = clips[String(text || '').trim().replace(/\s+/g, ' ')];
+          if (!entry || !entry.file || !audio) return sayNoClip();
+          playClip(entry);
+        });
       });
     }
-    function stop() { if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+
     return { say, stop };
   })();
 

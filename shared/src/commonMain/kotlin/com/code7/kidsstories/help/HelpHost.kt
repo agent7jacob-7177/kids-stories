@@ -52,6 +52,8 @@ class HelpHost(
     val hints: Hints = Hints(),
     reveal: (String) -> Unit = {},
     private val onEndReached: () -> Unit = {},
+    /** The story's voice rate (below 1f in bedtime stories), passed to every line the host says. */
+    private val rate: Float = 1f,
 ) {
     val scope = HelpScope(refs, sounds, narrator, ::complete, reveal, hints.finger)
 
@@ -75,7 +77,7 @@ class HelpHost(
         if (started || done) return
         started = true
         banner = BannerState(prompt, BannerMode.PROMPT)
-        jobs += coroutines.launch { narrator.say(prompt) }
+        jobs += coroutines.launch { narrator.say(prompt, rate) }
         jobs +=
             coroutines.launch {
                 delay(timings.hintMs)
@@ -86,7 +88,7 @@ class HelpHost(
                 delay(timings.autoMs)
                 if (done) return@launch
                 banner = BannerState(HostConst.LETS_DO_IT_TOGETHER, BannerMode.PROMPT)
-                narrator.say(HostConst.LETS_DO_IT_TOGETHER)
+                narrator.say(HostConst.LETS_DO_IT_TOGETHER, rate)
                 if (!done) moment.auto(scope)
             }
     }
@@ -110,7 +112,7 @@ class HelpHost(
         if (after != null) banner = BannerState(after, BannerMode.AFTER)
         jobs +=
             coroutines.launch {
-                if (after != null) narrator.say(after)
+                if (after != null) narrator.say(after, rate)
                 finishAfter()
             }
     }

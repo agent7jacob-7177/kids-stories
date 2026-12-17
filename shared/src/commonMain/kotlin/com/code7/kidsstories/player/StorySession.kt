@@ -118,6 +118,7 @@ internal class StorySession(
                 helpDone = ::helpDone,
                 afterText = { engine.state.value.after },
                 isEnd = page.page.end,
+                rate = rate,
                 hints = Hints(finger),
                 reveal = { id ->
                     revealed += id

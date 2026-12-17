@@ -30,6 +30,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -198,10 +199,11 @@ class ChooseMoment(
 private fun rememberCardBobY(
     active: Boolean,
     index: Int,
-): Float {
-    if (!active) return 0f
+): State<Float> {
+    if (!active) return NoBob
     val inf = rememberInfiniteTransition()
-    val y by inf.animateFloat(
+    // A State, read in graphicsLayer {} only: a bob frame redraws the card and does not recompose it.
+    return inf.animateFloat(
         0f,
         ChooseConst.BOB_RISE,
         infiniteRepeatable(
@@ -210,8 +212,9 @@ private fun rememberCardBobY(
             StartOffset(if (index % 2 == 1) ChooseConst.BOB_MS / 2 else 0),
         ),
     )
-    return y
 }
+
+private val NoBob: State<Float> = mutableStateOf(0f)
 
 private fun pickScaleAndRotation(
     isPicked: Boolean,
@@ -273,7 +276,7 @@ private fun ChoiceCard(
             .size(unit * ChooseConst.CARD_W, unit * ChooseConst.CARD_H)
             .graphicsLayer {
                 val u = size.width / ChooseConst.CARD_W
-                translationY = bobY * u
+                translationY = bobY.value * u
                 alpha = unpickedAlpha
                 val (pickScale, pickRot) = pickScaleAndRotation(isPicked, pickedProgress.value, unpickedScale)
                 scaleX = pickScale * pressScale.value

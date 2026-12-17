@@ -26,10 +26,12 @@ JS = """
   const st = '<style>#cs-host,#cs-host *{animation:none!important;transition:none!important}#cs-host .shadow,#cs-host .psvg>ellipse:first-child[opacity]{display:none}</style>';
   let html, w, h;
   if (kind === 'friend') {
-    const [id, pose, portrait] = [a, b, c];
-    const svg = ART.friendSVG(id, portrait);
+    // c: 'portrait', or the eye variant of task 1335: 'blink' (.eo squashed to scaleY .1) or 'bliss' (the .bliss face).
+    const [id, pose, kindOf] = [a, b, c];
+    const svg = ART.friendSVG(id, kindOf === 'portrait');
+    const eyes = kindOf === 'blink' ? '<style>#cs-host .friend .eo{transform:scaleY(.1)}</style>' : '';
     [w, h] = svg.match(/viewBox="([^"]+)"/)[1].split(/\\s+/).slice(2).map(Number);
-    html = `<div class="friend pose-${pose}" style="position:static;transform:none;width:${w}px;height:${h}px"><div class="fpop"><div class="fwrap"><div class="flook">${svg}</div></div></div></div>`;
+    html = `${eyes}<div class="friend pose-${pose}${kindOf === 'bliss' ? ' bliss' : ''}" style="position:static;transform:none;width:${w}px;height:${h}px"><div class="fpop"><div class="fwrap"><div class="flook">${svg}</div></div></div></div>`;
   } else if (kind === 'prop') {
     const svg = ART.propSVG(a, b ? ART.PAINT[b] : undefined);
     const dim = c === 'dim', part = dim ? null : c;
@@ -40,9 +42,12 @@ JS = """
     const set = ART.SETTINGS[a]; w = 1180; h = 820;
     html = `<svg viewBox="0 0 1180 820" width="1180" height="820">${set[b]}</svg>`;
   } else {
-    const html0 = {sun: ART.SUN, moon: ART.MOON, hand: ART.HAND, cloud: `<svg viewBox="-80 -60 160 100" width="160" height="100">${ART.cloud(0, 0, 1)}</svg>`}[name];
+    // Sun parts (task 1335): b is 'bliss' (the happy face), 'rays' (rays only), 'disc' or 'disc-bliss' (no rays).
+    const base = name.startsWith('sun') ? 'sun' : name, bliss = !!b && b.endsWith('bliss');
+    const part = b === 'rays' ? '<style>#cs-host svg>*:not(.rays){display:none}</style>' : b && b.startsWith('disc') ? '<style>#cs-host .rays{display:none}</style>' : '';
+    const html0 = {sun: ART.SUN, moon: ART.MOON, hand: ART.HAND, cloud: `<svg viewBox="-80 -60 160 100" width="160" height="100">${ART.cloud(0, 0, 1)}</svg>`}[base];
     w = +html0.match(/ width="([\\d.]+)"/)[1]; h = +html0.match(/ height="([\\d.]+)"/)[1];
-    html = kind === 'sky' ? `<div class="celestial ${name}" style="position:static;transform:none">${html0}</div>` : html0;
+    html = kind === 'sky' ? `${part}<div class="celestial ${base}${bliss ? ' bliss' : ''}" style="position:static;transform:none">${html0}</div>` : html0;
   }
   host.innerHTML = st + html;
   if (c === 'scarf' && b) host.querySelectorAll('.sm-scarf').forEach(e => e.setAttribute('fill', ART.PAINT[b]));
@@ -59,10 +64,17 @@ def items():
         p = n.split("_")
         if n in ("sun", "moon"):
             yield n, ("sky", n, None, None, None)
+        elif n.startswith("sun_"):  # sun_bliss, sun_rays, sun_disc, sun_disc_bliss
+            yield n, ("sky", n, None, n[len("sun_"):].replace("_", "-"), None)
         elif n in ("cloud", "hand"):
             yield n, ("other", n, None, None, None)
         elif p[0] == "friend":
-            yield n, ("friend", n, p[1], "happy" if p[2] == "portrait" else p[2], p[2] == "portrait")
+            if p[2] == "portrait":
+                yield n, ("friend", n, p[1], "happy", "portrait")
+            elif p[2] == "bliss":  # the .bliss face on the happy pose
+                yield n, ("friend", n, p[1], "happy", "bliss")
+            else:  # friend_<id>_<pose>_blink
+                yield n, ("friend", n, p[1], p[2], p[3] if len(p) > 3 else None)
         elif p[0] == "setting":
             yield n, ("setting", n, "-".join(p[1:-2]) if not n.startswith("setting_snowy_hill") else "snowy-hill", p[-1], p[-2])
         else:

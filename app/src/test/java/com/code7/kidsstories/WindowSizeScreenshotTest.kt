@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
 import com.code7.kidsstories.art.generated.ArtGeometry
+import com.code7.kidsstories.card.CardTags
 import com.code7.kidsstories.content.ContentRepository
 import com.code7.kidsstories.content.Kit
 import com.code7.kidsstories.content.Story
@@ -190,8 +191,11 @@ class WindowSizeScreenshotTest {
         val cardText = rule.onNodeWithText("Bo the bunny", substring = true)
         cardText.assertIsDisplayed()
         assertInsideWindow(cardText.getUnclippedBoundsInRoot(), root, "card text")
-        val nextButton = rule.onNodeWithContentDescription("Next page")
-        assertInsideWindow(nextButton.getUnclippedBoundsInRoot(), root, "Next page")
+        // A hidden next arrow has no "Next page" node (task 1372), so check its slot by test tag.
+        val speaker = rule.onNodeWithContentDescription("Read this page again")
+        assertInsideWindow(speaker.getUnclippedBoundsInRoot(), root, "Read this page again")
+        val nextSlot = rule.onNodeWithTag(CardTags.NEXT_PAGE_SLOT)
+        assertInsideWindow(nextSlot.getUnclippedBoundsInRoot(), root, "next arrow slot")
         rule.onRoot().captureRoboImage("src/test/screenshots/window_story_square.png")
     }
 
@@ -204,8 +208,11 @@ class WindowSizeScreenshotTest {
         val cardText = rule.onNodeWithText("Bo the bunny", substring = true)
         cardText.assertIsDisplayed()
         assertInsideWindow(cardText.getUnclippedBoundsInRoot(), root, "card text")
-        val nextButton = rule.onNodeWithContentDescription("Next page")
-        assertInsideWindow(nextButton.getUnclippedBoundsInRoot(), root, "Next page")
+        // A hidden next arrow has no "Next page" node (task 1372), so check its slot by test tag.
+        val speaker = rule.onNodeWithContentDescription("Read this page again")
+        assertInsideWindow(speaker.getUnclippedBoundsInRoot(), root, "Read this page again")
+        val nextSlot = rule.onNodeWithTag(CardTags.NEXT_PAGE_SLOT)
+        assertInsideWindow(nextSlot.getUnclippedBoundsInRoot(), root, "next arrow slot")
         rule.onRoot().captureRoboImage("src/test/screenshots/window_story_split.png")
     }
 
@@ -218,8 +225,11 @@ class WindowSizeScreenshotTest {
         val cardText = rule.onNodeWithText("Bo the bunny", substring = true)
         cardText.assertIsDisplayed()
         assertInsideWindow(cardText.getUnclippedBoundsInRoot(), root, "card text")
-        val nextButton = rule.onNodeWithContentDescription("Next page")
-        assertInsideWindow(nextButton.getUnclippedBoundsInRoot(), root, "Next page")
+        // A hidden next arrow has no "Next page" node (task 1372), so check its slot by test tag.
+        val speaker = rule.onNodeWithContentDescription("Read this page again")
+        assertInsideWindow(speaker.getUnclippedBoundsInRoot(), root, "Read this page again")
+        val nextSlot = rule.onNodeWithTag(CardTags.NEXT_PAGE_SLOT)
+        assertInsideWindow(nextSlot.getUnclippedBoundsInRoot(), root, "next arrow slot")
         rule.onRoot().captureRoboImage("src/test/screenshots/window_story_wide.png")
     }
 

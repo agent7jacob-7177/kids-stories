@@ -1,10 +1,13 @@
 package com.code7.kidsstories.player
 
-import androidx.compose.foundation.background
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
@@ -13,6 +16,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -119,7 +123,9 @@ fun StoryScreen(
                     session.fx.ripple(lastUp)
                     session.onSceneTap(target)
                 },
-                friendModifier = { id -> friendModifier(id).then(session.fx.friendModifier(id)) },
+                friendModifier = { id ->
+                    friendModifier(id).then(session.fx.friendModifier(id)).then(host.hints.friendGlow(id))
+                },
                 animate = LocalAnimateScene.current,
                 snowmanItems = snowman,
                 revealed = session.revealed,
@@ -132,16 +138,50 @@ fun StoryScreen(
             Box(Modifier.fillMaxSize()) { host.moment.Overlay(host.scope) }
             Box(Modifier.fillMaxSize()) { session.fx.Draw() }
             Box(Modifier.fillMaxSize()) { host.hints.Overlay(host.scope) }
-            StoryCard(
-                text = state.text,
-                highlightedWord = session.highlight,
-                nextVisible = host.nextUnlocked && state.nextAvailable,
-                bedtime = bedtime,
-                onNext = session::next,
-                onSpeak = session::speak,
-                onWordTap = session::sayWord,
-            )
+            SlideAway(away = session.ended, stageScale = stageScale) {
+                StoryCard(
+                    text = state.text,
+                    highlightedWord = session.highlight,
+                    nextVisible = host.nextUnlocked && state.nextAvailable,
+                    bedtime = bedtime,
+                    onNext = session::next,
+                    onSpeak = session::speak,
+                    onWordTap = session::sayWord,
+                )
+            }
             PromptBanner(host.banner, bedtime, stageScale)
         }
     }
+}
+
+/** player.css `#card.away{transform:translateY(180px)}`, in stage units. */
+object CardSlide {
+    const val AWAY_UNITS = 180f
+    const val MS = 450
+}
+
+/** `transition: transform .45s cubic-bezier(.3,1.4,.5,1)`: overshoots a little, then settles. */
+internal val CardSlideEasing = CubicBezierEasing(0.3f, 1.4f, 0.5f, 1f)
+
+/** The card's offset in stage units [fraction] (0 = home, 1 = away) of the way through its slide. */
+internal fun cardSlideOffsetUnits(fraction: Float): Float = CardSlide.AWAY_UNITS * fraction
+
+/**
+ * Moves [content] down off the stage while [away] and back when it is not, with the prototype's timing and easing.
+ * The animated value is read in the layer's draw phase only, so a slide does not recompose anything.
+ */
+@Composable
+fun SlideAway(
+    away: Boolean,
+    stageScale: Float,
+    content: @Composable () -> Unit,
+) {
+    val slide = remember { Animatable(if (away) 1f else 0f) }
+    LaunchedEffect(away) { slide.animateTo(if (away) 1f else 0f, tween(CardSlide.MS, easing = CardSlideEasing)) }
+    val density = LocalDensity.current
+    Box(
+        Modifier.fillMaxSize().graphicsLayer {
+            translationY = cardSlideOffsetUnits(slide.value) * stageScale * density.density
+        },
+    ) { content() }
 }

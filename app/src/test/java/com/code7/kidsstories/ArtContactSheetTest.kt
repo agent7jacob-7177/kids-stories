@@ -57,6 +57,10 @@ class ArtContactSheetTest {
                 list +=
                     Item("friend_${key}_${pose.name.lowercase()}", Art.friend(id, pose), fw, fh)
             }
+            for (pose in listOf(Pose.HAPPY, Pose.WORRIED)) {
+                list += Item("friend_${key}_${pose.name.lowercase()}_blink", Art.friendBlink(id, pose), fw, fh)
+            }
+            list += Item("friend_${key}_bliss", Art.friendBliss(id), fw, fh)
             f.portraitViewBox?.let { list += Item("friend_${key}_portrait", Art.portrait(id), it[2], it[3]) }
         }
         for ((kind, p) in ArtGeometry.PROPS) {
@@ -66,6 +70,9 @@ class ArtContactSheetTest {
             list += Item("prop_$key", Art.prop(kind), w, h)
             if (p.colorable) for (c in ArtGeometry.PAINT.keys) list += Item("prop_${key}_$c", Art.prop(kind, c), w, h)
         }
+        val lantern = ArtGeometry.PROPS.getValue("lantern")
+        val lanternW = lantern.w + 2 * ArtGeometry.PROP_PAD
+        val lanternH = lantern.h + 2 * ArtGeometry.PROP_PAD
         val snow = ArtGeometry.PROPS.getValue("snowman")
         val sw = snow.w + 2 * ArtGeometry.PROP_PAD
         val sh = snow.h + 2 * ArtGeometry.PROP_PAD
@@ -87,6 +94,11 @@ class ArtContactSheetTest {
             }
         }
         list += Item("sun", Art.sun, SUN_SIZE, SUN_SIZE)
+        list += Item("sun_bliss", Art.sunBliss, SUN_SIZE, SUN_SIZE)
+        list += Item("sun_rays", Art.sunRays, SUN_SIZE, SUN_SIZE)
+        list += Item("sun_disc", Art.sunDisc(), SUN_SIZE, SUN_SIZE)
+        list += Item("sun_disc_bliss", Art.sunDisc(bliss = true), SUN_SIZE, SUN_SIZE)
+        list += Item("prop_lantern_dim", Art.lanternDim, lanternW, lanternH)
         list += Item("moon", Art.moon, MOON_SIZE, MOON_SIZE)
         list += Item("cloud", Art.cloud, CLOUD_W, CLOUD_H)
         list += Item("hand", Art.hand, HAND_W, HAND_H)

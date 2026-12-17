@@ -190,8 +190,9 @@ class WindowSizeScreenshotTest {
         val cardText = rule.onNodeWithText("Bo the bunny", substring = true)
         cardText.assertIsDisplayed()
         assertInsideWindow(cardText.getUnclippedBoundsInRoot(), root, "card text")
-        val nextButton = rule.onNodeWithContentDescription("Next page")
-        assertInsideWindow(nextButton.getUnclippedBoundsInRoot(), root, "Next page")
+        // The next arrow is hidden on a fresh page and so has no semantics node (task 1372): check the speaker instead.
+        val speaker = rule.onNodeWithContentDescription("Read this page again")
+        assertInsideWindow(speaker.getUnclippedBoundsInRoot(), root, "Read this page again")
         rule.onRoot().captureRoboImage("src/test/screenshots/window_story_square.png")
     }
 
@@ -204,8 +205,9 @@ class WindowSizeScreenshotTest {
         val cardText = rule.onNodeWithText("Bo the bunny", substring = true)
         cardText.assertIsDisplayed()
         assertInsideWindow(cardText.getUnclippedBoundsInRoot(), root, "card text")
-        val nextButton = rule.onNodeWithContentDescription("Next page")
-        assertInsideWindow(nextButton.getUnclippedBoundsInRoot(), root, "Next page")
+        // The next arrow is hidden on a fresh page and so has no semantics node (task 1372): check the speaker instead.
+        val speaker = rule.onNodeWithContentDescription("Read this page again")
+        assertInsideWindow(speaker.getUnclippedBoundsInRoot(), root, "Read this page again")
         rule.onRoot().captureRoboImage("src/test/screenshots/window_story_split.png")
     }
 
@@ -218,8 +220,9 @@ class WindowSizeScreenshotTest {
         val cardText = rule.onNodeWithText("Bo the bunny", substring = true)
         cardText.assertIsDisplayed()
         assertInsideWindow(cardText.getUnclippedBoundsInRoot(), root, "card text")
-        val nextButton = rule.onNodeWithContentDescription("Next page")
-        assertInsideWindow(nextButton.getUnclippedBoundsInRoot(), root, "Next page")
+        // The next arrow is hidden on a fresh page and so has no semantics node (task 1372): check the speaker instead.
+        val speaker = rule.onNodeWithContentDescription("Read this page again")
+        assertInsideWindow(speaker.getUnclippedBoundsInRoot(), root, "Read this page again")
         rule.onRoot().captureRoboImage("src/test/screenshots/window_story_wide.png")
     }
 

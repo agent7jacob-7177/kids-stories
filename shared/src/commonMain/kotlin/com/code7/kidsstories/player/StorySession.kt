@@ -81,6 +81,10 @@ internal class StorySession(
     var revealed by mutableStateOf(emptySet<String>())
         private set
 
+    /** True from the story's last page until the next [showPage]: the card slides away (player.js `#card.away`). */
+    var ended by mutableStateOf(false)
+        private set
+
     /** Index of the word being read on the card, -1 for none. */
     var highlight by mutableIntStateOf(-1)
         private set
@@ -99,6 +103,7 @@ internal class StorySession(
         currentHost?.cancel()
         pageJob?.cancel()
         life?.newPage()
+        ended = false
         val page = engine.state.value
         refs = SceneRefs()
         revealed = emptySet()
@@ -174,6 +179,7 @@ internal class StorySession(
 
     private fun finish() {
         val path = state.path
+        ended = true
         coroutines.launch {
             progress.addPathFound(story.id, path)
             progress.addFriendsMet(met)

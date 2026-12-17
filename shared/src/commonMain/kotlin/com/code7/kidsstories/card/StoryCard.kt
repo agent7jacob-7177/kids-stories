@@ -48,7 +48,11 @@ import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
@@ -396,7 +400,21 @@ private fun CardButton(
         Modifier
             .size(slot)
             .then(clickable)
-            .semantics { contentDescription = description },
+            .then(
+                if (visible) {
+                    Modifier.semantics {
+                        contentDescription = description
+                        role = Role.Button
+                        onClick(label = description) {
+                            onClick()
+                            true
+                        }
+                    }
+                } else {
+                    // Hidden: not in the accessibility tree at all, so TalkBack and UI tests do not find it.
+                    Modifier.clearAndSetSemantics { }
+                },
+            ),
         contentAlignment = Alignment.Center,
     ) {
         Box(

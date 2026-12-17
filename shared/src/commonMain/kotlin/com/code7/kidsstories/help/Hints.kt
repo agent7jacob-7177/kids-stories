@@ -16,10 +16,12 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -31,6 +33,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import com.code7.kidsstories.art.generated.ArtGeometry
@@ -41,7 +44,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlin.math.pow
+import kotlin.math.abs
+import kotlin.math.exp
+import kotlin.math.sqrt
 
 private object GlowConst {
     const val MIN_W = 70f
@@ -53,7 +58,7 @@ private object GlowConst {
     const val OPACITY_LOW = 0.55f
     const val SCALE_LOW = 0.94f
     const val SCALE_HIGH = 1.05f
-    const val LAYERS = 14
+    const val LAYERS = 24
     const val MARGIN = 70f
     const val TAPS = 2
     const val TAP_GAP_MS = 500L
@@ -173,6 +178,67 @@ class Hints(
         finger.hide()
     }
 
+    private var pulseState: State<Float>? = null
+
+    private fun friendBounds(): List<Rect> {
+        val scope = momentScope ?: return emptyList()
+        return targets.filterIsInstance<TargetRef.Friend>().mapNotNull { scope.refs.bounds(it) }
+    }
+
+    private fun isFriendSpot(spot: HintSpot): Boolean =
+        friendBounds().any {
+            (it.center - spot.center).getDistance() <
+                1f
+        }
+
+    /**
+     * The hint glow of friend [id], drawn behind the friend (player.css `.glow::before` is the friend element's first
+     * child), so ears and tails that stick out of the ring cover it. Put it on the friend's own box through the scene's
+     * `friendModifier`. Draws nothing while the hint is not shown or [id] is not a hint target. Everything is read in
+     * the draw phase.
+     */
+    fun friendGlow(id: String): Modifier =
+        Modifier.drawBehind {
+            val scope = momentScope
+            val bounds = scope?.refs?.bounds(TargetRef.Friend(id))
+            val spot =
+                if (shown &&
+                    bounds != null
+                ) {
+                    spots.firstOrNull { (it.center - bounds.center).getDistance() < 1f }
+                } else {
+                    null
+                }
+            if (spot != null && bounds != null) {
+                val k = size.width / bounds.width
+                val p = pulseState?.value ?: 1f
+                val w = maxOf(spot.size.width, GlowConst.MIN_W) * k
+                val h = maxOf(spot.size.height, GlowConst.MIN_H) * k
+                val rect = Rect(Offset((size.width - w) / 2f, (size.height - h) / 2f), Size(w, h))
+                val s =
+                    if (pulseState ==
+                        null
+                    ) {
+                        1f
+                    } else {
+                        GlowConst.SCALE_LOW + (GlowConst.SCALE_HIGH - GlowConst.SCALE_LOW) * p
+                    }
+                val a = if (pulseState == null) 1f else GlowConst.OPACITY_LOW + (1f - GlowConst.OPACITY_LOW) * p
+                scale(s, s, rect.center) {
+                    drawHalo(
+                        rect,
+                        k,
+                        GlowConst.RING,
+                        GlowConst.SPREAD,
+                        GlowConst.BLUR,
+                        GlowColor.copy(alpha = GlowColor.alpha * a),
+                        RingColor.copy(alpha = RingColor.alpha * a),
+                        null,
+                    )
+                }
+            }
+        }
+
     /** Draws the glow and the one stage finger. */
     @Composable
     fun Overlay(
@@ -184,31 +250,35 @@ class Hints(
             // The spots are read again here so a moving item (drag) or a counted one keeps its glow in place.
             val live = moment?.let { m -> momentScope?.let { m.hintSpots(it) } }?.takeIf { it.isNotEmpty() } ?: spots
             val pulse = if (animating) rememberPulse() else null
+            SideEffect { pulseState = pulse }
             BoxWithConstraints(Modifier.fillMaxSize()) {
                 val unit = maxWidth / ArtGeometry.STAGE_W
-                live.forEach { spot -> SpotGlow(spot, unit, pulse) }
+                // A friend's glow is drawn behind the friend, inside the scene (friendGlow), not over it.
+                live.forEach { spot -> if (!isFriendSpot(spot)) SpotGlow(spot, unit, pulse) }
             }
+        } else {
+            SideEffect { pulseState = null }
         }
         finger.Draw()
     }
 }
 
 @Composable
-private fun rememberPulse(): Float {
+private fun rememberPulse(): State<Float> {
     val t = rememberInfiniteTransition()
-    val p by t.animateFloat(
+    // Returned as a State and read in graphicsLayer {} only, so a pulse frame redraws and does not recompose.
+    return t.animateFloat(
         0f,
         1f,
         infiniteRepeatable(tween(GlowConst.PULSE_MS, easing = PulseEasing), RepeatMode.Reverse),
     )
-    return p
 }
 
 @Composable
 private fun SpotGlow(
     spot: HintSpot,
     unit: Dp,
-    pulse: Float?,
+    pulse: State<Float>?,
 ) {
     val glow = spot.style == HintStyle.GLOW
     val w = if (glow) maxOf(spot.size.width, GlowConst.MIN_W) else spot.size.width
@@ -221,8 +291,9 @@ private fun SpotGlow(
             .size(unit * boxW, unit * boxH)
             .graphicsLayer {
                 if (glow && pulse != null) {
-                    alpha = GlowConst.OPACITY_LOW + (1f - GlowConst.OPACITY_LOW) * pulse
-                    val s = GlowConst.SCALE_LOW + (GlowConst.SCALE_HIGH - GlowConst.SCALE_LOW) * pulse
+                    val p = pulse.value
+                    alpha = GlowConst.OPACITY_LOW + (1f - GlowConst.OPACITY_LOW) * p
+                    val s = GlowConst.SCALE_LOW + (GlowConst.SCALE_HIGH - GlowConst.SCALE_LOW) * p
                     scaleX = s
                     scaleY = s
                 }
@@ -264,6 +335,65 @@ private fun SpotGlow(
     }
 }
 
+/** One stacked layer of a halo: the element's shape grown by [grow] units, drawn with [alpha]. */
+internal class HaloLayer(
+    val grow: Float,
+    val alpha: Float,
+)
+
+/** The standard normal CDF (Abramowitz and Stegun 7.1.26, error under 1.5e-7). */
+internal fun normalCdf(x: Float): Float {
+    val z = abs(x) / sqrt(2f)
+    val t = 1f / (1f + 0.3275911f * z)
+    val poly = t * (0.254829592f + t * (-0.284496736f + t * (1.421413741f + t * (-1.453152027f + t * 1.061405429f))))
+    val erf = 1f - poly * exp(-z * z)
+    return if (x >= 0f) 0.5f * (1f + erf) else 0.5f * (1f - erf)
+}
+
+/** What a CSS `box-shadow` of [spread] and [blur] (sigma = blur / 2) and [alpha] shows [distance] outside the edge. */
+internal fun haloTarget(
+    distance: Float,
+    spread: Float,
+    blur: Float,
+    alpha: Float,
+): Float = alpha * normalCdf((spread - distance) / (blur / 2f))
+
+/** The alpha the layers add up to [distance] units outside the element's edge. */
+internal fun haloAlphaAt(
+    layers: List<HaloLayer>,
+    distance: Float,
+): Float {
+    var clear = 1f
+    for (l in layers) if (l.grow > distance) clear *= 1f - l.alpha
+    return 1f - clear
+}
+
+/**
+ * The stacked layers of a CSS box-shadow glow outside the element. The shadow is the shape grown by [spread] and
+ * blurred with a Gaussian of sigma [blur] / 2, so at distance d outside the edge it is
+ * `alpha * cdf((spread - d) / sigma)`: soft near the element and long-tailed. The layers sit at even steps from the
+ * edge to three sigma past the spread, and each one's alpha is chosen from the outermost inwards so that the stack
+ * matches that curve in the middle of its step.
+ */
+internal fun haloLayers(
+    spread: Float,
+    blur: Float,
+    alpha: Float,
+    count: Int = GlowConst.LAYERS,
+): List<HaloLayer> {
+    val reach = spread + 1.5f * blur
+    val step = reach / count
+    val layers = ArrayList<HaloLayer>(count)
+    var coverBeyond = 0f
+    for (i in count downTo 1) {
+        val cover = haloTarget((i - 0.5f) * step, spread, blur, alpha).coerceAtLeast(coverBeyond)
+        val layerAlpha = if (coverBeyond >= 1f) 0f else 1f - (1f - cover) / (1f - coverBeyond)
+        layers.add(HaloLayer(i * step, layerAlpha))
+        coverBeyond = cover
+    }
+    return layers.reversed()
+}
+
 /**
  * CSS `box-shadow: 0 0 0 ring ringColor, 0 0 blur spread glowColor` around [rect], with nothing drawn inside it:
  * [radius] null is an ellipse, else a rounded rectangle. The blur is stacked layers, so both platforms look alike.
@@ -289,12 +419,9 @@ private fun DrawScope.drawHalo(
             }
         }
     }
-    val layers = GlowConst.LAYERS
-    val layerAlpha = 1f - (1f - glowColor.alpha).pow(1f / layers)
     clipPath(shape(0f), ClipOp.Difference) {
-        for (i in 1..layers) {
-            val grow = (spread + blur * (i / layers.toFloat() - 0.5f)) * k
-            drawPath(shape(grow), glowColor.copy(alpha = layerAlpha))
+        for (layer in haloLayers(spread, blur, glowColor.alpha)) {
+            drawPath(shape(layer.grow * k), glowColor.copy(alpha = layer.alpha))
         }
     }
     val mid = ring / 2f * k

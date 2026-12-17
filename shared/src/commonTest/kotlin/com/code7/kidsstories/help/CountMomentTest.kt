@@ -64,18 +64,18 @@ class CountMomentTest : PlatformTestBase() {
             assertTrue(m.onTap(TargetRef.Prop("mushroom", 2), scope))
             assertEquals(1, m.numberFor(2))
             assertTrue(results.isEmpty())
-            assertEquals(listOf(Sfx.CHIME, Sfx.BOING), sounds.played)
+            assertEquals(listOf(Sfx.CHIME_2, Sfx.BOING), sounds.played)
 
             assertTrue(m.onTap(TargetRef.Prop("mushroom", 0), scope))
             assertEquals(2, m.numberFor(0))
             assertTrue(results.isEmpty())
-            assertEquals(listOf(Sfx.CHIME, Sfx.BOING, Sfx.CHIME, Sfx.BOING), sounds.played)
+            assertEquals(listOf(Sfx.CHIME_2, Sfx.BOING, Sfx.CHIME_3, Sfx.BOING), sounds.played)
 
             assertTrue(m.onTap(TargetRef.Prop("mushroom", 1), scope))
             assertEquals(3, m.numberFor(1))
             assertEquals(listOf<HelpResult>(HelpResult.Done), results)
             assertEquals(
-                listOf(Sfx.CHIME, Sfx.BOING, Sfx.CHIME, Sfx.BOING, Sfx.CHIME, Sfx.BOING),
+                listOf(Sfx.CHIME_2, Sfx.BOING, Sfx.CHIME_3, Sfx.BOING, Sfx.CHIME_4, Sfx.BOING),
                 sounds.played,
             )
         }
@@ -153,7 +153,7 @@ class CountMomentTest : PlatformTestBase() {
             assertEquals(1, m.numberFor(0))
             assertNull(m.numberFor(1))
             assertTrue(results.isEmpty())
-            assertEquals(listOf(Sfx.CHIME, Sfx.SPLASH), sounds.played)
+            assertEquals(listOf(Sfx.CHIME_2, Sfx.SPLASH), sounds.played)
 
             // Second item after 250 ms gap + 900 ms finger travel
             advanceTimeBy(250 + MomentConst.AUTO_FINGER_MS - 1)
@@ -172,7 +172,7 @@ class CountMomentTest : PlatformTestBase() {
             assertEquals(3, m.numberFor(2))
             assertEquals(listOf<HelpResult>(HelpResult.Done), results)
             assertEquals(
-                listOf(Sfx.CHIME, Sfx.SPLASH, Sfx.CHIME, Sfx.SPLASH, Sfx.CHIME, Sfx.SPLASH),
+                listOf(Sfx.CHIME_2, Sfx.SPLASH, Sfx.CHIME_3, Sfx.SPLASH, Sfx.CHIME_4, Sfx.SPLASH),
                 sounds.played,
             )
         }

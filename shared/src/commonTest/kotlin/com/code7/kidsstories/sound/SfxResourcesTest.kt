@@ -12,7 +12,7 @@ class SfxResourcesTest : PlatformTestBase() {
     @Test
     fun allSfxClipsAreBundledValidMono22050HzWavsWithinLimits() =
         runTest {
-            assertEquals(20, Sfx.entries.size)
+            assertEquals(26, Sfx.entries.size)
             for (sfx in Sfx.entries) {
                 val bytes = Res.readBytes("files/sfx/${sfx.fileName}.wav")
                 assertTrue(bytes.size > 44, "${sfx.name} should have PCM payload beyond the 44-byte WAV header")

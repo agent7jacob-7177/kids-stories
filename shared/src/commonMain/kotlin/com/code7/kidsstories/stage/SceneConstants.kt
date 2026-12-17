@@ -131,6 +131,23 @@ internal object SceneConstants {
     const val FIREFLY_DX = 8f
     const val FIREFLY_DY = -14f
 
+    /**
+     * player.css `.glow` on a firefly: `ffpulse` 1.6 s, opacity .55 to 1 and back.
+     * `.halo`: `glow` 3.2 s, scale 1 to 1.08.
+     */
+    const val FIREFLY_PULSE_MS = 1_600f
+    const val FIREFLY_PULSE_MIN = 0.55f
+    const val HALO_PULSE_MS = 3_200f
+    const val HALO_PULSE_SCALE = 1.08f
+
+    /** The firefly's body is kept at full alpha inside this radius, fading out by the edge one (units); centre y. */
+    const val FIREFLY_BODY_SOLID = 8f
+    const val FIREFLY_BODY_EDGE = 13f
+    const val FIREFLY_CENTRE_Y = -22f
+
+    /** Tinted copies per ring in a counted prop's glow. */
+    const val GLOW_DIRECTIONS = 10
+
     /** Where the frozen clock stands for goldens and `animate = false`. */
     const val FROZEN_MS = 1400L
 

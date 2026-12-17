@@ -29,7 +29,24 @@ enum class Sfx(
     VOICE_LUNA("voice_luna"),
     VOICE_MATT("voice_matt"),
     VOICE_MISHA("voice_misha"),
+
+    // The count chime for each number, rising in pitch (player.js SFX.chime, task 1482). Use [countChime].
+    CHIME_1("chime_1"),
+    CHIME_2("chime_2"),
+    CHIME_3("chime_3"),
+    CHIME_4("chime_4"),
+    CHIME_5("chime_5"),
+    CHIME_6("chime_6"),
 }
+
+/**
+ * The chime for counting [number] (1, 2, ...), as player.js `SFX.chime(n)` plays `notes[Math.min(n, 5)]`: the first
+ * count is the second note (587 Hz), each count one note higher, and 5 and above replay the top note (1047 Hz).
+ * CHIME_1 (523 Hz, `notes[0]`) is rendered with the set but never played, as in the prototype.
+ */
+fun countChime(number: Int): Sfx = CountChimes[number.coerceIn(1, CountChimes.lastIndex)]
+
+private val CountChimes = listOf(Sfx.CHIME_1, Sfx.CHIME_2, Sfx.CHIME_3, Sfx.CHIME_4, Sfx.CHIME_5, Sfx.CHIME_6)
 
 /** Plays short effects. Implementations never block the caller and stay silent while sound is off. */
 interface Sounds {

@@ -112,7 +112,7 @@ class CountScreenshotTest {
         rule.onNodeWithText("1").assertIsDisplayed()
         rule.onNodeWithText("2").assertIsDisplayed()
         rule.onNodeWithText("Can you count the mushrooms?").assertIsDisplayed()
-        assertTrue(sounds.played.count { it == Sfx.CHIME } == 2)
+        assertTrue(sounds.played.filter { it == Sfx.CHIME_2 || it == Sfx.CHIME_3 }.size == 2)
         assertTrue(sounds.played.count { it == Sfx.BOING } == 2)
 
         rule.onRoot().captureRoboImage("src/test/screenshots/count_two_of_three.png")

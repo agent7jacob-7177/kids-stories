@@ -29,14 +29,14 @@ class CountGlowTest : PlatformTestBase() {
             moment.onTap(TargetRef.Prop("mushroom", 2), scope)
             moment.onTap(TargetRef.Prop("mushroom", 0), scope)
             assertEquals(setOf(TargetRef.Prop("mushroom", 2), TargetRef.Prop("mushroom", 0)), moment.glowProps)
-            assertEquals(listOf(Sfx.CHIME_1, Sfx.BOING, Sfx.CHIME_2, Sfx.BOING), sounds.played)
+            assertEquals(listOf(Sfx.CHIME_2, Sfx.BOING, Sfx.CHIME_3, Sfx.BOING), sounds.played)
         }
 
     @Test
-    fun countChimesRiseOneNoteAtATimeAndSixAndAboveReplayTheTop() {
-        val expected = listOf(Sfx.CHIME_1, Sfx.CHIME_2, Sfx.CHIME_3, Sfx.CHIME_4, Sfx.CHIME_5, Sfx.CHIME_6)
+    fun countChimesFollowThePrototypeFromTheSecondNoteAndFiveAndAboveReplayTheTop() {
+        // player.js: notes = [523, 587, 659, 784, 880, 1047]; n++ then chime(n) plays notes[Math.min(n, 5)].
+        val expected = listOf(Sfx.CHIME_2, Sfx.CHIME_3, Sfx.CHIME_4, Sfx.CHIME_5, Sfx.CHIME_6, Sfx.CHIME_6)
         assertEquals(expected, (1..6).map { countChime(it) })
-        assertEquals(Sfx.CHIME_6, countChime(7))
         assertEquals(Sfx.CHIME_6, countChime(12))
     }
 }

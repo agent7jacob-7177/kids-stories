@@ -39,8 +39,12 @@ enum class Sfx(
     CHIME_6("chime_6"),
 }
 
-/** The chime for counting [number] (1, 2, ...): one note higher each time; 6 and above replay the top note. */
-fun countChime(number: Int): Sfx = CountChimes[(number - 1).coerceIn(0, CountChimes.lastIndex)]
+/**
+ * The chime for counting [number] (1, 2, ...), as player.js `SFX.chime(n)` plays `notes[Math.min(n, 5)]`: the first
+ * count is the second note (587 Hz), each count one note higher, and 5 and above replay the top note (1047 Hz).
+ * CHIME_1 (523 Hz, `notes[0]`) is rendered with the set but never played, as in the prototype.
+ */
+fun countChime(number: Int): Sfx = CountChimes[number.coerceIn(1, CountChimes.lastIndex)]
 
 private val CountChimes = listOf(Sfx.CHIME_1, Sfx.CHIME_2, Sfx.CHIME_3, Sfx.CHIME_4, Sfx.CHIME_5, Sfx.CHIME_6)
 

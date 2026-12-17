@@ -81,7 +81,15 @@ class AppSettings(
 
     private fun write(change: (androidx.datastore.preferences.core.MutablePreferences) -> Unit) {
         val target = store ?: return
-        lastWrite = scope?.launch { target.editOrSkip(change) }
+        // Each save waits for the one before it: saves launched on a multi-threaded scope can otherwise reach
+        // DataStore out of order (a name typed letter by letter could end on an older prefix), and awaitSaved(),
+        // which joins the last save only, could return while an earlier one is still pending.
+        val previous = lastWrite
+        lastWrite =
+            scope?.launch {
+                previous?.join()
+                target.editOrSkip(change)
+            }
     }
 
     companion object {

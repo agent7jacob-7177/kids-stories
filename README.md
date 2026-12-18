@@ -59,3 +59,8 @@ all into `~/srv/giggle-hollow/`. The versionCode is the commit count, so each ne
 The user service `scripts/lan/giggle-hollow-lan.service` serves that folder on the wired LAN at http://10.131.1.40:8790/. Install steps are at the top of the unit file. Open that address on the tablet and tap **Install on this tablet**. Android asks once to allow the browser to install apps.
 
 **ADB fallback:** `adb install -r ~/srv/giggle-hollow/giggle-hollow.apk`.
+
+## Licence
+
+- Code, stories, art, narration clips and sound effects: [MIT](LICENSE).
+- Fonts (Andika, Fredoka): SIL Open Font License 1.1. The licence texts are in [docs/licenses/](docs/licenses/).

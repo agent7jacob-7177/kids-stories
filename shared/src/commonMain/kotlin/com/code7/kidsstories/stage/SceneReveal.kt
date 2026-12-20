@@ -16,13 +16,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
@@ -195,46 +191,14 @@ internal fun haloPulseScale(ms: Long): Float {
     return 1f + (SceneConstants.HALO_PULSE_SCALE - 1f) * p
 }
 
-// The firefly drawing has its glow baked in at full strength (art.js: a 20-unit circle at (0, -22)), and the export
-// does not give the glow on its own. So the whole drawing is drawn at the pulse's alpha, and over it the body only
-// (the same drawing through a soft round mask the size of the body) at full alpha.
-
-/** The firefly with its glow pulsing (task 1482); the still drawing is [PaperImage] alone. */
+/** The firefly with its glow pulsing (task 1482, split layers task 1522); the still drawing is [PaperImage] alone. */
 @Composable
-internal fun FireflyImage(
-    painter: Painter,
-    ctx: SceneCtx,
-) {
-    PaperImage(painter, ctx, Modifier.fillMaxSize().graphicsLayer { alpha = fireflyGlowAlpha(ctx.time.longValue) })
+internal fun FireflyImage(ctx: SceneCtx) {
     Image(
-        painter,
+        painterResource(Art.fireflyGlow),
         null,
-        Modifier
-            .fillMaxSize()
-            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-            .drawWithContent {
-                drawContent()
-                val k = size.width / (ArtGeometry.PROPS.getValue("firefly").w + 2 * ArtGeometry.PROP_PAD)
-                val centre =
-                    Offset(
-                        size.width / 2,
-                        (
-                            ArtGeometry.PROP_PAD + ArtGeometry.PROPS.getValue("firefly").h +
-                                SceneConstants.FIREFLY_CENTRE_Y
-                        ) *
-                            k,
-                    )
-                val edge = SceneConstants.FIREFLY_BODY_EDGE * k
-                drawRect(
-                    Brush.radialGradient(
-                        SceneConstants.FIREFLY_BODY_SOLID / SceneConstants.FIREFLY_BODY_EDGE to Color.Black,
-                        1f to Color.Transparent,
-                        center = centre,
-                        radius = edge,
-                    ),
-                    blendMode = BlendMode.DstIn,
-                )
-            },
+        Modifier.fillMaxSize().graphicsLayer { alpha = fireflyGlowAlpha(ctx.time.longValue) },
         contentScale = ContentScale.FillBounds,
     )
+    PaperImage(painterResource(Art.fireflyBody), ctx)
 }

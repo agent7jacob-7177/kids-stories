@@ -80,6 +80,8 @@ class ArtTest : PlatformTestBase() {
         assertNotNull(Art.moon)
         assertNotNull(Art.cloud)
         assertNotNull(Art.hand)
+        assertNotNull(Art.fireflyBody)
+        assertNotNull(Art.fireflyGlow)
         assertNull(Art.settingLayer("pond", "night", SettingLayer.FAR))
     }
 

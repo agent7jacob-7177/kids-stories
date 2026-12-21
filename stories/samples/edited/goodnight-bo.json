@@ -47,7 +47,7 @@
      }
     ]
    },
-   "text": "The sun went down, but Bo the bunny could not sleep. Hush, little Bo, the stars shine bright.",
+   "text": "The sun is going down, but Bo the bunny could not sleep.",
    "help": {
     "type": "count",
     "kind": "mushroom",
@@ -128,6 +128,10 @@
     ],
     "props": [
      {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
       "kind": "log",
       "count": 1
      }
@@ -175,12 +179,16 @@
     ],
     "props": [
      {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
       "kind": "log",
       "count": 1
      }
     ]
    },
-   "text": "Olive says, “Let’s take slow, sleepy breaths.” Hush, little Bo, the stars shine bright.",
+   "text": "Olive says, “Let’s take slow, sleepy breaths.”",
    "help": {
     "type": "rub",
     "target": "bo",
@@ -213,12 +221,16 @@
     ],
     "props": [
      {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
       "kind": "log",
       "count": 1
      }
     ]
    },
-   "text": "Hazel snuggles close and counts, “One breath, two breaths.” Hush, little Bo, the stars shine bright.",
+   "text": "Hazel snuggles close and counts, “One breath, two breaths.” Soft and slow now.",
    "help": {
     "type": "rub",
     "target": "bo",
@@ -255,7 +267,7 @@
       "count": 1
      },
      {
-      "kind": "log",
+      "kind": "blanket",
       "count": 1
      }
     ]
@@ -297,12 +309,20 @@
       "count": 1
      },
      {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
       "kind": "flower",
       "count": 1
      }
     ]
    },
-   "text": "Hazel is playing a sleepy game of hide-and-seek.",
+   "text": "Hazel is playing a sleepy game of hide-and-seek. Hush, little Bo, the stars shine bright.",
    "help": {
     "type": "find",
     "target": "hazel",
@@ -336,12 +356,20 @@
     ],
     "props": [
      {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
       "kind": "flower",
       "count": 1
      }
     ]
    },
-   "text": "Bo yawns a great big yawn. It is time for a lullaby.",
+   "text": "Bo yawns a great big yawn. It is time for a lullaby. Hush, little Bo, the stars shine bright.",
    "help": {
     "type": "choose",
     "prompt": "Who will sing the lullaby?",
@@ -383,6 +411,14 @@
     ],
     "props": [
      {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
       "kind": "flower",
       "count": 1
      }
@@ -420,6 +456,14 @@
      }
     ],
     "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
      {
       "kind": "flower",
       "count": 1

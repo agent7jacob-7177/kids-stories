@@ -71,12 +71,16 @@
     ],
     "props": [
      {
-      "kind": "log",
-      "count": 1
+      "kind": "lily-pad",
+      "count": 3
      },
      {
       "kind": "stone",
-      "count": 1
+      "count": 2
+     },
+     {
+      "kind": "apple",
+      "count": 2
      }
     ]
    },
@@ -114,6 +118,14 @@
     "props": [
      {
       "kind": "lily-pad",
+      "count": 3
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "apple",
       "count": 2
      }
     ]
@@ -160,7 +172,15 @@
      },
      {
       "kind": "lily-pad",
-      "count": 1
+      "count": 3
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "apple",
+      "count": 2
      }
     ]
    },
@@ -193,12 +213,16 @@
     ],
     "props": [
      {
-      "kind": "stone",
+      "kind": "lily-pad",
       "count": 3
      },
      {
-      "kind": "lily-pad",
-      "count": 1
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "apple",
+      "count": 2
      }
     ]
    },
@@ -235,7 +259,15 @@
       "count": 1
      },
      {
+      "kind": "lily-pad",
+      "count": 3
+     },
+     {
       "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "apple",
       "count": 2
      }
     ]
@@ -274,12 +306,24 @@
     ],
     "props": [
      {
+      "kind": "flower",
+      "count": 1
+     },
+     {
       "kind": "cookie",
       "count": 2
      },
      {
-      "kind": "flower",
-      "count": 1
+      "kind": "lily-pad",
+      "count": 3
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "apple",
+      "count": 2
      }
     ]
    },
@@ -320,12 +364,24 @@
     ],
     "props": [
      {
+      "kind": "flower",
+      "count": 1
+     },
+     {
       "kind": "cookie",
       "count": 2
      },
      {
+      "kind": "lily-pad",
+      "count": 3
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
       "kind": "apple",
-      "count": 1
+      "count": 2
      }
     ]
    },
@@ -363,6 +419,18 @@
      {
       "kind": "cookie",
       "count": 2
+     },
+     {
+      "kind": "lily-pad",
+      "count": 3
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "apple",
+      "count": 2
      }
     ]
    },
@@ -399,12 +467,24 @@
     ],
     "props": [
      {
-      "kind": "cookie",
+      "kind": "flower",
       "count": 1
      },
      {
+      "kind": "cookie",
+      "count": 2
+     },
+     {
+      "kind": "lily-pad",
+      "count": 3
+     },
+     {
       "kind": "stone",
-      "count": 1
+      "count": 2
+     },
+     {
+      "kind": "apple",
+      "count": 2
      }
     ]
    },
@@ -440,8 +520,20 @@
       "count": 1
      },
      {
+      "kind": "cookie",
+      "count": 2
+     },
+     {
+      "kind": "lily-pad",
+      "count": 3
+     },
+     {
       "kind": "stone",
-      "count": 1
+      "count": 2
+     },
+     {
+      "kind": "apple",
+      "count": 2
      }
     ]
    },

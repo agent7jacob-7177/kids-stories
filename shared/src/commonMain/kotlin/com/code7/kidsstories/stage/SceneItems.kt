@@ -110,7 +110,7 @@ internal fun PropItem(
                 }
             val painter = painterResource(propRes)
             if (glow) CountedGlow(painter, ctx)
-            if (p.kind == "firefly" && ctx.animate) FireflyImage(painter, ctx) else PaperImage(painter, ctx)
+            if (p.kind == "firefly" && ctx.animate) FireflyImage(ctx) else PaperImage(painter, ctx)
             if (p.kind == "snowman") {
                 if ("carrot" in
                     worn

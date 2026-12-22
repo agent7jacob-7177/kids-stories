@@ -35,9 +35,13 @@ JS = """
   } else if (kind === 'prop') {
     const svg = ART.propSVG(a, b ? ART.PAINT[b] : undefined);
     const dim = c === 'dim', part = dim ? null : c;
-    const only = part ? `<style>#cs-host .ink>*:not(.sm-${part}){display:none}</style>` : '';
+    const only = part === 'ff-body'
+      ? '<style>#cs-host .ink>.glow{display:none}</style>'
+      : part === 'ff-glow'
+        ? '<style>#cs-host .ink>*:not(.glow){display:none}</style>'
+        : part ? `<style>#cs-host .ink>*:not(.sm-${part}){display:none}</style>` : '';
     w = ART.PROPS[a].w + 80; h = ART.PROPS[a].h + 80;
-    html = `<div class="prop p-${a}${part ? ' has-nose has-scarf' : ''}${dim ? ' dim' : ''}" style="position:static;transform:none"><div class="pp">${only}${svg}</div></div>`;
+    html = `<div class="prop p-${a}${part && !part.startsWith('ff-') ? ' has-nose has-scarf' : ''}${dim ? ' dim' : ''}" style="position:static;transform:none"><div class="pp">${only}${svg}</div></div>`;
   } else if (kind === 'setting') {
     const set = ART.SETTINGS[a]; w = 1180; h = 820;
     html = `<svg viewBox="0 0 1180 820" width="1180" height="820">${set[b]}</svg>`;
@@ -84,6 +88,10 @@ def items():
 def prop_args(name):
     if name == "prop_lantern_dim":  # the lantern with the prototype's `.prop.dim .lglass` filter (task 1339)
         return "lantern", None, "dim"
+    if name == "prop_firefly_body":
+        return "firefly", None, "ff-body"
+    if name == "prop_firefly_glow":
+        return "firefly", None, "ff-glow"
     for part in ("nose", "scarf"):
         if name.startswith("prop_snowman_" + part):
             color = name[len("prop_snowman_scarf_"):] if name.startswith("prop_snowman_scarf_") else None

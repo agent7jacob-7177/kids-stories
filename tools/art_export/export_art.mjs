@@ -161,6 +161,14 @@ for (const k of Object.keys(ART.PROPS)) {
     continue;
   }
   add(`prop_${id(k)}`, strip(ART.propSVG(k)));
+  if (k === 'firefly') {
+    // Separate the 20-unit glow circle at (0, -22) from the body so SCENE can pulse the glow as its own layer.
+    const full = strip(ART.propSVG(k));
+    const header = full.match(/^<svg[^>]*>/)[0];
+    const glow = full.match(/<circle class="glow"[^>]*\/>/)[0];
+    add('prop_firefly_body', full.replace(glow, ''));
+    add('prop_firefly_glow', `${header}${glow}</svg>`);
+  }
   if (k === 'lantern') {
     const dim = dimLanternGlass(strip(ART.propSVG(k)), ART.DEFS);
     add('prop_lantern_dim', dim.svg, dim.defsSource);

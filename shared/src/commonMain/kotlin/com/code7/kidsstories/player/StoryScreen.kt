@@ -133,6 +133,7 @@ fun StoryScreen(
                 onHold = { life?.pet(it.id) },
                 friendLook = { id -> life?.lookOf(id) ?: FriendLook.None },
                 celestialBliss = life?.celestialBliss == true,
+                glowProps = host.moment.glowProps,
             )
             life?.RunIdle(LocalAnimateScene.current)
             Box(Modifier.fillMaxSize()) { host.moment.Overlay(host.scope) }

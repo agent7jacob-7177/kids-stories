@@ -115,7 +115,7 @@ class ContentRepositoryTest : PlatformTestBase() {
             assertEquals(listOf(StoryMode.BEDTIME, StoryMode.DAY, StoryMode.DAY), stories.map { it.mode })
             assertEquals(listOf("public", "public", "family"), stories.map { it.pack })
             assertEquals(listOf("forest", "pond", "snowy-hill"), stories.map { it.setting })
-            assertEquals(listOf(10, 11, 12), stories.map { it.pages.size })
+            assertEquals(listOf(10, 11, 13), stories.map { it.pages.size })
         }
 
     @Test
@@ -141,9 +141,7 @@ class ContentRepositoryTest : PlatformTestBase() {
                                     PropPlacement(kind = "flower", count = 1),
                                 ),
                         ),
-                    text =
-                        "The sun went down, but Bo the bunny could not sleep. " +
-                            "Hush, little Bo, the stars shine bright.",
+                    text = "The sun is going down, but Bo the bunny could not sleep.",
                     help =
                         HelpSpec.Count(
                             kind = "mushroom",
@@ -213,7 +211,11 @@ class ContentRepositoryTest : PlatformTestBase() {
                                     FriendPlacement(who = "olive", spot = "tree", pose = Pose.HAPPY),
                                     FriendPlacement(who = "hazel", spot = "left", pose = Pose.HAPPY),
                                 ),
-                            props = listOf(PropPlacement(kind = "log", count = 1)),
+                            props =
+                                listOf(
+                                    PropPlacement(kind = "blanket", count = 1),
+                                    PropPlacement(kind = "log", count = 1),
+                                ),
                         ),
                     text = "Bo\u2019s friends want to help him feel calm.",
                     help =
@@ -250,11 +252,13 @@ class ContentRepositoryTest : PlatformTestBase() {
                                     FriendPlacement(who = "olive", spot = "tree", pose = Pose.HAPPY),
                                     FriendPlacement(who = "hazel", spot = "left", pose = Pose.HAPPY),
                                 ),
-                            props = listOf(PropPlacement(kind = "log", count = 1)),
+                            props =
+                                listOf(
+                                    PropPlacement(kind = "blanket", count = 1),
+                                    PropPlacement(kind = "log", count = 1),
+                                ),
                         ),
-                    text =
-                        "Olive says, \u201cLet\u2019s take slow, sleepy breaths.\u201d " +
-                            "Hush, little Bo, the stars shine bright.",
+                    text = "Olive says, \u201cLet\u2019s take slow, sleepy breaths.\u201d",
                     help =
                         HelpSpec.Rub(
                             target = "bo",
@@ -288,7 +292,7 @@ class ContentRepositoryTest : PlatformTestBase() {
                             props =
                                 listOf(
                                     PropPlacement(kind = "lantern", count = 1),
-                                    PropPlacement(kind = "log", count = 1),
+                                    PropPlacement(kind = "blanket", count = 1),
                                 ),
                         ),
                     text = "Now it is night. The lantern is too bright for sleeping.",
@@ -325,10 +329,14 @@ class ContentRepositoryTest : PlatformTestBase() {
                             props =
                                 listOf(
                                     PropPlacement(kind = "bush", count = 1),
+                                    PropPlacement(kind = "blanket", count = 1),
+                                    PropPlacement(kind = "lantern", count = 1),
                                     PropPlacement(kind = "flower", count = 1),
                                 ),
                         ),
-                    text = "Hazel is playing a sleepy game of hide-and-seek.",
+                    text =
+                        "Hazel is playing a sleepy game of hide-and-seek. " +
+                            "Hush, little Bo, the stars shine bright.",
                     help =
                         HelpSpec.Find(
                             target = "hazel",
@@ -361,8 +369,9 @@ class ContentRepositoryTest : PlatformTestBase() {
                                 ),
                             props =
                                 listOf(
-                                    PropPlacement(kind = "stone", count = 3),
-                                    PropPlacement(kind = "lily-pad", count = 1),
+                                    PropPlacement(kind = "lily-pad", count = 3),
+                                    PropPlacement(kind = "stone", count = 2),
+                                    PropPlacement(kind = "apple", count = 2),
                                 ),
                         ),
                     text = "Tully the turtle swims up slowly. Then he says...",
@@ -399,7 +408,9 @@ class ContentRepositoryTest : PlatformTestBase() {
                             props =
                                 listOf(
                                     PropPlacement(kind = "flower", count = 1),
+                                    PropPlacement(kind = "lily-pad", count = 3),
                                     PropPlacement(kind = "stone", count = 2),
+                                    PropPlacement(kind = "apple", count = 2),
                                 ),
                         ),
                     text = "Hop, hop! Pip made it across. The pond is wide, but friends help Pip cross!",

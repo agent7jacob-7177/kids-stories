@@ -352,6 +352,110 @@
     ]
    ]
   },
+  "0c04ac00cb": {
+   "aligned": true,
+   "conf": 0.977,
+   "cos": 0.9922,
+   "cps": 11.625,
+   "duration": 8.221,
+   "file": "goodnight-bo/0c04ac00cb.m4a",
+   "first": {
+    "conf": 0.977,
+    "cos": 0.9922,
+    "cps": 11.625,
+    "wer": 0.053
+   },
+   "hyp": "bo yawns a great big yawn it is time for a lullabi hush little bo the stars shine bright",
+   "kinds": [
+    "text"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Bo yawns a great big yawn. It is time for a lullaby. Hush, little Bo, the stars shine bright.",
+   "tries": 1,
+   "wer": 0.053,
+   "words": [
+    [
+     0.1,
+     0.261
+    ],
+    [
+     0.461,
+     0.842
+    ],
+    [
+     0.942,
+     0.982
+    ],
+    [
+     1.163,
+     1.464
+    ],
+    [
+     1.564,
+     1.765
+    ],
+    [
+     1.885,
+     2.286
+    ],
+    [
+     2.847,
+     2.887
+    ],
+    [
+     2.968,
+     3.028
+    ],
+    [
+     3.148,
+     3.429
+    ],
+    [
+     3.509,
+     3.649
+    ],
+    [
+     3.75,
+     3.79
+    ],
+    [
+     3.87,
+     4.431
+    ],
+    [
+     5.073,
+     5.374
+    ],
+    [
+     5.534,
+     5.795
+    ],
+    [
+     5.855,
+     6.036
+    ],
+    [
+     6.557,
+     6.657
+    ],
+    [
+     6.737,
+     7.118
+    ],
+    [
+     7.239,
+     7.559
+    ],
+    [
+     7.68,
+     8.021
+    ]
+   ]
+  },
   "0c3a220bc2": {
    "aligned": true,
    "conf": 0.942,
@@ -1088,6 +1192,70 @@
     ]
    ]
   },
+  "321f58796b": {
+   "aligned": true,
+   "conf": 0.982,
+   "cos": 0.9829,
+   "cps": 22.404,
+   "duration": 2.03,
+   "file": "the-snowy-surprise/321f58796b.m4a",
+   "first": {
+    "conf": 0.962,
+    "cos": 0.9867,
+    "cps": 21.693,
+    "wer": 0.0
+   },
+   "hyp": "can you put the scarf on the snow friend",
+   "kinds": [
+    "prompt"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1366,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Can you put the scarf on the snow friend?",
+   "tries": 4,
+   "wer": 0.0,
+   "words": [
+    [
+     0.1,
+     0.181
+    ],
+    [
+     0.241,
+     0.322
+    ],
+    [
+     0.382,
+     0.502
+    ],
+    [
+     0.543,
+     0.623
+    ],
+    [
+     0.683,
+     0.985
+    ],
+    [
+     1.065,
+     1.105
+    ],
+    [
+     1.186,
+     1.246
+    ],
+    [
+     1.306,
+     1.487
+    ],
+    [
+     1.588,
+     1.829
+    ]
+   ]
+  },
   "343787f009": {
    "aligned": true,
    "conf": 0.973,
@@ -1604,20 +1772,20 @@
     ]
    ]
   },
-  "4928fb86b6": {
+  "4688fd985a": {
    "aligned": true,
-   "conf": 0.97,
-   "cos": 0.9894,
-   "cps": 10.86,
-   "duration": 4.996,
-   "file": "goodnight-bo/4928fb86b6.m4a",
+   "conf": 0.992,
+   "cos": 0.9907,
+   "cps": 14.512,
+   "duration": 4.077,
+   "file": "goodnight-bo/4688fd985a.m4a",
    "first": {
-    "conf": 0.97,
-    "cos": 0.9894,
-    "cps": 10.86,
+    "conf": 0.992,
+    "cos": 0.9907,
+    "cps": 14.512,
     "wer": 0.083
    },
-   "hyp": "bow yawns a great big yawn it is time for a lullaby",
+   "hyp": "the sun is going down but boh the bunny could not sleep",
    "kinds": [
     "text"
    ],
@@ -1626,57 +1794,57 @@
    "seed": 1363,
    "skipped": 0,
    "story": "goodnight-bo",
-   "text": "Bo yawns a great big yawn. It is time for a lullaby.",
+   "text": "The sun is going down, but Bo the bunny could not sleep.",
    "tries": 1,
    "wer": 0.083,
    "words": [
     [
-     0.161,
-     0.341
+     0.141,
+     0.221
     ],
     [
-     0.522,
-     0.883
+     0.341,
+     0.522
     ],
     [
-     0.983,
-     1.023
+     0.643,
+     0.703
     ],
     [
-     1.164,
-     1.505
+     0.763,
+     1.024
     ],
     [
-     1.625,
-     1.826
+     1.104,
+     1.365
     ],
     [
-     1.946,
-     2.307
+     1.787,
+     1.908
     ],
     [
-     3.11,
-     3.15
+     2.088,
+     2.249
     ],
     [
-     3.25,
-     3.311
+     2.43,
+     2.51
     ],
     [
-     3.411,
-     3.672
+     2.59,
+     2.851
     ],
     [
-     3.772,
-     3.913
+     2.952,
+     3.113
     ],
     [
-     4.033,
-     4.073
+     3.213,
+     3.394
     ],
     [
-     4.153,
-     4.896
+     3.514,
+     3.856
     ]
    ]
   },
@@ -1813,6 +1981,218 @@
     [
      1.716,
      2.019
+    ]
+   ]
+  },
+  "50d3151917": {
+   "aligned": true,
+   "conf": 0.984,
+   "cos": 0.9873,
+   "cps": 11.994,
+   "duration": 3.94,
+   "file": "goodnight-bo/50d3151917.m4a",
+   "first": {
+    "conf": 0.984,
+    "cos": 0.9873,
+    "cps": 11.994,
+    "wer": 0.0
+   },
+   "hyp": "olive says let's take slow sleepy breaths",
+   "kinds": [
+    "text"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Olive says, “Let’s take slow, sleepy breaths.”",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.261,
+     0.523
+    ],
+    [
+     0.623,
+     0.905
+    ],
+    [
+     1.588,
+     1.829
+    ],
+    [
+     1.91,
+     2.111
+    ],
+    [
+     2.272,
+     2.674
+    ],
+    [
+     2.855,
+     3.277
+    ],
+    [
+     3.377,
+     3.8
+    ]
+   ]
+  },
+  "527903d003": {
+   "aligned": true,
+   "conf": 0.966,
+   "cos": 0.9893,
+   "cps": 12.308,
+   "duration": 4.1,
+   "file": "the-snowy-surprise/527903d003.m4a",
+   "first": {
+    "conf": 0.966,
+    "cos": 0.9893,
+    "cps": 12.308,
+    "wer": 0.1
+   },
+   "hyp": "so cozy now the snow frend is warm and bright",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "So cozy! Now the snow friend is warm and bright.",
+   "tries": 1,
+   "wer": 0.1,
+   "words": [
+    [
+     0.201,
+     0.322
+    ],
+    [
+     0.502,
+     1.005
+    ],
+    [
+     1.668,
+     1.789
+    ],
+    [
+     1.889,
+     1.97
+    ],
+    [
+     2.05,
+     2.251
+    ],
+    [
+     2.331,
+     2.552
+    ],
+    [
+     2.633,
+     2.693
+    ],
+    [
+     2.774,
+     3.035
+    ],
+    [
+     3.216,
+     3.296
+    ],
+    [
+     3.397,
+     3.698
+    ]
+   ]
+  },
+  "53179fcfa1": {
+   "aligned": true,
+   "conf": 0.954,
+   "cos": 0.9903,
+   "cps": 13.134,
+   "duration": 6.995,
+   "file": "goodnight-bo/53179fcfa1.m4a",
+   "first": {
+    "conf": 0.954,
+    "cos": 0.9903,
+    "cps": 13.134,
+    "wer": 0.059
+   },
+   "hyp": "hazel is playing a sleepy game of hide and seek hush little beau the stars shine bright",
+   "kinds": [
+    "text"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Hazel is playing a sleepy game of hide-and-seek. Hush, little Bo, the stars shine bright.",
+   "tries": 1,
+   "wer": 0.059,
+   "words": [
+    [
+     0.18,
+     0.601
+    ],
+    [
+     0.721,
+     0.782
+    ],
+    [
+     0.862,
+     1.182
+    ],
+    [
+     1.263,
+     1.303
+    ],
+    [
+     1.383,
+     1.784
+    ],
+    [
+     1.884,
+     2.144
+    ],
+    [
+     2.205,
+     2.245
+    ],
+    [
+     2.385,
+     3.187
+    ],
+    [
+     3.808,
+     4.108
+    ],
+    [
+     4.409,
+     4.65
+    ],
+    [
+     4.71,
+     4.89
+    ],
+    [
+     5.431,
+     5.511
+    ],
+    [
+     5.592,
+     5.972
+    ],
+    [
+     6.073,
+     6.333
+    ],
+    [
+     6.433,
+     6.754
     ]
    ]
   },
@@ -1977,66 +2357,6 @@
     [
      1.808,
      2.049
-    ]
-   ]
-  },
-  "5f7d39ae3d": {
-   "aligned": true,
-   "conf": 0.994,
-   "cos": 0.9872,
-   "cps": 15.814,
-   "duration": 3.261,
-   "file": "goodnight-bo/5f7d39ae3d.m4a",
-   "first": {
-    "conf": 0.994,
-    "cos": 0.9872,
-    "cps": 15.814,
-    "wer": 0.0
-   },
-   "hyp": "hazel is playing a sleepy game of hide and seek",
-   "kinds": [
-    "text"
-   ],
-   "mode": "bedtime",
-   "repeated": 0,
-   "seed": 1363,
-   "skipped": 0,
-   "story": "goodnight-bo",
-   "text": "Hazel is playing a sleepy game of hide-and-seek.",
-   "tries": 1,
-   "wer": 0.0,
-   "words": [
-    [
-     0.181,
-     0.604
-    ],
-    [
-     0.745,
-     0.805
-    ],
-    [
-     0.886,
-     1.188
-    ],
-    [
-     1.248,
-     1.288
-    ],
-    [
-     1.369,
-     1.771
-    ],
-    [
-     1.852,
-     2.094
-    ],
-    [
-     2.174,
-     2.214
-    ],
-    [
-     2.315,
-     3.02
     ]
    ]
   },
@@ -2397,90 +2717,6 @@
     [
      3.195,
      3.757
-    ]
-   ]
-  },
-  "712d2bc208": {
-   "aligned": true,
-   "conf": 0.94,
-   "cos": 0.991,
-   "cps": 11.307,
-   "duration": 7.912,
-   "file": "goodnight-bo/712d2bc208.m4a",
-   "first": {
-    "conf": 0.94,
-    "cos": 0.991,
-    "cps": 11.307,
-    "wer": 0.071
-   },
-   "hyp": "olive says let's take slow sleepy breaths hush little beau the stars shine bright",
-   "kinds": [
-    "text"
-   ],
-   "mode": "bedtime",
-   "repeated": 0,
-   "seed": 1363,
-   "skipped": 0,
-   "story": "goodnight-bo",
-   "text": "Olive says, “Let’s take slow, sleepy breaths.” Hush, little Bo, the stars shine bright.",
-   "tries": 1,
-   "wer": 0.071,
-   "words": [
-    [
-     0.24,
-     0.501
-    ],
-    [
-     0.561,
-     0.841
-    ],
-    [
-     1.622,
-     1.863
-    ],
-    [
-     1.943,
-     2.163
-    ],
-    [
-     2.323,
-     2.764
-    ],
-    [
-     2.964,
-     3.385
-    ],
-    [
-     3.505,
-     3.866
-    ],
-    [
-     4.647,
-     4.907
-    ],
-    [
-     5.047,
-     5.288
-    ],
-    [
-     5.348,
-     5.528
-    ],
-    [
-     6.129,
-     6.229
-    ],
-    [
-     6.329,
-     6.77
-    ],
-    [
-     6.89,
-     7.191
-    ],
-    [
-     7.331,
-     7.671
     ]
    ]
   },
@@ -3800,6 +4036,86 @@
     ]
    ]
   },
+  "b140b8175c": {
+   "aligned": true,
+   "conf": 0.957,
+   "cos": 0.9903,
+   "cps": 11.86,
+   "duration": 6.746,
+   "file": "goodnight-bo/b140b8175c.m4a",
+   "first": {
+    "conf": 0.957,
+    "cos": 0.9903,
+    "cps": 11.86,
+    "wer": 0.0
+   },
+   "hyp": "hazel snuggles close and counts one breath two breaths soft and slow now",
+   "kinds": [
+    "text"
+   ],
+   "mode": "bedtime",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "goodnight-bo",
+   "text": "Hazel snuggles close and counts, “One breath, two breaths.” Soft and slow now.",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.14,
+     0.5
+    ],
+    [
+     0.621,
+     1.081
+    ],
+    [
+     1.201,
+     1.561
+    ],
+    [
+     1.742,
+     1.842
+    ],
+    [
+     1.922,
+     2.282
+    ],
+    [
+     3.123,
+     3.223
+    ],
+    [
+     3.303,
+     3.603
+    ],
+    [
+     4.124,
+     4.284
+    ],
+    [
+     4.384,
+     4.764
+    ],
+    [
+     5.265,
+     5.625
+    ],
+    [
+     5.785,
+     5.865
+    ],
+    [
+     5.965,
+     6.226
+    ],
+    [
+     6.346,
+     6.646
+    ]
+   ]
+  },
   "b3371bd3ac": {
    "aligned": true,
    "conf": 0.995,
@@ -4652,98 +4968,6 @@
     ]
    ]
   },
-  "c516d2d67d": {
-   "aligned": true,
-   "conf": 0.951,
-   "cos": 0.9916,
-   "cps": 11.789,
-   "duration": 8.638,
-   "file": "goodnight-bo/c516d2d67d.m4a",
-   "first": {
-    "conf": 0.951,
-    "cos": 0.9916,
-    "cps": 11.789,
-    "wer": 0.062
-   },
-   "hyp": "hazel snuggles close and counts one breath two breaths hush little bau the stars shine bright",
-   "kinds": [
-    "text"
-   ],
-   "mode": "bedtime",
-   "repeated": 0,
-   "seed": 1363,
-   "skipped": 0,
-   "story": "goodnight-bo",
-   "text": "Hazel snuggles close and counts, “One breath, two breaths.” Hush, little Bo, the stars shine bright.",
-   "tries": 1,
-   "wer": 0.062,
-   "words": [
-    [
-     0.16,
-     0.521
-    ],
-    [
-     0.641,
-     1.102
-    ],
-    [
-     1.223,
-     1.543
-    ],
-    [
-     1.684,
-     1.784
-    ],
-    [
-     1.864,
-     2.265
-    ],
-    [
-     3.086,
-     3.207
-    ],
-    [
-     3.307,
-     3.628
-    ],
-    [
-     4.149,
-     4.309
-    ],
-    [
-     4.429,
-     4.87
-    ],
-    [
-     5.532,
-     5.812
-    ],
-    [
-     5.972,
-     6.213
-    ],
-    [
-     6.273,
-     6.433
-    ],
-    [
-     7.075,
-     7.175
-    ],
-    [
-     7.255,
-     7.636
-    ],
-    [
-     7.736,
-     8.037
-    ],
-    [
-     8.157,
-     8.498
-    ]
-   ]
-  },
   "c9ae1634d9": {
    "aligned": true,
    "conf": 0.983,
@@ -4849,6 +5073,70 @@
     [
      1.086,
      1.73
+    ]
+   ]
+  },
+  "d0866c8ea4": {
+   "aligned": true,
+   "conf": 0.928,
+   "cos": 0.9892,
+   "cps": 18.352,
+   "duration": 2.85,
+   "file": "the-snowy-surprise/d0866c8ea4.m4a",
+   "first": {
+    "conf": 0.925,
+    "cos": 0.9884,
+    "cps": 17.5,
+    "wer": 0.333
+   },
+   "hyp": "let's rap the cosy scarf around the snow friend",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1366,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Let’s wrap the cozy scarf around the snow friend!",
+   "tries": 4,
+   "wer": 0.222,
+   "words": [
+    [
+     0.12,
+     0.321
+    ],
+    [
+     0.401,
+     0.582
+    ],
+    [
+     0.642,
+     0.723
+    ],
+    [
+     0.783,
+     1.144
+    ],
+    [
+     1.244,
+     1.565
+    ],
+    [
+     1.686,
+     1.907
+    ],
+    [
+     1.947,
+     2.027
+    ],
+    [
+     2.087,
+     2.288
+    ],
+    [
+     2.388,
+     2.669
     ]
    ]
   },
@@ -5077,106 +5365,6 @@
     [
      1.877,
      2.079
-    ]
-   ]
-  },
-  "e625092f6c": {
-   "aligned": true,
-   "conf": 0.979,
-   "cos": 0.9919,
-   "cps": 11.39,
-   "duration": 8.383,
-   "file": "goodnight-bo/e625092f6c.m4a",
-   "first": {
-    "conf": 0.979,
-    "cos": 0.9919,
-    "cps": 11.39,
-    "wer": 0.056
-   },
-   "hyp": "the sun went down but bo the bunny could not sleep hush little bow the stars shine bright",
-   "kinds": [
-    "text"
-   ],
-   "mode": "bedtime",
-   "repeated": 0,
-   "seed": 1363,
-   "skipped": 0,
-   "story": "goodnight-bo",
-   "text": "The sun went down, but Bo the bunny could not sleep. Hush, little Bo, the stars shine bright.",
-   "tries": 1,
-   "wer": 0.056,
-   "words": [
-    [
-     0.14,
-     0.221
-    ],
-    [
-     0.321,
-     0.562
-    ],
-    [
-     0.682,
-     0.882
-    ],
-    [
-     1.003,
-     1.324
-    ],
-    [
-     1.885,
-     2.005
-    ],
-    [
-     2.226,
-     2.447
-    ],
-    [
-     2.647,
-     2.727
-    ],
-    [
-     2.828,
-     3.149
-    ],
-    [
-     3.249,
-     3.429
-    ],
-    [
-     3.51,
-     3.75
-    ],
-    [
-     3.911,
-     4.272
-    ],
-    [
-     4.853,
-     5.214
-    ],
-    [
-     5.776,
-     6.056
-    ],
-    [
-     6.137,
-     6.337
-    ],
-    [
-     6.558,
-     6.658
-    ],
-    [
-     6.758,
-     7.2
-    ],
-    [
-     7.34,
-     7.661
-    ],
-    [
-     7.801,
-     8.262
     ]
    ]
   },

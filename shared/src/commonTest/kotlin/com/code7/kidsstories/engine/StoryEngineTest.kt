@@ -76,10 +76,10 @@ class StoryEngineTest : PlatformTestBase() {
                 ),
             "the-snowy-surprise" to
                 mapOf(
-                    "00" to "p1 p2 p3 p4a p5 p6 p7 p8a p9a",
-                    "01" to "p1 p2 p3 p4a p5 p6 p7 p8b p9b",
-                    "10" to "p1 p2 p3 p4b p5 p6 p7 p8a p9a",
-                    "11" to "p1 p2 p3 p4b p5 p6 p7 p8b p9b",
+                    "00" to "p1 p2 p3 p4a p5 p6 p6b p7 p8a p9a",
+                    "01" to "p1 p2 p3 p4a p5 p6 p6b p7 p8b p9b",
+                    "10" to "p1 p2 p3 p4b p5 p6 p6b p7 p8a p9a",
+                    "11" to "p1 p2 p3 p4b p5 p6 p6b p7 p8b p9b",
                 ),
         )
 
@@ -230,6 +230,10 @@ class StoryEngineTest : PlatformTestBase() {
             assertEquals("A blue scarf, warm and cozy!", engine.state.value.after)
             assertEquals("blue", engine.state.value.memory.colors["scarf"])
             engine.next()
+            assertEquals("p6b", engine.state.value.page.id)
+            assertEquals("blue", engine.state.value.memory.colors["scarf"])
+            engine.helpDone()
+            engine.next()
             assertEquals("p7", engine.state.value.page.id)
             assertEquals("blue", engine.state.value.memory.colors["scarf"])
         }
@@ -253,8 +257,11 @@ class StoryEngineTest : PlatformTestBase() {
             engine.next()
             engine.helpDone(HelpResult.ColorPicked("red"))
             engine.next()
+            assertEquals("p6b", engine.state.value.page.id)
+            engine.helpDone()
+            engine.next()
             assertEquals("p7", engine.state.value.page.id)
-            assertEquals(mapOf("snowman" to listOf("carrot")), engine.state.value.memory.attached)
+            assertEquals(mapOf("snowman" to listOf("carrot", "scarf")), engine.state.value.memory.attached)
             assertEquals(mapOf("scarf" to "red"), engine.state.value.memory.colors)
         }
 
@@ -272,7 +279,7 @@ class StoryEngineTest : PlatformTestBase() {
             assertFalse(s.ended)
             assertFalse(s.helpDone)
             assertEquals(StoryMemory(), s.memory)
-            assertEquals(listOf("p1", "p2", "p3", "p4a", "p5", "p6", "p7", "p8a", "p9a"), walk(engine, "00"))
+            assertEquals(listOf("p1", "p2", "p3", "p4a", "p5", "p6", "p6b", "p7", "p8a", "p9a"), walk(engine, "00"))
             assertEquals("00", engine.state.value.path)
         }
 }

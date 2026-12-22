@@ -122,10 +122,6 @@
      {
       "kind": "snowman",
       "count": 1
-     },
-     {
-      "kind": "carrot",
-      "count": 1
      }
     ]
    },
@@ -168,10 +164,6 @@
      {
       "kind": "snowman",
       "count": 1
-     },
-     {
-      "kind": "scarf",
-      "count": 1
      }
     ]
    },
@@ -204,10 +196,6 @@
     "props": [
      {
       "kind": "snowman",
-      "count": 1
-     },
-     {
-      "kind": "scarf",
       "count": 1
      }
     ]
@@ -309,6 +297,49 @@
     "prompt": "Which color should the scarf be?",
     "after": "A {color} scarf, warm and cozy!"
    },
+   "next": "p6b"
+  },
+  {
+   "id": "p6b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "matt",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "misha",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Let’s wrap the cozy scarf around the snow friend!",
+   "help": {
+    "type": "drag",
+    "item": "scarf",
+    "to": "snowman",
+    "prompt": "Can you put the scarf on the snow friend?",
+    "after": "So cozy! Now the snow friend is warm and bright."
+   },
    "next": "p7"
   },
   {
@@ -340,6 +371,10 @@
      },
      {
       "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "snowman",
       "count": 1
      }
     ]

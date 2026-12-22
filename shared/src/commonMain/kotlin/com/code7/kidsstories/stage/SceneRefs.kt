@@ -78,12 +78,6 @@ class SceneRefs {
     /** The smallest side of a hit area in stage units; [SceneView] sets it to 96 dp. */
     internal var minHitUnits = SceneConstants.HIT_MIN_DP
 
-    /**
-     * The props that glow now (a help moment's `glowProps`, set by the help host). [SceneView] reads it while it
-     * composes, so what it returns must come from snapshot state.
-     */
-    var glowSource: () -> Set<TargetRef.Prop> = { emptySet() }
-
     /** The visible bounds of [ref] now, or null when it is not on the stage (for instance a hidden friend). */
     fun bounds(ref: TargetRef): Rect? {
         val entry = entries[ref]

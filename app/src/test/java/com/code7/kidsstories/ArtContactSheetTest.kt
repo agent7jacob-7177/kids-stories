@@ -47,6 +47,31 @@ class ArtContactSheetTest {
         val h: Float,
     )
 
+    private fun propItems(): List<Item> {
+        val list = mutableListOf<Item>()
+        for ((kind, p) in ArtGeometry.PROPS) {
+            val key = kind.replace('-', '_')
+            val (w, h) = propBoxSize(kind)
+            list += Item("prop_$key", Art.prop(kind), w, h)
+            if (p.colorable) for (c in ArtGeometry.PAINT.keys) list += Item("prop_${key}_$c", Art.prop(kind, c), w, h)
+        }
+        val (lanternW, lanternH) = propBoxSize("lantern")
+        val (fireflyW, fireflyH) = propBoxSize("firefly")
+        val (sw, sh) = propBoxSize("snowman")
+        list += Item("prop_firefly_body", Art.fireflyBody, fireflyW, fireflyH)
+        list += Item("prop_firefly_glow", Art.fireflyGlow, fireflyW, fireflyH)
+        list += Item("prop_lantern_dim", Art.lanternDim, lanternW, lanternH)
+        list += Item("prop_snowman_nose", Art.snowmanNose, sw, sh)
+        list += Item("prop_snowman_scarf", Art.snowmanScarf(), sw, sh)
+        for (c in ArtGeometry.PAINT.keys) list += Item("prop_snowman_scarf_$c", Art.snowmanScarf(c), sw, sh)
+        return list
+    }
+
+    private fun propBoxSize(kind: String): Pair<Float, Float> {
+        val p = ArtGeometry.PROPS.getValue(kind)
+        return (p.w + 2 * ArtGeometry.PROP_PAD) to (p.h + 2 * ArtGeometry.PROP_PAD)
+    }
+
     private fun items(): List<Item> {
         val list = mutableListOf<Item>()
         val fw = ArtGeometry.FRIEND_VIEW_BOX[2]
@@ -63,22 +88,7 @@ class ArtContactSheetTest {
             list += Item("friend_${key}_bliss", Art.friendBliss(id), fw, fh)
             f.portraitViewBox?.let { list += Item("friend_${key}_portrait", Art.portrait(id), it[2], it[3]) }
         }
-        for ((kind, p) in ArtGeometry.PROPS) {
-            val key = kind.replace('-', '_')
-            val w = p.w + 2 * ArtGeometry.PROP_PAD
-            val h = p.h + 2 * ArtGeometry.PROP_PAD
-            list += Item("prop_$key", Art.prop(kind), w, h)
-            if (p.colorable) for (c in ArtGeometry.PAINT.keys) list += Item("prop_${key}_$c", Art.prop(kind, c), w, h)
-        }
-        val lantern = ArtGeometry.PROPS.getValue("lantern")
-        val lanternW = lantern.w + 2 * ArtGeometry.PROP_PAD
-        val lanternH = lantern.h + 2 * ArtGeometry.PROP_PAD
-        val snow = ArtGeometry.PROPS.getValue("snowman")
-        val sw = snow.w + 2 * ArtGeometry.PROP_PAD
-        val sh = snow.h + 2 * ArtGeometry.PROP_PAD
-        list += Item("prop_snowman_nose", Art.snowmanNose, sw, sh)
-        list += Item("prop_snowman_scarf", Art.snowmanScarf(), sw, sh)
-        for (c in ArtGeometry.PAINT.keys) list += Item("prop_snowman_scarf_$c", Art.snowmanScarf(c), sw, sh)
+        list += propItems()
         for ((id, s) in ArtGeometry.SETTINGS) {
             for (time in s.sky.keys) {
                 for (layer in SettingLayer.entries) {
@@ -98,7 +108,6 @@ class ArtContactSheetTest {
         list += Item("sun_rays", Art.sunRays, SUN_SIZE, SUN_SIZE)
         list += Item("sun_disc", Art.sunDisc(), SUN_SIZE, SUN_SIZE)
         list += Item("sun_disc_bliss", Art.sunDisc(bliss = true), SUN_SIZE, SUN_SIZE)
-        list += Item("prop_lantern_dim", Art.lanternDim, lanternW, lanternH)
         list += Item("moon", Art.moon, MOON_SIZE, MOON_SIZE)
         list += Item("cloud", Art.cloud, CLOUD_W, CLOUD_H)
         list += Item("hand", Art.hand, HAND_W, HAND_H)

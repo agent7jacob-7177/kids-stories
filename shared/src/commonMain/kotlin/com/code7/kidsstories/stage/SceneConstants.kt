@@ -140,11 +140,6 @@ internal object SceneConstants {
     const val HALO_PULSE_MS = 3_200f
     const val HALO_PULSE_SCALE = 1.08f
 
-    /** The firefly's body is kept at full alpha inside this radius, fading out by the edge one (units); centre y. */
-    const val FIREFLY_BODY_SOLID = 8f
-    const val FIREFLY_BODY_EDGE = 13f
-    const val FIREFLY_CENTRE_Y = -22f
-
     /** Tinted copies per ring in a counted prop's glow. */
     const val GLOW_DIRECTIONS = 10
 

@@ -87,6 +87,10 @@ object Art {
     /** The dimmed lantern glass (after the tap help on goodnight-bo p5). Not in the contract's list. */
     val lanternDim: DrawableResource get() = named("prop_lantern_dim")
 
+    /** The firefly without its glow halo, and the glow halo alone, so the scene can pulse the glow as two layers. */
+    val fireflyBody: DrawableResource get() = named("prop_firefly_body")
+    val fireflyGlow: DrawableResource get() = named("prop_firefly_glow")
+
     val sun: DrawableResource get() = Res.drawable.sun
     val moon: DrawableResource get() = Res.drawable.moon
 

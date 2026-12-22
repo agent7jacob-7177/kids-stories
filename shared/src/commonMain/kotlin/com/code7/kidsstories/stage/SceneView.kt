@@ -87,9 +87,8 @@ import kotlin.math.sqrt
  * mid-blink); [celestialBliss] draws the sun with its happy face (the moon has no face to change).
  *
  * Task 1482 added: a hidden friend that is not in [revealed] peeks from behind its hiding prop (player.css
- * `.friend.hiding`); a friend that is revealed arcs from there to its spot; [glowProps] (and what a help moment sets
- * in [SceneRefs.glowSource]) are drawn with a glow; the lantern and window halos and the firefly's glow pulse when
- * [animate] is true.
+ * `.friend.hiding`); a friend that is revealed arcs from there to its spot; [glowProps] are drawn with a glow; the
+ * lantern and window halos and the firefly's glow pulse when [animate] is true.
  */
 @Suppress("LongMethod", "LongParameterList")
 @Composable
@@ -140,7 +139,6 @@ fun SceneView(
             SkyLayer(scene, geo, ctx, celestialBliss)
             BackdropLayer(scene, SettingLayer.FAR, SceneConstants.POP_DELAY_FAR, ctx)
             BackdropLayer(scene, SettingLayer.MID, SceneConstants.POP_DELAY_MID, ctx)
-            val glowing = glowProps + refs.glowSource()
             SceneLayer {
                 // player.js: a hiding friend is put in the prop layer just before its prop, so the prop hides it.
                 layout.props.filterNot { it.inEmit }.forEachIndexed { i, p ->
@@ -150,7 +148,7 @@ fun SceneView(
                         ) { PeekingFriendItem(it.friend, ctx) }
                     }
                     val ref = TargetRef.Prop(p.kind, p.index)
-                    PropItem(p, i, snowmanItems, ctx, hidden = ref in hiddenProps, glow = ref in glowing)
+                    PropItem(p, i, snowmanItems, ctx, hidden = ref in hiddenProps, glow = ref in glowProps)
                 }
                 layout.peeking.filter { it.behind == null }.forEach {
                     key(
@@ -161,7 +159,7 @@ fun SceneView(
             tintFor(scene.time)?.let { tint ->
                 Box(Modifier.fillMaxSize().drawBehind { drawRect(tint, blendMode = BlendMode.Multiply) })
             }
-            EmitLayer(scene, geo, layout, snowmanItems, ctx, celestialBliss, glowProps = glowing)
+            EmitLayer(scene, geo, layout, snowmanItems, ctx, celestialBliss, glowProps = glowProps)
             SceneLayer {
                 layout.friends.forEachIndexed { i, f ->
                     key(f.id) {

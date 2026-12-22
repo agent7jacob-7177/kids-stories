@@ -156,7 +156,7 @@ Local rows each own their own files, so the three local hosts can work in parall
   - Put himself and Preeti in an internal TestFlight group.
   - On the iPad: TestFlight doesn't allow accounts under 13. If the iPad uses Aditi's own Apple Account, sign a parent into **Media & Purchases** only (Settings > name > Media & Purchases), then install TestFlight.
 - **Android tablet:** allow the one-time "install unknown apps" prompt when opening the APK link.
-- **Next:** test Build 3 (#1948); price and countries (#1350); the art source and budget (#1348); story reviews (#1955, #1970, then monthly); the Play app and testers (#1989, #1993); final OK (#1995).
+- **Next:** test Build 3 (#1948); the art source and budget (#1348); story reviews (#1955, #1970, then monthly); the Play app and testers (#1989, #1993); final OK (#1995).
 
 ## Costs
 - **Cash:** $0. The Apple Developer and Play accounts are already paid, models run locally, and the APK is hosted on the LAN.
@@ -182,6 +182,8 @@ Decided by Jacob on 2026-12-15 (#1315 and in chat).
 - **App and bundle ID:** `com.code7.kidsstories`. It is permanent and never shown to users, so the name can change without touching it.
 - **Look for the test build:** Paper pop-up.
 - **Test tablets:** Aditi's iPad, through TestFlight. Jacob has no Android tablet at hand (2026-12-15), so Android builds are checked on the tablet emulator (CI, agent7, agent007). The LAN APK link http://10.131.1.40:8790/ stays up for when a tablet or an Android phone is available. Builds target iPadOS 16+ and Android 8+ (minSdk 26) without Google Play services.
+- **Plan v0.4 approved** (Jacob, 2026-12-21).
+- **Price and countries for 1.0:** free, US first (Jacob, 2026-12-21, #1350). No purchases, subscriptions or ads.
 - **Domain:** gigglehollow.com is not registered (Jacob, 2026-12-15).
 - **Narration voice:** Jacob found the built-in speech voices "very robotic" and picked sample **D** (2026-12-15) from four open-weight voices (`docs/design/voice/`). D is Qwen3-TTS VoiceDesign, Apache-2.0, rendered offline. Every spoken line ships as a pre-rendered clip in that voice. The voice is locked by cloning sample D with the Qwen3-TTS Base model, and word timings come from forced alignment (task 1363). The app and the prototype play the clips (task 1362). The platform voice is only the fallback for lines with no clip, such as another child's name.
 - **Browser glitch:** some taps didn't register. The app uses large hit areas, gives visible feedback on every tap, and accepts taps during animations.

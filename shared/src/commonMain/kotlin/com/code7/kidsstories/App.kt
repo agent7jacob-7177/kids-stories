@@ -40,7 +40,7 @@ import com.code7.kidsstories.progress.InMemoryProgressStore
 import com.code7.kidsstories.progress.ProgressStore
 import com.code7.kidsstories.settings.AboutScreen
 import com.code7.kidsstories.settings.AppSettings
-import com.code7.kidsstories.settings.PrivacyPolicyScreen
+import com.code7.kidsstories.settings.LicenceScreen
 import com.code7.kidsstories.settings.SettingsNarrator
 import com.code7.kidsstories.settings.SettingsScreen
 import com.code7.kidsstories.settings.SettingsSounds
@@ -126,16 +126,19 @@ fun App(container: AppContainer = AppContainer.shared) {
                 onBack = nav::home,
                 sounds = container.sounds,
                 onAbout = nav::openAbout,
-                onPrivacyPolicy = nav::openPrivacyPolicy,
             )
         }
 
         Destination.About -> {
-            AboutScreen(onBack = nav::home, sounds = container.sounds)
+            AboutScreen(
+                onBack = { nav.back() },
+                onLicence = nav::openLicence,
+                sounds = container.sounds,
+            )
         }
 
-        Destination.PrivacyPolicy -> {
-            PrivacyPolicyScreen(onBack = nav::home, sounds = container.sounds)
+        is Destination.Licence -> {
+            LicenceScreen(here.file, onBack = { nav.back() }, sounds = container.sounds)
         }
     }
 }

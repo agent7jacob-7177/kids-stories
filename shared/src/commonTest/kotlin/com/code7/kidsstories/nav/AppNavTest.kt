@@ -53,6 +53,20 @@ class AppNavTest {
     }
 
     @Test
+    fun backFromLicenceGoesToAboutThenSettingsThenHome() {
+        val nav = AppNav()
+        nav.openSettings()
+        nav.openAbout()
+        nav.openLicence("Apache-2.0")
+        assertTrue(nav.back())
+        assertEquals(Destination.About, nav.current)
+        assertTrue(nav.back())
+        assertEquals(Destination.Settings, nav.current)
+        assertTrue(nav.back())
+        assertEquals(Destination.Home, nav.current)
+    }
+
+    @Test
     fun backOnHomeDoesNothing() {
         val nav = AppNav()
         assertFalse(nav.back())
@@ -70,7 +84,7 @@ class AppNavTest {
                 Destination.FriendsBook,
                 Destination.Settings,
                 Destination.About,
-                Destination.PrivacyPolicy,
+                Destination.Licence("Apache-2.0"),
             )
         for (d in all) assertEquals(d, AppNav.decode(AppNav.encode(d)))
         assertEquals(Destination.Home, AppNav.decode("garbage"))

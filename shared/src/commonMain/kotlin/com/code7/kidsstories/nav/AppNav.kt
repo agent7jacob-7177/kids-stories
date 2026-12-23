@@ -26,12 +26,16 @@ sealed interface Destination {
 
     data object About : Destination
 
-    data object PrivacyPolicy : Destination
+    /** One licence text, by the file's name in `files/licenses/` without ".txt". */
+    data class Licence(
+        val file: String,
+    ) : Destination
 }
 
 /**
- * State-based navigation, no library: one current [Destination]. Every screen but Home goes back to Home, so there
- * is no stack to keep.
+ * State-based navigation, no library: one current [Destination]. Every screen goes back to Home, except the grown-ups'
+ * three: a licence goes back to About, About to Settings, Settings to Home. That chain is fixed, so there is no stack
+ * to keep.
  */
 class AppNav(
     initial: Destination = Destination.Home,
@@ -68,18 +72,22 @@ class AppNav(
         current = Destination.About
     }
 
-    fun openPrivacyPolicy() {
-        current = Destination.PrivacyPolicy
+    fun openLicence(file: String) {
+        current = Destination.Licence(file)
     }
 
     fun home() {
         current = Destination.Home
     }
 
-    /** The system back button: Home from anywhere. Returns false, and does nothing, when already on Home. */
+    /** One step back (see the class comment). Returns false, and does nothing, when already on Home. */
     fun back(): Boolean {
-        if (current == Destination.Home) return false
-        home()
+        when (current) {
+            Destination.Home -> return false
+            is Destination.Licence -> current = Destination.About
+            Destination.About -> current = Destination.Settings
+            else -> home()
+        }
         return true
     }
 
@@ -101,7 +109,7 @@ class AppNav(
                 Destination.FriendsBook -> "friends"
                 Destination.Settings -> "settings"
                 Destination.About -> "about"
-                Destination.PrivacyPolicy -> "privacy"
+                is Destination.Licence -> "licence$SEP${d.file}"
             }
 
         internal fun decode(s: String): Destination {
@@ -112,7 +120,7 @@ class AppNav(
                 "friends" -> Destination.FriendsBook
                 "settings" -> Destination.Settings
                 "about" -> Destination.About
-                "privacy" -> Destination.PrivacyPolicy
+                "licence" -> parts.getOrNull(1)?.let { Destination.Licence(it) } ?: Destination.About
                 else -> Destination.Home
             }
         }

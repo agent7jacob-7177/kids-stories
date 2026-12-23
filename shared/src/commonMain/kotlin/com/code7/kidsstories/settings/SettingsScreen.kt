@@ -53,15 +53,15 @@ import com.code7.kidsstories.sound.NoSounds
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.sound.Sounds
 
-private val Ink = Color(0xFF3B2F2F)
-private val Orange = Color(0xFFE8590C)
+internal val Ink = Color(0xFF3B2F2F)
+internal val Orange = Color(0xFFE8590C)
 
 /**
  * Settings for grown-ups: the child's name (letters, spaces, hyphens and apostrophes, at most 20; empty means
- * "friend"), the sound switch, and a note that nothing leaves the device. Every change is saved at once. Every
+ * "friend"), the sound switch, the way to About, and a note on what stays
+ * on the device. Every change is saved at once. Every
  * control is at least 96 dp tall, bounces and plays POP through [sounds] (a switch that turns sound off is silent).
  *
- * Also provides buttons to open the About screen and the Privacy Policy, both behind the gate.
  */
 @Composable
 fun SettingsScreen(
@@ -69,7 +69,6 @@ fun SettingsScreen(
     onBack: () -> Unit,
     sounds: Sounds = NoSounds,
     onAbout: () -> Unit = {},
-    onPrivacyPolicy: () -> Unit = {},
 ) {
     val fredoka = fredokaFontFamily()
     Box(Modifier.fillMaxSize().background(Color(0xFFFFF6E6))) {
@@ -103,28 +102,9 @@ fun SettingsScreen(
                 )
             }
 
-            // Privacy Policy button
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 96.dp)
-                    .testTag("privacy-button")
-                    .bounceTap(sounds, "Privacy Policy") { onPrivacyPolicy() }
-                    .background(Color.White, RoundedCornerShape(28.dp))
-                    .padding(horizontal = 28.dp),
-                contentAlignment = Alignment.CenterStart,
-            ) {
-                Text(
-                    "Privacy Policy",
-                    fontFamily = fredoka,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 36.sp,
-                    color = Ink,
-                )
-            }
-
             Text(
-                "Everything stays on this device. Nothing is sent anywhere: no accounts, no ads, no tracking.",
+                "Your child's name and play stay on this device. No accounts, no ads, no tracking. " +
+                    "New stories are downloaded from a public web page.",
                 fontFamily = fredoka,
                 fontSize = 22.sp,
                 color = Color(0xFF6B5B5B),

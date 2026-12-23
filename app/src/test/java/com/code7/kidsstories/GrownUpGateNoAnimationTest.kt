@@ -45,17 +45,18 @@ class GrownUpGateNoAnimationTest {
         assertEquals(0, opened)
         rule.onNodeWithTag("grown-up-gate").performTouchInput { up() }
         rule.mainClock.advanceTimeBy(3_000)
+        rule.onNodeWithTag("gate-question").assertDoesNotExist()
         assertEquals(0, opened)
     }
 
     @Test
-    fun threeSecondsStillOpenWithAnimationsOff() {
+    fun threeSecondsStillShowTheQuestionWithAnimationsOff() {
         gate()
         rule.onNodeWithTag("grown-up-gate").performTouchInput { down(center) }
         rule.mainClock.advanceTimeBy(2_000)
-        assertEquals(0, opened)
+        rule.onNodeWithTag("gate-question").assertDoesNotExist()
         rule.mainClock.advanceTimeBy(1_100)
-        // After 3 s the gate shows a math question (not onOpen yet).
+        rule.onNodeWithTag("gate-question").assertExists()
         assertEquals(0, opened)
     }
 }

@@ -25,6 +25,10 @@ python3 tools/build_pack.py \
   the id is never reused).
 - **Rerun:** nothing changed gives a byte-identical pack (`pack_version` and `generated_at` too). Anything changed gives
   `pack_version + 1` and a new `generated_at` (`--now` overrides it, for tests).
+- **Narration** for a batch comes from `tools/voice/narrate.py render --batch EDITED_DIR --decisions FILE --out DIR`
+  (`tools/voice/README.md`, "Pack narration"); pass that `DIR` as `--narration`. For several batches use one `DIR` per
+  batch and gather the `<id>/` folders into one folder, since `--narration` is given once. Read its report and
+  listening page first: a flagged clip is still in the pack.
 - **Narration** is optional per story; clips are renamed to `<hash10>.m4a`. With no narration for a story, the previous pack's
   narration (if any) is kept.
 - `--min-app-version` defaults to `0.1.0` (the app compares it with its real version; test builds are 0.1.x). A story using a kit

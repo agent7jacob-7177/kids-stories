@@ -8,10 +8,15 @@ Before a build goes to TestFlight and the LAN page, it is walked on the Android 
 | `ios_walk.sh` | The same walk on the iPad simulator, with Maestro. Installs once, then `KS_DAY_SHIFT` 0, 1 and 2 on consecutive launches give the three stories. |
 | `narration_check.py` | Android. Page 1 of each story plays its clip (AudioFlinger frames against the manifest), with no TTS. A word tap plays a short span of the clip. Bedtime plays the shared clip about 1/0.85 slower. With the name set to Zoe, the snowy story's first line (no clip) goes to the TTS engine. |
 | `highlight_check.py` | Android. A screen recording while page 1 is read. The word pill moves in reading order, every move is within 0.25 s of a word start in the clip, and every word a frame of the recording falls on is visited. |
+| `touch_audit.py` | Android. Lists the clickable nodes under 48 dp and the text lines under 18 dp of the screen the emulator shows now. `android_walk.py` and `gate_check.py` run it on every screenshot when `KS_AUDIT=1`. |
 | `gate_check.py` | Android. The grown-up gate with the soft keyboard up: hold, wrong and right answer, Cancel, Settings, About, a licence page, and Back to Home. |
 | `ios_tap_check.sh` | iPad. The speaker button and a tap on the card's first word (`POINT`, for any day's story via `KS_DAY_SHIFT`), told apart in the app's audio queue log (a pop, then a short span of the clip). It fails when no word span plays. |
 | `pill_timing.py` | The pill's moves and their timing in any recording (`xcrun simctl io recordVideo`, `adb shell screenrecord`). |
 | `proto_check.py` | The browser prototype as published: the LAN page, or a checkout laid out the same way (`--repo`). It checks that the manifest is fetched, the clip plays, the highlight moves, there are no page errors, a line with no clip goes to speechSynthesis, and clips play without a speech voice. Headless Chromium through Playwright. |
+
+## Phones and other screens (task 1987)
+
+`android_walk.py` and `gate_check.py` make the emulator another screen with `KS_WM_SIZE` (pixels, `WxH`) and `KS_WM_DENSITY` (dpi), reset at the end, and turn it with `KS_USER_ROTATION`. The `ks_phone` AVD (Pixel 7, Android 16) plays the small phone (`720x1280` at 320 dpi, 640 x 360 dp held sideways) and the large phone (`1080x2400` at 420 dpi, 915 x 411 dp). The results and the list of what is left are in `docs/PHONES.md`. On a foldable the emulator has two displays and adb prints a warning in front of a screenshot: `touch_audit.screencap()` cuts it off.
 
 ## Pitfalls
 - The iPad simulator runs on the Mac's clock, and a time zone moves it by at most a day. Open other days' stories with `SIMCTL_CHILD_KS_DAY_SHIFT` (task 1541), in order (see "Opening each bundled story").

@@ -93,6 +93,7 @@ import com.code7.kidsstories.help.drawSparkle
 import com.code7.kidsstories.settings.GrownUpGate
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.sound.Sounds
+import com.code7.kidsstories.stage.StageSizing
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
@@ -165,7 +166,14 @@ private class Units(
 ) {
     fun dp(v: Float): Dp = (v * k).dp
 
-    fun sp(v: Float): TextUnit = with(density) { dp(v).toSp() }
+    /**
+     * Text size for [v] stage units, but not under 12 dp: on a phone's small stage (k about 0.44) the smallest label
+     * ("Animal Friends", 22 units) would be under 10 dp (task 1987). A tablet (k 0.7 and up) never reaches the floor.
+     */
+    fun sp(v: Float): TextUnit = with(density) { maxOf(v * k, StageSizing.MIN_TEXT_DP).dp.toSp() }
+
+    /** A line height for [v] stage units, with the floor that goes with [sp]'s. */
+    fun spLine(v: Float): TextUnit = with(density) { maxOf(v * k, StageSizing.MIN_LINE_DP).dp.toSp() }
 
     /** Stage units to pixels, for drawing code. */
     fun px(v: Float): Float = v * k * density.density
@@ -439,7 +447,7 @@ private fun Units.Tomorrow(
         fontSize = sp(22f),
         color = HomeConst.Ink,
         textAlign = TextAlign.Center,
-        lineHeight = sp(26f),
+        lineHeight = spLine(26f),
     )
 }
 
@@ -557,6 +565,8 @@ private fun Units.Label(
     Box(Modifier.offset(dp(HomeConst.SPARK_CX - 130f), dp(y)).width(dp(260f)), contentAlignment = Alignment.Center) {
         Box(
             Modifier
+                // The pill may be wider than its 260 units when the text is drawn larger on a phone (task 1987).
+                .wrapContentWidth(Alignment.CenterHorizontally, unbounded = true)
                 .drawBehind {
                     val r = CornerRadius(size.height)
                     drawRoundRect(Color(0xFFD45A2A), Offset(0f, px(5f)), size, r)
@@ -693,7 +703,7 @@ private fun Units.ShelfButton(
     Box(
         Modifier
             .offset(dp(x), dp(y))
-            .size(maxOf(dp(HomeConst.ARROW), 96.dp))
+            .size(maxOf(dp(HomeConst.ARROW), StageSizing.minTouchDp(k).dp))
             .testTag(tag)
             .bounceTap(sounds, label, onClick = onClick)
             .drawBehind {
@@ -792,7 +802,7 @@ private fun Units.Book(
                         fontFamily = font,
                         fontWeight = FontWeight.Bold,
                         fontSize = sp(21f),
-                        lineHeight = sp(23f),
+                        lineHeight = spLine(23f),
                         color = Color.White,
                         textAlign = TextAlign.Center,
                         shadow = Shadow(Color(0x33000000), Offset(0f, px(2f)), 0f),

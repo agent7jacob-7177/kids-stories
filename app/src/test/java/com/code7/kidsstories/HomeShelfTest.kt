@@ -101,6 +101,17 @@ class HomeShelfTest {
         rule.onRoot().captureRoboImage("src/test/screenshots/shelf_6.png")
     }
 
+    /** A small phone held sideways, 640 x 360 dp (task 1987): six books; the arrow and the book keep 48 dp or more. */
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-land-mdpi")
+    fun goldenSixBooksOnAPhone() {
+        home(6)
+        rule.onRoot().captureRoboImage("src/test/screenshots/shelf_6_phone.png")
+        for (tag in listOf("shelf-forward", "shelf-bedtime", "book-story-0")) {
+            rule.onNodeWithTag(tag).assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+        }
+    }
+
     @Test
     fun goldenSixtyBooks() {
         home(60)

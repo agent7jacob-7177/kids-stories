@@ -161,7 +161,7 @@ private class Units(
 
 /**
  * The home screen (prototype `#home`): the title, today's story as a gift to open, the Animal Friends book, the
- * silhouette of tomorrow's friend, and the shelf of [shelf] stories read before. Tapping the gift opens the lid with
+ * silhouette of tomorrow's friend, and the shelf of [shelf] earlier stories. Tapping the gift opens the lid with
  * sparkles and then calls [onOpenStory] for [today]; tapping a book reads that story again. The small lock in the
  * corner is the way to the grown-ups' [onSettings].
  *
@@ -179,6 +179,7 @@ fun HomeScreen(
     onFriendsBook: () -> Unit,
     onSettings: () -> Unit,
     animate: Boolean = true,
+    tomorrow: String = tomorrowFriend(today),
 ) {
     val fredoka = fredokaFontFamily()
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -195,7 +196,7 @@ fun HomeScreen(
                 Clouds()
                 Title(fredoka, animate)
                 FriendsButton(fredoka, sounds, onFriendsBook)
-                Tomorrow(fredoka, tomorrowFriend(today))
+                Tomorrow(fredoka, tomorrow)
                 Gift(fredoka, today, sounds, animate, onOpenStory)
                 Shelf(fredoka, kit, shelf, childName, sounds, onOpenStory)
             }

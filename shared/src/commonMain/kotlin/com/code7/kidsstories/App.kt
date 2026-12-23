@@ -7,8 +7,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.Lifecycle
@@ -22,17 +24,19 @@ import com.code7.kidsstories.engine.allPaths
 import com.code7.kidsstories.friends.FriendLife
 import com.code7.kidsstories.friends.friendLife
 import com.code7.kidsstories.home.DayClock
+import com.code7.kidsstories.home.HomePlan
 import com.code7.kidsstories.home.HomeScreen
 import com.code7.kidsstories.home.Library
-import com.code7.kidsstories.home.shelf
+import com.code7.kidsstories.home.planHome
 import com.code7.kidsstories.home.storiesRead
-import com.code7.kidsstories.home.todayStory
 import com.code7.kidsstories.narration.Narrator
 import com.code7.kidsstories.narration.platformNarrator
 import com.code7.kidsstories.nav.AppNav
 import com.code7.kidsstories.nav.Destination
 import com.code7.kidsstories.nav.SystemBack
 import com.code7.kidsstories.nav.rememberAppNav
+import com.code7.kidsstories.pack.DailySchedule
+import com.code7.kidsstories.pack.MemoryScheduleStorage
 import com.code7.kidsstories.pack.PackStore
 import com.code7.kidsstories.pack.PackUpdater
 import com.code7.kidsstories.player.StoryScreen
@@ -64,6 +68,8 @@ class AppContainer(
     /** The downloaded stories and their updater (task 1958); null in tests and previews: bundled stories only. */
     val packs: PackStore? = null,
     val packUpdater: PackUpdater? = null,
+    /** The daily schedule (task 1959); the real app shares it with [packUpdater] and [repository]. */
+    val schedule: DailySchedule = DailySchedule(MemoryScheduleStorage(), clock, { repository.scheduleIds() }),
     narratorFactory: () -> Narrator = ::platformNarrator,
     soundsFactory: () -> Sounds = ::platformSounds,
 ) {
@@ -84,9 +90,14 @@ fun App(container: AppContainer = AppContainer.shared) {
     SystemBack(nav)
     // Check for new stories at app start and when the app comes back to the front (at most once a day, see
     // PackUpdater). It runs in the app's own scope, so a rotation does not cancel a download.
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { container.packUpdater?.launchCheck() }
+    // Coming back also counts the day again (the schedule runs on resume), so a new day's story is loaded.
+    var resumes by remember { mutableIntStateOf(0) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        resumes++
+        container.packUpdater?.launchCheck()
+    }
     val packRevision by (container.packs?.revision ?: MutableStateFlow(0)).collectAsState()
-    val library by produceState<Library?>(null, container, packRevision) {
+    val library by produceState<Library?>(null, container, packRevision, resumes) {
         val kit = container.repository.kit()
         value = Library(kit, container.repository.storyIds().map { container.repository.story(it) })
     }
@@ -130,12 +141,21 @@ private fun HomeRoute(
     library: Library,
     nav: AppNav,
 ) {
-    val read by produceState(emptySet<String>()) { value = storiesRead(library.stories, container.progress) }
-    val today = todayStory(library.stories, container.clock.epochDay()) ?: return
+    // Counts the day again each time Home is shown (this leaves the composition while a story plays).
+    val plan by produceState<HomePlan?>(null, library) {
+        val read = storiesRead(library.stories, container.progress)
+        value = planHome(container.schedule.view(), library.stories, read)
+    }
+    val shown = plan
+    if (shown == null) {
+        Box(Modifier.fillMaxSize().background(PaperColor))
+        return
+    }
     HomeScreen(
         kit = library.kit,
-        today = today,
-        shelf = shelf(library.stories, read),
+        today = shown.today,
+        shelf = shown.shelf,
+        tomorrow = shown.tomorrow,
         childName = container.settings.childName,
         sounds = container.sounds,
         onOpenStory = nav::openStory,

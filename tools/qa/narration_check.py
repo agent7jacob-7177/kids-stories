@@ -8,7 +8,9 @@ from the TTS engine's pid instead. Screenshots taken while a line plays show whe
 #FFE08A, night pill #5B4E9A).
 
 Checks:
- 1. Each story (Dec 16, 17, 18 = the three bundled stories): page 1's line plays from its clip, the pill moves.
+ 1. Each story: page 1's line plays from its clip, the pill moves. The app gives one story a day (task 1959), so after a
+    fresh install the launches on Dec 16, 17, 18 show the three bundled stories in id order. Once all are out, a launch
+    on Dec 17 (a date not after the last one counted) still shows the last story, the snowy one.
  2. Word tap: tapping the first word of the line plays a short span of the clip from the app, not the TTS engine.
  3. Bedtime pace: the shared "Let's do it together!" clip takes about 1/0.85 longer in the bedtime story.
  4. Name fallback: with the child's name set to Zoe, the snowy story's first line (no clip) is spoken by the TTS
@@ -279,8 +281,8 @@ try:
     pace = {}
     first_word = None
 
-    for date, story in (("121612002026.00", "pips-big-paddle"), ("121712002026.00", "the-snowy-surprise"),
-                        ("121812002026.00", "goodnight-bo")):
+    for date, story in (("121612002026.00", "goodnight-bo"), ("121712002026.00", "pips-big-paddle"),
+                        ("121812002026.00", "the-snowy-surprise")):
         line, mode = page1_line(story, "Aditi")
         want = frames_of(line)
         since, shots = open_story(date, f"{story}_p1")

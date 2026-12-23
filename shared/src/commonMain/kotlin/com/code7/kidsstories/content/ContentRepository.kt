@@ -22,6 +22,21 @@ class ContentRepository(
     suspend fun bundledIds(): List<String> =
         ContentJson.decodeFromString(read("files/stories/index.json").decodeToString())
 
+    /**
+     * The stories by schedule position: the applied index, or with none the bundled stories by id (section 5). A
+     * bundled story the index does not list (the family story, until task 1974) has no position here.
+     */
+    suspend fun scheduleIds(): List<String> = packs?.appliedIndex()?.stories?.map { it.id } ?: bundledIds().sorted()
+
+    /** `teaser_friend` of each story of the applied index, for tomorrow's silhouette. */
+    suspend fun scheduleTeasers(): Map<String, String> =
+        packs
+            ?.appliedIndex()
+            ?.stories
+            ?.filter { it.teaserFriend.isNotEmpty() }
+            ?.associate { it.id to it.teaserFriend }
+            .orEmpty()
+
     /** The bundled ids, then the visible downloaded ids in schedule order. */
     suspend fun storyIds(): List<String> = bundledIds() + packs?.visibleIds(schedule.unlocked()).orEmpty()
 

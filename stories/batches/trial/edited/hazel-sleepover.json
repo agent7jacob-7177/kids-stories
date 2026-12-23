@@ -1,0 +1,529 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "hazel-sleepover",
+ "title": "Hazel's First Sleepover",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "forest",
+ "theme": "Trying something new is easier next to a friend.",
+ "refrain": "Snug and safe, with friends close by.",
+ "cast": [
+  "hazel",
+  "fern",
+  "tully",
+  "olive"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The sun is setting. Tonight is Hazel's very first sleepover. Snug and safe, with friends close by.",
+   "help": {
+    "type": "rub",
+    "target": "blanket",
+    "prompt": "Can you rub the blanket to warm it up?",
+    "after": "Rub, rub, rub! Now the blanket is soft and warm."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Fern and Tully have come to stay. But Hazel still feels a little shy.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will help Hazel feel at home?",
+    "options": [
+     {
+      "who": "fern",
+      "label": "Fern sings a song",
+      "next": "p3a"
+     },
+     {
+      "who": "tully",
+      "label": "Tully brings a light",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "mushroom",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Fern hops up close. “I know a happy song,” she says.",
+   "help": {
+    "type": "say",
+    "target": "fern",
+    "line": "Ribbit!",
+    "prompt": "Can you tap Fern to hear her song?",
+    "after": "“Ribbit!” sings Fern. Hazel giggles. She feels less shy."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Tully has a little lantern. “This will keep you company,” he says.",
+   "help": {
+    "type": "drag",
+    "item": "lantern",
+    "to": "hazel",
+    "prompt": "Can you drag the lantern to Hazel?",
+    "after": "What a warm, gold glow! Hazel feels less shy."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Time for a little game! Hazel wiggles down into the leaf pile. Snug and safe, with friends close by.",
+   "help": {
+    "type": "find",
+    "target": "hazel",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you tap the leaf pile to find Hazel?",
+    "after": "Peekaboo! Out pops Hazel with a great big giggle."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive the owl looks out from her tree. “Nearly bedtime!” she hoots.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will help Hazel get ready for bed?",
+    "options": [
+     {
+      "who": "olive",
+      "label": "Olive makes the bed",
+      "next": "p6a"
+     },
+     {
+      "who": "fern",
+      "label": "Fern brings a snack",
+      "next": "p6b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p6a",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "“Let's make your bed cozy,” says Olive. “You can pick the blanket!”",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "Which color should Hazel's blanket be?",
+    "after": "A {color} blanket, soft and snug!"
+   },
+   "next": "p7a"
+  },
+  {
+   "id": "p6b",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Fern has saved a cookie. It is a little bedtime snack for Hazel.",
+   "help": {
+    "type": "drag",
+    "item": "cookie",
+    "to": "hazel",
+    "prompt": "Can you drag the cookie to Hazel?",
+    "after": "Nibble, nibble, yum! Hazel's tummy is happy."
+   },
+   "next": "p7b"
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Hazel is not shy anymore. Her eyes close as Olive hoots softly. Snug and safe, with friends close by.",
+   "help": {
+    "type": "rub",
+    "target": "hazel",
+    "prompt": "Can you gently rub Hazel to say good night?",
+    "after": "Good night, Hazel. Sleep tight in your cozy bed."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Hazel is not shy anymore. She snuggles down with a sleepy yawn. Snug and safe, with friends close by.",
+   "help": {
+    "type": "rub",
+    "target": "hazel",
+    "prompt": "Can you gently rub Hazel to say good night?",
+    "after": "Good night, Hazel. Sweet dreams, little hedgehog."
+   },
+   "end": true
+  }
+ ]
+}

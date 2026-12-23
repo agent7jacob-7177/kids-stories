@@ -1,0 +1,32 @@
+{
+ "id": "hazel-sleepover",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "forest",
+ "season": "summer",
+ "theme_key": "first-night-out",
+ "theme": "Trying something new is easier next to a friend.",
+ "hero": "hazel",
+ "cast": [
+  "hazel",
+  "fern",
+  "tully",
+  "olive"
+ ],
+ "premise": "Hazel is having a first sleepover and wants it to feel like home. It is summer. Friends: Hazel the hedgehog (she), Fern the frog (she), Tully the turtle (he), Olive the owl (she). It starts at sunset and ends at night.",
+ "help_types": [
+  "say",
+  "color",
+  "drag",
+  "find",
+  "rub"
+ ],
+ "choices": [
+  "First choice: who helps Hazel first, Fern or Tully. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Hazel at the end, Olive or Fern. Each one brings a different ending."
+ ],
+ "props": [
+  "blanket"
+ ],
+ "ideas": "Use these help types besides the two choices: say, color, drag, find, rub. Things that fit: blanket. Hiding places here: bush, leaf-pile, log. Write American English."
+}

@@ -98,3 +98,4 @@ python3 -m pytest -q tests
 
 `tools/draft_story.py BRIEF --out FILE [--polish]` drafts a story with the local model, sends checker failures
 back for repair (up to 4 tries) and writes a `.log.json` with attempts, warnings, tokens and timings.
+A whole batch (plan, draft, text edit, check, review) is described in `docs/STORY_BATCHES.md`.

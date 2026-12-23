@@ -147,6 +147,20 @@ class PackStore(
         if (dir.isNotEmpty()) quietly { fs.deleteRecursively(storiesDir / dir) }
     }
 
+    /**
+     * Deletes every downloaded story and its narration (task 1961) and forgets them in `installed.json`. The applied
+     * index, the schedule and the bundled stories are not touched, and neither is anything about the child. The next
+     * automatic check is a day away ([nowMs] counts as a check), so the stories do not come straight back. Throws
+     * [IOException] when `installed.json` cannot be written.
+     */
+    internal fun removeAllDownloaded(nowMs: Long) {
+        // First the list, then the files: if this stops half way, no story is listed whose files are gone.
+        saveInstalled(installed().copy(stories = emptyList()))
+        quietly { fs.deleteRecursively(storiesDir) }
+        saveMeta(meta().copy(lastCheckMs = nowMs, lastAttemptMs = nowMs))
+        cleanTmp()
+    }
+
     /** Bytes of every installed story. */
     fun usedBytes(): Long =
         if (!fs.exists(storiesDir)) {

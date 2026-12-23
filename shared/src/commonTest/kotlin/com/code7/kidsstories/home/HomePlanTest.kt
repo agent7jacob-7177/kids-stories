@@ -103,6 +103,17 @@ class HomePlanTest : PlatformTestBase() {
             val v = ScheduleView(seq, emptyMap(), ScheduleState(3, 20_000L, 2))
             val plan = checkNotNull(planHome(v, all, emptySet()))
             assertEquals("pips-big-paddle", plan.today.id)
-            assertEquals(listOf("goodnight-bo", "the-snowy-surprise"), plan.shelf.map { it.id })
+            assertEquals(listOf("the-snowy-surprise", "goodnight-bo"), plan.shelf.map { it.id })
+        }
+
+    @Test
+    fun theShelfIsNewestFirstAndUnlistedStoriesComeLast() =
+        runTest {
+            val base = stories().first()
+            val ids = List(30) { "s$it" }
+            val all = ids.map { base.copy(id = it) } + stories().first { it.id == "the-snowy-surprise" }
+            val plan = checkNotNull(planHome(view(30, sequence = ids), all, emptySet()))
+            assertEquals("s29", plan.today.id)
+            assertEquals(ids.dropLast(1).reversed() + "the-snowy-surprise", plan.shelf.map { it.id })
         }
 }

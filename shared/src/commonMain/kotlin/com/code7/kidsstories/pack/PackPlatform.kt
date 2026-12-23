@@ -4,4 +4,10 @@ package com.code7.kidsstories.pack
 internal expect fun packsRootPath(): String
 
 /** The platform's plain HTTPS GET (section 7 timeouts: 10 s to connect, 30 s with no data). */
-internal expect fun platformPackTransport(): PackTransport
+internal expect fun platformPackTransport(wifiOnly: () -> Boolean): PackTransport
+
+/**
+ * True when the device is on Wi-Fi or another unmetered connection. iOS answers true: there the transport itself is
+ * told not to use the cellular network, so a Wi-Fi-only check on cellular fails as a network error instead.
+ */
+internal expect fun onUnmeteredNetwork(): Boolean

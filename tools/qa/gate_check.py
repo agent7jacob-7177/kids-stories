@@ -118,8 +118,15 @@ def walk(apk, out):
     adb("shell", "input", "text", str(q[0] if q else 0))
     adb("shell", "input", "keyevent", "KEYCODE_ENTER")
     time.sleep(2)
-    about = find("About")
     shot(out, "3_settings")
+    # Settings now has the download controls (task 1961), so About can be below the fold: scroll for it.
+    about = find("About")
+    for _ in range(4):
+        if about:
+            break
+        adb("shell", "input", "swipe", "1280", "1200", "1280", "500", "400")
+        time.sleep(1)
+        about = find("About")
     check("the right answer opens Settings", about is not None)
     if not about:
         return
@@ -141,7 +148,7 @@ def walk(apk, out):
         tap(find("Back") or NOWHERE)
         check("Back from the licence is About", find("Version") is not None or find("Credits") is not None)
     tap(find("Back") or NOWHERE)
-    check("Back from About is Settings", find("About") is not None and find("Credits") is None)
+    check("Back from About is Settings", find("Download stories") is not None and find("Credits") is None)
     tap(find("Back") or NOWHERE)
     check("Back from Settings is Home", find(GATE) is not None)
     crash = adb("logcat", "-b", "crash", "-d").strip()

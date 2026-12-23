@@ -14,4 +14,6 @@ internal actual fun packsRootPath(): String {
     return "$support/giggle_hollow/packs"
 }
 
-internal actual fun platformPackTransport(): PackTransport = UrlSessionPackTransport()
+internal actual fun platformPackTransport(wifiOnly: () -> Boolean): PackTransport = UrlSessionPackTransport(wifiOnly)
+
+internal actual fun onUnmeteredNetwork(): Boolean = true

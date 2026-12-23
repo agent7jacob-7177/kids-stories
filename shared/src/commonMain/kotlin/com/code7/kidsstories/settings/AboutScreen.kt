@@ -38,7 +38,8 @@ internal object AboutInfo {
     const val PRIVACY_SUMMARY =
         "Your child's name and play stay on this device. No accounts, no ads, no tracking. " +
             "New stories are downloaded from a public web page, which, like any download, " +
-            "lets that page's host see the device's internet address."
+            "lets that page's host see the device's internet address. It sends nothing about your child, " +
+            "and a grown-up can switch downloads off in Settings."
     const val STORIES_AI =
         "The stories are written with the help of AI and are read and checked by people before they appear " +
             "in the app. The app itself has no chatbot and makes nothing up while a child is using it."

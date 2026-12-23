@@ -55,9 +55,10 @@ class HomePlan(
 /**
  * Home from the schedule (`docs/PACK_FORMAT.md` section 5). [stories] are the ones on the device. Today's story is
  * the scheduled one; when it is not installed, the newest unlocked one that is. The shelf holds the other unlocked
- * stories in schedule order, then stories the child has read before the schedule existed ([read], an upgrade from
- * Build 3) and bundled stories the index does not list. Tomorrow's silhouette is the real next story's teaser friend
- * (its `teaser_friend`, else a friend from its cast). Null when there are no stories.
+ * stories, newest first (task 1960), then stories the child has read before the schedule existed ([read], an upgrade
+ * from Build 3) and bundled stories the index does not list (these keep their given order, at the end).
+ * Tomorrow's silhouette is the real next story's teaser friend (its `teaser_friend`, else a friend from its cast).
+ * Null when there are no stories.
  */
 fun planHome(
     view: ScheduleView,
@@ -79,7 +80,7 @@ fun planHome(
         stories
             .filter { it.id != today.id }
             .filter { s -> position[s.id].let { it == null || it < unlocked } || s.id in read }
-            .sortedBy { position[it.id] ?: Int.MAX_VALUE }
+            .sortedByDescending { position[it.id] ?: -1 }
     return HomePlan(today, shelf, tomorrowsFriend(view, byId, today))
 }
 

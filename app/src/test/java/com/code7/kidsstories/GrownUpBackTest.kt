@@ -3,11 +3,15 @@ package com.code7.kidsstories
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.code7.kidsstories.settings.AboutScreen
 import com.code7.kidsstories.settings.AppSettings
+import com.code7.kidsstories.settings.CheckOutcome
 import com.code7.kidsstories.settings.LicenceScreen
 import com.code7.kidsstories.settings.SettingsScreen
+import com.code7.kidsstories.settings.StoryDownloads
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -32,6 +36,30 @@ class GrownUpBackTest {
 
     @Test
     fun settings() = backWorks { SettingsScreen(AppSettings(), onBack = it) }
+
+    @Test
+    fun settingsWithDownloads() =
+        backWorks {
+            SettingsScreen(AppSettings(), onBack = it, downloads = NoDownloads)
+        }
+
+    @Test
+    fun settingsWithTheRemoveQuestionOpen() {
+        var backs = 0
+        rule.setContent { SettingsScreen(AppSettings(), onBack = { backs++ }, downloads = NoDownloads) }
+        rule.onNodeWithTag("remove-downloads").performScrollTo().performClick()
+        rule.onNodeWithTag("remove-confirm").assertExists()
+        rule.onNodeWithContentDescription("Back").performClick()
+        assertEquals(1, backs)
+    }
+
+    private object NoDownloads : StoryDownloads {
+        override suspend fun usedBytes() = 0L
+
+        override suspend fun checkNow() = CheckOutcome.UP_TO_DATE
+
+        override suspend fun removeDownloaded() = true
+    }
 
     @Test
     fun about() = backWorks { AboutScreen(onBack = it, onLicence = {}, version = "1.0.0") }

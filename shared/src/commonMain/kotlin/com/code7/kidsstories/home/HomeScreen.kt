@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,9 +30,13 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -52,6 +57,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -140,6 +146,9 @@ private object HomeConst {
     const val BOOK_W = 170f
     const val BOOK_H = 220f
     const val BOOK_GAP = 34f
+    const val SHELF_PAD = 88f
+    const val FITS = 5
+    const val ARROW = 100f
     const val PLANK_SIDE = 330f
     const val PLANK_H = 30f
     val Ink = Color(0xFF3B2F2F)
@@ -161,7 +170,8 @@ private class Units(
 
 /**
  * The home screen (prototype `#home`): the title, today's story as a gift to open, the Animal Friends book, the
- * silhouette of tomorrow's friend, and the shelf of [shelf] earlier stories. Tapping the gift opens the lid with
+ * silhouette of tomorrow's friend, and the shelf of [shelf] earlier stories (newest first; a row that scrolls sideways
+ * with arrows and, from the sixth book, a moon button to the newest bedtime story). Tapping the gift opens the lid with
  * sparkles and then calls [onOpenStory] for [today]; tapping a book reads that story again. The small lock in the
  * corner is the way to the grown-ups' [onSettings].
  *
@@ -613,12 +623,105 @@ private fun Units.Shelf(
             .background(Color(0xFFB9814B))
             .drawBehind { drawRect(Color(0xFF9A6838), Offset(0f, size.height - px(8f)), Size(size.width, px(8f))) },
     )
-    Row(
-        Modifier.fillMaxWidth().offset(y = dp(HomeConst.SHELF_BOTTOM - HomeConst.BOOK_H)),
+    val list = rememberLazyListState()
+    val coroutines = rememberCoroutineScope()
+    val bedtimeAt = stories.indexOfFirst { it.mode == StoryMode.BEDTIME }
+    val canBack by remember { derivedStateOf { list.canScrollBackward } }
+    val canForward by remember { derivedStateOf { list.canScrollForward } }
+    val many = stories.size > HomeConst.FITS
+    // Only the covers on screen are composed; a swipe or the arrows move along the row, newest first.
+    LazyRow(
+        Modifier
+            .fillMaxWidth()
+            .offset(y = dp(HomeConst.SHELF_BOTTOM - HomeConst.BOOK_H))
+            .testTag("shelf"),
+        state = list,
+        contentPadding = PaddingValues(horizontal = dp(HomeConst.SHELF_PAD)),
         horizontalArrangement = Arrangement.spacedBy(dp(HomeConst.BOOK_GAP), Alignment.CenterHorizontally),
         verticalAlignment = Alignment.Bottom,
     ) {
-        stories.forEach { Book(it, font, kit, childName, sounds, onOpenStory) }
+        items(stories, key = { it.id }) { Book(it, font, kit, childName, sounds, onOpenStory) }
+    }
+    val arrowY = HomeConst.SHELF_BOTTOM - HomeConst.BOOK_H / 2 - HomeConst.ARROW / 2
+    if (canBack) {
+        ShelfButton("shelf-back", 8f, arrowY, sounds, "Earlier stories", ShelfIcon.LEFT) {
+            coroutines.launch {
+                list.animateScrollToItem((list.firstVisibleItemIndex - HomeConst.FITS).coerceAtLeast(0))
+            }
+        }
+    }
+    if (canForward) {
+        val x = ArtGeometry.STAGE_W - 8f - HomeConst.ARROW
+        ShelfButton("shelf-forward", x, arrowY, sounds, "More stories", ShelfIcon.RIGHT) {
+            coroutines.launch {
+                list.animateScrollToItem((list.firstVisibleItemIndex + HomeConst.FITS).coerceAtMost(stories.lastIndex))
+            }
+        }
+    }
+    if (many && bedtimeAt >= 0) {
+        val moonY = HomeConst.SHELF_BOTTOM - HomeConst.BOOK_H - HomeConst.ARROW - 20f
+        ShelfButton("shelf-bedtime", 8f, moonY, sounds, "Bedtime stories", ShelfIcon.MOON) {
+            coroutines.launch { list.animateScrollToItem(bedtimeAt) }
+        }
+    }
+}
+
+private enum class ShelfIcon { LEFT, RIGHT, MOON }
+
+/** A round button of [HomeConst.ARROW] units (about 96 dp on the tablet) with a picture and no words. */
+@Composable
+private fun Units.ShelfButton(
+    tag: String,
+    x: Float,
+    y: Float,
+    sounds: Sounds,
+    label: String,
+    icon: ShelfIcon,
+    onClick: () -> Unit,
+) {
+    val moon = icon == ShelfIcon.MOON
+    Box(
+        Modifier
+            .offset(dp(x), dp(y))
+            .size(maxOf(dp(HomeConst.ARROW), 96.dp))
+            .testTag(tag)
+            .bounceTap(sounds, label, onClick = onClick)
+            .drawBehind {
+                drawCircle(if (moon) Color(0xFF6A5ACD) else Color(0xFFFF7A45))
+                drawCircle(Color.White, size.minDimension / 2, style = Stroke(px(5f)))
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(Modifier.fillMaxSize(0.5f)) {
+            val w = size.width
+            val h = size.height
+            when (icon) {
+                ShelfIcon.LEFT, ShelfIcon.RIGHT -> {
+                    val d = if (icon == ShelfIcon.RIGHT) 1f else -1f
+                    val path =
+                        Path().apply {
+                            moveTo(w / 2 - d * w * 0.25f, h * 0.1f)
+                            lineTo(w / 2 + d * w * 0.3f, h / 2)
+                            lineTo(w / 2 - d * w * 0.25f, h * 0.9f)
+                        }
+                    val pen = Stroke(w * 0.2f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+                    drawPath(path, Color.White, style = pen)
+                }
+                ShelfIcon.MOON -> {
+                    val moonPath =
+                        Path().apply {
+                            addOval(androidx.compose.ui.geometry.Rect(0f, 0f, w, h))
+                        }
+                    val bite =
+                        Path().apply {
+                            addOval(androidx.compose.ui.geometry.Rect(w * 0.3f, -h * 0.1f, w * 1.15f, h * 0.8f))
+                        }
+                    val crescent = Path()
+                    crescent.op(moonPath, bite, androidx.compose.ui.graphics.PathOperation.Difference)
+                    drawPath(crescent, Color(0xFFFFE9A0))
+                }
+            }
+        }
     }
 }
 

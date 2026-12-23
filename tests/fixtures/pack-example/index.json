@@ -28,8 +28,8 @@
    "teaser_friend": "tully",
    "story": {
     "path": "stories/pip-and-the-stepping-stones.json",
-    "sha256": "14ca826a44e4827279a81fdb3525c48b19ead387d40e9e40dc8d7fe74c4f3afd",
-    "bytes": 5609
+    "sha256": "b20615a929ecdce313896b21bfb6740da97d97fda9f7e5145d80292aa75a6629",
+    "bytes": 5615
    },
    "narration": {
     "path": "voice/pip-and-the-stepping-stones/narration.json",
@@ -45,8 +45,8 @@
    "teaser_friend": "bo",
    "story": {
     "path": "stories/pip-and-the-big-splash.json",
-    "sha256": "36bd571fbfe21cf4aafd1469e7da035497a05f4e3493ac58d2e0305b3ca1e2ee",
-    "bytes": 5599
+    "sha256": "5f8da499e15054637521c87ab346974ea91c4d84fb5968e7778eaa2f5c5b6fcc",
+    "bytes": 5605
    },
    "narration": null,
    "min_app_version": "1.0.0"

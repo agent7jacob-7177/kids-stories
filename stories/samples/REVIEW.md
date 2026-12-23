@@ -36,7 +36,7 @@ The structure was usable as drafted: pages, forks, help moments and cast were al
 The bedtime story is about Bo the bunny, with Olive the owl helping, rather than "Olive can't sleep" as in the task title. This was decided when the brief was written: an owl is awake at night anyway.
 
 ## Before the next batch
-These checker rules are proposed but not yet built:
+The checker enforces these since task 1950 (the last one as a warning):
 - The refrain appears at most 4 times on any one path.
 - The reply to a `color` help must contain `{color}`.
 - Pronouns must match the kit, which needs a pronoun field for each friend in `kit/kit.json`.

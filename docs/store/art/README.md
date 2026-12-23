@@ -8,14 +8,15 @@
 
 ## Screenshots (task 1991)
 
-Real screens of the app (never mock-ups), six scenes in this order, each with a 2 to 5 word caption (set in `tools/store_art/make_screens.py`, checked by `tests/test_store_screens.py`):
+Real screens of the app (never mock-ups), five scenes in this order, each with a 2 to 5 word caption (set in `tools/store_art/make_screens.py`, checked by `tests/test_store_screens.py`):
 
 1. `01-pond-help` "Find the hiding friend": Pip and the Big Paddle, the find help done, Pip and Fern in view.
 2. `02-pick-friend` "Pick a friend": the page where the child picks Fern or Tully.
 3. `03-bedtime` "Sleepy bedtime stories": Goodnight, Bo, in the forest at night.
 4. `04-gift` "Open a story each day": Home with the gift box.
 5. `05-friends` "Meet the animal friends": the Animal Friends book (seven public friends and the "coming soon" card; no "Family" silhouette appears in this build).
-6. `06-grownup` "Grown-up settings behind a lock": Settings after the hold and the question. The caption does not say "no ads, no accounts": the screen does not show it. `CLAIMS.md` would allow it, but the audit at task 1994 is still open.
+
+The Settings page was captured too but is not used (agent07 review, 2026-12-23): it is plain and its last row is cut off. Make the Home and Animal Friends pictures again with Build 4 if those screens change.
 
 | Folder | Size | Status |
 |---|---|---|

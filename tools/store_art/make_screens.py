@@ -2,7 +2,7 @@
 """Store screenshots, step 2 (task 1991): frame raw captures of the app into the store sizes.
 
 usage: python3 tools/store_art/make_screens.py RAWDIR SET [OUTDIR]
-  RAWDIR  a folder of raw captures named like the scenes below (01-pond-help.png ... 06-grownup.png), from
+  RAWDIR  a folder of raw captures named like the scenes below (01-pond-help.png ... 05-friends.png), from
           tools/store_art/capture_android.py (Android) or tools/store_art/capture_ipad.sh (iPad simulator, run on a Mac).
           A meta.json beside them (written by capture_android.py) marks an Android capture.
   SET     apple-ipad13 | play-phone | play-tablet7 | play-tablet10 | all (all needs RAWDIR to hold tablet/ and phone/ ... see ALL)
@@ -23,7 +23,7 @@ STAGE = (1180, 820)
 PAPER = (255, 246, 222)
 INK = (47, 93, 39)  # the deep green of the feature graphic
 
-# The six scenes, in store order. Captions: 2 to 5 words, American spelling, consistent with docs/store/texts.json
+# The five scenes, in store order (06-grownup is still captured but not used: plain, with a row cut off). Captions: 2 to 5 words, American spelling, consistent with docs/store/texts.json
 # and CLAIMS.md (every caption restates a claim that CLAIMS.md proves). tests/test_store_screens.py checks them.
 # The third field says how a raw screenshot is cut: "stage" = to the fixed 1180 x 820 stage (story pages, which are
 # letterboxed with plain bars), "full" = the whole screen (iPad: minus the status bar and the home indicator) (Home, the friends book and Settings
@@ -34,7 +34,6 @@ SCENES = [
     ("03-bedtime", "Sleepy bedtime stories", "stage"),
     ("04-gift", "Open a story each day", "full"),
     ("05-friends", "Meet the animal friends", "full"),
-    ("06-grownup", "Grown-up settings behind a lock", "full"),
 ]
 IOS_CUT = (64, 48)  # status bar and home indicator of the iPad simulator, px at 2x. UNVERIFIED: no Mac to check
 # Store sizes (px) and the layout. Apple: 13-inch iPad landscape 2752 x 2064. Google: any side 320..3840, 16:9 landscape

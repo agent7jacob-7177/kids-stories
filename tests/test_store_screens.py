@@ -15,8 +15,8 @@ BANNED = re.compile(r"\b(best|top|new|free|sale|discount|#1|download|install|pla
                     r"award\w*|\$|\d)\b", re.I)
 
 
-def test_six_scenes_in_the_agreed_order():
-    assert [n for n, _, _ in ms.SCENES] == ["01-pond-help", "02-pick-friend", "03-bedtime", "04-gift", "05-friends", "06-grownup"]
+def test_five_scenes_in_the_agreed_order():
+    assert [n for n, _, _ in ms.SCENES] == ["01-pond-help", "02-pick-friend", "03-bedtime", "04-gift", "05-friends"]
 
 
 def test_captions_are_two_to_five_words_and_plain():

@@ -4,8 +4,8 @@ Before a build goes to TestFlight and the LAN page, it is walked on the Android 
 
 | Tool | What it checks |
 |---|---|
-| `android_walk.py` | Sets the emulator's date so each bundled story is today's, opens the gift, lets every page's auto help finish, taps Next, and screenshots every page and the end screen. `KS_PAGE_S` (default 150) is how long a page may take. |
-| `ios_walk.sh` | The same walk on the iPad simulator, with Maestro. `KS_DAY_SHIFT` 0, 1 and 2 give the three stories. |
+| `android_walk.py` | Installs fresh, then sets the emulator's date one day later per launch so the app unlocks each bundled story in turn (see "Opening each bundled story"), opens the gift, lets every page's auto help finish, taps Next, and screenshots every page and the end screen. `KS_PAGE_S` (default 150) is how long a page may take. |
+| `ios_walk.sh` | The same walk on the iPad simulator, with Maestro. Installs once, then `KS_DAY_SHIFT` 0, 1 and 2 on consecutive launches give the three stories. |
 | `narration_check.py` | Android. Page 1 of each story plays its clip (AudioFlinger frames against the manifest), with no TTS. A word tap plays a short span of the clip. Bedtime plays the shared clip about 1/0.85 slower. With the name set to Zoe, the snowy story's first line (no clip) goes to the TTS engine. |
 | `highlight_check.py` | Android. A screen recording while page 1 is read. The word pill moves in reading order, every move is within 0.25 s of a word start in the clip, and every word a frame of the recording falls on is visited. |
 | `ios_tap_check.sh` | iPad. The speaker button and a tap on the card's first word (`POINT`, for any day's story via `KS_DAY_SHIFT`), told apart in the app's audio queue log (a pop, then a short span of the clip). It fails when no word span plays. |
@@ -13,7 +13,7 @@ Before a build goes to TestFlight and the LAN page, it is walked on the Android 
 | `proto_check.py` | The browser prototype as published: the LAN page, or a checkout laid out the same way (`--repo`). It checks that the manifest is fetched, the clip plays, the highlight moves, there are no page errors, a line with no clip goes to speechSynthesis, and clips play without a speech voice. Headless Chromium through Playwright. |
 
 ## Pitfalls
-- The iPad simulator runs on the Mac's clock, and a time zone moves it by at most a day. Open other days' stories with `SIMCTL_CHILD_KS_DAY_SHIFT` (task 1541).
+- The iPad simulator runs on the Mac's clock, and a time zone moves it by at most a day. Open other days' stories with `SIMCTL_CHILD_KS_DAY_SHIFT` (task 1541), in order (see "Opening each bundled story").
 - Maestro writes `takeScreenshot` files under `~/.maestro/tests/<run>/`, never into the working directory. Quote any flow value that contains `: ` (a JavaScript ternary), or the flow fails to parse.
 - The emulator's `screenrecord` gives about 5 real frames a second, so short words fall between frames. The iPad simulator records at about 60.
 - `highlight_check.py` matches each pill move to the nearest word start. That catches a highlight that runs late or early by more than about half a word: with the clip's word times stretched by 1.4 it fails, worst 0.26 to 0.53 s. It does not catch a pill that is always exactly one word off. That is checked on the iPad recording, where every word is seen and the moves can be matched in order: 19 moves for 19 words, each within 0.08 s of its own word.
@@ -39,3 +39,10 @@ Sizes, from 0529451 (before narration) to 171c3d5 (main when measured; the two l
 ### Walks (task 1342)
 - **Android emulator (the debug APK of 171c3d5; the 0.1.48 release APK of f9889ed then passed `narration_check.py` and `highlight_check.py`):** all three stories ran from the gift to the end screen, with no crash: Pip 6 screens, the snowy story 7, the bedtime story 6. Review of the 43 screenshots found no app defects. Story-content nits (sky time, props carried from page to page) went to task 1544.
 - **iPad simulator (iPad Pro 13-inch (M5), iOS 27.2, main f9889ed):** with Maestro and `KS_DAY_SHIFT` 0, 1 and 2, all three stories ran from the gift to the end screen with no failed step. They took the same paths as on Android: Pip 5 pages, the snowy story 6, the bedtime story 5, each followed by its end screen. Review of the 20 screenshots found no app defects: the app is full screen, nothing is cut off, and every story page has its Next arrow. On the 4:3 screen the stage keeps its aspect ratio, on paper-coloured bands above and below; the Android tablet has the same bands at its sides.
+
+## Opening each bundled story (task 1959)
+Home no longer picks the story by `epochDay % count`. The app unlocks one story a day (`docs/PACK_FORMAT.md` section 5): on a fresh install the first launch shows story 1, and each later local day unlocks the next one. With no pack index applied the order is the bundled story ids: `goodnight-bo`, `pips-big-paddle`, `the-snowy-surprise`. The family story is outside any index, so once a pack index is applied it stays on the shelf and is not scheduled.
+
+To reach story N on a test device: install fresh (or clear the app's data), then launch it on N consecutive days, in order. A launch on a missed day unlocks the stories of the gap together and today's is the newest, so launching only on day N-1 of a fresh install gives story 1, not story N.
+- **Android emulator:** set the device date (`adb shell date MMDDhhmmYYYY.ss`) to day 0, launch, set it to day 1, launch, and so on (what `android_walk.py`, `narration_check.py` and `highlight_check.py` do). Once all three are out, a date not later than the last one counted keeps the last story on Home; a later date starts the one-a-day repeat.
+- **iPad simulator:** the simulator cannot set its own clock, so `SIMCTL_CHILD_KS_DAY_SHIFT=n` adds n whole days (-366 to 366) to the app's local day. It is read only on iOS and no device sets it. Install once, then launch with shift 0, 1, 2 in turn (`ios_walk.sh`; `ios_tap_check.sh` runs shifts 0 to `KS_DAY_SHIFT` for you).

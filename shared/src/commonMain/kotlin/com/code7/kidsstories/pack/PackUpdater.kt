@@ -26,12 +26,12 @@ import kotlinx.coroutines.sync.withLock
 import okio.IOException
 import kotlin.time.Clock
 
-/** How many stories the schedule has unlocked. The schedule (task 1959) supplies the real one. */
+/** How many stories the schedule has unlocked; `DailySchedule` (task 1959) supplies the real count. */
 fun interface PackSchedule {
     suspend fun unlocked(): Int
 
     companion object {
-        /** Until the schedule exists only the first position is today's; nothing from a pack is shown. */
+        /** For tests with no schedule: only the first position is unlocked. */
         val Interim = PackSchedule { 1 }
     }
 }

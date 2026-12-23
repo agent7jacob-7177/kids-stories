@@ -7,8 +7,6 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
 import com.code7.kidsstories.content.ContentRepository
 import com.code7.kidsstories.home.HomeScreen
-import com.code7.kidsstories.home.shelf
-import com.code7.kidsstories.home.todayStory
 import com.code7.kidsstories.settings.AppSettings
 import com.code7.kidsstories.settings.GrownUpGate
 import com.code7.kidsstories.settings.SettingsScreen
@@ -88,8 +86,8 @@ class SettingsScreenshotTest {
         rule.setContent {
             HomeScreen(
                 kit = kit,
-                today = checkNotNull(todayStory(stories, 20_002)),
-                shelf = shelf(stories, emptySet()),
+                today = stories.first { it.id == "pips-big-paddle" },
+                shelf = emptyList(),
                 childName = "Aditi",
                 sounds = NoSounds,
                 onOpenStory = {},

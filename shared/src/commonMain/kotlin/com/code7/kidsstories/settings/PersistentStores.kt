@@ -9,7 +9,9 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import com.code7.kidsstories.AppContainer
 import com.code7.kidsstories.content.ContentRepository
+import com.code7.kidsstories.home.DayClock
 import com.code7.kidsstories.narration.ClipNarrator
+import com.code7.kidsstories.pack.DailySchedule
 import com.code7.kidsstories.pack.PackStore
 import com.code7.kidsstories.pack.PackUpdater
 import com.code7.kidsstories.pack.packsRootPath
@@ -63,18 +65,29 @@ internal fun persistentContainer(): AppContainer {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1))
     val store = createPreferencesDataStore(settingsFilePath(), scope)
     val packs = PackStore(packsRootPath())
-    val repository = ContentRepository(packs = packs)
+    // One schedule feeds the updater, the repository and Home (task 1959); it reads the repository's ids.
+    lateinit var repository: ContentRepository
+    val schedule =
+        DailySchedule(
+            storage = PersistentScheduleStorage(store),
+            clock = DayClock.System,
+            sequence = { repository.scheduleIds() },
+            teasers = { repository.scheduleTeasers() },
+        )
+    repository = ContentRepository(packs = packs, schedule = schedule)
     val updater =
         PackUpdater(
             store = packs,
             transport = platformPackTransport(),
             bundledIds = { repository.bundledIds().toSet() },
             loadKit = { repository.kit() },
+            schedule = schedule,
         )
     return AppContainer(
         repository = repository,
         packs = packs,
         packUpdater = updater,
+        schedule = schedule,
         settings = AppSettings(store = store, scope = scope),
         progress = PersistentProgressStore(store),
         narratorFactory = { ClipNarrator(packs = packs) },

@@ -7,7 +7,7 @@
 Tracking: agent_tasks project `kids-stories` (Task Desk). The open epics are #1945 (Build 3), #1345 (daily stories), #1346 (personal touches), #1347 (art and voice) and #1349 (store release).
 
 ## Approach
-- **A native app on the same stack as Word of the World:** Kotlin Multiplatform with Compose Multiplatform. All screens and logic live in `:shared`. Android (`:app`) and iOS (`iosApp/`, XcodeGen) are thin shells. The app is for tablets only, in landscape, on a fixed 1180×820 stage scaled to the screen: exact on an 11" iPad, letterboxed elsewhere.
+- **A native app on the same stack as Word of the World:** Kotlin Multiplatform with Compose Multiplatform. All screens and logic live in `:shared`. Android (`:app`) and iOS (`iosApp/`, XcodeGen) are thin shells. The app runs in landscape on a fixed 1180×820 stage scaled to the screen: exact on an 11" iPad, letterboxed elsewhere. Version 1.0 is for Android phones and tablets, and for iPad (`docs/PHONES.md`).
 - **Port the prototype, don't redesign it.** `prototype/src` is the spec for layout, art, timings and interactions. The story format (`docs/STORY_FORMAT.md`), the kit (`kit/kit.json`) and the 3 edited stories are used as they are.
 - **Art:** a script exports the prototype's drawings to vector resources, so nothing is redrawn by hand. The test build has one look.
 - **Narration:** pre-rendered clips in voice D with word highlighting. The tablet's own voice is only the fallback for lines with no clip.
@@ -34,7 +34,7 @@ What shaped the plan:
 - **Story text needs a stronger editor.** Local Qwen's structure held up, but its text was rewritten on all 33 sample pages. Each batch gets a Sonnet edit pass, and a pilot of 10 stories comes before a full month.
 - **A month of daily stories needs a bigger kit.** Three settings and seven public friends would feel the same after a week or two, so the first full month waits on the new art.
 - **Google's 14-day test is the long wait** for the store release. It starts with the current art and doesn't wait for the final art.
-- **Testers have phones, the app is laid out for tablets**, so phones are checked before the test (#1987).
+- **Testers have phones, the app was laid out for tablets**, so phones were checked and fixed before the test (#1987).
 
 ### Phase 3: Build 3 (#1945)
 | # | Task | Size | Lane | Waits on |
@@ -184,6 +184,8 @@ Decided by Jacob on 2026-12-15 (#1315 and in chat).
 - **Test tablets:** Aditi's iPad, through TestFlight. Jacob has no Android tablet at hand (2026-12-15), so Android builds are checked on the tablet emulator (CI, agent7, agent007). The LAN APK link http://10.131.1.40:8790/ stays up for when a tablet or an Android phone is available. Builds target iPadOS 16+ and Android 8+ (minSdk 26) without Google Play services.
 - **Plan v0.4 approved** (Jacob, 2026-12-21).
 - **Price and countries for 1.0:** free, US first (Jacob, 2026-12-21, #1350). No purchases, subscriptions or ads.
+- **Devices for 1.0:** Android phones as well as tablets; iPad only on Apple (Jacob, 2026-12-23, after #1987).
+- **Pilot stories:** all 10 approved (Jacob, 2026-12-23, #1955).
 - **Domain:** gigglehollow.com is not registered (Jacob, 2026-12-15).
 - **Narration voice:** Jacob found the built-in speech voices "very robotic" and picked sample **D** (2026-12-15) from four open-weight voices (`docs/design/voice/`). D is Qwen3-TTS VoiceDesign, Apache-2.0, rendered offline. Every spoken line ships as a pre-rendered clip in that voice. The voice is locked by cloning sample D with the Qwen3-TTS Base model, and word timings come from forced alignment (task 1363). The app and the prototype play the clips (task 1362). The platform voice is only the fallback for lines with no clip, such as another child's name.
 - **Browser glitch:** some taps didn't register. The app uses large hit areas, gives visible feedback on every tap, and accepts taps during animations.

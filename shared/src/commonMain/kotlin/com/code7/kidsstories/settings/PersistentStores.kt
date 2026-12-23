@@ -8,7 +8,12 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import com.code7.kidsstories.AppContainer
+import com.code7.kidsstories.content.ContentRepository
 import com.code7.kidsstories.narration.ClipNarrator
+import com.code7.kidsstories.pack.PackStore
+import com.code7.kidsstories.pack.PackUpdater
+import com.code7.kidsstories.pack.packsRootPath
+import com.code7.kidsstories.pack.platformPackTransport
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -57,9 +62,21 @@ internal fun persistentContainer(): AppContainer {
     // One thread, so two quick changes are written in the order they were made.
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1))
     val store = createPreferencesDataStore(settingsFilePath(), scope)
+    val packs = PackStore(packsRootPath())
+    val repository = ContentRepository(packs = packs)
+    val updater =
+        PackUpdater(
+            store = packs,
+            transport = platformPackTransport(),
+            bundledIds = { repository.bundledIds().toSet() },
+            loadKit = { repository.kit() },
+        )
     return AppContainer(
+        repository = repository,
+        packs = packs,
+        packUpdater = updater,
         settings = AppSettings(store = store, scope = scope),
         progress = PersistentProgressStore(store),
-        narratorFactory = { ClipNarrator() },
+        narratorFactory = { ClipNarrator(packs = packs) },
     )
 }

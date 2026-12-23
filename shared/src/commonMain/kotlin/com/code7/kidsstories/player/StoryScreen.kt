@@ -67,10 +67,12 @@ fun StoryScreen(
     onUnconsumedTap: (TargetRef?) -> Unit = {},
     onEnd: (path: String) -> Unit,
     life: FriendLife? = null,
+    onColors: (Map<String, String>) -> Unit = {},
 ) {
     val coroutines = rememberCoroutineScope()
     val latestUnconsumed by rememberUpdatedState(onUnconsumedTap)
     val latestEnd by rememberUpdatedState(onEnd)
+    val latestColors by rememberUpdatedState(onColors)
     val session =
         remember(story, kit, childName, narrator, sounds, progress, timings, life) {
             StorySession(
@@ -85,6 +87,7 @@ fun StoryScreen(
                 onUnconsumedTap = { latestUnconsumed(it) },
                 onEnd = { latestEnd(it) },
                 life = life,
+                onColors = { latestColors(it) },
             ).also { it.showPage() }
         }
     DisposableEffect(session) { onDispose { session.stop() } }

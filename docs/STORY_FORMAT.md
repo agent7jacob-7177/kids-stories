@@ -73,6 +73,9 @@ One JSON object per story, `stories/<pack>/<id>.json`.
 The player waits for the help moment, glows the target after a few seconds, and does it by itself
 after about 15 seconds, so no child gets stuck.
 
+**Only the fields above.** The app refuses a story with any other field, or a friend without a `pose`. The checker
+fails such a story (`shape_errors` in `tools/validate_story.py`), and the drafter removes extra fields itself.
+
 ## Given things (task 2190)
 
 A thing the child gives stays given. The story file carries nothing for this: the player works it out from the
@@ -124,8 +127,8 @@ does not recolour it (it is the thing on the ground that the later pick colours)
 - Two friends given the same kind (a flower to Luna, later one to Pip): each keeps its own. A friend given the same
   kind twice keeps one.
 
-**The end screen** uses the path alone (it is not told the colours): things given by a drag are shown, a scarf given
-only by a colour pick is not.
+**The end screen** shows the same: it gets the path and the colours picked. Only when the system closed the app while
+the end screen was open are the colours forgotten; a scarf given by a colour pick alone is then not shown.
 
 ## Story shape
 

@@ -135,12 +135,13 @@ object GivenRules {
     }
 
     /**
-     * The pages walked from the start to [path]'s end page (`"01"`: the choice index on each choose page), without
-     * colours: the end screen only knows the path, so a scarf given by a colour pick is not shown there.
+     * The pages walked from the start to [path]'s end page (`"01"`: the choice index on each choose page), with the
+     * [colors] picked on them (page id to colour).
      */
     fun trailForPath(
         story: Story,
         path: String,
+        colors: Map<String, String> = emptyMap(),
     ): List<TrailStep> {
         val byId = story.pages.associateBy { it.id }
         val trail = ArrayList<TrailStep>()
@@ -149,7 +150,7 @@ object GivenRules {
         while (current != null && trail.size <= story.pages.size) {
             val page = current
             if (page.end) break
-            trail += TrailStep(page.id)
+            trail += TrailStep(page.id, colors[page.id])
             val help = page.help
             current =
                 if (help is HelpSpec.Choose) {

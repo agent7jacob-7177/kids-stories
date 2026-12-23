@@ -53,6 +53,8 @@ internal class StorySession(
     private val onUnconsumedTap: (TargetRef?) -> Unit,
     private val onEnd: (path: String) -> Unit,
     private val life: FriendLife? = null,
+    /** Page id to the colour picked there; called just before [onEnd]. */
+    private val onColors: (Map<String, String>) -> Unit = {},
 ) {
     val engine = StoryEngine(story, childName)
     val fx = HelpFx()
@@ -182,6 +184,7 @@ internal class StorySession(
         coroutines.launch {
             progress.addPathFound(story.id, path)
             progress.addFriendsMet(met)
+            onColors(engine.pickedColors())
             onEnd(path)
         }
     }

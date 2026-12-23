@@ -222,15 +222,10 @@ internal fun endPageFor(
 private fun endGiven(
     story: Story,
     path: String,
+    colors: Map<String, String>,
     endPage: Page?,
 ): GivenState =
-    if (endPage ==
-        null
-    ) {
-        GivenState.None
-    } else {
-        GivenRules.stateFor(story, GivenRules.trailForPath(story, path), endPage)
-    }
+    endPage?.let { GivenRules.stateFor(story, GivenRules.trailForPath(story, path, colors), it) } ?: GivenState.None
 
 private fun scenePageCanRender(page: Page?): Boolean {
     val scene = page?.scene
@@ -266,6 +261,7 @@ fun EndScreen(
     kit: Kit? = null,
     animate: Boolean = true,
     tomorrow: String? = tomorrowFriend(story),
+    colors: Map<String, String> = emptyMap(),
 ) {
     LaunchedEffect(story.id, path) {
         sounds.play(Sfx.YAY)
@@ -294,7 +290,7 @@ fun EndScreen(
     val endPage = remember(story, path) { endPageFor(story, path) }
     val hasScene = remember(endPage) { scenePageCanRender(endPage) }
     val snowman = remember(story) { snowmanStartItems(story) }
-    val given = remember(story, path, endPage) { endGiven(story, path, endPage) }
+    val given = remember(story, path, colors, endPage) { endGiven(story, path, colors, endPage) }
     val foundSet = remember(pathsFound, path) { pathsFound + path }
 
     BoxWithConstraints(

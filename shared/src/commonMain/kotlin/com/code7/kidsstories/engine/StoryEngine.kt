@@ -118,6 +118,9 @@ class StoryEngine(
         goTo(story.start, record = false)
     }
 
+    /** The colours picked on the way here, by page id: the end screen needs them to dress the friends the same way. */
+    fun pickedColors(): Map<String, String> = trail.mapNotNull { step -> step.color?.let { step.pageId to it } }.toMap()
+
     private fun goTo(
         id: String,
         record: Boolean = true,

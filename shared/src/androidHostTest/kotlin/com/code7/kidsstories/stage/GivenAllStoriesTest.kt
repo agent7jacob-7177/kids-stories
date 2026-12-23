@@ -1,16 +1,11 @@
 package com.code7.kidsstories.stage
 
 import com.code7.kidsstories.art.generated.ArtGeometry
+import com.code7.kidsstories.content.ContentJson
 import com.code7.kidsstories.content.HelpSpec
 import com.code7.kidsstories.content.Story
 import com.code7.kidsstories.engine.GivenRules
 import com.code7.kidsstories.engine.TrailStep
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertTrue
@@ -23,36 +18,8 @@ import kotlin.test.fail
  */
 @Suppress("CyclomaticComplexMethod", "NestedBlockDepth", "MaxLineLength")
 class GivenAllStoriesTest {
-    // Three pilot stories carry a `hide` flag on a prop that the app's strict decoder rejects; the walk ignores it.
-    private val lenient = Json { ignoreUnknownKeys = true }
-
-    /** The checker allows a friend without `pose` (happy) and a `hide` flag on a prop; the app's strict models do not. */
-    private fun decode(text: String): Story {
-        fun fixScene(scene: JsonObject) =
-            JsonObject(
-                scene +
-                    mapOf(
-                        "friends" to
-                            JsonArray(
-                                scene["friends"]?.jsonArray.orEmpty().map { f ->
-                                    JsonObject(
-                                        f.jsonObject + ("pose" to (f.jsonObject["pose"] ?: JsonPrimitive("happy"))),
-                                    )
-                                },
-                            ),
-                        "props" to
-                            JsonArray(
-                                scene["props"]?.jsonArray.orEmpty().map { p -> JsonObject(p.jsonObject - "hide") },
-                            ),
-                    ),
-            )
-        val root = lenient.parseToJsonElement(text).jsonObject
-        val pages =
-            root.getValue("pages").jsonArray.map { p ->
-                JsonObject(p.jsonObject + ("scene" to fixScene(p.jsonObject.getValue("scene").jsonObject)))
-            }
-        return lenient.decodeFromJsonElement(Story.serializer(), JsonObject(root + ("pages" to JsonArray(pages))))
-    }
+    /** The app's own strict decoder: a story it refuses fails here. */
+    private fun decode(text: String): Story = ContentJson.decodeFromString(Story.serializer(), text)
 
     private val dirs = listOf("samples", "batches/pilot", "batches/trial")
 

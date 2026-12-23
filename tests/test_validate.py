@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from validate_story import load_kit, validate  # noqa: E402
+from validate_story import load_kit, tidy_shape, validate  # noqa: E402
 
 KIT = load_kit()
 GOOD = json.loads((ROOT / "tests" / "fixtures" / "example.json").read_text())
@@ -57,9 +57,20 @@ def test_family_only_friend_rejected_in_public_pack():
     assert any("not available in the public pack" in e for e in errs(s))
 
 
+def test_fields_the_app_refuses():
+    s = copy.deepcopy(GOOD)
+    s["pages"][0]["refrain"] = "Hop!"
+    s["pages"][0]["scene"]["props"] = [{"kind": "bush", "count": 1, "hide": True}]
+    del s["pages"][1]["scene"]["friends"][0]["pose"]
+    found = [e for e in errs(s) if "field" in e]
+    assert len(found) == 3 and any("'hide'" in e for e in found) and any("'pose' is missing" in e for e in found)
+    tidy_shape(s)
+    assert not [e for e in errs(s) if "field" in e]
+
+
 def test_water_spot_needs_a_swimmer():
     s = copy.deepcopy(GOOD)
-    s["pages"][0]["scene"]["friends"] = [{"who": "pip", "spot": "water"}]  # a duckling can swim
+    s["pages"][0]["scene"]["friends"] = [{"who": "pip", "spot": "water", "pose": "happy"}]  # a duckling can swim
     assert errs(s) == []
     s["pages"][0]["scene"]["friends"] = [{"who": "pip", "spot": "left"}, {"who": "bo", "spot": "water"}]
     assert any("cannot be in the water" in e for e in errs(s))

@@ -278,4 +278,24 @@ class GivenRulesTest {
         assertEquals(listOf("start"), GivenRules.trailForPath(s, "1").map { it.pageId })
         assertTrue(GivenRules.trailForPath(s, "").size <= 1)
     }
+
+    /** The end screen rebuilds the state from the path and the engine's colours: the scarf stays on, in its colour. */
+    @Test
+    fun theEndScreenKeepsAScarfGivenByAColourPick() {
+        val a =
+            page(
+                "a",
+                color("scarf", "What color should Bo's scarf be?"),
+                props = mapOf("scarf" to 1),
+            ).copy(next = "b")
+        val b = page("b", tap("bo"), props = mapOf("scarf" to 1)).copy(end = true)
+        val story = story(a, b)
+        val engine = StoryEngine(story, null)
+        engine.helpDone(HelpResult.ColorPicked("blue"))
+        engine.next()
+        assertEquals(mapOf("a" to "blue"), engine.pickedColors())
+        val end = GivenRules.stateFor(story, GivenRules.trailForPath(story, "", engine.pickedColors()), b)
+        assertEquals(listOf(thing("scarf", "bo", GivenLook.WORN, "blue")), end.things)
+        assertEquals(engine.state.value.given, end)
+    }
 }

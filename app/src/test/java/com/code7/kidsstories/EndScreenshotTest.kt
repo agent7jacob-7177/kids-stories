@@ -53,7 +53,7 @@ class EndScreenshotTest {
                 onReadAgain = {},
                 onHome = {},
                 sounds = NoSounds,
-                childName = "Aditi",
+                childName = "Zoe",
                 kit = kit,
                 animate = false,
             )
@@ -76,7 +76,7 @@ class EndScreenshotTest {
                 onReadAgain = {},
                 onHome = {},
                 sounds = NoSounds,
-                childName = "Aditi",
+                childName = "Zoe",
                 kit = kit,
                 animate = false,
             )
@@ -97,7 +97,7 @@ class EndScreenshotTest {
                 onReadAgain = {},
                 onHome = {},
                 sounds = NoSounds,
-                childName = "Aditi",
+                childName = "Zoe",
                 bedtime = true,
                 kit = kit,
                 animate = false,

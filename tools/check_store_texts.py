@@ -18,6 +18,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_private_names  # noqa: E402  (the hashed list of names; this file holds none in clear)
+
 ROOT = Path(__file__).resolve().parent.parent
 
 # (store, field) -> (limit, unit). Limits are from docs/store/SOURCES.md, which records the page and date of each.
@@ -56,7 +59,6 @@ FORBIDDEN = [
     (r"\bbest\b|\bgreatest\b|\b#1\b|\bnumber one\b|\bmost popular\b|\btop-rated\b|\bamazing\b|\bultimate\b", "no superlatives"),
     (r"\bbedtime mode\b|\bturn(ed)? on bedtime\b", "bedtime is a property of a story, not a setting"),
     (r"\bmit\b|\bopen[- ]source\b", "the licence is not for the listing"),
-    (r"\baditi\b|\baditya\b|\bmatt\b|\bmisha\b|\bpreeti\b|\bjacob\b", "do not name the family"),
     (r"\bfamily (story|stories|pack)\b|\bprivate (story|pack)\b", "family stories are not in the store version"),
     (r"pop-?up pals", "old working title"),
     (r"gigglehollow\.(com|app)", "not our domain"),
@@ -65,6 +67,9 @@ FORBIDDEN = [
     (r"\bfor kids\b|\bkids app\b", "'for kids' wording is reserved for the Kids Category; say 'young children'"),
     (r"\bhelps? (your )?(child|kids?) (learn|grow|develop)", "no outcome claims"),
 ]
+# The names an app must not hold, and also the developer's first name, which only the URLs and the address may carry.
+STORE_BLOCKLIST = {**check_private_names.BLOCKLIST,
+                   "c35d6aaf3b3885dfc9f36cddf48a65e93a919e13165fbbcfc0f9de5636279559": False}
 # Only the review note may name the host (the listing does not talk about GitHub).
 LISTING_ONLY = [(r"\bgithub\b", "hosting is not for the listing")]
 # The word 'new' is fine; 'free' is fine (Jacob decided free). Contact must be the support address.
@@ -108,6 +113,10 @@ def check_texts(texts: dict) -> list[str]:
             continue
         for w in british(val):
             errs.append(f"{store}.{field}: British spelling '{w}'")
+        # A listing names no one in the family. Capitalised, as a name is written (a kit id in lower case is no name).
+        plain = re.sub(r"https?://\S+|\S+@\S+|[\w.-]+\.(?:com|io|app)\b", " ", val)  # the support address, the privacy page and the host name the developer
+        for h in check_private_names.find_in_text(plain, STORE_BLOCKLIST):
+            errs.append(f"{store}.{field}: a private name (hash {h}; do not name the family)")
         for pat, why in FORBIDDEN + ([] if field == "review_notes" else LISTING_ONLY):
             m = re.search(pat, val, re.I)
             if m:

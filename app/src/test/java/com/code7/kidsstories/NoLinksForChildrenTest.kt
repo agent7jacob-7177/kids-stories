@@ -84,7 +84,7 @@ class NoLinksForChildrenTest {
                 kit = kit,
                 today = stories.first(),
                 shelf = stories.drop(1),
-                childName = "Aditi",
+                childName = "Zoe",
                 sounds = NoSounds,
                 onOpenStory = {},
                 onFriendsBook = {},
@@ -106,7 +106,7 @@ class NoLinksForChildrenTest {
                     narrator = QuickNarrator,
                     sounds = NoSounds,
                     progress = InMemoryProgressStore(),
-                    childName = "Aditi",
+                    childName = "Zoe",
                     timings = HelpTimings(hintMs = 600_000, autoMs = 600_000),
                     onEnd = {},
                 )
@@ -129,7 +129,7 @@ class NoLinksForChildrenTest {
                 onReadAgain = {},
                 onHome = {},
                 sounds = NoSounds,
-                childName = "Aditi",
+                childName = "Zoe",
                 kit = kit,
                 animate = false,
             )

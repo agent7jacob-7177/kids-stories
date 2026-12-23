@@ -7,7 +7,7 @@ needs no new art.
 
 ## What changed in v0.2 (task 1949)
 v0.2 changes the contract around the story, not the story's shape: every page, help moment and story-shape rule below is as in v0.1.
-- `format` is `kids-stories/0.2`. Stories that ship in a downloadable pack (`docs/PACK_FORMAT.md`) must use it. The three bundled stories stay `kids-stories/0.1` and need no edit; the checker and the app accept both values.
+- `format` is `kids-stories/0.2`. Stories that ship in a downloadable pack (`docs/PACK_FORMAT.md`) must use it. The two bundled stories stay `kids-stories/0.1` and need no edit; the checker and the app accept both values.
 - `id` has a length limit (40) and must be unique and permanent: it names the file, the pack entry, the narration folder and the saved progress.
 - Pack stories are `pack: public` only: no `{child}`, no `matt` or `misha`, nothing private. The checker already enforces both.
 - Narration is not in the story file. Clips and word timings are in the pack's `narration.json`, keyed by the spoken text, so the text of a line and the key of its clip must stay in step (`PACK_FORMAT.md` 3.2).

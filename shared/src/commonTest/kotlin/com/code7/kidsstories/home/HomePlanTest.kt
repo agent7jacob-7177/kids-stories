@@ -1,6 +1,7 @@
 package com.code7.kidsstories.home
 
 import com.code7.kidsstories.PlatformTestBase
+import com.code7.kidsstories.SnowFixture
 import com.code7.kidsstories.content.ContentRepository
 import com.code7.kidsstories.content.Story
 import com.code7.kidsstories.pack.ScheduleState
@@ -14,7 +15,7 @@ class HomePlanTest : PlatformTestBase() {
     private suspend fun stories(): List<Story> =
         ContentRepository()
             .let { r ->
-                r.scheduleIds().map { r.story(it) } + r.story("the-snowy-surprise")
+                r.scheduleIds().map { r.story(it) } + SnowFixture.story
             }.distinctBy { it.id }
 
     private val ids = listOf("goodnight-bo", "pips-big-paddle", "later-1", "later-2")
@@ -35,21 +36,21 @@ class HomePlanTest : PlatformTestBase() {
             val all = stories()
             val plan = checkNotNull(planHome(view(2), all, emptySet()))
             assertEquals("pips-big-paddle", plan.today.id)
-            // goodnight-bo is earlier; the snowy story is not in the sequence and keeps its place on the shelf.
-            assertEquals(listOf("goodnight-bo", "the-snowy-surprise"), plan.shelf.map { it.id })
+            // goodnight-bo is earlier; the snow fixture is not in the sequence and keeps its place on the shelf.
+            assertEquals(listOf("goodnight-bo", SnowFixture.ID), plan.shelf.map { it.id })
         }
 
     @Test
     fun lockedStoriesStayOffTheShelfUnlessTheyWerePlayedBefore() =
         runTest {
             val all =
-                stories().filter { it.id != "the-snowy-surprise" } + stories().first { it.id == "the-snowy-surprise" }
-            val seq = listOf("goodnight-bo", "pips-big-paddle", "the-snowy-surprise")
+                stories().filter { it.id != SnowFixture.ID } + SnowFixture.story
+            val seq = listOf("goodnight-bo", "pips-big-paddle", SnowFixture.ID)
             val first = checkNotNull(planHome(view(1, sequence = seq), all, emptySet()))
             assertEquals("goodnight-bo", first.today.id)
             assertEquals(emptyList(), first.shelf.map { it.id })
-            val upgraded = checkNotNull(planHome(view(1, sequence = seq), all, setOf("the-snowy-surprise")))
-            assertEquals(listOf("the-snowy-surprise"), upgraded.shelf.map { it.id })
+            val upgraded = checkNotNull(planHome(view(1, sequence = seq), all, setOf(SnowFixture.ID)))
+            assertEquals(listOf(SnowFixture.ID), upgraded.shelf.map { it.id })
         }
 
     @Test
@@ -99,11 +100,11 @@ class HomePlanTest : PlatformTestBase() {
     fun afterTheLastStoryTodayIsARepeatAndTomorrowIsTheNextRepeat() =
         runTest {
             val all = stories()
-            val seq = listOf("goodnight-bo", "pips-big-paddle", "the-snowy-surprise")
+            val seq = listOf("goodnight-bo", "pips-big-paddle", SnowFixture.ID)
             val v = ScheduleView(seq, emptyMap(), ScheduleState(3, 20_000L, 2))
             val plan = checkNotNull(planHome(v, all, emptySet()))
             assertEquals("pips-big-paddle", plan.today.id)
-            assertEquals(listOf("the-snowy-surprise", "goodnight-bo"), plan.shelf.map { it.id })
+            assertEquals(listOf(SnowFixture.ID, "goodnight-bo"), plan.shelf.map { it.id })
         }
 
     @Test
@@ -111,9 +112,9 @@ class HomePlanTest : PlatformTestBase() {
         runTest {
             val base = stories().first()
             val ids = List(30) { "s$it" }
-            val all = ids.map { base.copy(id = it) } + stories().first { it.id == "the-snowy-surprise" }
+            val all = ids.map { base.copy(id = it) } + SnowFixture.story
             val plan = checkNotNull(planHome(view(30, sequence = ids), all, emptySet()))
             assertEquals("s29", plan.today.id)
-            assertEquals(ids.dropLast(1).reversed() + "the-snowy-surprise", plan.shelf.map { it.id })
+            assertEquals(ids.dropLast(1).reversed() + SnowFixture.ID, plan.shelf.map { it.id })
         }
 }

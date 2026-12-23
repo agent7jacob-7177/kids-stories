@@ -1,6 +1,7 @@
 package com.code7.kidsstories.settings
 
 import com.code7.kidsstories.narration.Narrator
+import com.code7.kidsstories.pack.ScheduleState
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.sound.Sounds
 import kotlinx.coroutines.CoroutineExceptionHandler
@@ -26,14 +27,14 @@ class SettingsPersistenceTest {
             try {
                 val first = AppSettings(store = temp.open(), scope = temp.scope())
                 first.load()
-                assertEquals("Aditi", first.childName)
+                assertEquals("friend", first.childName)
                 first.childName = "  Mia-Rose "
                 first.soundOn = false
                 first.awaitSaved()
                 temp.closeApp()
 
                 val second = AppSettings(store = temp.open(), scope = temp.scope())
-                assertEquals("Aditi", second.childName, "defaults until load")
+                assertEquals("friend", second.childName, "defaults until load")
                 second.load()
                 assertEquals("Mia-Rose", second.childName)
                 assertFalse(second.soundOn)
@@ -171,7 +172,7 @@ class SettingsPersistenceTest {
                 val store = temp.open()
                 val settings = AppSettings(store = store, scope = temp.scope())
                 settings.load()
-                assertEquals("Aditi", settings.childName)
+                assertEquals("friend", settings.childName)
                 val progress = PersistentProgressStore(store)
                 assertEquals(emptySet(), progress.pathsFound("bo"))
                 progress.addPathFound("bo", "a")
@@ -213,9 +214,125 @@ class SettingsPersistenceTest {
             }
         }
 
+    // ---- First run (task 1984) ----
+
+    @Test
+    fun aNewInstallAsksOnceAndKeepsTheAnswer() =
+        runTest {
+            val temp = TempStore()
+            try {
+                val first = AppSettings(store = temp.open(), scope = temp.scope())
+                first.load()
+                assertTrue(first.needsName)
+                assertEquals("friend", first.childName)
+                first.finishFirstRun("  Zoe ")
+                assertFalse(first.needsName)
+                first.awaitSaved()
+                temp.closeApp()
+
+                val second = AppSettings(store = temp.open(), scope = temp.scope())
+                second.load()
+                assertFalse(second.needsName)
+                assertEquals("Zoe", second.childName)
+            } finally {
+                temp.delete()
+            }
+        }
+
+    @Test
+    fun skippingMeansFriendAndIsNotAskedAgain() =
+        runTest {
+            val temp = TempStore()
+            try {
+                val first = AppSettings(store = temp.open(), scope = temp.scope())
+                first.load()
+                first.finishFirstRun("")
+                first.awaitSaved()
+                temp.closeApp()
+                val second = AppSettings(store = temp.open(), scope = temp.scope())
+                second.load()
+                assertFalse(second.needsName)
+                assertEquals("friend", second.childName)
+            } finally {
+                temp.delete()
+            }
+        }
+
+    @Test
+    fun anExistingInstallNeverSeesTheScreenAndKeepsItsName() =
+        runTest {
+            // What older builds left behind: a saved name, or only progress, or only a changed switch.
+            val cases: List<suspend (AppSettings, PersistentProgressStore) -> Unit> =
+                listOf(
+                    { s, _ -> s.childName = "Mia" },
+                    { _, p -> p.addPathFound("bo", "00") },
+                    { _, p -> p.addFriendsMet(listOf("bo")) },
+                    { s, _ -> s.soundOn = false },
+                    { s, _ -> s.downloadsOn = false },
+                )
+            for ((i, change) in cases.withIndex()) {
+                val temp = TempStore()
+                try {
+                    val store = temp.open()
+                    val old = AppSettings(store = store, scope = temp.scope())
+                    change(old, PersistentProgressStore(store))
+                    old.awaitSaved()
+                    temp.closeApp()
+                    val now = AppSettings(store = temp.open(), scope = temp.scope())
+                    now.load()
+                    assertFalse(now.needsName, "case $i")
+                } finally {
+                    temp.delete()
+                }
+            }
+            val temp = TempStore()
+            try {
+                val old = AppSettings(store = temp.open(), scope = temp.scope())
+                old.childName = "Mia"
+                old.awaitSaved()
+                temp.closeApp()
+                val now = AppSettings(store = temp.open(), scope = temp.scope())
+                now.load()
+                assertEquals("Mia", now.childName)
+            } finally {
+                temp.delete()
+            }
+        }
+
+    @Test
+    fun theScheduleKeysAloneDoNotMakeAnInstallExisting() =
+        runTest {
+            // A new install writes the schedule before the grown-up has answered; it must still ask.
+            val temp = TempStore()
+            try {
+                PersistentScheduleStorage(temp.open()).save(ScheduleState(1, 20_000L, 0))
+                temp.closeApp()
+                val settings = AppSettings(store = temp.open(), scope = temp.scope())
+                settings.load()
+                assertTrue(settings.needsName)
+            } finally {
+                temp.delete()
+            }
+        }
+
+    @Test
+    fun withoutAStoreThereIsNoFirstRunScreen() {
+        assertFalse(AppSettings().needsName)
+        assertEquals("friend", AppSettings().childName)
+    }
+
+    @Test
+    fun aClearedNameMeansFriend() {
+        val settings = AppSettings()
+        settings.childName = "Mia"
+        settings.childName = ""
+        assertEquals("friend", settings.childName)
+    }
+
     @Test
     fun nameRules() {
-        assertEquals("Aditi", cleanChildName("Aditi"))
+        assertEquals("Zoe", cleanChildName("Zoe"))
+        assertEquals("friend", cleanChildName("  "))
         assertEquals("Mary Ann", cleanChildName("  Mary Ann  "))
         assertEquals("Jean-Luc O'Neil", cleanChildName("Jean-Luc O'Neil"))
         assertEquals("Zoe", cleanChildName("Z0o!<>e"))

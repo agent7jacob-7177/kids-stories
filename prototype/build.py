@@ -2,7 +2,7 @@
 """Inline the prototype (CSS, fonts, art, player, kit, stories) into one file: prototype/dist/player.html.
 
 usage: python3 prototype/build.py [--child NAME] [STORY.json ...]
-Without story files it uses the three samples in stories/samples (today's story first).
+Without story files it uses the two samples in stories/samples (today's story first).
 """
 import argparse
 import base64
@@ -11,14 +11,14 @@ import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-SAMPLES = ["pips-big-paddle", "goodnight-bo", "the-snowy-surprise"]
+SAMPLES = ["pips-big-paddle", "goodnight-bo"]
 
 
 def font(name: str) -> str:
     return "data:font/woff2;base64," + base64.b64encode((HERE / "fonts" / name).read_bytes()).decode()
 
 
-def build_html(files: list, child: str = "Aditi") -> tuple:
+def build_html(files: list, child: str = "friend") -> tuple:
     """Return (html, stories) for the given story files."""
     sdir = ROOT / "stories" / "samples"
     stories = [json.loads(f.read_text()) for f in files if f.exists()]
@@ -42,7 +42,7 @@ def build_html(files: list, child: str = "Aditi") -> tuple:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("stories", nargs="*", type=pathlib.Path)
-    ap.add_argument("--child", default="Aditi")
+    ap.add_argument("--child", default="friend")
     ap.add_argument("--out", type=pathlib.Path, default=HERE / "dist" / "player.html")
     a = ap.parse_args()
     sdir = ROOT / "stories" / "samples"

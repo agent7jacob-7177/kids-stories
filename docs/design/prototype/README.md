@@ -7,7 +7,7 @@ This is a clickable tablet prototype that plays the three sample stories (`stori
 | `board_pages.jpg` | 12 screens: home, the help moments (count, choose, find, drag, colour, tap), a bedtime page at night, the family pack, the end screen |
 | `board_looks.jpg` | The same day page and night page in Paper pop-up, Soft flat and Watercolour |
 | `demo_pip.mp4` | *Pip and the Big Pond*, played start to end in the Paper pop-up look (help moments done automatically, sound off) |
-| `demo_snow.mp4` | *The Snowy Surprise* (family pack, for Aditi), played start to end in the Watercolour look |
+| `demo_bo.mp4` | *Goodnight, Bo*, played start to end in the Watercolour look (it replaced the family story's demo in task 1984) |
 
 ## Using the player
 The bar at the top switches the **Look** (Paper pop-up, Soft flat or Watercolour), the **Text** (the edited story or Qwen's raw draft) and **Sound**. Sound plays the browser's own voice and simple effects, as stand-ins for the real narrator. Tap the glowing spot or the hand to do each page's help moment, and the arrow to turn the page.

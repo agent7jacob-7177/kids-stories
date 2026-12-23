@@ -31,7 +31,7 @@ LIMITS = {  # bytes, docs/PACK_FORMAT.md section 7
     "index": 256 * KIB, "story": 64 * KIB, "narration": 256 * KIB, "clip": 256 * KIB,
     "per_story": 4 * KIB * KIB, "stories": 400, "id": 40, "path": 120,
 }
-BUNDLED_FALLBACK = ("goodnight-bo", "pips-big-paddle", "the-snowy-surprise")
+BUNDLED_FALLBACK = ("goodnight-bo", "pips-big-paddle")
 
 
 def sha256(p: Path) -> str:

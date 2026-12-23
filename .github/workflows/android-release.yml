@@ -134,6 +134,10 @@ jobs:
           ANDROID_UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
         run: ./gradlew :app:bundleRelease --stacktrace
 
+      - name: No private names in the AAB
+        # Task 1984: the bundle that is about to be released holds no family name; the play job checks it again.
+        run: python3 -I tools/check_private_names.py app/build/outputs/bundle/release/*.aab
+
       - name: Verify signature is the upload key
         env:
           ANDROID_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
@@ -181,10 +185,18 @@ jobs:
     permissions:
       contents: read
     steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools/check_private_names.py
+          sparse-checkout-cone-mode: false
+
       - uses: actions/download-artifact@v8
         with:
           name: release-aab
           path: out
+
+      - name: No private names in the bundle that is about to be uploaded
+        run: python3 -I tools/check_private_names.py out/*.aab
 
       - name: Upload to Google Play (${{ inputs.track || 'internal' }})
         # Pinned r0adkll/upload-google-play v1.1.5. Tag pushes go to internal; manual runs pick the track

@@ -50,7 +50,7 @@ class WindowSizeScreenshotTest {
     init {
         val repository = ContentRepository()
         kit = runBlocking { repository.kit() }
-        stories = runBlocking { repository.storyIds().map { repository.story(it) } }
+        stories = runBlocking { with(TestStories) { repository.storiesWithFixture() } }
     }
 
     private object QuickNarrator : Narrator {
@@ -69,8 +69,8 @@ class WindowSizeScreenshotTest {
             HomeScreen(
                 kit = kit,
                 today = today,
-                shelf = stories.filter { it.id in setOf("goodnight-bo", "the-snowy-surprise") },
-                childName = "Aditi",
+                shelf = stories.filter { it.id in setOf("goodnight-bo", TestStories.SNOW_ID) },
+                childName = "Zoe",
                 sounds = NoSounds,
                 onOpenStory = {},
                 onFriendsBook = {},
@@ -92,7 +92,7 @@ class WindowSizeScreenshotTest {
                     narrator = QuickNarrator,
                     sounds = NoSounds,
                     progress = InMemoryProgressStore(),
-                    childName = "Aditi",
+                    childName = "Zoe",
                     timings = HelpTimings(hintMs = 600_000, autoMs = 600_000),
                     onEnd = {},
                 )

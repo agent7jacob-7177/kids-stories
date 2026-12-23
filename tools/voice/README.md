@@ -75,7 +75,7 @@ n samples && n report && n page
   `create_voice_clone_prompt`.
 - **What is spoken**: see `collect()`; it mirrors every `VOICE.say` in
   `prototype/src/player.js` (page text, help prompt, after line with `{child}`
-  = Aditi/Aditya/friend and `{color}` = each offered colour, "Let's do it together!").
+  = friend and `{color}` = each offered colour, "Let's do it together!").
   Not rendered because the player never speaks them: choose labels (card text only),
   count numbers (`numberAt` draws digits; `NUMBERS` is unused), bubbles
   ("Yum!", "Peekaboo!", `help.line`; animal sounds are SFX), the end screen and home screen.

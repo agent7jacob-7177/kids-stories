@@ -141,7 +141,7 @@ class DragMomentTest {
     @Test
     fun dropNearTargetCompletesWithDoneAndEngineRecordsAttachedItem() {
         val spec = HelpSpec.Drag("flower", "pip", "Can you give Pip a flower?", "So pretty!")
-        val engine = StoryEngine(dragStory(spec), "Aditi")
+        val engine = StoryEngine(dragStory(spec), "Zoe")
         val refs = SceneRefs()
         val sounds = FakeSounds()
         val results = mutableListOf<HelpResult>()
@@ -190,7 +190,7 @@ class DragMomentTest {
     @Test
     fun dropCarrotNearSnowmanPlaysBoingAndAttachesToSnowman() {
         val spec = HelpSpec.Drag("carrot", "snowman", "Can you give the snow friend a carrot nose?", "Boop!")
-        val engine = StoryEngine(dragStory(spec), "Aditi")
+        val engine = StoryEngine(dragStory(spec), "Zoe")
         val refs = SceneRefs()
         val sounds = FakeSounds()
         val moment = DragMoment(spec, HelpEnv(kit))

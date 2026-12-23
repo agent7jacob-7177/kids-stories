@@ -46,8 +46,8 @@ class SceneScreenshotTest {
             ("pond" to "sunset") to ("pips-big-paddle" to "p7a"),
             ("forest" to "sunset") to ("goodnight-bo" to "p1"),
             ("forest" to "night") to ("goodnight-bo" to "p5"),
-            ("snowy-hill" to "day") to ("the-snowy-surprise" to "p1"),
-            ("snowy-hill" to "night") to ("the-snowy-surprise" to "p9a"),
+            ("snowy-hill" to "day") to (TestStories.SNOW_ID to "p1"),
+            ("snowy-hill" to "night") to (TestStories.SNOW_ID to "p9a"),
         )
 
     private fun golden(
@@ -78,7 +78,7 @@ class SceneScreenshotTest {
         storyId: String,
         pageId: String,
     ): Pair<Story, Scene> {
-        val story = runBlocking { repository.story(storyId) }
+        val story = runBlocking { with(TestStories) { repository.storyOrFixture(storyId) } }
         return story to story.pages.first { it.id == pageId }.scene
     }
 
@@ -89,7 +89,7 @@ class SceneScreenshotTest {
     ) {
         val (storyId, pageId) = pages.getValue(setting to time)
         val (story, scene) = page(storyId, pageId)
-        // The engine's memory carries items the child gave; here the night page of the snowy story has had both.
+        // The engine's memory carries items the child gave; here the night page of the snow fixture has had both.
         golden("${setting}_$time", story, scene, memory, snowmanStartItems(story))
     }
 
@@ -123,10 +123,10 @@ class SceneScreenshotTest {
             StoryMemory(attached = mapOf("snowman" to listOf("carrot", "scarf")), colors = mapOf("scarf" to "blue")),
         )
 
-    /** Memory applied: the child gave the snowman a carrot nose and a pink scarf (page 6 of the snowy story). */
+    /** Memory applied: the child gave the snowman a carrot nose and a pink scarf (page 6 of the snow fixture). */
     @Test
     fun memorySnowmanWithNoseAndPinkScarf() {
-        val (story, scene) = page("the-snowy-surprise", "p6")
+        val (story, scene) = page(TestStories.SNOW_ID, "p6")
         golden(
             "memory_snowy-hill_day",
             story,

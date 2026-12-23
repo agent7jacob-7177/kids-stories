@@ -15,7 +15,7 @@ class ContentRepositoryTest : PlatformTestBase() {
     fun storyIdsComeSortedFromIndexJson() =
         runTest {
             assertEquals(
-                listOf("goodnight-bo", "pips-big-paddle", "the-snowy-surprise"),
+                listOf("goodnight-bo", "pips-big-paddle"),
                 repository.storyIds(),
             )
         }
@@ -116,18 +116,15 @@ class ContentRepositoryTest : PlatformTestBase() {
         }
 
     @Test
-    fun allThreeBundledStoriesDecode() =
+    fun theTwoBundledStoriesDecode() =
         runTest {
             val stories = repository.storyIds().map { repository.story(it) }
-            assertEquals(listOf("goodnight-bo", "pips-big-paddle", "the-snowy-surprise"), stories.map { it.id })
-            assertEquals(
-                listOf("Goodnight, Bo", "Pip and the Big Pond", "The Snowy Surprise"),
-                stories.map { it.title },
-            )
-            assertEquals(listOf(StoryMode.BEDTIME, StoryMode.DAY, StoryMode.DAY), stories.map { it.mode })
-            assertEquals(listOf("public", "public", "family"), stories.map { it.pack })
-            assertEquals(listOf("forest", "pond", "snowy-hill"), stories.map { it.setting })
-            assertEquals(listOf(10, 11, 13), stories.map { it.pages.size })
+            assertEquals(listOf("goodnight-bo", "pips-big-paddle"), stories.map { it.id })
+            assertEquals(listOf("Goodnight, Bo", "Pip and the Big Pond"), stories.map { it.title })
+            assertEquals(listOf(StoryMode.BEDTIME, StoryMode.DAY), stories.map { it.mode })
+            assertEquals(listOf("public", "public"), stories.map { it.pack })
+            assertEquals(listOf("forest", "pond"), stories.map { it.setting })
+            assertEquals(listOf(10, 11), stories.map { it.pages.size })
         }
 
     @Test

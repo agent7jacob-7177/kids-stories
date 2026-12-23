@@ -42,6 +42,7 @@ import com.code7.kidsstories.card.fredokaFontFamily
 import com.code7.kidsstories.content.Kit
 import com.code7.kidsstories.content.KitFriend
 import com.code7.kidsstories.content.Pose
+import com.code7.kidsstories.content.displayName
 import com.code7.kidsstories.help.friendVoice
 import com.code7.kidsstories.home.bounceTap
 import com.code7.kidsstories.nav.BackButton
@@ -205,7 +206,7 @@ private fun EndUnits.FriendCell(
     sounds: Sounds,
     font: FontFamily,
 ) {
-    val tapDesc = if (isMet) friend.name else "Mystery friend"
+    val tapDesc = if (isMet) friend.displayName(id) else "Mystery friend"
     val tapSound = if (isMet) friendVoice(id) else null
 
     Box(
@@ -232,7 +233,7 @@ private fun EndUnits.FriendCell(
             Spacer(Modifier.height(dp(4f)))
             if (isMet) {
                 Text(
-                    text = friend.name,
+                    text = friend.displayName(id),
                     fontFamily = font,
                     fontWeight = FontWeight.Bold,
                     fontSize = sp(FriendsConst.NAME_SIZE),

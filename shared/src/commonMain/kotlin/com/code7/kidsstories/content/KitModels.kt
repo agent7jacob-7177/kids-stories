@@ -60,3 +60,10 @@ data class Kit(
     @SerialName("color_placeholder")
     val colorPlaceholder: String,
 )
+
+/**
+ * The name to show for friend [id]. The bundled kit leaves the name of a family-only friend empty (task 1984), so the
+ * name does not travel in the store build; then the id with a capital is shown (a family pack that uses the friend
+ * is installed, or the friend would be hidden).
+ */
+fun KitFriend.displayName(id: String): String = name.ifEmpty { id.replaceFirstChar { it.uppercaseChar() } }

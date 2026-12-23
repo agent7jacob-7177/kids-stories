@@ -135,7 +135,7 @@ class ChooseMomentTest : PlatformTestBase() {
         runTest {
             val kit = repository.kit()
             val story = repository.story("pips-big-paddle")
-            val engine = StoryEngine(story.copy(start = "p3"), "Aditi")
+            val engine = StoryEngine(story.copy(start = "p3"), "Zoe")
             val pageSpec = engine.state.value.page.help as HelpSpec.Choose
             val m = ChooseMoment(pageSpec, HelpEnv(kit))
             val host =

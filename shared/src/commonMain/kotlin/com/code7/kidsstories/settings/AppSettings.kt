@@ -44,19 +44,35 @@ fun cleanChildName(raw: String): String =
  * to read what was saved. Without a store (tests, previews) it only lives in memory.
  */
 class AppSettings(
-    childName: String = DEFAULT_CHILD_NAME,
+    childName: String = ChildNameRules.FALLBACK,
     soundOn: Boolean = true,
     downloadsOn: Boolean = true,
     wifiOnly: Boolean = true,
     private val store: DataStore<Preferences>? = null,
     private val scope: CoroutineScope? = null,
+    /** True when the first-run name screen is still to be shown. Only [load] decides this for a real install. */
+    firstRun: Boolean = false,
 ) {
+    private var first by mutableStateOf(firstRun)
     private var name by mutableStateOf(childName)
     private var sound by mutableStateOf(soundOn)
     private var downloads by mutableStateOf(downloadsOn)
     private var wifi by mutableStateOf(wifiOnly)
     private var lastWrite: Job? = null
     private val loaded = CompletableDeferred<Unit>()
+
+    /**
+     * True on a new install until the grown-up has typed a name or skipped (task 1984). It is false for an install
+     * that already has a saved name or any other saved setting or progress, and always without a store.
+     */
+    val needsName: Boolean get() = first
+
+    /** The first-run screen is done: save [typed] as the name, or "friend" when it is blank (the skip). */
+    fun finishFirstRun(typed: String = "") {
+        childName = typed
+        first = false
+        write { it[ASKED_KEY] = true }
+    }
 
     /** The saved name, already cleaned (see [cleanChildName]). */
     var childName: String
@@ -97,6 +113,10 @@ class AppSettings(
                 loaded.complete(Unit)
                 return
             }
+        // An install that kept anything of the child's or the grown-up's is not a new one, so it never sees the
+        // first-run screen. The schedule keys do not count: a new install writes them before the screen is answered.
+        val kept = saved.asMap().keys.any { it.name in KEPT_KEYS || it.name.startsWith(PATHS_PREFIX) }
+        first = saved[ASKED_KEY] != true && !kept
         saved[NAME_KEY]?.let { name = cleanChildName(it) }
         saved[SOUND_KEY]?.let { sound = it }
         saved[DOWNLOADS_KEY]?.let { downloads = it }
@@ -129,7 +149,10 @@ class AppSettings(
     }
 
     companion object {
-        const val DEFAULT_CHILD_NAME = "Aditi"
+        private const val PATHS_PREFIX = "paths_"
+        private val KEPT_KEYS =
+            setOf("child_name", "sound_on", "downloads_on", "wifi_only", "friends_met", "name_asked")
+        private val ASKED_KEY = booleanPreferencesKey("name_asked")
         private val NAME_KEY = stringPreferencesKey("child_name")
         private val SOUND_KEY = booleanPreferencesKey("sound_on")
         private val DOWNLOADS_KEY = booleanPreferencesKey("downloads_on")

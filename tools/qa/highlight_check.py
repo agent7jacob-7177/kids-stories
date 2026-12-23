@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Giggle Hollow word highlight check on the tablet emulator (task 1396): does the word pill follow the narration?
 
-For each story's page 1 (child Aditi; one story a day, so after a fresh install the launches on Dec 16, 17, 18 show the
-three bundled stories in id order, and a later launch on Dec 17 still shows the last, the snowy one) and for the snowy story with the
-child's name set to Zoe (no clip, platform voice), the screen is recorded with screenrecord while the gift is tapped.
+For each story's page 1 (one story a day, so after a fresh install the launches on Dec 16 and 17 show the two bundled stories
+in id order; Skip is tapped on the first-run name screen) the screen is recorded with screenrecord while the gift is tapped.
 The video is cut into 10 frames a second; in each frame the card's word pill (day #FFE08A, night #5B4E9A) is found
 and its centre noted. Each time the pill moves to a new word, the time is compared with the clip's word start times
-in the voice manifest (aligned on the first word). The Zoe line has no timings, so only its progression is checked.
+in the voice manifest (aligned on the first word).
 usage: python3 highlight_check.py APK MANIFEST STORIES_DIR OUTDIR [AVD]
 """
 import glob
@@ -83,6 +82,10 @@ def launch(date):
     adb("shell", "am", "force-stop", PKG)
     adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
     time.sleep(7)
+    skip = find("Skip")  # the first-run name screen (task 1984): skip it, the name stays "friend"
+    if skip:
+        tap(skip)
+        time.sleep(2)
 
 
 def pill(img):
@@ -215,29 +218,9 @@ try:
         adb("shell", "settings", "put", "global", s, "0")
     adb("uninstall", PKG)
     print("install:", adb("install", "-r", APK, timeout=300).strip().splitlines()[-1])
-    for date, story in (("121612002026.00", "goodnight-bo"), ("121712002026.00", "pips-big-paddle"),
-                        ("121812002026.00", "the-snowy-surprise")):
-        judge(story, page1_line(story, "Aditi"), record(story, date, 14 if story == "goodnight-bo" else 12))
+    for date, story in (("121612002026.00", "goodnight-bo"), ("121712002026.00", "pips-big-paddle")):
+        judge(story, page1_line(story, "friend"), record(story, date, 14 if story == "goodnight-bo" else 12))
 
-    launch("121712002026.00")
-    pass_gate()
-    field = find("Aditi")
-    if field:
-        tap(field)
-        time.sleep(1)
-        adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
-        for _ in range(8):
-            adb("shell", "input", "keyevent", "KEYCODE_DEL")
-        adb("shell", "input", "text", "Zoe")
-        time.sleep(1)
-        adb("shell", "input", "keyevent", "KEYCODE_BACK")
-        time.sleep(1)
-        back = find("Back")
-        if back:
-            tap(back)
-            time.sleep(1.5)
-    check("the name is set to Zoe", field is not None)
-    judge("snowy-zoe", page1_line("the-snowy-surprise", "Zoe"), record("snowy-zoe", "121712002026.00", 12), timed=False)
     crash = adb("logcat", "-b", "crash", "-d").strip()
     check("no crash", not crash, crash[:1500])
     print(f"\n{sum(ok for _, ok in results)}/{len(results)} checks passed")

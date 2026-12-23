@@ -50,7 +50,7 @@ RAW = WORK / "narr/raw"           # raw model takes, not committed
 MODEL_ID = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
 MODEL_LICENSE = "Apache-2.0"
 SR = 24000
-CHILD_NAMES = ["Aditi", "Aditya", "friend"]   # DATA.child default, the second child, and the no-name default
+CHILD_NAMES = ["friend"]   # the no-name default; a family pack carries its own clips for the real names (task 1984)
 HINT_LINES = ["Let's do it together!"]   # beginHelp(): the 16 s auto-help line
 BEDTIME_TEMPO = 0.85                     # prototype rate 0.82; the brief asks for about 0.85
 MAX_TRIES = 4                            # first take + up to 3 re-renders with new seeds
@@ -68,7 +68,7 @@ COS_FLOOR = 0.75
 WER_MAX = 0.2
 CONF_MIN = 0.75
 
-NOTES = ("Key of each clip: the spoken text after fill-ins ({child} -> Aditi, Aditya or friend, {color} -> the picked colour) "
+NOTES = ("Key of each clip: the spoken text after fill-ins ({child} -> friend, {color} -> the picked colour) "
          "normalised as: trim, then collapse every run of whitespace to one space (JS: s.trim().replace(/\\s+/g,' ')). "
          "words[i] = [start, end] seconds of token i of text.split(/\\s+/) with blanks removed, so index i lights word i "
          "(a hyphenated token such as Blub-blub! is one word). Clip files are relative to this directory; "
@@ -632,13 +632,6 @@ def cmd_report(args):
         out += ["## D vs D2 (locked clone)", "",
                 f"Speaker-embedding cosine (Base model's own speaker encoder), D sample vs D2-locked: "
                 f"**{d2['cos_whole']}** whole sample; per line {d2['cos_lines']} (mean {d2['cos_lines_mean']}).", ""]
-    if st.get("name_check"):
-        out += ["## Name check: Aditya (task 1558)", "",
-                "Listen proxy: faster-whisper transcripts of the finished m4a clips (CPU, int8, language en, no prompt). "
-                "Two models; no person has listened to these as part of this check.", "",
-                "| text | medium.en heard | large-v3-turbo heard |", "|---|---|---|"]
-        out += [f"| {c['text']} | {c['medium.en']} | {c['large-v3-turbo']} |" for c in st["name_check"]]
-        out += [""]
     out += ["## Still failing / flagged", ""]
     for l, f in bad:
         e = st["clips"].get(clip_hash(l["text"], l["mode"]), {})
@@ -649,7 +642,7 @@ def cmd_report(args):
         out.append("Nothing: every clip passes all four checks.")
     elif any("content" in f for _, f in bad):
         out += ["", "No flagged clip has a skipped or repeated word. The content failures are wav2vec2 not knowing "
-                "names or spellings (Tully, Aditi, Bo, cozy/cosy, colour/color), not the voice dropping words; "
+                "names or spellings (Tully, Bo, cozy/cosy, colour/color), not the voice dropping words; "
                 "the voice failures are within 0.004 of the 5th-percentile cosine."]
     out += ["", "## Every clip", "",
             "| text | story | duration s | WER | conf | cosine | chars/s | seed | tries |", "|---|---|---|---|---|---|---|---|---|"]

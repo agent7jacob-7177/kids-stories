@@ -36,7 +36,7 @@ class HomeScreenshotTest {
     init {
         val repository = ContentRepository()
         kit = runBlocking { repository.kit() }
-        stories = runBlocking { repository.storyIds().map { repository.story(it) } }
+        stories = runBlocking { with(TestStories) { repository.storiesWithFixture() } }
     }
 
     private fun home(read: Set<String>) {
@@ -46,7 +46,7 @@ class HomeScreenshotTest {
                 kit = kit,
                 today = today,
                 shelf = stories.filter { it.id in read },
-                childName = "Aditi",
+                childName = "Zoe",
                 sounds = NoSounds,
                 onOpenStory = {},
                 onFriendsBook = {},
@@ -64,7 +64,7 @@ class HomeScreenshotTest {
 
     @Test
     fun homeWithTwoStoriesOnTheShelf() {
-        home(setOf("goodnight-bo", "the-snowy-surprise"))
+        home(setOf("goodnight-bo", TestStories.SNOW_ID))
         rule.onRoot().captureRoboImage("src/test/screenshots/home_shelf.png")
     }
 

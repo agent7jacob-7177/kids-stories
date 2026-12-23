@@ -96,6 +96,18 @@ val copyBundledContent =
         }
         from(rootProject.layout.projectDirectory.file("kit/kit.json")) {
             into("files")
+            // Matt and Misha stay in the kit (their art is in the app; a family pack needs them), but their names do
+            // not: the bundled copy has an empty name for each family-only friend, and the app shows the id with a
+            // capital instead, only when an installed family pack uses the friend (task 1984).
+            filter { line ->
+                if ("\"packs\": [\"family\"]" in
+                    line
+                ) {
+                    line.replace(Regex("\"name\": \"[^\"]*\""), "\"name\": \"\"")
+                } else {
+                    line
+                }
+            }
         }
         into(layout.buildDirectory.dir("generated/bundledContent"))
         doLast {

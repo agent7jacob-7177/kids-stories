@@ -131,7 +131,7 @@ private fun NameField(
 ) {
     val fredoka = fredokaFontFamily()
     // What is typed, which may end in a space; what is saved is the cleaned name.
-    var typed by remember { mutableStateOf(settings.childName) }
+    var typed by remember { mutableStateOf(settings.childName.takeUnless { it == ChildNameRules.FALLBACK }.orEmpty()) }
     val bounce = remember { Animatable(1f) }
     var focused by remember { mutableStateOf(false) }
     LaunchedEffect(focused) {
@@ -155,6 +155,16 @@ private fun NameField(
                 .padding(horizontal = 28.dp),
             contentAlignment = Alignment.CenterStart,
         ) {
+            if (typed.isEmpty()) {
+                // An empty name means "friend" (task 1984): show it as a hint, not as typed text.
+                Text(
+                    ChildNameRules.FALLBACK,
+                    fontFamily = fredoka,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 36.sp,
+                    color = Color(0xFFB8A99A),
+                )
+            }
             BasicTextField(
                 value = typed,
                 onValueChange = {

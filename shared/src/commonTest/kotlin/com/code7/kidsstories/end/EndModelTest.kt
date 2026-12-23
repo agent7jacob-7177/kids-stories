@@ -1,6 +1,7 @@
 package com.code7.kidsstories.end
 
 import com.code7.kidsstories.PlatformTestBase
+import com.code7.kidsstories.SnowFixture
 import com.code7.kidsstories.content.ContentRepository
 import com.code7.kidsstories.engine.allPaths
 import kotlinx.coroutines.test.runTest
@@ -19,21 +20,21 @@ class EndModelTest : PlatformTestBase() {
             val kit = repository.kit()
             val pip = repository.story("pips-big-paddle")
             val bo = repository.story("goodnight-bo")
-            val snow = repository.story("the-snowy-surprise")
+            val snow = SnowFixture.story
 
-            assertEquals("The End", endTitle(pip, bedtime = false, childName = "Aditi", kit = kit))
-            assertEquals("Good night, Bo!", endTitle(bo, bedtime = true, childName = "Aditi", kit = kit))
-            assertEquals("Good night, Bo!", endTitle(bo, bedtime = true, childName = "Aditi", kit = null))
+            assertEquals("The End", endTitle(pip, bedtime = false, childName = "Zoe", kit = kit))
+            assertEquals("Good night, Bo!", endTitle(bo, bedtime = true, childName = "Zoe", kit = kit))
+            assertEquals("Good night, Bo!", endTitle(bo, bedtime = true, childName = "Zoe", kit = null))
             assertEquals(
-                "The End · Merry Christmas, Aditi!",
-                endTitle(snow, bedtime = false, childName = "Aditi", kit = kit),
+                "The End · Merry Christmas, Zoe!",
+                endTitle(snow, bedtime = false, childName = "Zoe", kit = kit),
             )
             assertEquals(
                 "The End · Merry Christmas, friend!",
                 endTitle(snow, bedtime = false, childName = "", kit = kit),
             )
             // Bedtime takes precedence over family pack, as in player.js showEnd().
-            assertEquals("Good night, Matt!", endTitle(snow, bedtime = true, childName = "Aditi", kit = kit))
+            assertEquals("Good night, Bo!", endTitle(snow, bedtime = true, childName = "Zoe", kit = kit))
         }
 
     @Test

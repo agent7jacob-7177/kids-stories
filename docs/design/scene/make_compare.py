@@ -14,15 +14,16 @@ HTML = (ROOT / "prototype" / "dist" / "player.html").as_uri()
 OUT = pathlib.Path(__file__).resolve().parent
 GOLD = ROOT / "app" / "src" / "test" / "screenshots"
 
-# setting_time -> prototype query (same page as the golden; see SceneScreenshotTest)
+# setting_time -> prototype query (same page as the golden; see SceneScreenshotTest). The snow-fixture cases need the
+# prototype built with it: python3 prototype/build.py stories/samples/edited/*.json tests/fixtures/stories/snow-fixture.json
 CASES = {
     "pond_day": "story=pips-big-paddle&page=p1",
     "pond_sunset": "story=pips-big-paddle&page=p7a",
     "forest_sunset": "story=goodnight-bo&page=p1",
     "forest_night": "story=goodnight-bo&page=p5",
-    "snowy-hill_day": "story=the-snowy-surprise&page=p1",
-    "snowy-hill_night": "story=the-snowy-surprise&page=p9a&nose=1&scarf=blue",
-    "memory_snowy-hill_day": "story=the-snowy-surprise&page=p6&nose=1&scarf=pink",
+    "snowy-hill_day": "story=snow-fixture&page=p1",
+    "snowy-hill_night": "story=snow-fixture&page=p9a&nose=1&scarf=blue",
+    "memory_snowy-hill_day": "story=snow-fixture&page=p6&nose=1&scarf=pink",
 }
 HIDE = "#card,#banner,#hud,#proto,#finger,.glow::before{display:none!important} *{animation-play-state:paused!important}"
 

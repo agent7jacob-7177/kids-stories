@@ -45,6 +45,7 @@ import com.code7.kidsstories.progress.ProgressStore
 import com.code7.kidsstories.settings.AboutScreen
 import com.code7.kidsstories.settings.AppSettings
 import com.code7.kidsstories.settings.FamilyPacks
+import com.code7.kidsstories.settings.FirstRunScreen
 import com.code7.kidsstories.settings.LicenceScreen
 import com.code7.kidsstories.settings.PackDownloads
 import com.code7.kidsstories.settings.SettingsNarrator
@@ -93,6 +94,7 @@ class AppContainer(
 }
 
 /** The whole app: navigation over [container]'s screens. */
+@Suppress("LongMethod")
 @Composable
 fun App(container: AppContainer = AppContainer.shared) {
     val nav = rememberAppNav()
@@ -109,12 +111,17 @@ fun App(container: AppContainer = AppContainer.shared) {
     val familyRevision by (container.family?.revision ?: MutableStateFlow(0)).collectAsState()
     val library by produceState<Library?>(null, container, packRevision, familyRevision, resumes) {
         val kit = container.repository.kit()
-        value = Library(kit, container.repository.storyIds().map { container.repository.story(it) })
+        value = Library.of(kit, container.repository.storyIds().map { container.repository.story(it) })
     }
     // The saved settings are read before anything shows, so Home never flashes the defaults.
     val settingsLoaded by produceState(false, container) {
         container.settings.load()
         value = true
+    }
+    if (settingsLoaded && container.settings.needsName) {
+        // A new install (task 1984): ask the grown-up once. It comes before Home, so the schedule and the stories wait.
+        FirstRunScreen(onDone = container.settings::finishFirstRun, sounds = container.sounds)
+        return
     }
     val loaded = library
     if (loaded == null || !settingsLoaded) {

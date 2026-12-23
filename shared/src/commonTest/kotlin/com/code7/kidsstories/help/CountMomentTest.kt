@@ -230,7 +230,7 @@ class CountMomentTest : PlatformTestBase() {
         runTest {
             val kit = repository.kit()
             val story = repository.story("goodnight-bo")
-            val engine = StoryEngine(story.copy(start = "p1"), "Aditi")
+            val engine = StoryEngine(story.copy(start = "p1"), "Zoe")
             val pageSpec = engine.state.value.page.help as HelpSpec.Count
             val m = CountMoment(pageSpec, HelpEnv(kit))
             val narrator = FakeNarrator()

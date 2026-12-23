@@ -102,7 +102,7 @@ class ColorMomentTest : PlatformTestBase() {
         runTest {
             val kit = repository.kit()
             val story = repository.story("pips-big-paddle")
-            val engine = StoryEngine(story.copy(start = "p7b"), "Aditi")
+            val engine = StoryEngine(story.copy(start = "p7b"), "Zoe")
             val pageSpec = engine.state.value.page.help as HelpSpec.Color
             val m = ColorMoment(pageSpec, HelpEnv(kit))
             val refs = SceneRefs().apply { put(TargetRef.Prop("flower", 0), Rect(440f, 570f, 494f, 644f)) }

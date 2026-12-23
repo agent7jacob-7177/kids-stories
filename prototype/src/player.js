@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const DATA = JSON.parse(document.getElementById('ks-data').textContent);
-  const KIT = DATA.kit, CHILD = DATA.child || 'Aditi';
+  const KIT = DATA.kit, CHILD = DATA.child || 'friend';
   let STORIES = DATA.stories, BYID = Object.fromEntries(STORIES.map(s => [s.id, s]));
   const Q = new URLSearchParams(location.search);
   const DEMO = Q.get('demo'), SHOT = Q.has('shot');

@@ -1,15 +1,32 @@
+package com.code7.kidsstories
+
+import com.code7.kidsstories.content.ContentJson
+import com.code7.kidsstories.content.Story
+
+/**
+ * An invented story on the snowy hill for tests (task 1984). The app bundles only two stories, and neither has the
+ * snowy hill, its props (bell, carrot, scarf, snow pile, snowman, gift), a hidden friend that comes out of a pile, a
+ * colour moment on a prop, or `{child}` lines. It is a copy of `tests/fixtures/stories/snow-fixture.json`, which the
+ * app tests and the Python tests read; `SnowFixtureTest` fails when the two differ. It is never bundled in the app.
+ */
+object SnowFixture {
+    const val ID = "snow-fixture"
+
+    val story: Story by lazy { ContentJson.decodeFromString(Story.serializer(), JSON) }
+
+    const val JSON = """
 {
  "format": "kids-stories/0.1",
- "id": "the-snowy-surprise",
- "title": "The Snowy Surprise",
+ "id": "snow-fixture",
+ "title": "Snow Fixture",
  "pack": "family",
  "mode": "day",
  "setting": "snowy-hill",
- "theme": "Making something kind; Christmas excitement.",
- "refrain": "A special surprise, just for you!",
+ "theme": "A test story on the snowy hill: it keeps the help moments no other bundled story has.",
+ "refrain": "A little surprise, just for you!",
  "cast": [
-  "matt",
-  "misha",
+  "bo",
+  "hazel",
   "luna"
  ],
  "start": "p1",
@@ -21,12 +38,12 @@
     "time": "day",
     "friends": [
      {
-      "who": "matt",
+      "who": "bo",
       "spot": "left",
       "pose": "happy"
      },
      {
-      "who": "misha",
+      "who": "hazel",
       "spot": "middle",
       "pose": "happy"
      },
@@ -47,7 +64,7 @@
      }
     ]
    },
-   "text": "Matt and Misha are building a snow friend for {child}. A special surprise, just for you!",
+   "text": "Bo and Hazel are building a snow friend for {child}. A little surprise, just for you!",
    "help": {
     "type": "count",
     "kind": "bell",
@@ -64,12 +81,12 @@
     "time": "day",
     "friends": [
      {
-      "who": "matt",
+      "who": "bo",
       "spot": "left",
       "pose": "happy"
      },
      {
-      "who": "misha",
+      "who": "hazel",
       "spot": "right",
       "pose": "happy"
      },
@@ -103,12 +120,12 @@
     "time": "day",
     "friends": [
      {
-      "who": "matt",
+      "who": "bo",
       "spot": "left",
       "pose": "happy"
      },
      {
-      "who": "misha",
+      "who": "hazel",
       "spot": "middle",
       "pose": "happy"
      },
@@ -131,13 +148,13 @@
     "prompt": "Who helps first?",
     "options": [
      {
-      "who": "matt",
-      "label": "Matt the elf",
+      "who": "bo",
+      "label": "Bo the bunny",
       "next": "p4a"
      },
      {
-      "who": "misha",
-      "label": "Misha the elf",
+      "who": "hazel",
+      "label": "Hazel the hedgehog",
       "next": "p4b"
      }
     ]
@@ -150,7 +167,7 @@
     "time": "day",
     "friends": [
      {
-      "who": "matt",
+      "who": "bo",
       "spot": "left",
       "pose": "happy"
      },
@@ -167,11 +184,11 @@
      }
     ]
    },
-   "text": "Matt pats the snow nice and smooth.",
+   "text": "Bo pats the snow nice and smooth.",
    "help": {
     "type": "rub",
     "target": "snowman",
-    "prompt": "Can you help Matt pat the snow friend?",
+    "prompt": "Can you help Bo pat the snow friend?",
     "after": "The snow friend is round and smooth."
    },
    "next": "p5"
@@ -183,7 +200,7 @@
     "time": "day",
     "friends": [
      {
-      "who": "misha",
+      "who": "hazel",
       "spot": "left",
       "pose": "happy"
      },
@@ -200,11 +217,11 @@
      }
     ]
    },
-   "text": "Misha pats the snow nice and smooth. She hums a happy song.",
+   "text": "Hazel pats the snow nice and smooth. She hums a happy song.",
    "help": {
     "type": "rub",
     "target": "snowman",
-    "prompt": "Can you help Misha pat the snow friend?",
+    "prompt": "Can you help Hazel pat the snow friend?",
     "after": "The snow friend is round and smooth."
    },
    "next": "p5"
@@ -216,12 +233,12 @@
     "time": "day",
     "friends": [
      {
-      "who": "matt",
+      "who": "bo",
       "spot": "left",
       "pose": "happy"
      },
      {
-      "who": "misha",
+      "who": "hazel",
       "spot": "middle",
       "pose": "happy"
      },
@@ -242,7 +259,7 @@
      }
     ]
    },
-   "text": "Now for a bright orange nose. A special surprise, just for you!",
+   "text": "Now for a bright orange nose. A little surprise, just for you!",
    "help": {
     "type": "drag",
     "item": "carrot",
@@ -259,12 +276,12 @@
     "time": "day",
     "friends": [
      {
-      "who": "matt",
+      "who": "bo",
       "spot": "left",
       "pose": "happy"
      },
      {
-      "who": "misha",
+      "who": "hazel",
       "spot": "middle",
       "pose": "happy"
      },
@@ -306,12 +323,12 @@
     "time": "day",
     "friends": [
      {
-      "who": "matt",
+      "who": "bo",
       "spot": "left",
       "pose": "happy"
      },
      {
-      "who": "misha",
+      "who": "hazel",
       "spot": "middle",
       "pose": "happy"
      },
@@ -349,12 +366,12 @@
     "time": "day",
     "friends": [
      {
-      "who": "matt",
+      "who": "bo",
       "spot": "left",
       "pose": "happy"
      },
      {
-      "who": "misha",
+      "who": "hazel",
       "spot": "middle",
       "pose": "happy"
      },
@@ -379,14 +396,14 @@
      }
     ]
    },
-   "text": "They wrap a present for {child}. A special surprise, just for you!",
+   "text": "They wrap a present for {child}. A little surprise, just for you!",
    "help": {
     "type": "choose",
     "prompt": "Who carries the gift to the window?",
     "options": [
      {
-      "who": "matt",
-      "label": "Matt the elf",
+      "who": "bo",
+      "label": "Bo the bunny",
       "next": "p8a"
      },
      {
@@ -404,7 +421,7 @@
     "time": "night",
     "friends": [
      {
-      "who": "matt",
+      "who": "bo",
       "spot": "left",
       "pose": "happy"
      },
@@ -429,7 +446,7 @@
      }
     ]
    },
-   "text": "Night comes. Matt tiptoes to the little house with the present.",
+   "text": "Night comes. Bo tiptoes to the little house with the present.",
    "help": {
     "type": "tap",
     "target": "gift",
@@ -445,7 +462,7 @@
     "time": "night",
     "friends": [
      {
-      "who": "misha",
+      "who": "hazel",
       "spot": "left",
       "pose": "happy"
      },
@@ -486,7 +503,7 @@
     "time": "night",
     "friends": [
      {
-      "who": "matt",
+      "who": "bo",
       "spot": "left",
       "pose": "sleepy"
      },
@@ -511,12 +528,12 @@
      }
     ]
    },
-   "text": "Matt leaves the present by the glowing window. A special surprise, just for you!",
+   "text": "Bo leaves the present by the glowing window. A little surprise, just for you!",
    "help": {
     "type": "rub",
-    "target": "matt",
-    "prompt": "Can you give Matt a gentle pat?",
-    "after": "Matt whispers, “Merry Christmas, {child}! Good night!”"
+    "target": "bo",
+    "prompt": "Can you give Bo a gentle pat?",
+    "after": "Bo whispers, “Happy winter, {child}! Good night!”"
    },
    "end": true
   },
@@ -527,7 +544,7 @@
     "time": "night",
     "friends": [
      {
-      "who": "misha",
+      "who": "hazel",
       "spot": "left",
       "pose": "sleepy"
      },
@@ -552,14 +569,16 @@
      }
     ]
    },
-   "text": "Luna leaves the present by the glowing window. A special surprise, just for you!",
+   "text": "Luna leaves the present by the glowing window. A little surprise, just for you!",
    "help": {
     "type": "rub",
     "target": "luna",
     "prompt": "Can you give Luna a gentle pat?",
-    "after": "Luna gives a tiny “Awoo!” Merry Christmas, {child}!"
+    "after": "Luna gives a tiny “Awoo!” Happy winter, {child}!"
    },
    "end": true
   }
  ]
+}
+"""
 }

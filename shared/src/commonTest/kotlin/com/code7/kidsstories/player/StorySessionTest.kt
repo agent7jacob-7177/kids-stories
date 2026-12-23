@@ -52,7 +52,7 @@ class StorySessionTest : PlatformTestBase() {
             StorySession(
                 story = repository.story(storyId),
                 kit = repository.kit(),
-                childName = "Aditi",
+                childName = "Zoe",
                 narrator = narrator,
                 sounds = sounds,
                 progress = progress,

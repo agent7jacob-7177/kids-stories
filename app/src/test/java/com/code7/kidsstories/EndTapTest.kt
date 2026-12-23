@@ -13,6 +13,7 @@ import com.code7.kidsstories.content.Story
 import com.code7.kidsstories.end.EndScreen
 import com.code7.kidsstories.end.FriendsBook
 import com.code7.kidsstories.engine.allPaths
+import com.code7.kidsstories.home.Library
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.sound.Sounds
 import kotlinx.coroutines.runBlocking
@@ -38,7 +39,7 @@ class EndTapTest {
     init {
         val repository = ContentRepository()
         kit = runBlocking { repository.kit() }
-        stories = runBlocking { repository.storyIds().associateWith { repository.story(it) } }
+        stories = runBlocking { with(TestStories) { repository.storiesWithFixture() }.associateBy { it.id } }
     }
 
     private fun recordingSounds(out: MutableList<Sfx>): Sounds =
@@ -65,7 +66,7 @@ class EndTapTest {
                 onReadAgain = { readAgainCount++ },
                 onHome = { homeCount++ },
                 sounds = recordingSounds(played),
-                childName = "Aditi",
+                childName = "Zoe",
                 kit = kit,
                 animate = false,
             )
@@ -123,7 +124,7 @@ class EndTapTest {
 
     @Test
     fun familyEndIncludesChildName() {
-        val story = stories.getValue("the-snowy-surprise")
+        val story = stories.getValue(TestStories.SNOW_ID)
         val paths = allPaths(story)
         rule.setContent {
             EndScreen(
@@ -133,12 +134,12 @@ class EndTapTest {
                 allPaths = paths,
                 onReadAgain = {},
                 onHome = {},
-                childName = "Aditi",
+                childName = "Zoe",
                 kit = kit,
                 animate = false,
             )
         }
-        rule.onNodeWithText("The End · Merry Christmas, Aditi!").assertIsDisplayed()
+        rule.onNodeWithText("The End · Merry Christmas, Zoe!").assertIsDisplayed()
     }
 
     @Test
@@ -195,5 +196,40 @@ class EndTapTest {
         rule.onNodeWithTag("friends-back").performClick()
         assertEquals(1, backed)
         assertEquals(listOf(Sfx.VOICE_PIP, Sfx.VOICE_MATT, Sfx.POP), played)
+    }
+
+    @Test
+    fun friendsBookWithoutAFamilyPackHasNoFamilyPlaces() {
+        // The kit the app gives the book (task 1984): Matt and Misha are left out unless a family pack uses them.
+        val shown = Library.of(kit, stories.values.filter { it.pack != "family" }).kit
+        rule.setContent {
+            FriendsBook(
+                kit = shown,
+                met = setOf("pip"),
+                sounds = recordingSounds(mutableListOf()),
+                onBack = {},
+            )
+        }
+        rule.waitForIdle()
+        rule.onNodeWithTag("friend-cell-matt").assertDoesNotExist()
+        rule.onNodeWithTag("friend-cell-misha").assertDoesNotExist()
+        rule.onNodeWithText("Family", useUnmergedTree = true).assertDoesNotExist()
+        // Seven friends and the "more" cell: the second row ends with it, so nothing is left empty.
+        rule.onNodeWithTag("friend-cell-hazel").assertIsDisplayed()
+        rule.onNodeWithTag("friend-cell-luna").assertIsDisplayed()
+        rule.onNodeWithTag("friend-cell-more").assertIsDisplayed()
+    }
+
+    @Test
+    fun friendsBookWithAFamilyPackShowsOnlyTheFriendsItUses() {
+        val family = TestStories.snow.copy(id = "family-one", cast = listOf("matt", "luna"))
+        val shown = Library.of(kit, stories.values.filter { it.pack != "family" } + family).kit
+        rule.setContent {
+            FriendsBook(kit = shown, met = setOf("matt"), sounds = recordingSounds(mutableListOf()), onBack = {})
+        }
+        rule.waitForIdle()
+        rule.onNodeWithTag("friend-cell-matt").assertIsDisplayed()
+        rule.onNodeWithText("Matt").assertIsDisplayed()
+        rule.onNodeWithTag("friend-cell-misha").assertDoesNotExist()
     }
 }

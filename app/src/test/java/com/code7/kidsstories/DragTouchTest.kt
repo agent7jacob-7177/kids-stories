@@ -81,7 +81,7 @@ class DragTouchTest {
                     narrator = QuickNarrator,
                     sounds = sounds,
                     progress = InMemoryProgressStore(),
-                    childName = "Aditi",
+                    childName = "Zoe",
                     timings = HelpTimings(hintMs = 600_000, autoMs = 600_000),
                     onUnconsumedTap = { unconsumed += it },
                     onEnd = {},

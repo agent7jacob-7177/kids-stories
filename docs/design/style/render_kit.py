@@ -37,9 +37,10 @@ html,body{margin:0;background:#fff;font-family:Fredoka,system-ui,sans-serif}
 .friend .flook{position:absolute;inset:0;filter:drop-shadow(0 9px 4px rgba(43,30,16,.45))}
 .friend.mirror .flook{transform:scaleX(-1)}
 .friend svg{width:100%;height:100%;overflow:visible;display:block}
-.friend .eh,.friend .es,.friend .brow{display:none}
+.friend .eh,.friend .es,.friend .brow,.friend .wmouth{display:none}
 .friend.pose-sleepy .eo{display:none}.friend.pose-sleepy .es{display:inline}
-.friend.pose-worried .brow{display:inline}
+.friend.pose-worried .brow,.friend.pose-worried .wmouth{display:inline}
+.friend.pose-worried .smile{display:none}
 .friend.in-tree .shadow,.friend.in-water .shadow{display:none}
 .p-snowman:not(.has-nose) .sm-nose,.p-snowman:not(.has-scarf) .sm-scarf{display:none}
 .grass-b{filter:drop-shadow(0 -2px 2.2px rgba(59,42,26,.28))}

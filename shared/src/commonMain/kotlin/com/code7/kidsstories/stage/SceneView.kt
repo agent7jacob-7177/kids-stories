@@ -131,7 +131,7 @@ fun SceneView(
         val unit = maxWidth / ArtGeometry.STAGE_W
         val unitPx = with(density) { unit.toPx() }
         SideEffect { refs.minHitUnits = with(density) { SceneConstants.HIT_MIN_DP.dp.toPx() } / unitPx }
-        val ctx = SceneCtx(unit, unitPx, look, refs, memory, pop, time, night, animate)
+        val ctx = SceneCtx(unit, unitPx, look, refs, memory, pop, time, night, geo.snow, animate)
         val tapSlop = LocalViewConfiguration.current.touchSlop
         Box(
             Modifier
@@ -178,12 +178,14 @@ fun SceneView(
                     }
                 }
             }
+            GrassLayer(scene, ctx)
+            Box(Modifier.fillMaxSize().sceneLight())
             Box(Modifier.fillMaxSize().paperGrain(look))
         }
     }
 }
 
-private fun tintFor(time: String): Color? =
+internal fun tintFor(time: String): Color? =
     when (time) {
         "night" -> Color(SceneConstants.TINT_NIGHT)
         "sunset" -> Color(SceneConstants.TINT_SUNSET)

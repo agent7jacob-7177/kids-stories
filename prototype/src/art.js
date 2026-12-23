@@ -39,7 +39,7 @@ window.ART = (function () {
   }
   // The edge of a drawing: face, glows, details and anything see-through are left out; the rest turns flat cream.
   function edgeOf(inner, w) {
-    let s = dropGroups(inner, ['eo', 'eh', 'es', 'brow', 'glow', 'sm-scarf paint']);
+    let s = dropGroups(inner, ['eo', 'eh', 'es', 'brow', 'wmouth', 'glow', 'sm-scarf paint']);
     s = s.replace(/<(?:path|ellipse|circle|rect)\b[^>]*\sclass="(?:sm-nose|glow)"[^>]*\/>/g, '');
     s = s.replace(/<(?:path|ellipse|circle|rect)\b[^>]*\sopacity="[^"]*"[^>]*\/>/g, '');
     s = s.replace(/<(?:path|ellipse|circle|rect)\b[^>]*\sfill="none"[^>]*\/>/g, '');
@@ -86,7 +86,7 @@ window.ART = (function () {
           <circle cx="-34" cy="-92" r="27" fill="#66BB4A"/><circle cx="34" cy="-92" r="27" fill="#66BB4A"/>
           <circle cx="-34" cy="-95" r="18" fill="#fff"/><circle cx="34" cy="-95" r="18" fill="#fff"/>
           ${eyes([[-32, -95], [36, -95]], 9)}${worried([[-34, -110, 1], [34, -110, -1]])}
-          <path d="M-30 -62 Q0 -42 30 -62" stroke="#2F4A22" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <g class="smile"><path d="M-30 -62 Q0 -42 30 -62" stroke="#2F4A22" stroke-width="5" fill="none" stroke-linecap="round"/></g><g class="wmouth"><path d="M-13 -50 Q0 -60 13 -50" stroke="#2F4A22" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>
           ${cheek(-50, -64)}${cheek(50, -64)}
         </g>
       </g>` },
@@ -98,7 +98,7 @@ window.ART = (function () {
         <g class="head">
           <path d="M24 -40 C28 -68 54 -84 76 -78 C92 -72 94 -44 76 -34 C58 -26 38 -28 24 -40Z" fill="#9CCF7E"/>
           ${eyes([[72, -62]], 6.5)}${worried([[72, -75, 1]])}
-          <path d="M64 -44 Q74 -38 84 -46" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <g class="smile"><path d="M64 -44 Q74 -38 84 -46" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/></g><g class="wmouth"><path d="M67 -40 Q74 -47 82 -41" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/></g>
           ${cheek(62, -48, 7, 5)}
         </g>
         <path d="M-88 -22 C-92 -84 -46 -116 -8 -116 C34 -116 62 -84 60 -22Z" fill="#3E9F6B"/>
@@ -137,7 +137,7 @@ window.ART = (function () {
           <ellipse cx="0" cy="-88" rx="22" ry="15" fill="#fff"/>
           ${eyes([[-14, -104], [14, -104]], 6.5)}${worried([[-14, -118, 1], [14, -118, -1]])}
           <path d="M-6 -92 Q0 -88 6 -92 Q0 -83 -6 -92Z" fill="#F48FB1"/>
-          <path d="M0 -87 Q-5 -81 -9 -83 M0 -87 Q5 -81 9 -83" stroke="#8A6F6F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <g class="smile"><path d="M0 -87 Q-5 -81 -9 -83 M0 -87 Q5 -81 9 -83" stroke="#8A6F6F" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><g class="wmouth"><path d="M0 -87 Q-5 -89 -9 -81 M0 -87 Q5 -89 9 -81" stroke="#8A6F6F" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
           <path d="M-20 -90 L-40 -94 M-20 -86 L-40 -84 M20 -90 L40 -94 M20 -86 L40 -84" stroke="#C9BFB5" stroke-width="2" stroke-linecap="round"/>
           ${cheek(-26, -92, 7, 5)}${cheek(26, -92, 7, 5)}
         </g>
@@ -169,7 +169,7 @@ window.ART = (function () {
           <path d="M-30 -112 C-30 -96 -16 -84 0 -84 C16 -84 30 -96 30 -112 C20 -104 10 -108 0 -116 C-10 -108 -20 -104 -30 -112Z" fill="#EEF2F6"/>
           ${eyes([[-16, -124], [16, -124]], 7)}${worried([[-16, -138, 1], [16, -138, -1]])}
           <ellipse cx="0" cy="-104" rx="8" ry="6" fill="${INK}"/>
-          <path d="M0 -98 Q-6 -91 -11 -94 M0 -98 Q6 -91 11 -94" stroke="${INK}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <g class="smile"><path d="M0 -98 Q-6 -91 -11 -94 M0 -98 Q6 -91 11 -94" stroke="${INK}" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><g class="wmouth"><path d="M0 -98 Q-6 -101 -11 -92 M0 -98 Q6 -101 11 -92" stroke="${INK}" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
           ${cheek(-28, -104, 7, 5)}${cheek(28, -104, 7, 5)}
         </g>
       </g>` },
@@ -208,7 +208,7 @@ window.ART = (function () {
           ${hair}
           ${eyes([[-10, -126], [10, -126]], 5)}${worried([[-10, -137, 1], [10, -137, -1]])}
           <circle cx="-17" cy="-116" r="5.5" fill="#F07A7A" opacity=".75"/><circle cx="17" cy="-116" r="5.5" fill="#F07A7A" opacity=".75"/>
-          <path d="M-7 -114 Q0 -107 7 -114" stroke="#7A2E2E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <g class="smile"><path d="M-7 -114 Q0 -107 7 -114" stroke="#7A2E2E" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><g class="wmouth"><path d="M-6 -109 Q0 -115 6 -109" stroke="#7A2E2E" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
           ${hat}
           <rect x="-32" y="-148" width="64" height="13" rx="6.5" fill="#fff"/>
         </g>
@@ -312,8 +312,8 @@ window.ART = (function () {
       spots: { left: [330, 632], middle: [600, 646], right: [1010, 630], water: [738, 548], tree: [262, 352] },
       zones: {
         tree: [[110, 252], [205, 186], [290, 250], [160, 304], [238, 290]],
-        water: [[505, 516], [618, 490], [842, 504], [925, 532], [590, 545]],
-        front: [[470, 650], [770, 652], [120, 646], [1130, 640], [880, 650]],
+        water: [[505, 516], [618, 490], [842, 504], [925, 532], [478, 552]],
+        front: [[470, 650], [770, 652], [58, 694], [1130, 640], [880, 650]],
         ground: [[800, 606], [112, 612], [1126, 600], [466, 602]],
         sky: [[180, 210], [360, 170], [520, 230], [700, 170], [860, 230]],
         air: [[420, 420], [560, 380], [860, 400], [960, 340], [620, 430]],

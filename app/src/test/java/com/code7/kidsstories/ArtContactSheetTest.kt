@@ -15,6 +15,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
 import com.code7.kidsstories.art.Art
+import com.code7.kidsstories.art.GrassRow
 import com.code7.kidsstories.art.SettingLayer
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.content.Pose
@@ -103,6 +104,17 @@ class ArtContactSheetTest {
                 }
             }
         }
+        for (id in ArtGeometry.SETTINGS.keys) {
+            for (row in GrassRow.entries) {
+                list +=
+                    Item(
+                        "grass_${id.replace('-', '_')}_${row.name.lowercase()}",
+                        Art.grass(id, row),
+                        ArtGeometry.STAGE_W.toFloat(),
+                        GRASS_STRIP_H,
+                    )
+            }
+        }
         list += Item("sun", Art.sun, SUN_SIZE, SUN_SIZE)
         list += Item("sun_bliss", Art.sunBliss, SUN_SIZE, SUN_SIZE)
         list += Item("sun_rays", Art.sunRays, SUN_SIZE, SUN_SIZE)
@@ -142,6 +154,7 @@ class ArtContactSheetTest {
 
     private companion object {
         const val SUN_SIZE = 150f
+        const val GRASS_STRIP_H = 70f
         const val MOON_SIZE = 170f
         const val CLOUD_W = 160f
         const val CLOUD_H = 100f

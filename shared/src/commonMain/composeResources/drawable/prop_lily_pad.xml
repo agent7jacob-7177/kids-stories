@@ -3,7 +3,9 @@
     android:width="180dp" android:height="110dp"
     android:viewportWidth="180" android:viewportHeight="110">
   <group android:translateX="90" android:translateY="70">
+  <path android:pathData="M0 -15 L36 -24 A44 14 0 1 1 22 -26Z" android:fillColor="#FFFBEF" android:strokeColor="#FFFBEF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
   <path android:pathData="M0 -15 L36 -24 A44 14 0 1 1 22 -26Z" android:fillColor="#4CAF50"/>
   <path android:pathData="M-30 -14 L0 -15 L28 -8 M0 -15 L-6 -4" android:strokeColor="#3E8E41" android:strokeWidth="2.5" android:strokeLineCap="round" android:strokeLineJoin="miter"/>
+  <path android:pathData="M5 -17a13 3 0 1 0 26 0a13 3 0 1 0 -26 0z" android:fillColor="#fff" android:fillAlpha=".3"/>
   </group>
 </vector>

@@ -56,10 +56,10 @@ body.noframe #stage{border-radius:0;box-shadow:none}
 .friend svg{width:100%;height:100%;overflow:visible;display:block}
 .friend .fbody{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.4s ease-in-out infinite}
 .friend .eo{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5.2s infinite}
-.friend .eh,.friend .es,.friend .brow{display:none}
+.friend .eh,.friend .es,.friend .brow,.friend .wmouth{display:none}
 .friend.pose-sleepy .eo{display:none}.friend.pose-sleepy .es{display:inline}
-.friend.pose-worried .brow{display:inline}
-.friend.bliss .eo,.friend.bliss .es,.friend.bliss .brow{display:none}.friend.bliss .eh{display:inline}
+.friend.pose-worried .brow,.friend.pose-worried .wmouth{display:inline}.friend.pose-worried .smile{display:none}
+.friend.bliss .eo,.friend.bliss .es,.friend.bliss .brow,.friend.bliss .wmouth{display:none}.friend.bliss .eh{display:inline}
 .friend .head,.friend .wing-l,.friend .wing-r,.friend .tail,.friend .arm-l,.friend .arm-r,.friend .ear-l,.friend .ear-r{transform-box:fill-box}
 .friend .head{transform-origin:50% 75%}.friend .wing-l{transform-origin:85% 12%}.friend .wing-r{transform-origin:15% 12%}
 .friend .tail{transform-origin:0% 90%}.friend .arm-l{transform-origin:85% 8%}.friend .arm-r{transform-origin:15% 8%}
@@ -139,7 +139,7 @@ body.noframe #stage{border-radius:0;box-shadow:none}
 .choice:nth-child(2){animation-delay:-1.2s}
 .choice .portrait{width:250px;height:250px;position:relative}
 .choice .portrait svg{width:100%;height:100%;overflow:visible}
-.choice .portrait .eh,.choice .portrait .es,.choice .portrait .brow,.screen .eh,.screen .es,.screen .brow{display:none}
+.choice .portrait .eh,.choice .portrait .es,.choice .portrait .brow,.choice .portrait .wmouth,.screen .eh,.screen .es,.screen .brow,.screen .wmouth{display:none}
 .clabel{font:700 30px Fredoka;color:#3b2f2f}
 .choices.chosen .choice:not(.picked){opacity:0;transform:scale(.7)}
 .choice.picked{animation:picked 1s cubic-bezier(.3,1.5,.5,1) forwards}

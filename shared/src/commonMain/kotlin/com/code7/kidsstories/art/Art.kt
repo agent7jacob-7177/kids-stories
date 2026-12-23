@@ -13,6 +13,9 @@ import org.jetbrains.compose.resources.DrawableResource
 /** The two setting backdrops: FAR is behind MID; both are 1180 x 820 stage units. */
 enum class SettingLayer { FAR, MID }
 
+/** The two rows of front grass: BACK is behind FRONT (task 1966). */
+enum class GrassRow { BACK, FRONT }
+
 /**
  * Lookup of the exported drawings (see docs/APP_ARCHITECTURE.md section 6). Resource names use underscores
  * (`lily-pad` is `prop_lily_pad`). Unknown ids throw [IllegalArgumentException] naming the id.
@@ -71,6 +74,18 @@ object Art {
         val geo = requireNotNull(ArtGeometry.SETTINGS[setting]) { "Unknown setting: $setting" }
         if (time !in geo.sky) return null
         return named("setting_${key(setting)}_${time}_${layer.name.lowercase()}")
+    }
+
+    /**
+     * The front grass of a setting, one row per drawing, both 1180 x 70 stage units, the strip from
+     * stage y 750 to the bottom edge (task 1966). BACK is the smaller, lighter row.
+     */
+    fun grass(
+        setting: String,
+        row: GrassRow,
+    ): DrawableResource {
+        require(setting in ArtGeometry.SETTINGS) { "Unknown setting: $setting" }
+        return named("grass_${key(setting)}_${row.name.lowercase()}")
     }
 
     /**

@@ -42,6 +42,9 @@ JS = """
         : part ? `<style>#cs-host .ink>*:not(.sm-${part}){display:none}</style>` : '';
     w = ART.PROPS[a].w + 80; h = ART.PROPS[a].h + 80;
     html = `<div class="prop p-${a}${part && !part.startsWith('ff-') ? ' has-nose has-scarf' : ''}${dim ? ' dim' : ''}" style="position:static;transform:none"><div class="pp">${only}${svg}</div></div>`;
+  } else if (kind === 'grass') {
+    w = 1180; h = 70;
+    html = `<svg viewBox="0 750 1180 70" width="1180" height="70">${ART.GRASS[a][b]}</svg>`;
   } else if (kind === 'setting') {
     const set = ART.SETTINGS[a]; w = 1180; h = 820;
     html = `<svg viewBox="0 0 1180 820" width="1180" height="820">${set[b]}</svg>`;
@@ -79,6 +82,8 @@ def items():
                 yield n, ("friend", n, p[1], "happy", "bliss")
             else:  # friend_<id>_<pose>_blink
                 yield n, ("friend", n, p[1], p[2], p[3] if len(p) > 3 else None)
+        elif p[0] == "grass":  # grass_<setting>_<back|front>, task 1966
+            yield n, ("grass", n, "-".join(p[1:-1]), p[-1], None)
         elif p[0] == "setting":
             yield n, ("setting", n, "-".join(p[1:-2]) if not n.startswith("setting_snowy_hill") else "snowy-hill", p[-1], p[-2])
         else:

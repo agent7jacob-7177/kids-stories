@@ -190,7 +190,13 @@ internal fun BackdropLayer(
 ) {
     val res = Art.settingLayer(scene.setting, scene.time, layer) ?: return
     SceneLayer {
-        Box(Modifier.fillMaxSize().pop(ctx, delayMs)) { PaperImage(painterResource(res), ctx) }
+        Box(Modifier.fillMaxSize().pop(ctx, delayMs)) {
+            PaperImage(
+                painterResource(res),
+                ctx,
+                depth = if (layer == SettingLayer.FAR) ShadowDepth.FAR else ShadowDepth.MID,
+            )
+        }
     }
 }
 

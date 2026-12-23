@@ -8,6 +8,7 @@ Before a build goes to TestFlight and the LAN page, it is walked on the Android 
 | `ios_walk.sh` | The same walk on the iPad simulator, with Maestro. Installs once, then `KS_DAY_SHIFT` 0, 1 and 2 on consecutive launches give the three stories. |
 | `narration_check.py` | Android. Page 1 of each story plays its clip (AudioFlinger frames against the manifest), with no TTS. A word tap plays a short span of the clip. Bedtime plays the shared clip about 1/0.85 slower. (Task 1984: the check for a typed name and the snowy story went with the family story;) |
 | `highlight_check.py` | Android. A screen recording while page 1 is read. The word pill moves in reading order, every move is within 0.25 s of a word start in the clip, and every word a frame of the recording falls on is visited. |
+| `perf_compare.py` | Android. Frame times (`dumpsys gfxinfo`) and memory (`dumpsys meminfo`) of several release APKs on the tablet emulator, same scenes and steps, plus each APK's size. Hold the `emulator:agent7` lease. Emulator numbers compare builds with each other only (task 1966). |
 | `touch_audit.py` | Android. Lists the clickable nodes under 48 dp and the text lines under 18 dp of the screen the emulator shows now. `android_walk.py` and `gate_check.py` run it on every screenshot when `KS_AUDIT=1`. |
 | `gate_check.py` | Android. The grown-up gate with the soft keyboard up: hold, wrong and right answer, Cancel, Settings, About, a licence page, and Back to Home. |
 | `ios_tap_check.sh` | iPad. The speaker button and a tap on the card's first word (`POINT`, for any day's story via `KS_DAY_SHIFT`), told apart in the app's audio queue log (a pop, then a short span of the clip). It fails when no word span plays. |
@@ -67,3 +68,30 @@ Settings now has the story-download controls between the sound switch and About 
 
 ## Family story pack check (task 1974)
 `tools/qa/family_check.py APK GOOD BAD NEWER OUT` on the tablet emulator uses the real system file picker: a pack for a newer app is refused, a good one is added and its story is on the shelf after a restart, a pack opened from another app waits for the grown-up's yes and does not start the app twice, a newer version replaces the old one, and Remove asks first. 2026-12-22: 14/14. The packs are built from `tests/fixtures/family-example-src` (see the script's header). iPad: the document picker, AirDrop and the backup exclusion were only compiled; check them in task 2100.
+
+## Final art in the app, against Build 3 (task 1966, 2026-12-23)
+Tablet emulator `tu_tablet35` (2560x1600, software GL), `tools/qa/perf_compare.py`, release APKs signed with a throwaway key, one run per build: 22 s of the first page after three taps on the first friend. "base" is main before this task (7114e02), so it shows what the art change alone does; Build 3 (aabb9d0, 0.1.59) also differs in its stories and code. Every frame is "janky" on the emulator, so only the comparison means anything. An emulator is not a real tablet: UNVERIFIED on hardware. One run per cell, so differences under about 30% are noise (the same build on its 2nd and 3rd day gave p50 350 and 350 ms, and frames 164 and 171).
+
+| Scene | Build | Frames in 22 s | p50 / p90 / p99 ms | PSS MB | Native heap MB |
+|---|---|---|---|---|---|
+| Forest sunset (Bo p1) | Build 3 | 144 | 450 / 600 / 800 | 67 | 49 |
+| | base | 164, 171 | 350 / 450 / 600 | 75 | 50 |
+| | **this task** | 111 | 600 / 850 / 1000 | 106 | 80 |
+| Pond day (Pip p1) | Build 3 | 182 | 350 / 450 / 550 | 72 | 47 |
+| | base | 125 | 500 / 750 / 900 | 73 | 47 |
+| | **this task** | 100 | 600 / 850 / 1050 | 94 | 75 |
+
+Release APK size: Build 3 6,899,601 bytes (three stories); base 5,699,702; this task 5,879,245 (+180 KB, +3% over base).
+
+**After the fix (agent07 review, same day).** The grass was two stage-sized vectors, about 16 MB of bitmap each on a tablet; it is now the 70-unit strip it fills, and the light is one small picture drawn once. Second run, same emulator and steps, two or more runs per cell:
+
+| Scene | Build | Frames in 22 s | p50 / p90 / p99 ms | PSS MB | Native heap MB |
+|---|---|---|---|---|---|
+| Forest sunset | base | 169-172 | 300-350 / 450 / 500-600 | 74-76 | 49 |
+| | first version | 113, 119 | 550 / 750 / 900-950 | 103, 104 | 77-78 |
+| | **merged version** | 161-170 | 350 / 400-450 / 500-600 | 78-80 | 52 |
+| Pond day | base | 181, 182 | 300 / 400 / 450 | 72-73 | 47 |
+| | first version | 119 | 500 / 700 / 750 | 101 | 75 |
+| | **merged version** | 169, 172 | 350 / 450 / 550-600 | 76-77 | 49 |
+
+The merged version costs about 4 MB and up to about 7% of the frames against base; its release APK is 5,903,318 bytes. Still to check on a real tablet before the store build (#1994).

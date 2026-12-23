@@ -42,9 +42,14 @@ class ClipNarratorManifestTest {
 
     /** Task 1558: with the name setting at "Aditya", every bundled `{child}` line plays its own clip. */
     @Test
-    fun everyChildLineHasAClipForTheNameAditya() =
+    fun everyChildLineHasAClipForTheNameAditya() = assertEveryChildLineHasAClip("Aditya")
+
+    @Test
+    fun aNameTypedWithoutItsCapitalStillFindsItsClips() = assertEveryChildLineHasAClip("aditya")
+
+    private fun assertEveryChildLineHasAClip(name: String) =
         runTest {
-            val settings = AppSettings().apply { childName = "Aditya" }
+            val settings = AppSettings().apply { childName = name }
             val lines =
                 childLineTemplates().flatMap { (template, colors) ->
                     colors.map { fillIns(template, settings.childName, it) }

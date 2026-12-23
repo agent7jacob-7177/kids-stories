@@ -1,0 +1,513 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "fern-lost-and-found",
+ "title": "Fern's Lost Flower",
+ "pack": "public",
+ "mode": "day",
+ "setting": "pond",
+ "theme": "Looking carefully, together, finds things.",
+ "refrain": "Friends look high, and friends look low.",
+ "cast": [
+  "fern",
+  "luna",
+  "hazel",
+  "pip"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "flower",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Fern the frog has lost her favorite flower. Friends look high, and friends look low.",
+   "help": {
+    "type": "count",
+    "kind": "flower",
+    "n": 3,
+    "prompt": "Can you count the flowers Fern looks at?",
+    "after": "Fern sees three flowers, but not one is her favorite."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "worried"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "By the big bush, Fern spots one more flower. Could this be the one?",
+   "help": {
+    "type": "tap",
+    "target": "flower",
+    "prompt": "Can you tap the flower so Fern can look?",
+    "after": "It looks a lot like hers, but Fern is not sure yet."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Fern wants a friend to help her look closely. Luna is a fine sniffer, and Hazel is a fine peeker.",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Luna sniff, or should Hazel peek?",
+    "options": [
+     {
+      "who": "luna",
+      "label": "Ask Luna to sniff",
+      "next": "p4a"
+     },
+     {
+      "who": "hazel",
+      "label": "Ask Hazel to peek",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Luna trots past the old log, wiggling her nose. \"Let me have a sniff of that flower,\" she says.",
+   "help": {
+    "type": "drag",
+    "item": "flower",
+    "to": "luna",
+    "prompt": "Can you drag the flower to Luna's nose?",
+    "after": "Luna sniffs and sniffs, and says it smells just like the pond."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Hazel thinks there may be a clue in the bush. She pokes her little nose into the leaves.",
+   "help": {
+    "type": "rub",
+    "target": "bush",
+    "prompt": "Can you rub the bush to help Hazel look?",
+    "after": "The leaves go swish, but Hazel will have to look somewhere else."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pip has been watching from the water, and she has an idea. Friends look high, and friends look low.",
+   "help": {
+    "type": "say",
+    "target": "pip",
+    "line": "Quack!",
+    "prompt": "Can you say \"Quack!\" with Pip?",
+    "after": "\"Quack, bring that flower down to the water!\" calls Pip."
+   },
+   "next": "p5b"
+  },
+  {
+   "id": "p5b",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lily-pad",
+      "count": 2
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Down by the lily pads, the light is bright. Fern takes one more careful look at the flower.",
+   "help": {
+    "type": "tap",
+    "target": "flower",
+    "prompt": "Can you tap the flower in the light?",
+    "after": "It sparkles, so it is Fern's favorite flower after all!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lily-pad",
+      "count": 2
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Fern has her flower back, and her hopping legs are tired. A soft blanket is just the thing.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who should rest with Fern, Pip or Luna?",
+    "options": [
+     {
+      "who": "pip",
+      "label": "Story time with Pip",
+      "next": "p7a"
+     },
+     {
+      "who": "luna",
+      "label": "Snuggle with Luna",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pip",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lily-pad",
+      "count": 2
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The sun sets, and Pip paddles close to share a story by the blanket. Friends look high, and friends look low.",
+   "help": {
+    "type": "rub",
+    "target": "blanket",
+    "prompt": "Can you smooth the blanket for story time?",
+    "after": "Fern snuggles in with her flower while Pip tells a pond story."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lily-pad",
+      "count": 2
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The sun sets, and Luna pats the blanket to make a snug spot. Friends look high, and friends look low.",
+   "help": {
+    "type": "rub",
+    "target": "blanket",
+    "prompt": "Can you rub the blanket to help Luna?",
+    "after": "Luna curls up by Fern and helps watch over the flower."
+   },
+   "end": true
+  }
+ ]
+}

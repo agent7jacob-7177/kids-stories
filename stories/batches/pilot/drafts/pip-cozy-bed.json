@@ -1,0 +1,445 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "pip-cozy-bed",
+ "title": "Pip's Cozy Forest Bed",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "forest",
+ "theme": "A bed feels best when friends help make it.",
+ "refrain": "The moon comes up, the leaves fall down.",
+ "cast": [
+  "pip",
+  "fern",
+  "olive",
+  "tully"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Pip wants a soft bed. She finds two mushrooms.",
+   "help": {
+    "type": "count",
+    "kind": "mushroom",
+    "n": 2,
+    "prompt": "Can you count the mushrooms?",
+    "after": "Two mushrooms she sees."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     }
+    ]
+   },
+   "text": "She drags out a big blanket. It needs a warm color.",
+   "refrain": "The moon comes up, the leaves fall down.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "red",
+     "green",
+     "blue"
+    ],
+    "prompt": "Which color fits the blanket?",
+    "after": "A {color} blanket, warm and cozy!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Who will help Pip first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Can Pip ask for help?",
+    "options": [
+     {
+      "who": "fern",
+      "label": "Fern the frog",
+      "next": "p4a"
+     },
+     {
+      "who": "olive",
+      "label": "Olive the owl",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log",
+      "count": 1,
+      "hide": true
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Fern helps Pip look for soft moss. She hides behind the log.",
+   "help": {
+    "type": "find",
+    "target": "fern",
+    "hide_in": "log",
+    "prompt": "Where is Fern hiding?",
+    "after": "Fern pops out from the log!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Olive helps Pip fluff the blanket. She sits on the grass.",
+   "help": {
+    "type": "tap",
+    "target": "olive",
+    "prompt": "Can you tap Olive gently?",
+    "after": "Olive winks and helps her."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Pip pats the leaves flat. She calls out a quiet sound.",
+   "refrain": "The moon comes up, the leaves fall down.",
+   "help": {
+    "type": "say",
+    "target": "pip",
+    "line": "Quack!",
+    "prompt": "Can Pip say a soft sound?",
+    "after": "Pip says Quack! to the night."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 3
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     }
+    ]
+   },
+   "text": "The stars twinkle above the bed. Who joins Pip tonight?",
+   "help": {
+    "type": "choose",
+    "prompt": "Which friend sleeps with Pip?",
+    "options": [
+     {
+      "who": "tully",
+      "label": "Tully the turtle",
+      "next": "p7a"
+     },
+     {
+      "who": "fern",
+      "label": "Fern the frog",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "tully",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 3
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     }
+    ]
+   },
+   "text": "He slides into the bed. Pip taps his soft shell. He falls asleep.",
+   "refrain": "The moon comes up, the leaves fall down.",
+   "help": {
+    "type": "tap",
+    "target": "tully",
+    "prompt": "Can you tap Tully to sleep?",
+    "after": "He snuggles close. Good night!"
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 3
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     }
+    ]
+   },
+   "text": "She hops into the bed. Pip rubs her green back. She falls asleep.",
+   "refrain": "The moon comes up, the leaves fall down.",
+   "help": {
+    "type": "rub",
+    "target": "fern",
+    "prompt": "Can you rub Fern gently?",
+    "after": "She rests her head. Good night!"
+   },
+   "end": true
+  }
+ ]
+}

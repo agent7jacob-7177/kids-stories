@@ -342,6 +342,11 @@ def validate(story: dict, kit: dict) -> tuple[list[str], list[str]]:
         for a, b, x in zip(types, types[1:], pth[1:]):
             if a == b:
                 warn(f"same help type {a!r} twice in a row (at {x})")
+        stars = [(x, sum(pr.get("count", 1) for pr in (byid[x].get("scene") or {}).get("props") or []
+                         if pr.get("kind") == "star")) for x in pth]
+        for (_, a), (x, b) in zip(stars, stars[1:]):
+            if b < a:
+                warn(f"page {x}: the sky goes from {a} stars to {b}; keep the number or let it grow")
         if refrain:
             hits = sum(1 for x in pth if refrain in norm(byid[x].get("text", "")))
             if hits < 2:

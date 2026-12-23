@@ -121,6 +121,7 @@ object ArtGeometry {
                 "air" to listOf(Pt(420.0f, 420.0f), Pt(560.0f, 380.0f), Pt(860.0f, 400.0f), Pt(960.0f, 340.0f), Pt(620.0f, 430.0f)),
             ),
             prefer = mapOf(
+                "blanket" to listOf(Pt(466.0f, 602.0f)),
             ),
             windowGlow = null,
             clouds = true,
@@ -141,10 +142,11 @@ object ArtGeometry {
                 "water" to emptyList(),
                 "front" to listOf(Pt(420.0f, 652.0f), Pt(700.0f, 654.0f), Pt(120.0f, 648.0f), Pt(960.0f, 652.0f), Pt(330.0f, 656.0f)),
                 "ground" to listOf(Pt(400.0f, 606.0f), Pt(700.0f, 610.0f), Pt(100.0f, 604.0f), Pt(1130.0f, 640.0f)),
-                "sky" to listOf(Pt(300.0f, 170.0f), Pt(445.0f, 250.0f), Pt(575.0f, 160.0f), Pt(650.0f, 300.0f), Pt(385.0f, 330.0f)),
+                "sky" to listOf(Pt(300.0f, 170.0f), Pt(445.0f, 250.0f), Pt(575.0f, 160.0f), Pt(505.0f, 345.0f), Pt(385.0f, 330.0f)),
                 "air" to listOf(Pt(380.0f, 440.0f), Pt(500.0f, 380.0f), Pt(660.0f, 450.0f), Pt(760.0f, 390.0f), Pt(300.0f, 360.0f)),
             ),
             prefer = mapOf(
+                "blanket" to listOf(Pt(400.0f, 606.0f)),
             ),
             windowGlow = null,
             clouds = false,
@@ -169,6 +171,7 @@ object ArtGeometry {
                 "air" to listOf(Pt(500.0f, 400.0f), Pt(640.0f, 360.0f), Pt(760.0f, 420.0f), Pt(880.0f, 380.0f), Pt(560.0f, 450.0f)),
             ),
             prefer = mapOf(
+                "blanket" to listOf(Pt(760.0f, 618.0f)),
                 "snowman" to listOf(Pt(528.0f, 614.0f)),
                 "gift" to listOf(Pt(226.0f, 604.0f), Pt(300.0f, 606.0f)),
                 "lantern" to listOf(Pt(770.0f, 620.0f)),

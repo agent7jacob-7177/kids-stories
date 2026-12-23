@@ -1,0 +1,33 @@
+{
+ "id": "hazel-tidy-up",
+ "pack": "public",
+ "mode": "day",
+ "setting": "pond",
+ "season": "spring",
+ "theme_key": "tidy-up",
+ "theme": "Putting things back together is a game.",
+ "hero": "hazel",
+ "cast": [
+  "hazel",
+  "luna",
+  "pip",
+  "bo"
+ ],
+ "premise": "The wind blew Hazel's things about, and friends help put each one back. It is spring. Friends: Hazel the hedgehog (she), Luna the wolf pup (she), Pip the duckling (she), Bo the bunny (he). It can start by day and end at sunset.",
+ "help_types": [
+  "say",
+  "count",
+  "color",
+  "find",
+  "drag"
+ ],
+ "choices": [
+  "First choice: who helps Hazel first, Luna or Pip. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Hazel at the end, Bo or Luna. Each one brings a different ending."
+ ],
+ "props": [
+  "apple",
+  "flower"
+ ],
+ "ideas": "Use these help types besides the two choices: say, count, color, find, drag. Things that fit: apple, flower. Hiding places here: bush, log. Write American English."
+}

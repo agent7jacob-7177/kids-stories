@@ -1,0 +1,70 @@
+{
+ "brief": "fern-lost-and-found.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 293,
+   "usage": {
+    "completion_tokens": 11684,
+    "prompt_tokens": 3194,
+    "total_tokens": 14878,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p5: say line must be 'Quack!' for pip",
+    "page p7a: help.prompt must be a question ending with '?'",
+    "page p7a: help.after missing",
+    "page p7a: help.type None not in ['choose', 'color', 'count', 'drag', 'find', 'rub', 'say', 'tap']",
+    "page p7b: help.prompt must be a question ending with '?'",
+    "page p7b: help.after missing",
+    "page p7b: help.type None not in ['choose', 'color', 'count', 'drag', 'find', 'rub', 'say', 'tap']"
+   ],
+   "warnings": [
+    "page p5: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 380,
+   "usage": {
+    "completion_tokens": 6478,
+    "prompt_tokens": 5513,
+    "total_tokens": 11991,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "carried": [
+  "p4a: hazel",
+  "p4b: luna",
+  "p5b: luna",
+  "p5b: hazel",
+  "p5b: bush",
+  "p5b: log",
+  "p6: hazel",
+  "p6: lily-pad",
+  "p6: bush",
+  "p6: log",
+  "p7a: luna",
+  "p7a: hazel",
+  "p7a: lily-pad",
+  "p7a: bush",
+  "p7a: log",
+  "p7b: pip",
+  "p7b: hazel",
+  "p7b: lily-pad",
+  "p7b: bush",
+  "p7b: log"
+ ],
+ "result": "ok",
+ "total_seconds": 674
+}

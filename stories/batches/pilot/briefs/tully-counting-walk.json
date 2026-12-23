@@ -1,0 +1,34 @@
+{
+ "id": "tully-counting-walk",
+ "pack": "public",
+ "mode": "day",
+ "setting": "pond",
+ "season": "spring",
+ "theme_key": "counting-walk",
+ "theme": "Noticing small things is fun.",
+ "hero": "tully",
+ "cast": [
+  "tully",
+  "fern",
+  "olive",
+  "pip"
+ ],
+ "premise": "Tully goes for a slow walk and finds something to count at every stop. It is spring. Friends: Tully the turtle (he), Fern the frog (she), Olive the owl (she), Pip the duckling (she). It can start by day and end at sunset.",
+ "help_types": [
+  "say",
+  "count",
+  "color",
+  "find",
+  "drag"
+ ],
+ "choices": [
+  "First choice: who helps Tully first, Fern or Olive. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Tully at the end, Pip or Fern. Each one brings a different ending."
+ ],
+ "props": [
+  "apple",
+  "lily-pad",
+  "stone"
+ ],
+ "ideas": "Use these help types besides the two choices: say, count, color, find, drag. Things that fit: apple, lily-pad, stone. Hiding places here: bush, log. Write American English."
+}

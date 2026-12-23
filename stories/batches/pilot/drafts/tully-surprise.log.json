@@ -1,0 +1,66 @@
+{
+ "brief": "tully-surprise.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 356,
+   "usage": {
+    "completion_tokens": 8521,
+    "prompt_tokens": 3210,
+    "total_tokens": 11731,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p1: unknown placeholder {color}",
+    "page p2a: find target 'acorn' must be a friend with spot 'hidden' on the page",
+    "page p2b: find target 'flower' must be a friend with spot 'hidden' on the page"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 154,
+   "usage": {
+    "completion_tokens": 8909,
+    "prompt_tokens": 6676,
+    "total_tokens": 15585,
+    "prompt_tokens_details": {
+     "cached_tokens": 3206
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "carried": [
+  "p2: blanket",
+  "p2a: hazel",
+  "p2a: bush",
+  "p2a: blanket",
+  "p2b: olive",
+  "p2b: bush",
+  "p2b: blanket",
+  "p3a: hazel",
+  "p3a: leaf-pile",
+  "p3a: bush",
+  "p3b: olive",
+  "p3b: log",
+  "p3b: bush",
+  "p4: bush",
+  "p4a: olive",
+  "p4a: bush",
+  "p4b: luna",
+  "p4b: bush",
+  "p5a: olive",
+  "p5a: bush",
+  "p5b: luna",
+  "p5b: bush"
+ ],
+ "result": "ok",
+ "total_seconds": 510
+}

@@ -1,0 +1,33 @@
+{
+ "id": "pip-cozy-bed",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "forest",
+ "season": "autumn",
+ "theme_key": "a-cozy-bed",
+ "theme": "A bed feels best when friends help make it.",
+ "hero": "pip",
+ "cast": [
+  "pip",
+  "fern",
+  "olive",
+  "tully"
+ ],
+ "premise": "Pip is making a soft, snug bed for the night. It is autumn. Friends: Pip the duckling (she), Fern the frog (she), Olive the owl (she), Tully the turtle (he). It starts at sunset and ends at night.",
+ "help_types": [
+  "count",
+  "color",
+  "tap",
+  "say",
+  "find"
+ ],
+ "choices": [
+  "First choice: who helps Pip first, Fern or Olive. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Pip at the end, Tully or Fern. Each one brings a different ending."
+ ],
+ "props": [
+  "blanket",
+  "leaf-pile"
+ ],
+ "ideas": "Use these help types besides the two choices: count, color, tap, say, find. Things that fit: blanket, leaf-pile. Hiding places here: bush, leaf-pile, log. Write American English."
+}

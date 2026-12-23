@@ -1,0 +1,53 @@
+{
+ "brief": "bo-a-helping-paw.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 152,
+   "usage": {
+    "completion_tokens": 13191,
+    "prompt_tokens": 3183,
+    "total_tokens": 16374,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p2: drag item 'sled' must be a draggable prop on the page",
+    "page p9a: olive spot 'tree' not in ['left', 'middle', 'right', 'hilltop', 'hidden']"
+   ],
+   "warnings": [
+    "page p5: page text does not name the help target or its hiding place",
+    "page p6: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 194,
+   "usage": {
+    "completion_tokens": 7941,
+    "prompt_tokens": 6655,
+    "total_tokens": 14596,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p5: page text does not name the help target or its hiding place",
+    "page p6: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p4a: hazel",
+  "p4b: luna",
+  "p9a: hazel",
+  "p9b: hazel"
+ ],
+ "result": "ok",
+ "total_seconds": 347
+}

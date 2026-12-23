@@ -54,7 +54,8 @@ Use targeted edits; do not rewrite a whole file.
 ## Rules (from the review of the first sample stories)
 1. Refrain: one short line in the third person. It appears word for word on 3 pages of every path (never more
    than 4), only at key moments: typically once before the first choice, once between the choices, once on each
-   ending. Put the same line in the `refrain` field. Take it off every other page.
+   ending. Put the same line in the `refrain` field (and in a page's own `refrain` field where
+   the draft has one). Take it off every other page.
 2. Every page's text leads into that page's help moment: the text, the prompt and the after line are about the
    same action on the same thing. If the child taps a leaf pile to find a friend, the text is about the hiding.
 3. After a color choice the after line uses `{{color}}` where the picked color goes, and no other line on a later
@@ -114,8 +115,12 @@ def mask(story: dict) -> dict:
                 if isinstance(obj.get(k), str) and obj[k].strip():
                     obj[k] = "<text>"
 
+    line = s.get("refrain")
     blank(s, STORY_TEXT)
     for p in s.get("pages", []):
+        # Some drafts repeat the refrain in a page field. It may follow the story's new line, and nothing else.
+        if isinstance(p, dict) and isinstance(p.get("refrain"), str) and p["refrain"] == line:
+            p["refrain"] = "<the story's refrain>"
         blank(p, PAGE_TEXT)
         h = p.get("help")
         blank(h, HELP_TEXT)

@@ -1,0 +1,59 @@
+{
+ "brief": "olive-star-count.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 208,
+   "usage": {
+    "completion_tokens": 12244,
+    "prompt_tokens": 3191,
+    "total_tokens": 15435,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p4: page text does not name the help target or its hiding place",
+    "page p6b: page text does not name the help target or its hiding place",
+    "page p7a: page text does not name the help target or its hiding place",
+    "page p8a: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p2: bo",
+  "p2: hazel",
+  "p2: fern",
+  "p2: star",
+  "p3a: bo",
+  "p3a: hazel",
+  "p3a: star",
+  "p3b: bo",
+  "p3b: fern",
+  "p3b: star",
+  "p4: fern",
+  "p4: bo",
+  "p4: hazel",
+  "p5: fern",
+  "p5: bo",
+  "p5: hazel",
+  "p5: lantern",
+  "p6a: fern",
+  "p6a: hazel",
+  "p6a: lantern",
+  "p6b: bo",
+  "p6b: hazel",
+  "p6b: lantern",
+  "p7a: fern",
+  "p7a: hazel",
+  "p7a: lantern",
+  "p8a: bo",
+  "p8a: hazel",
+  "p8a: lantern"
+ ],
+ "result": "ok",
+ "total_seconds": 208
+}

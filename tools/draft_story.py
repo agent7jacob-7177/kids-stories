@@ -153,6 +153,16 @@ def hiding_prop_first(story: dict) -> None:
         pass
 
 
+# Things that stand at the front of the stage (ZONE_OF 'front' in prototype/src/art.js).
+FRONT = {"flower", "mushroom", "acorn", "carrot", "scarf", "cookie", "bell"}
+
+
+def small_things_in_front(story: dict) -> None:
+    """Pages draw their props in list order, so a small thing listed before a bush or leaf pile can vanish behind it."""
+    for p in story["pages"]:
+        p["scene"]["props"].sort(key=lambda pr: pr["kind"] in FRONT)  # stable: the order within each group stays
+
+
 def carry_scenes(story: dict, kit: dict) -> list:
     """Keep friends and things in the picture: whatever every page leading here shows, this page shows too. Each
     addition is kept only when the checker has nothing new to say about it. A snack that was dragged to a friend is
@@ -277,6 +287,7 @@ def main(argv=None) -> int:
             log["polish_discarded"] = errs[:10]
 
     log["carried"] = carry_scenes(best, kit)
+    small_things_in_front(best)
     log["result"] = "ok"
     log["total_seconds"] = round(time.time() - t0)
     a.out.write_text(json.dumps(best, indent=1, ensure_ascii=False) + "\n")

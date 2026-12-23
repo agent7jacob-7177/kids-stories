@@ -103,6 +103,31 @@ def test_verify_allows_every_text_field(tmp_path):
     assert edit_batch.verify(tmp_path) == 0
 
 
+def test_verify_page_refrain_may_only_follow_the_story(tmp_path):
+    f = make_batch(tmp_path)
+    d = tmp_path / "drafts" / f.name
+    change(d, lambda s: s["pages"][0].update(refrain=s["refrain"]))
+    m = tmp_path / edit_batch.MANIFEST
+    manifest = json.loads(m.read_text())
+    manifest["drafts"][f.name] = edit_batch.sha(d)
+    m.write_text(json.dumps(manifest))
+    change(f, lambda s: (s.update(refrain="A new line."), s["pages"][0].update(refrain="A new line.")))
+    assert edit_batch.verify(tmp_path) == 0
+    change(f, lambda s: s["pages"][0].update(refrain="Something else."))
+    assert edit_batch.verify(tmp_path) == 1
+
+
+def test_checker_warns_when_stars_disappear():
+    s = json.loads(next(iter(edit_batch.stories(TRIAL / "drafts"))).read_text())
+    for p in s["pages"]:
+        p["scene"]["time"] = "night"
+        p["scene"]["props"] = [x for x in p["scene"]["props"] if x["kind"] != "star"] + [{"kind": "star", "count": 3}]
+    said = lambda: [w for w in validate(s, KIT)[1] if "stars to" in w]  # noqa: E731
+    assert said() == []
+    s["pages"][-1]["scene"]["props"][-1]["count"] = 1
+    assert said()
+
+
 def test_verify_rejects_structure_changes(tmp_path):
     f = make_batch(tmp_path)
     original = f.read_text()
@@ -171,3 +196,9 @@ def test_friends_and_things_stay_in_the_picture():
     assert gone in {f["who"] for f in b["scene"]["friends"]}
     assert [len(x) for x in validate(story, kit)] == [len(x) for x in before]
     assert carry_scenes(story, kit) == []
+
+
+def test_small_things_are_drawn_in_front():
+    story = {"pages": [{"scene": {"props": [{"kind": k} for k in ("acorn", "log", "flower", "bush")]}}]}
+    draft_story.small_things_in_front(story)
+    assert [p["kind"] for p in story["pages"][0]["scene"]["props"]] == ["log", "bush", "acorn", "flower"]

@@ -1,0 +1,33 @@
+{
+ "id": "tully-surprise",
+ "pack": "public",
+ "mode": "day",
+ "setting": "forest",
+ "season": "autumn",
+ "theme_key": "a-surprise-present",
+ "theme": "Making something kind for a friend feels good.",
+ "hero": "tully",
+ "cast": [
+  "tully",
+  "olive",
+  "hazel",
+  "luna"
+ ],
+ "premise": "Tully gets a little surprise ready for a friend, without the friend peeking. It is autumn. Friends: Tully the turtle (he), Olive the owl (she), Hazel the hedgehog (she), Luna the wolf pup (she). Every page is at sunset.",
+ "help_types": [
+  "color",
+  "say",
+  "drag",
+  "rub",
+  "find"
+ ],
+ "choices": [
+  "First choice: who helps Tully first, Olive or Hazel. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Tully at the end, Luna or Olive. Each one brings a different ending."
+ ],
+ "props": [
+  "acorn",
+  "flower"
+ ],
+ "ideas": "Use these help types besides the two choices: color, say, drag, rub, find. Things that fit: acorn, flower. Hiding places here: bush, leaf-pile, log. Write American English."
+}

@@ -1,0 +1,33 @@
+{
+ "id": "fern-sleepy-time",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "forest",
+ "season": "summer",
+ "theme_key": "cannot-sleep",
+ "theme": "Winding down for sleep, one calm step at a time.",
+ "hero": "fern",
+ "cast": [
+  "fern",
+  "pip",
+  "tully",
+  "luna"
+ ],
+ "premise": "Fern is wide awake at bedtime, and friends help Fern get sleepy. It is summer. Friends: Fern the frog (she), Pip the duckling (she), Tully the turtle (he), Luna the wolf pup (she). It starts at sunset and ends at night.",
+ "help_types": [
+  "say",
+  "count",
+  "drag",
+  "find",
+  "tap"
+ ],
+ "choices": [
+  "First choice: who helps Fern first, Pip or Tully. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Fern at the end, Luna or Pip. Each one brings a different ending."
+ ],
+ "props": [
+  "blanket",
+  "lantern"
+ ],
+ "ideas": "Use these help types besides the two choices: say, count, drag, find, tap. Things that fit: blanket, lantern. Hiding places here: bush, leaf-pile, log. Write American English."
+}

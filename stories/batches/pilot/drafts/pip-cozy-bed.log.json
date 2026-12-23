@@ -1,0 +1,121 @@
+{
+ "brief": "pip-cozy-bed.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 175,
+   "usage": {
+    "completion_tokens": 11350,
+    "prompt_tokens": 3209,
+    "total_tokens": 14559,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p1: prop leaf-pile count 2 must be 1..1",
+    "page p2: prop leaf-pile count 2 must be 1..1",
+    "page p3: prop leaf-pile count 2 must be 1..1",
+    "page p4a: prop leaf-pile count 2 must be 1..1",
+    "page p4b: prop leaf-pile count 2 must be 1..1",
+    "page p5: prop leaf-pile count 2 must be 1..1",
+    "page p6: prop leaf-pile count 2 must be 1..1",
+    "page p7a: prop leaf-pile count 2 must be 1..1",
+    "page p7b: prop leaf-pile count 2 must be 1..1"
+   ],
+   "warnings": [
+    "page p7a: pronoun 'he' does not fit pip: check who it means",
+    "page p7a: pronoun 'his' does not fit pip: check who it means",
+    "page p7a: page text does not name the help target or its hiding place",
+    "page p7b: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 169,
+   "usage": {
+    "completion_tokens": 4765,
+    "prompt_tokens": 5595,
+    "total_tokens": 10360,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p1: count n=2 must be 2-5 and equal the page's leaf-pile count (1)"
+   ],
+   "warnings": [
+    "page p7a: pronoun 'he' does not fit pip: check who it means",
+    "page p7a: pronoun 'his' does not fit pip: check who it means",
+    "page p7a: page text does not name the help target or its hiding place",
+    "page p7b: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair2",
+   "seconds": 95,
+   "usage": {
+    "completion_tokens": 7131,
+    "prompt_tokens": 7834,
+    "total_tokens": 14965,
+    "prompt_tokens_details": {
+     "cached_tokens": 5591
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p1: prop blanket count 2 must be 1..1",
+    "page p2: prop blanket count 2 must be 1..1",
+    "page p3: prop blanket count 2 must be 1..1",
+    "page p4a: prop blanket count 2 must be 1..1",
+    "page p4b: prop blanket count 2 must be 1..1",
+    "page p5: prop blanket count 2 must be 1..1",
+    "page p6: prop blanket count 2 must be 1..1",
+    "page p7a: prop blanket count 2 must be 1..1",
+    "page p7b: prop blanket count 2 must be 1..1"
+   ],
+   "warnings": [
+    "page p7a: pronoun 'he' does not fit pip: check who it means",
+    "page p7a: pronoun 'his' does not fit pip: check who it means",
+    "page p7a: page text does not name the help target or its hiding place",
+    "page p7b: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair3",
+   "seconds": 260,
+   "usage": {
+    "completion_tokens": 5494,
+    "prompt_tokens": 10199,
+    "total_tokens": 15693,
+    "prompt_tokens_details": {
+     "cached_tokens": 7830
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p7a: pronoun 'he' does not fit pip: check who it means",
+    "page p7a: pronoun 'his' does not fit pip: check who it means",
+    "page p7a: page text does not name the help target or its hiding place",
+    "page p7b: page text does not name the help target or its hiding place",
+    "refrain appears 0x on path ending p7a (aim for 3)",
+    "refrain appears 0x on path ending p7b (aim for 3)",
+    "refrain appears 0x on path ending p7a (aim for 3)",
+    "refrain appears 0x on path ending p7b (aim for 3)"
+   ]
+  }
+ ],
+ "carried": [
+  "p6: fern",
+  "p6: olive",
+  "p7a: fern",
+  "p7a: olive",
+  "p7b: olive"
+ ],
+ "result": "ok",
+ "total_seconds": 698
+}

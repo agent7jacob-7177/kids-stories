@@ -9,7 +9,8 @@ Every phase-2 brief points here. It fixes the modules, the files each task owns,
   - `player.css` has the sizes, the card and the paper look.
   
   Open `prototype/dist/player.html` (built by `python3 prototype/build.py`) to compare. `docs/STORY_FORMAT.md` and `kit/kit.json` are the data contract.
-- **Platforms.** Tablets only, landscape only, offline. No network calls, accounts, ads or analytics, and no new permissions. Nothing about the child leaves the device.
+- **Platforms.** Tablets only, landscape only, offline-first. Bundled stories always work with no network. No accounts, ads or analytics. Nothing about the child leaves the device.
+- **Network (changed by task 1949).** The one allowed network use is the story-pack download defined in `docs/PACK_FORMAT.md`: plain HTTPS GETs of static files from GitHub Pages, with no identifiers, query data, cookies or analytics, switchable off in settings. It adds the Android `INTERNET` permission and nothing else. A failed or partial download never changes the shelf. Every other network call is still forbidden, and no task adds one without agent07 main changing this section. The phase-2 tasks (1318-1341) make no network calls; only task 1958 adds the downloader.
 - **Where the code lives.** All UI and logic are in `:shared` `commonMain` (Compose Multiplatform). Platform code goes in `androidMain`/`iosMain`, and only behind the `expect`/interface seams named below. `:app` and `iosApp/` stay thin shells.
 - **No new libraries.** No task adds a dependency or edits `gradle/libs.versions.toml`, `settings.gradle.kts` or a `build.gradle.kts`, except where section 3 names an owner. If you need one, stop and report it.
 - **Every tap must register.** In the browser prototype some taps were lost, so these rules apply to every task:

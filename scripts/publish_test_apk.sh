@@ -29,7 +29,8 @@ export ANDROID_VERSION_CODE="$COUNT"
 export ANDROID_VERSION_NAME="$VERSION_NAME"
 
 echo "Building release APK: versionCode=${COUNT}, versionName=${VERSION_NAME}"
-rm -f app/build/outputs/apk/release/*.apk
+# Clean build: files removed from the source (such as a family story) can stay in old build output and be packed again.
+rm -rf app/build shared/build
 ./gradlew --no-daemon --max-workers=3 -Dorg.gradle.jvmargs=-Xmx3g :app:assembleRelease
 
 APK_FILE="app/build/outputs/apk/release/app-release.apk"
@@ -42,6 +43,7 @@ if grep -q "CN=Android Debug" <<<"$CERTS"; then
     exit 1
 fi
 echo "Signature verified."
+python3 -I tools/check_private_names.py "$APK_FILE"
 
 cp "$APK_FILE" "$OUT_DIR/giggle-hollow.apk"
 cp "$APK_FILE" "$OUT_DIR/apk/giggle-hollow-${VERSION_NAME}.apk"

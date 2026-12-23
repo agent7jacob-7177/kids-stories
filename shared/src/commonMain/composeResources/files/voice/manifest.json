@@ -29,7 +29,7 @@
   },
   "aligner": "torchaudio WAV2VEC2_ASR_BASE_960H forced_align"
  },
- "notes": "Key of each clip: the spoken text after fill-ins ({child} -> Aditi or friend, {color} -> the picked colour) normalised as: trim, then collapse every run of whitespace to one space (JS: s.trim().replace(/\\s+/g,' ')). words[i] = [start, end] seconds of token i of text.split(/\\s+/) with blanks removed, so index i lights word i (a hyphenated token such as Blub-blub! is one word). Clip files are relative to this directory; bedtime clips are already slowed to 0.85x and aligned after the stretch. 'Let's do it together!' is rendered once at the normal pace.",
+ "notes": "Key of each clip: the spoken text after fill-ins ({child} -> Aditi, Aditya or friend, {color} -> the picked colour) normalised as: trim, then collapse every run of whitespace to one space (JS: s.trim().replace(/\\s+/g,' ')). words[i] = [start, end] seconds of token i of text.split(/\\s+/) with blanks removed, so index i lights word i (a hyphenated token such as Blub-blub! is one word). Clip files are relative to this directory; bedtime clips are already slowed to 0.85x and aligned after the stretch. 'Let's do it together!' is rendered once at the normal pace.",
  "clips": {
   "A blue flower for Pip! She loves it.": {
    "file": "pips-big-paddle/0c3a220bc2.m4a",
@@ -2013,6 +2013,44 @@
     ]
    ]
   },
+  "Luna gives a tiny “Awoo!” Merry Christmas, Aditya!": {
+   "file": "the-snowy-surprise/c6b8bc9d5b.m4a",
+   "duration": 3.64,
+   "words": [
+    [
+     0.141,
+     0.402
+    ],
+    [
+     0.463,
+     0.664
+    ],
+    [
+     0.744,
+     0.784
+    ],
+    [
+     0.845,
+     1.227
+    ],
+    [
+     1.408,
+     1.669
+    ],
+    [
+     2.192,
+     2.453
+    ],
+    [
+     2.534,
+     2.976
+    ],
+    [
+     3.117,
+     3.6
+    ]
+   ]
+  },
   "Luna gives a tiny “Awoo!” Merry Christmas, friend!": {
    "file": "the-snowy-surprise/767a3986ca.m4a",
    "duration": 3.54,
@@ -2233,6 +2271,76 @@
     ]
    ]
   },
+  "Matt and Misha are building a snow friend for Aditya. A special surprise, just for you!": {
+   "file": "the-snowy-surprise/70cdd666bb.m4a",
+   "duration": 5.42,
+   "words": [
+    [
+     0.141,
+     0.361
+    ],
+    [
+     0.442,
+     0.522
+    ],
+    [
+     0.562,
+     0.903
+    ],
+    [
+     1.064,
+     1.164
+    ],
+    [
+     1.225,
+     1.546
+    ],
+    [
+     1.606,
+     1.646
+    ],
+    [
+     1.726,
+     1.927
+    ],
+    [
+     2.048,
+     2.248
+    ],
+    [
+     2.288,
+     2.389
+    ],
+    [
+     2.469,
+     2.871
+    ],
+    [
+     3.453,
+     3.493
+    ],
+    [
+     3.573,
+     3.935
+    ],
+    [
+     4.015,
+     4.477
+    ],
+    [
+     4.617,
+     4.798
+    ],
+    [
+     4.838,
+     4.938
+    ],
+    [
+     5.019,
+     5.3
+    ]
+   ]
+  },
   "Matt and Misha are building a snow friend for friend. A special surprise, just for you!": {
    "file": "the-snowy-surprise/0700b86412.m4a",
    "duration": 5.4,
@@ -2429,6 +2537,40 @@
     ],
     [
      4.038,
+     4.279
+    ]
+   ]
+  },
+  "Matt whispers, “Merry Christmas, Aditya! Good night!”": {
+   "file": "the-snowy-surprise/2999c13489.m4a",
+   "duration": 4.46,
+   "words": [
+    [
+     0.181,
+     0.402
+    ],
+    [
+     0.502,
+     0.984
+    ],
+    [
+     1.788,
+     2.069
+    ],
+    [
+     2.15,
+     2.632
+    ],
+    [
+     2.853,
+     3.355
+    ],
+    [
+     3.777,
+     3.938
+    ],
+    [
+     4.018,
      4.279
     ]
    ]
@@ -2760,6 +2902,44 @@
     [
      2.918,
      3.139
+    ]
+   ]
+  },
+  "Now the scarf. Which color would Aditya like?": {
+   "file": "the-snowy-surprise/d1a2119901.m4a",
+   "duration": 3.69,
+   "words": [
+    [
+     0.18,
+     0.341
+    ],
+    [
+     0.441,
+     0.521
+    ],
+    [
+     0.602,
+     1.003
+    ],
+    [
+     1.644,
+     1.805
+    ],
+    [
+     1.925,
+     2.226
+    ],
+    [
+     2.286,
+     2.427
+    ],
+    [
+     2.567,
+     3.008
+    ],
+    [
+     3.108,
+     3.369
     ]
    ]
   },
@@ -3577,60 +3757,6 @@
     ]
    ]
   },
-  "The sun is going down, but Bo the bunny could not sleep.": {
-   "file": "goodnight-bo/4688fd985a.m4a",
-   "duration": 4.077,
-   "words": [
-    [
-     0.141,
-     0.221
-    ],
-    [
-     0.341,
-     0.522
-    ],
-    [
-     0.643,
-     0.703
-    ],
-    [
-     0.763,
-     1.024
-    ],
-    [
-     1.104,
-     1.365
-    ],
-    [
-     1.787,
-     1.908
-    ],
-    [
-     2.088,
-     2.249
-    ],
-    [
-     2.43,
-     2.51
-    ],
-    [
-     2.59,
-     2.851
-    ],
-    [
-     2.952,
-     3.113
-    ],
-    [
-     3.213,
-     3.394
-    ],
-    [
-     3.514,
-     3.856
-    ]
-   ]
-  },
   "The sun is going down. Pip feels sleepy and happy.": {
    "file": "pips-big-paddle/09a07a7737.m4a",
    "duration": 3.89,
@@ -3674,6 +3800,60 @@
     [
      3.268,
      3.77
+    ]
+   ]
+  },
+  "The sun was going down, but Bo the bunny could not sleep.": {
+   "file": "goodnight-bo/4bb5167a91.m4a",
+   "duration": 4.454,
+   "words": [
+    [
+     0.1,
+     0.201
+    ],
+    [
+     0.281,
+     0.482
+    ],
+    [
+     0.582,
+     0.702
+    ],
+    [
+     0.782,
+     1.083
+    ],
+    [
+     1.164,
+     1.485
+    ],
+    [
+     2.167,
+     2.287
+    ],
+    [
+     2.428,
+     2.588
+    ],
+    [
+     2.769,
+     2.849
+    ],
+    [
+     2.929,
+     3.21
+    ],
+    [
+     3.29,
+     3.451
+    ],
+    [
+     3.531,
+     3.712
+    ],
+    [
+     3.872,
+     4.213
     ]
    ]
   },
@@ -3728,6 +3908,60 @@
     [
      3.929,
      4.31
+    ]
+   ]
+  },
+  "They wrap a present for Aditya. A special surprise, just for you!": {
+   "file": "the-snowy-surprise/b1dfa89631.m4a",
+   "duration": 5.03,
+   "words": [
+    [
+     0.12,
+     0.24
+    ],
+    [
+     0.341,
+     0.561
+    ],
+    [
+     0.661,
+     0.701
+    ],
+    [
+     0.741,
+     1.102
+    ],
+    [
+     1.162,
+     1.283
+    ],
+    [
+     1.363,
+     1.824
+    ],
+    [
+     2.585,
+     2.625
+    ],
+    [
+     2.685,
+     3.046
+    ],
+    [
+     3.126,
+     3.627
+    ],
+    [
+     4.108,
+     4.309
+    ],
+    [
+     4.409,
+     4.509
+    ],
+    [
+     4.589,
+     4.95
     ]
    ]
   },

@@ -50,7 +50,7 @@ RAW = WORK / "narr/raw"           # raw model takes, not committed
 MODEL_ID = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
 MODEL_LICENSE = "Apache-2.0"
 SR = 24000
-CHILD_NAMES = ["Aditi", "friend"]        # DATA.child default, and the no-name default
+CHILD_NAMES = ["Aditi", "Aditya", "friend"]   # DATA.child default, the second child, and the no-name default
 HINT_LINES = ["Let's do it together!"]   # beginHelp(): the 16 s auto-help line
 BEDTIME_TEMPO = 0.85                     # prototype rate 0.82; the brief asks for about 0.85
 MAX_TRIES = 4                            # first take + up to 3 re-renders with new seeds
@@ -68,7 +68,7 @@ COS_FLOOR = 0.75
 WER_MAX = 0.2
 CONF_MIN = 0.75
 
-NOTES = ("Key of each clip: the spoken text after fill-ins ({child} -> Aditi or friend, {color} -> the picked colour) "
+NOTES = ("Key of each clip: the spoken text after fill-ins ({child} -> Aditi, Aditya or friend, {color} -> the picked colour) "
          "normalised as: trim, then collapse every run of whitespace to one space (JS: s.trim().replace(/\\s+/g,' ')). "
          "words[i] = [start, end] seconds of token i of text.split(/\\s+/) with blanks removed, so index i lights word i "
          "(a hyphenated token such as Blub-blub! is one word). Clip files are relative to this directory; "
@@ -632,6 +632,13 @@ def cmd_report(args):
         out += ["## D vs D2 (locked clone)", "",
                 f"Speaker-embedding cosine (Base model's own speaker encoder), D sample vs D2-locked: "
                 f"**{d2['cos_whole']}** whole sample; per line {d2['cos_lines']} (mean {d2['cos_lines_mean']}).", ""]
+    if st.get("name_check"):
+        out += ["## Name check: Aditya (task 1558)", "",
+                "Listen proxy: faster-whisper transcripts of the finished m4a clips (CPU, int8, language en, no prompt). "
+                "Two models; no person has listened to these as part of this check.", "",
+                "| text | medium.en heard | large-v3-turbo heard |", "|---|---|---|"]
+        out += [f"| {c['text']} | {c['medium.en']} | {c['large-v3-turbo']} |" for c in st["name_check"]]
+        out += [""]
     out += ["## Still failing / flagged", ""]
     for l, f in bad:
         e = st["clips"].get(clip_hash(l["text"], l["mode"]), {})
@@ -681,7 +688,7 @@ def cmd_page(args):
                      "choose": {pg["id"]: [o["next"] for o in pg["help"]["options"]] for pg in s["pages"] if pg["help"]["type"] == "choose"},
                      "next": {pg["id"]: pg.get("next") for pg in s["pages"]}})
     common = [{"text": t} for t in HINT_LINES]
-    html = PAGE_TMPL.replace("__DATA__", json.dumps({"stories": data, "common": common, "manifest": man["clips"], "base": rel}, ensure_ascii=False))
+    html = PAGE_TMPL.replace("__DATA__", json.dumps({"stories": data, "common": common, "manifest": man["clips"], "base": rel, "names": CHILD_NAMES}, ensure_ascii=False))
     PAGE.write_text(html); print(PAGE)
 
 
@@ -704,13 +711,14 @@ small{color:#8a7a6a}
 <h1>Giggle Hollow narration</h1>
 <p>Voice D, locked with a voice clone. Press ▶ on a line, or "Play whole story". The highlighted word follows the timings in
 <code>manifest.json</code>, so a word lit early or late is a timing bug.
-<label><input type="checkbox" id="friend"> no-name default ("friend" instead of "Aditi")</label></p>
+<label>Child's name: <select id="name"></select></label> <small>("friend" is the no-name default)</small></p>
 <div id="root"></div><audio id="au" preload="auto"></audio>
 <script>
 const D=__DATA__;
 const au=document.getElementById('au');let cur=null,raf=0,queue=null;
 const key=(t)=>t;
-function nameIdx(){return document.getElementById('friend').checked?1:0}
+const sel=document.getElementById('name');D.names.forEach((n,i)=>sel.add(new Option(n,i)));
+function nameIdx(){return Number(sel.value)}
 function mk(text,label){
   const c=D.manifest[text];const row=document.createElement('div');row.className='line'+(c?'':' miss');
   const tag=document.createElement('div');tag.className='tag';tag.textContent=label;row.append(tag);
@@ -753,7 +761,7 @@ function build(){
   const h=document.createElement('h2');h.textContent='Common lines';root.append(h);
   D.common.forEach(c=>root.append(mk(c.text,'hint')));
 }
-document.getElementById('friend').onchange=()=>{queue=null;stop();build()};
+sel.onchange=()=>{queue=null;stop();build()};
 build();
 </script></body></html>
 """

@@ -1,6 +1,13 @@
 package com.code7.kidsstories.narration
 
+import com.code7.kidsstories.engine.fillIns
+import com.code7.kidsstories.settings.AppSettings
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -32,6 +39,54 @@ class ClipNarratorManifestTest {
             assertEquals(1, played.size)
             assertEquals(4, played.single().size)
         }
+
+    /** Task 1558: with the name setting at "Aditya", every bundled `{child}` line plays its own clip. */
+    @Test
+    fun everyChildLineHasAClipForTheNameAditya() =
+        runTest {
+            val settings = AppSettings().apply { childName = "Aditya" }
+            val lines =
+                childLineTemplates().flatMap { (template, colors) ->
+                    colors.map { fillIns(template, settings.childName, it) }
+                }
+            assertTrue(lines.isNotEmpty(), "no {child} lines found in the bundled stories")
+
+            val said = mutableListOf<String>()
+            val read = mutableListOf<String>()
+            val narrator =
+                ClipNarrator(
+                    inner = { RecordingNarrator(said) },
+                    clipPlayer = { RecordingPlayer(mutableListOf()) },
+                    loadManifest = { manifestFile.readText() },
+                    readClip = { path ->
+                        File("src/commonMain/composeResources/$path").readBytes().also { read += path }
+                    },
+                )
+            lines.forEach { narrator.say(it, rate = 1f) {} }
+
+            assertEquals(emptyList(), said, "lines that fell back to the platform voice")
+            assertEquals(lines.distinct().size, read.distinct().size)
+        }
+
+    /** Every `{child}` line the player speaks, with the colours its `{color}` can take (one null when it has none). */
+    private fun childLineTemplates(): List<Pair<String, List<String?>>> =
+        File("../stories/samples/edited")
+            .listFiles { file -> file.extension == "json" }
+            .orEmpty()
+            .flatMap { file ->
+                Json
+                    .parseToJsonElement(file.readText())
+                    .jsonObject
+                    .getValue("pages")
+                    .jsonArray
+            }.flatMap { page ->
+                val help = page.jsonObject.getValue("help").jsonObject
+                val colors = help["options"]?.jsonArray.orEmpty().mapNotNull { (it as? JsonPrimitive)?.content }
+                listOfNotNull(page.jsonObject["text"], help["prompt"], help["after"])
+                    .mapNotNull { (it as? JsonPrimitive)?.contentOrNull }
+                    .filter { "{child}" in it }
+                    .map { line -> line to if ("{color}" in line) colors else listOf(null) }
+            }
 
     @Test
     fun unreadableManifestFallsBackToThePlatformVoiceForEveryLine() =

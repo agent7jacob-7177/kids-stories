@@ -58,6 +58,7 @@ import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.art.generated.CelestialGeo
 import com.code7.kidsstories.art.generated.SettingGeo
 import com.code7.kidsstories.content.Scene
+import com.code7.kidsstories.engine.GivenState
 import com.code7.kidsstories.engine.StoryMemory
 import org.jetbrains.compose.resources.painterResource
 import kotlin.math.floor
@@ -89,6 +90,9 @@ import kotlin.math.sqrt
  * Task 1482 added: a hidden friend that is not in [revealed] peeks from behind its hiding prop (player.css
  * `.friend.hiding`); a friend that is revealed arcs from there to its spot; [glowProps] are drawn with a glow; the
  * lantern and window halos and the firefly's glow pulse when [animate] is true.
+ *
+ * Task 2190 added: [given] is what the path so far has given away (`GivenRules`): given things leave the ground and
+ * show on the friend (scarf worn, blanket over its feet, a present held in front) or at the prop they were dragged to.
  */
 @Suppress("LongMethod", "LongParameterList")
 @Composable
@@ -108,8 +112,9 @@ fun SceneView(
     friendLook: (id: String) -> FriendLook = { FriendLook.None },
     celestialBliss: Boolean = false,
     glowProps: Set<TargetRef.Prop> = emptySet(),
+    given: GivenState = GivenState.None,
 ) {
-    val layout = remember(scene, revealed) { layoutScene(scene, revealed) }
+    val layout = remember(scene, revealed, given) { layoutScene(scene, revealed, given) }
     val geo = requireNotNull(ArtGeometry.SETTINGS[scene.setting]) { "Unknown setting: ${scene.setting}" }
     val night = scene.time == "night"
     val animated =

@@ -73,6 +73,60 @@ One JSON object per story, `stories/<pack>/<id>.json`.
 The player waits for the help moment, glows the target after a few seconds, and does it by itself
 after about 15 seconds, so no child gets stuck.
 
+## Given things (task 2190)
+
+A thing the child gives stays given. The story file carries nothing for this: the player works it out from the
+help moments on the path the child actually took (pages finished, in order, with the colour picked on each colour
+moment). One pure rule does it: `GivenRules.stateFor` in the app (`shared/.../engine/GivenThings.kt`) and
+`GIVEN.stateFor` in the prototype (`prototype/src/given.js`); the review page draws the state of the shortest path
+to each page. The state is rebuilt from the path, never saved, so "Read again" and reopening a story start clean.
+
+**What gives.** A `drag` moment gives `item` to `to`. A `color` moment on `scarf` gives the scarf to the friend whose
+possessive and the scarf are in the prompt ("What color should Fern's scarf be?"), if that friend is on the page;
+with no such friend (the prompt says "the scarf") nothing is given. Colour picks on any other prop (blanket, flower,
+gift) only recolour it where it lies. A page the path did not go through gives nothing, even when another fork
+reaches the same later page: only the fork taken counts.
+
+**From when.** From the page after the moment. On the moment's own page the drag or colour moment draws the result
+itself.
+
+| Given | To | What the child sees on later pages |
+|---|---|---|
+| `scarf` | a friend | worn: on the neck, in front of the body and behind the chin, in the picked colour |
+| `blanket` | a friend | over the friend: lying across its feet, in the picked colour |
+| `gift`, `flower`, `lantern`, any other prop | a friend | held: in front of the friend, in its colour if one was picked |
+| `apple`, `cookie`, `acorn`, `carrot` | a friend | eaten: gone, and not drawn anywhere (the drag moment already shows it eaten) |
+| any prop | a prop (the acorn to the blanket, the lantern to the log) | stays at that prop, on top of it |
+| `carrot`, `scarf` | the snowman | the snowman's nose and scarf, as before (`snowmanStartItems` and the engine's memory) |
+
+**Drawn once.** What is given is not also lying on the ground. A page lists `count` copies of a kind; each give
+takes one off, so later pages show at most (copies on the page where it was given - 1) of that kind, and never more
+than the page itself lists. Four cookies, one eaten: three cookies on the next pages, and a page that already lists
+three still shows three. The copy taken off is the last one, so the others keep their places and `count` moments keep
+working.
+
+**A page that asks for the thing.** A page whose help moment is about the given kind (`tap`, `rub`, `say`, `count`,
+`find` on it, `color` it, `drag` it) shows it where the page puts it, on the ground, and not on the friend, so the
+child can still tap, rub, colour, count or drag it. The next page without such a moment shows it with its holder
+again (or, for a thing dragged there again, with the new holder as well).
+
+**Colour.** A given thing takes the colour picked before it was given, or else the first pick after. A later pick
+does not recolour it (it is the thing on the ground that the later pick colours). No pick: the thing's own colour.
+
+**The friend.**
+
+- Hidden (`spot: hidden`, still peeking behind its prop): a scarf shows above the prop; things lower down are behind
+  the prop. It keeps everything when it steps out.
+- On another spot, in the water or in the tree: the thing goes with the friend.
+- Asleep (pose `sleepy`) or worried: nothing changes.
+- Not on the page: the thing is with the friend, off stage: it is not drawn, and not on the ground either. It is
+  back when the friend is.
+- Two friends given the same kind (a flower to Luna, later one to Pip): each keeps its own. A friend given the same
+  kind twice keeps one.
+
+**The end screen** uses the path alone (it is not told the colours): things given by a drag are shown, a scarf given
+only by a colour pick is not.
+
 ## Story shape
 
 - Exactly 2 choose pages, and every path passes both.

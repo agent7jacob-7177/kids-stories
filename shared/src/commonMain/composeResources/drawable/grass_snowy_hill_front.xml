@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="1180dp" android:height="820dp"
-    android:viewportWidth="1180" android:viewportHeight="820">
+    android:width="1180dp" android:height="70dp"
+    android:viewportWidth="1180" android:viewportHeight="70">
+  <group android:translateX="0" android:translateY="-750">
   <path android:pathData="M92 826 Q92.5 802.912 91 787.52 Q101.3 804.836 108 826Z M100 826 Q103.4 794.8 108 774 Q114.4 797.4 120 826Z M113 826 Q119.3 799.168 131 781.28 Q129.2 801.404 131 826Z M126 826 Q132.4 807.28 145 794.8 Q140.1 808.84 140 826Z" android:fillColor="#FFFBEF" android:strokeColor="#FFFBEF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
   <path android:pathData="M219 826 Q219.5 800.4256 218 783.376 Q228.3 802.5568 235 826Z M227 826 Q230.4 791.44 235 768.4 Q241.4 794.32 247 826Z M240 826 Q246.29999999999998 796.2784 258 776.4639999999999 Q256.2 798.7552 258 826Z M253 826 Q259.40000000000003 805.264 272 791.44 Q267.1 806.992 267 826Z" android:fillColor="#FFFBEF" android:strokeColor="#FFFBEF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
   <path android:pathData="M343 826 Q343.5 797.9392 342 779.232 Q352.3 800.2776 359 826Z M351 826 Q354.4 788.08 359 762.8 Q365.4 791.24 371 826Z M364 826 Q370.3 793.3888 382 771.648 Q380.2 796.1064 382 826Z M377 826 Q383.40000000000003 803.248 396 788.08 Q391.1 805.144 391 826Z" android:fillColor="#FFFBEF" android:strokeColor="#FFFBEF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
@@ -18,4 +19,5 @@
   <path android:pathData="M826 826 Q826.5 797.3176 825 778.196 Q835.3 799.7078 842 826Z M834 826 Q837.4 787.24 842 761.4 Q848.4 790.47 854 826Z M847 826 Q853.3000000000001 792.6664 865 770.444 Q863.2 795.4442 865 826Z M860 826 Q866.4 802.744 879 787.24 Q874.1 804.682 874 826Z" android:fillColor="#A8905C"/>
   <path android:pathData="M979 826 Q979.5 801.6688 978 785.448 Q988.3 803.6964 995 826Z M987 826 Q990.4 793.12 995 771.2 Q1001.4 795.86 1007 826Z M1000 826 Q1006.3000000000001 797.7232 1018 778.872 Q1016.2 800.0796 1018 826Z M1013 826 Q1019.4 806.272 1032 793.12 Q1027.1 807.916 1027 826Z" android:fillColor="#B89E6A"/>
   <path android:pathData="M1108 826 Q1108.5 799.1824 1107 781.304 Q1117.3 801.4172 1124 826Z M1116 826 Q1119.4 789.76 1124 765.6 Q1130.4 792.78 1136 826Z M1129 826 Q1135.3 794.8336 1147 774.056 Q1145.2 797.4308 1147 826Z M1142 826 Q1148.3999999999999 804.256 1161 789.76 Q1156.1 806.068 1156 826Z" android:fillColor="#A8905C"/>
+  </group>
 </vector>

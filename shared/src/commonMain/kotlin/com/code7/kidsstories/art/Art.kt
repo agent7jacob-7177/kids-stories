@@ -77,8 +77,8 @@ object Art {
     }
 
     /**
-     * The front grass of a setting, one row per drawing, both 1180 x 820 stage units at the stage origin
-     * (task 1966). BACK is the smaller, lighter row.
+     * The front grass of a setting, one row per drawing, both 1180 x 70 stage units, the strip from
+     * stage y 750 to the bottom edge (task 1966). BACK is the smaller, lighter row.
      */
     fun grass(
         setting: String,

@@ -100,6 +100,10 @@ internal object SceneConstants {
     const val PROP_SHADOW_MIN_RY = 4f
     const val PROP_SHADOW_ALPHA = 0.15f
 
+    /** The strip the front grass fills, as `export_art.mjs` GRASS_TOP cuts it. */
+    const val GRASS_TOP = 750f
+    const val GRASS_H = 70f
+
     /**
      * On snow the ground shadows are stronger, a little wider and a cool blue-grey, so white Bo, the snowman and the
      * snow pile stand out (task 1966; note N642).

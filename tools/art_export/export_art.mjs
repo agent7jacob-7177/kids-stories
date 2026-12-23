@@ -189,9 +189,11 @@ for (const [sid, set] of Object.entries(ART.SETTINGS)) {
     }
   }
 }
-// The front grass (task 1966): two rows per setting, each its own stage-sized item so SCENE can shadow and tint them.
+// The front grass (task 1966): two rows per setting, each its own item so SCENE can shadow and tint them.
+// Only the strip the grass fills (stage y 750 to 820): a stage-sized vector costs about 16 MB of bitmap on a tablet.
+const GRASS_TOP = 750;
 for (const [sid, rows] of Object.entries(ART.GRASS)) {
-  for (const row of ['back', 'front']) add(`grass_${id(sid)}_${row}`, `<svg viewBox="0 0 1180 820" width="1180" height="820">${rows[row]}</svg>`);
+  for (const row of ['back', 'front']) add(`grass_${id(sid)}_${row}`, `<svg viewBox="0 0 1180 ${820 - GRASS_TOP}" width="1180" height="${820 - GRASS_TOP}"><g transform="translate(0 ${-GRASS_TOP})">${rows[row]}</g></svg>`);
 }
 add('sun', removeGroup(ART.SUN, 'eh'));
 add('moon', removeGroup(ART.MOON, 'eh'));

@@ -2,6 +2,9 @@ package com.code7.kidsstories.stage
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.BlendMode
@@ -26,18 +29,25 @@ internal fun GrassLayer(
     val tint = grassTint(scene.time)
     SceneLayer {
         Box(Modifier.fillMaxSize().pop(ctx, SceneConstants.POP_DELAY_FRIENDS)) {
-            PaperImage(
-                painterResource(Art.grass(scene.setting, GrassRow.BACK)),
-                ctx,
-                colorFilter = tint,
-                depth = ShadowDepth.GRASS_BACK,
-            )
-            PaperImage(
-                painterResource(Art.grass(scene.setting, GrassRow.FRONT)),
-                ctx,
-                colorFilter = tint,
-                depth = ShadowDepth.GRASS_FRONT,
-            )
+            val strip =
+                Modifier
+                    .offset(y = ctx.u(SceneConstants.GRASS_TOP))
+                    .fillMaxWidth()
+                    .height(ctx.u(SceneConstants.GRASS_H))
+            Box(strip) {
+                PaperImage(
+                    painterResource(Art.grass(scene.setting, GrassRow.BACK)),
+                    ctx,
+                    colorFilter = tint,
+                    depth = ShadowDepth.GRASS_BACK,
+                )
+                PaperImage(
+                    painterResource(Art.grass(scene.setting, GrassRow.FRONT)),
+                    ctx,
+                    colorFilter = tint,
+                    depth = ShadowDepth.GRASS_FRONT,
+                )
+            }
         }
     }
 }

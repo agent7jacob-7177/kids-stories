@@ -18,11 +18,16 @@ import androidx.compose.ui.graphics.PaintingStyle
 import androidx.compose.ui.graphics.PointMode
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import kotlin.math.max
 import kotlin.math.pow
+import kotlin.math.roundToInt
 import kotlin.math.sqrt
 import kotlin.random.Random
 
@@ -109,34 +114,48 @@ internal fun ShadowDepth.taps(): ShadowTaps = shadowTapsByDepth.getValue(this)
 
 /**
  * The warm light and the soft edge shade of the approved scenes (render_kit.py `.light`): a warm glow high on the
- * right and a faint brown vignette. Two radial gradients, no blur filter. Plain alpha over the finished scene.
+ * right and a faint brown vignette. Both are smooth, so they are drawn once into one small picture that is stretched
+ * over the finished scene: one plain draw per frame, no gradients and no blur filter.
  */
 internal fun Modifier.sceneLight(): Modifier =
     drawBehind {
-        drawEllipseGradient(
-            Offset(size.width * LightSpec.X, size.height * LightSpec.Y),
-            Brush.radialGradient(
-                0f to LookColors.LightWarm,
-                LightSpec.WARM_STOP to LookColors.LightWarm.copy(alpha = 0f),
-                1f to LookColors.LightWarm.copy(alpha = 0f),
-                center = Offset.Zero,
-                radius = 1f,
-            ),
-        )
-        drawEllipseGradient(
-            Offset(size.width * 0.5f, size.height * LightSpec.VIGNETTE_Y),
-            Brush.radialGradient(
-                0f to LookColors.Vignette.copy(alpha = 0f),
-                LightSpec.VIGNETTE_START to LookColors.Vignette.copy(alpha = 0f),
-                1f to LookColors.Vignette,
-                center = Offset.Zero,
-                radius = 1f,
-            ),
-            LightSpec.VIGNETTE_REACH,
-        )
+        drawImage(lightPicture, dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()))
     }
 
+private val lightPicture: ImageBitmap by lazy {
+    val bitmap = ImageBitmap(LightSpec.PICTURE_W, LightSpec.PICTURE_H)
+    val area = Size(LightSpec.PICTURE_W.toFloat(), LightSpec.PICTURE_H.toFloat())
+    CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(bitmap), area) { drawLight() }
+    bitmap
+}
+
+private fun DrawScope.drawLight() {
+    drawEllipseGradient(
+        Offset(size.width * LightSpec.X, size.height * LightSpec.Y),
+        Brush.radialGradient(
+            0f to LookColors.LightWarm,
+            LightSpec.WARM_STOP to LookColors.LightWarm.copy(alpha = 0f),
+            1f to LookColors.LightWarm.copy(alpha = 0f),
+            center = Offset.Zero,
+            radius = 1f,
+        ),
+    )
+    drawEllipseGradient(
+        Offset(size.width * 0.5f, size.height * LightSpec.VIGNETTE_Y),
+        Brush.radialGradient(
+            0f to LookColors.Vignette.copy(alpha = 0f),
+            LightSpec.VIGNETTE_START to LookColors.Vignette.copy(alpha = 0f),
+            1f to LookColors.Vignette,
+            center = Offset.Zero,
+            radius = 1f,
+        ),
+        LightSpec.VIGNETTE_REACH,
+    )
+}
+
 private object LightSpec {
+    const val PICTURE_W = 295
+    const val PICTURE_H = 205
     const val X = 0.84f
     const val Y = 0.24f
     const val WARM_STOP = 0.5f

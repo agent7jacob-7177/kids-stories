@@ -111,7 +111,7 @@ class ArtContactSheetTest {
                         "grass_${id.replace('-', '_')}_${row.name.lowercase()}",
                         Art.grass(id, row),
                         ArtGeometry.STAGE_W.toFloat(),
-                        ArtGeometry.STAGE_H.toFloat(),
+                        GRASS_STRIP_H,
                     )
             }
         }
@@ -154,6 +154,7 @@ class ArtContactSheetTest {
 
     private companion object {
         const val SUN_SIZE = 150f
+        const val GRASS_STRIP_H = 70f
         const val MOON_SIZE = 170f
         const val CLOUD_W = 160f
         const val CLOUD_H = 100f

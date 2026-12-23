@@ -43,8 +43,8 @@ JS = """
     w = ART.PROPS[a].w + 80; h = ART.PROPS[a].h + 80;
     html = `<div class="prop p-${a}${part && !part.startsWith('ff-') ? ' has-nose has-scarf' : ''}${dim ? ' dim' : ''}" style="position:static;transform:none"><div class="pp">${only}${svg}</div></div>`;
   } else if (kind === 'grass') {
-    w = 1180; h = 820;
-    html = `<svg viewBox="0 0 1180 820" width="1180" height="820">${ART.GRASS[a][b]}</svg>`;
+    w = 1180; h = 70;
+    html = `<svg viewBox="0 750 1180 70" width="1180" height="70">${ART.GRASS[a][b]}</svg>`;
   } else if (kind === 'setting') {
     const set = ART.SETTINGS[a]; w = 1180; h = 820;
     html = `<svg viewBox="0 0 1180 820" width="1180" height="820">${set[b]}</svg>`;

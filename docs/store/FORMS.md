@@ -2,7 +2,7 @@
 
 Task 1990. Settled: name Giggle Hollow, free, US first, no purchases, subscriptions or ads, no accounts, no analytics (`docs/PLAN.md`); age band Apple 5 and under, Google 5 and under plus 6-8 and the AI wording (`docs/STORE_COMPLIANCE.md` sections 1 and 4); support address support@agent7jacob.com; privacy page <https://agent7jacob.com/privacy/giggle-hollow/>; story downloads on by default. Limits and sources: `SOURCES.md`. The texts: `texts.json`. The claims and their proof: `CLAIMS.md`.
 
-Status words: **Answer** (fill in as written), **OPEN** (hangs on whether GitHub seeing an IP address counts as collection; both readings given; decided at #2101), **UNVERIFIED** (the exact form wording was not readable). Jacob does the final click at #1995.
+Status words: **Answer** (fill in as written), **DECIDED** (the owner decided on 2026-12-23, #2101), **UNVERIFIED** (the exact form wording was not readable). Jacob does the final click at #1995.
 
 ## 1. App Store Connect
 
@@ -11,7 +11,7 @@ Status words: **Answer** (fill in as written), **OPEN** (hangs on whether GitHub
 | Name, subtitle, promotional text, keywords, description, What's New, support URL, privacy URL | `texts.json`, `apple` |
 | Support URL | The privacy page, because it holds the contact address. **OPEN for Jacob**: a dedicated support page would be better, none exists |
 | Marketing URL | leave empty |
-| Copyright | **Jacob decides** the owner name and year. The privacy page names the publisher; that name is not repeated here |
+| Copyright | 2026 and the owner's name, the same as on our other apps' listings (**DECIDED** 2026-12-23) |
 | Price | Free. Availability: United States first (#1350) |
 | Primary category | **UNVERIFIED**: Apple's category list was not read. Pick the nearest of Books or Entertainment; avoid Education (we make no learning claim) |
 | Kids Category | Yes ("Made for Kids"), age band **5 and under**. Apple's help says the choice cannot be changed once App Review approves the app (summary). A one-way door, decided in `STORE_COMPLIANCE.md` section 1 |
@@ -50,10 +50,10 @@ The new descriptors (Shared Location, Dating and Relationships) are due for all 
 | Part | Answer |
 |---|---|
 | Privacy policy URL | <https://agent7jacob.com/privacy/giggle-hollow/> |
-| Do you or your third-party partners collect data from this app? | **OPEN.** Reading A: **No** ("No, we do not collect data from this app" gives "Data Not Collected"). Apple defines collect as off-device transmission "in a way that allows you and/or your third-party partners to access it for a period longer than what is necessary to service the transmitted request in real time", and says an IP address "sent on a server call and not retained" need not be disclosed. We never receive any data and never see GitHub's logs; the app's name, the file and the IP address reach only GitHub, the web host. Reading B: if GitHub's retained logs make GitHub our "third-party partner" collecting an IP address, Apple says to declare the relevant types by use; the nearest are Coarse Location, Device ID or Diagnostics, none of them clearly right (**UNVERIFIED**). Needs the lawyer review, #2101 |
+| Do you or your third-party partners collect data from this app? | **DECIDED: No** ("No, we do not collect data from this app", shown as "Data Not Collected"). Basis: Apple defines collect as off-device transmission "in a way that allows you and/or your third-party partners to access it for a period longer than what is necessary to service the transmitted request in real time", and says an IP address "sent on a server call and not retained" need not be disclosed. We never receive any data and never see GitHub's logs. Known doubt: GitHub, the web host, may keep the IP address of a download in its own logs. No lawyer has checked this |
 | Tracking | No. Matches `iosApp/iosApp/PrivacyInfo.xcprivacy` (no tracking, no collected data) |
 
-If the answer becomes B, `PrivacyInfo.xcprivacy` and the privacy page change in the same release (G1, #2100).
+If the answer ever becomes yes, `PrivacyInfo.xcprivacy` and the privacy page change in the same release (G1, #2100).
 
 ## 2. Google Play Console
 
@@ -85,9 +85,9 @@ The questionnaire's questions are not on the help page, so they are **UNVERIFIED
 
 | Question | Answer |
 |---|---|
-| Does your app collect or share any required user data types? | **OPEN.** Reading A: **No.** Google defines collect as "transmitting data from your app off a user's device". Our download sends only the request for a public file. The app itself sends nothing about the user (name, play, device identifiers). Reading B: the request carries an IP address to GitHub Pages, and Google says "approximate location that is inferred, such as via IP address ... must be disclosed" and to "disclose your collection, use and sharing of IP addresses based on their particular usage and practices". We do not infer location from it. If B: Approximate location, collected (not shared if GitHub counts as a service provider, UNVERIFIED), purpose App functionality, not optional if downloads are on. Decided at #2101 |
+| Does your app collect or share any required user data types? | **DECIDED: No.** Basis: the download sends only the request for a public file; the app sends nothing about the user (name, play, device identifiers), and we infer nothing from the request. Known doubt: Google also says to disclose "collection, use and sharing of IP addresses based on their particular usage and practices", and GitHub Pages sees the IP address. No lawyer has checked this. If Google objects: Approximate location, collected, purpose App functionality |
 | Data encrypted in transit | Yes (HTTPS only, `docs/PACK_FORMAT.md` section 8). The form asks this only if data is collected |
-| Users can request deletion | The app holds nothing on a server, so there is nothing to delete; only asked if A is not chosen |
+| Users can request deletion | The app holds nothing on a server, so there is nothing to delete; only asked if the answer above is yes |
 | Independent security review | No |
 | Families commitment | Yes, the app follows the Families policy (UNVERIFIED label wording) |
 
@@ -107,8 +107,8 @@ Compared on 2026-12-22 with the live page (effective 2026-12-22). No disagreemen
 | Link behind the gate | review notes, listings | one link in the grown-up area behind a 3-second hold and a multiplication question | yes |
 | AI wording | listings, in the same words as `AboutScreen.kt` | same meaning | yes |
 | Permissions | "no camera, microphone, location, contacts or notifications" | same, plus internet and network state on Android | yes |
-| Name of the publisher | not in the listings; Apple copyright is Jacob's choice | the page names the publisher | open: choose the same name for the stores' developer name |
+| Name of the publisher | copyright line as on our other apps | the page names the publisher | check on the live forms that they are the same |
 | COPPA or other law | never mentioned | never mentioned | yes |
-| IP address collected? | OPEN (sections 1.2 and 2.3) | says GitHub can see it, and that the publisher gets no logs | the page does not say whether this counts as collection. It must match the final answer (#2101) |
+| IP address collected? | No (sections 1.2 and 2.3) | says GitHub can see it, and that the publisher gets no logs | yes: both say that we collect nothing and that GitHub, as the host, sees the request |
 
-If #2101 changes the answer, the privacy page, `PrivacyInfo.xcprivacy`, both store forms and the "Data" lines of the listing change together.
+If this answer is ever changed, the privacy page, `PrivacyInfo.xcprivacy`, both store forms and the "Data" lines of the listing change together.

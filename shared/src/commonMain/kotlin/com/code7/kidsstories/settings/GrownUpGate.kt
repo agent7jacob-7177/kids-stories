@@ -53,6 +53,8 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -63,6 +65,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -84,6 +87,8 @@ private object GateConst {
     const val RING_DP = 74
     const val PRESS_SCALE = 0.92f
     const val MAX_DIGITS = 3
+    const val COMPACT_UNDER_DP = 480
+    const val COMPACT_BUTTON_DP = 52
     const val MAX_WRONG = 3
     const val BANNER_TEXT = "Grown-ups: hold for 3 seconds"
 }
@@ -251,7 +256,8 @@ private fun GateLock(
 
 /**
  * The question, centred over the screen. A dialog window blocks the scene behind it; the scrim, system Back and
- * Cancel close it. All its state lives here, so closing (or passing) and opening again starts clean.
+ * Cancel close it. On a phone held sideways the field and the buttons share one row, so all of it fits above the
+ * keyboard (task 1987). All its state lives here, so closing (or passing) and opening again starts clean.
  */
 @Suppress("LongMethod")
 @Composable
@@ -279,6 +285,14 @@ private fun GateQuestionDialog(
             }
         }
     }
+    // Read from the screen, not from the space left by the keyboard: a layout that changed when the keyboard came up
+    // would move the field and close the keyboard again.
+    val compact =
+        with(LocalDensity.current) {
+            LocalWindowInfo.current.containerSize.height
+                .toDp()
+        } <
+            GateConst.COMPACT_UNDER_DP.dp
     LaunchedEffect(Unit) { focus.requestFocus() }
 
     Dialog(onDismissRequest = onClose) {
@@ -289,59 +303,75 @@ private fun GateQuestionDialog(
                 .verticalScroll(rememberScrollState())
                 .widthIn(max = 420.dp)
                 .background(Color(0xFFFFF6E6), RoundedCornerShape(28.dp))
-                .padding(24.dp),
+                .padding(if (compact) 12.dp else 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 12.dp),
         ) {
             Text(
                 "Grown-ups: what is ${question.display}?",
                 fontFamily = fredoka,
                 fontWeight = FontWeight.Bold,
-                fontSize = 26.sp,
+                fontSize = if (compact) 20.sp else 26.sp,
                 color = Ink,
                 textAlign = TextAlign.Center,
             )
-            BasicTextField(
-                value = answer,
-                onValueChange = { v -> answer = v.filter { it in '0'..'9' }.take(GateConst.MAX_DIGITS) },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { check() }),
-                textStyle =
-                    TextStyle(
-                        fontFamily = fredoka,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 32.sp,
-                        color = Ink,
-                        textAlign = TextAlign.Center,
-                    ),
-                cursorBrush = SolidColor(Orange),
-                decorationBox = { inner ->
-                    Box(Modifier.fillMaxWidth().height(56.dp), contentAlignment = Alignment.Center) { inner() }
-                },
-                modifier =
-                    Modifier
-                        .width(160.dp)
-                        .background(Color.White, RoundedCornerShape(28.dp))
-                        .border(3.dp, Color(0xFFE6D5B8), RoundedCornerShape(28.dp))
-                        .focusRequester(focus)
-                        .testTag("gate-answer"),
-            )
+            if (!compact) AnswerField(answer, 160.dp, focus, { answer = it }, check)
             if (wrong > 0) {
                 Text(
                     "Not quite. Here is a new one.",
                     fontFamily = fredoka,
-                    fontSize = 20.sp,
+                    fontSize = if (compact) 16.sp else 20.sp,
                     color = Orange,
                     modifier = Modifier.testTag("gate-wrong"),
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                GateButton("Cancel", Color(0xFFE6D5B8), Ink, sounds, onClose)
-                GateButton("Check", Orange, Color.White, sounds, check)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                GateButton("Cancel", Color(0xFFE6D5B8), Ink, sounds, compact, onClose)
+                if (compact) AnswerField(answer, 100.dp, focus, { answer = it }, check)
+                GateButton("Check", Orange, Color.White, sounds, compact, check)
             }
         }
     }
+}
+
+/** The digits field. A phone held sideways puts it between the buttons ([GateQuestionDialog]'s compact layout). */
+@Composable
+private fun AnswerField(
+    answer: String,
+    width: Dp,
+    focus: FocusRequester,
+    onAnswer: (String) -> Unit,
+    onDone: () -> Unit,
+) {
+    BasicTextField(
+        value = answer,
+        onValueChange = { v -> onAnswer(v.filter { it in '0'..'9' }.take(GateConst.MAX_DIGITS)) },
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+        keyboardActions = KeyboardActions(onDone = { onDone() }),
+        textStyle =
+            TextStyle(
+                fontFamily = fredokaFontFamily(),
+                fontWeight = FontWeight.Bold,
+                fontSize = 32.sp,
+                color = Ink,
+                textAlign = TextAlign.Center,
+            ),
+        cursorBrush = SolidColor(Orange),
+        decorationBox = { inner ->
+            Box(Modifier.fillMaxWidth().height(56.dp), contentAlignment = Alignment.Center) { inner() }
+        },
+        modifier =
+            Modifier
+                .width(width)
+                .background(Color.White, RoundedCornerShape(28.dp))
+                .border(3.dp, Color(0xFFE6D5B8), RoundedCornerShape(28.dp))
+                .focusRequester(focus)
+                .testTag("gate-answer"),
+    )
 }
 
 @Composable
@@ -350,16 +380,25 @@ private fun GateButton(
     fill: Color,
     textColor: Color,
     sounds: Sounds,
+    compact: Boolean,
     onClick: () -> Unit,
 ) {
     Box(
         Modifier
             .testTag("gate-" + label.lowercase())
+            // For a grown-up's finger: under the 96 dp of the child's buttons, over Android's 48 dp.
+            .then(if (compact) Modifier.height(GateConst.COMPACT_BUTTON_DP.dp) else Modifier)
             .bounceTap(sounds, label, onClick = onClick)
             .background(fill, RoundedCornerShape(50))
-            .padding(horizontal = 28.dp),
+            .padding(horizontal = if (compact) 16.dp else 28.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, fontFamily = fredokaFontFamily(), fontWeight = FontWeight.Bold, fontSize = 24.sp, color = textColor)
+        Text(
+            label,
+            fontFamily = fredokaFontFamily(),
+            fontWeight = FontWeight.Bold,
+            fontSize = if (compact) 20.sp else 24.sp,
+            color = textColor,
+        )
     }
 }

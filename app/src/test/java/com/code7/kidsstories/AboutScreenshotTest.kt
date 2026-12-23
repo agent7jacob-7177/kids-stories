@@ -1,10 +1,12 @@
 package com.code7.kidsstories
 
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.center
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
 import com.code7.kidsstories.settings.AboutScreen
 import com.code7.kidsstories.settings.GrownUpGate
 import com.code7.kidsstories.settings.LicenceScreen
@@ -12,6 +14,7 @@ import com.code7.kidsstories.sound.NoSounds
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -57,6 +60,16 @@ class AboutScreenshotTest {
     @Test
     @Config(qualifiers = "w600dp-h900dp-port-mdpi")
     fun questionSmall() = question("gate_question_small")
+
+    /** On a phone held sideways the whole question is low enough to stand above the keyboard (task 1987). */
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-land-mdpi")
+    fun questionPhone() {
+        question("gate_question_phone")
+        val box = rule.onNodeWithTag("gate-question").fetchSemanticsNode().boundsInWindow
+        assertTrue("the question is ${box.height} dp high", box.height <= 140f)
+        listOf("gate-cancel", "gate-check").forEach { rule.onNodeWithTag(it).assertHeightIsAtLeast(48.dp) }
+    }
 
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land-mdpi")

@@ -5,7 +5,7 @@
 **Android: phones too. iOS: iPad only, as today.**
 
 - **Evidence.** After the fixes in this task all three stories ran from the gift to the end screen, with no crash and no touch target under 48 dp, on a small phone (640 x 360 dp), a large phone (915 x 411 dp), an opened foldable (840 x 700 dp), and the tablet upright on Android 16 (see "Walks" for which build each walk used; the closed foldable only ran the bedtime story). The two real problems for phones (the text card covering the scene, and 10 dp labels) were small, are fixed, and are held by goldens. The Play closed test needs 12 testers who mostly have phones (docs/PLAN.md), and they would otherwise be unable to install the app or would see a layout built for another screen.
-- **What phones cost on Android.** Nothing in the manifest changes. The Play listing needs phone screenshots (task 1991 already plans them). The remaining list below (mostly grown-up screens) is polish, not a blocker; it belongs to task 1974 (`settings/`).
+- **What phones cost on Android.** Nothing in the manifest changes. The Play listing needs phone screenshots (task 1991 already plans them). The remaining list below (mostly grown-up screens) is polish, not a blocker; it is in `settings/`.
 - **Why not tablets only on Android.** Restricting would mean `<supports-screens android:requiresSmallestWidthDp="600" />` in the manifest (Play filters the device list by it; UNVERIFIED here, I did not try it in a Play Console) and would exclude the testers' own phones, so the closed test could not reach 12 people. It also would not make the app safe: on Android 16+ a tablet or an open foldable ignores the landscape lock (the app targets SDK 37; Android's own guide says there is no opt-out at 37), so the app must handle upright and split windows anyway.
 - **Why iOS stays iPad only.** `iosApp/project.yml` has `TARGETED_DEVICE_FAMILY: "2"`. Offering iPhone means `"1,2"`, an iPhone landscape pass with the Dynamic Island and the home indicator (I could not run any iPhone simulator for this task, so none of it is checked), iPhone screenshots in App Store Connect (Apple asks for the largest iPhone size when iPhone is supported, and the 13-inch iPad size when iPad is; exact pixel sizes UNVERIFIED, check Apple's page), and a second round of Kids Category review. The Play testers do not use iOS, so there is nothing to gain for the test. Revisit after 1.0 once an iPhone walk like the one below exists.
 
@@ -17,7 +17,7 @@ The app is a fixed 1180 x 820 stage scaled to fit. On a phone held sideways the 
 
 | Device | Window | Walk | Gate / Settings |
 |---|---|---|---|
-| Small phone | 640 x 360 dp, 2.0 density | 3 stories | question with keyboard up: Cancel and Check hidden (below) |
+| Small phone | 640 x 360 dp, 2.0 density | 3 stories | question with keyboard up: Cancel and Check hidden, fixed in review (below) |
 | Large phone | 915 x 411 dp, 2.625 | 3 stories | the same |
 | Foldable open | 840 x 700 dp, 2.625 | 3 stories | Cancel and Check visible |
 | Foldable closed | 797 x 411 dp, landscape override | bedtime story | the same as the large phone |
@@ -46,9 +46,9 @@ Tablets: the 1280 x 800 dp tablet is unchanged (stage scale 0.98 is above every 
 
 ## What is left (not fixed)
 
-Owned by task 1974 (`settings/`, `pack/`); I did not edit them:
+In `settings/` and `pack/`:
 
-1. **The grown-up question with the keyboard up, in landscape on a phone** (`settings/GrownUpGate.kt`): the dialog is squeezed above the keyboard (keyboard top at 163 dp of 360 on the small phone, 191 dp of 411 on the large one), its top is cut off, and Cancel and Check are scrolled out of view. A grown-up can still type the answer and press the keyboard's done key (that works; it was tested), and Back closes the dialog. This is the one thing a phone tester will notice. Suggested: on a screen under 480 dp high, put Cancel and Check on the same row as the answer field, or drop the dialog's padding.
+1. **Fixed in review: the grown-up question with the keyboard up, in landscape on a phone.** Cancel and Check were scrolled out of view. On a screen under 480 dp high the answer field now stands between the two buttons in one row, so all of it fits above the keyboard. `gate_check.py` on the emulator (Android 15): 14 of 14 on the small phone, the large phone and the tablet. Golden: `gate_question_phone.png`.
 2. **Settings and About are not scaled** (`settings/SettingsScreen.kt`, `AboutScreen.kt`): fixed 640 dp column, 52 sp title, 36 sp rows; on 360 dp of height only about one and a half rows show at once, so it is scroll-heavy but usable. The back arrow sits at the top-left under the status bar with no inset padding. UNVERIFIED on a phone with a corner notch: on the emulator's Pixel 7 the landscape cut-out is at the side, away from the arrow.
 3. **The lock on Home** is a 96 dp circle in the top-right (its picture is 58 dp). It is large on a phone but not wrong.
 4. `pack/`: nothing seen. The walks did not exercise the download (no network use in these walks).

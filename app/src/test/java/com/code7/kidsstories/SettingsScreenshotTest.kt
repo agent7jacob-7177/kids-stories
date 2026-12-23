@@ -37,7 +37,7 @@ class SettingsScreenshotTest {
 
     private fun gateOnly() {
         rule.mainClock.autoAdvance = false
-        rule.setContent { GrownUpGate { opened++ } }
+        rule.setContent { GrownUpGate(onOpen = { opened++ }, sounds = NoSounds) }
     }
 
     @Test
@@ -47,10 +47,11 @@ class SettingsScreenshotTest {
         rule.mainClock.advanceTimeBy(2_000)
         assertEquals(0, opened)
         rule.mainClock.advanceTimeBy(1_100)
-        assertEquals(1, opened)
+        // After 3 s the gate shows a math question (not onOpen yet).
+        assertEquals(0, opened)
         rule.onNodeWithTag("grown-up-gate").performTouchInput { up() }
         rule.mainClock.advanceTimeBy(3_000)
-        assertEquals(1, opened)
+        assertEquals(0, opened)
     }
 
     @Test

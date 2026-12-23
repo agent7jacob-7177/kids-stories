@@ -60,12 +60,16 @@ private val Orange = Color(0xFFE8590C)
  * Settings for grown-ups: the child's name (letters, spaces, hyphens and apostrophes, at most 20; empty means
  * "friend"), the sound switch, and a note that nothing leaves the device. Every change is saved at once. Every
  * control is at least 96 dp tall, bounces and plays POP through [sounds] (a switch that turns sound off is silent).
+ *
+ * Also provides buttons to open the About screen and the Privacy Policy, both behind the gate.
  */
 @Composable
 fun SettingsScreen(
     settings: AppSettings,
     onBack: () -> Unit,
     sounds: Sounds = NoSounds,
+    onAbout: () -> Unit = {},
+    onPrivacyPolicy: () -> Unit = {},
 ) {
     val fredoka = fredokaFontFamily()
     Box(Modifier.fillMaxSize().background(Color(0xFFFFF6E6))) {
@@ -78,6 +82,47 @@ fun SettingsScreen(
             Text("Grown-ups", fontFamily = fredoka, fontWeight = FontWeight.Bold, fontSize = 52.sp, color = Orange)
             NameField(settings, sounds)
             SoundSwitch(settings, sounds)
+
+            // About button
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 96.dp)
+                    .testTag("about-button")
+                    .bounceTap(sounds, "About") { onAbout() }
+                    .background(Color.White, RoundedCornerShape(28.dp))
+                    .padding(horizontal = 28.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(
+                    "About",
+                    fontFamily = fredoka,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 36.sp,
+                    color = Ink,
+                )
+            }
+
+            // Privacy Policy button
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 96.dp)
+                    .testTag("privacy-button")
+                    .bounceTap(sounds, "Privacy Policy") { onPrivacyPolicy() }
+                    .background(Color.White, RoundedCornerShape(28.dp))
+                    .padding(horizontal = 28.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(
+                    "Privacy Policy",
+                    fontFamily = fredoka,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 36.sp,
+                    color = Ink,
+                )
+            }
+
             Text(
                 "Everything stays on this device. Nothing is sent anywhere: no accounts, no ads, no tracking.",
                 fontFamily = fredoka,

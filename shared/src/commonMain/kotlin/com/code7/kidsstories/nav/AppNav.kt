@@ -23,6 +23,10 @@ sealed interface Destination {
     data object FriendsBook : Destination
 
     data object Settings : Destination
+
+    data object About : Destination
+
+    data object PrivacyPolicy : Destination
 }
 
 /**
@@ -60,6 +64,14 @@ class AppNav(
         current = Destination.Settings
     }
 
+    fun openAbout() {
+        current = Destination.About
+    }
+
+    fun openPrivacyPolicy() {
+        current = Destination.PrivacyPolicy
+    }
+
     fun home() {
         current = Destination.Home
     }
@@ -88,6 +100,8 @@ class AppNav(
                 is Destination.End -> "end$SEP${d.id}$SEP${d.path}"
                 Destination.FriendsBook -> "friends"
                 Destination.Settings -> "settings"
+                Destination.About -> "about"
+                Destination.PrivacyPolicy -> "privacy"
             }
 
         internal fun decode(s: String): Destination {
@@ -97,6 +111,8 @@ class AppNav(
                 "end" -> parts.getOrNull(1)?.let { Destination.End(it, parts.getOrElse(2) { "" }) } ?: Destination.Home
                 "friends" -> Destination.FriendsBook
                 "settings" -> Destination.Settings
+                "about" -> Destination.About
+                "privacy" -> Destination.PrivacyPolicy
                 else -> Destination.Home
             }
         }

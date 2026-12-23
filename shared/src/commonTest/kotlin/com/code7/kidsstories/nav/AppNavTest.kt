@@ -69,6 +69,8 @@ class AppNavTest {
                 Destination.End("goodnight-bo", ""),
                 Destination.FriendsBook,
                 Destination.Settings,
+                Destination.About,
+                Destination.PrivacyPolicy,
             )
         for (d in all) assertEquals(d, AppNav.decode(AppNav.encode(d)))
         assertEquals(Destination.Home, AppNav.decode("garbage"))

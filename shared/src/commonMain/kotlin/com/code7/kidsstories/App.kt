@@ -33,7 +33,9 @@ import com.code7.kidsstories.nav.rememberAppNav
 import com.code7.kidsstories.player.StoryScreen
 import com.code7.kidsstories.progress.InMemoryProgressStore
 import com.code7.kidsstories.progress.ProgressStore
+import com.code7.kidsstories.settings.AboutScreen
 import com.code7.kidsstories.settings.AppSettings
+import com.code7.kidsstories.settings.PrivacyPolicyScreen
 import com.code7.kidsstories.settings.SettingsNarrator
 import com.code7.kidsstories.settings.SettingsScreen
 import com.code7.kidsstories.settings.SettingsSounds
@@ -106,7 +108,21 @@ fun App(container: AppContainer = AppContainer.shared) {
         }
 
         Destination.Settings -> {
-            SettingsScreen(container.settings, onBack = nav::home, sounds = container.sounds)
+            SettingsScreen(
+                container.settings,
+                onBack = nav::home,
+                sounds = container.sounds,
+                onAbout = nav::openAbout,
+                onPrivacyPolicy = nav::openPrivacyPolicy,
+            )
+        }
+
+        Destination.About -> {
+            AboutScreen(onBack = nav::home, sounds = container.sounds)
+        }
+
+        Destination.PrivacyPolicy -> {
+            PrivacyPolicyScreen(onBack = nav::home, sounds = container.sounds)
         }
     }
 }

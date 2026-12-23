@@ -36,7 +36,9 @@ import kotlin.coroutines.resumeWithException
  * "no data" interval; a separate 10 s connect timeout is not available here (UNVERIFIED on a device).
  */
 @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
-class UrlSessionPackTransport : PackTransport {
+class UrlSessionPackTransport(
+    private val wifiOnly: () -> Boolean = { false },
+) : PackTransport {
     override suspend fun get(
         url: String,
         ifNoneMatch: String?,
@@ -46,6 +48,11 @@ class UrlSessionPackTransport : PackTransport {
             val config = NSURLSessionConfiguration.ephemeralSessionConfiguration()
             config.HTTPCookieStorage = null
             config.HTTPShouldSetCookies = false
+            // Wi-Fi only (task 1961): no cellular and no expensive (personal hotspot) network. UNVERIFIED on a device.
+            if (wifiOnly()) {
+                config.allowsCellularAccess = false
+                config.allowsExpensiveNetworkAccess = false
+            }
             config.URLCache = null
             config.requestCachePolicy = NSURLRequestReloadIgnoringLocalCacheData
             config.timeoutIntervalForRequest = PackLimits.READ_TIMEOUT_MS / MS.toDouble()

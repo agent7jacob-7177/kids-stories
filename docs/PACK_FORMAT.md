@@ -185,7 +185,7 @@ The only network use in the app is this download: **HTTPS GET requests for the s
 - Request headers: the same on every device. `User-Agent: GiggleHollow` and `Accept-Language: en` replace the platform defaults, because Android's default `User-Agent` names the device model and build and iOS sends the device language (task 2100). Besides those only `If-None-Match` for `index.json` and what the HTTP stack needs (`Host`, `Connection`, `Accept`, `Accept-Encoding`). No app version and no `Authorization`.
 - POST, PUT and uploads of any kind: never.
 - What the server can see anyway: an IP address and time of a GET for a public file, as for any web page. GitHub Pages logs are GitHub's; this repo cannot see them. The privacy page (agent7jacob.com) must say so in one sentence (task 1983).
-- Android needs the `INTERNET` permission for this (and nothing else new). iOS needs no entitlement; App Transport Security is satisfied by HTTPS. The Data Safety and App Privacy answers are task 1983's.
+- Android needs the `INTERNET` permission for this, and `ACCESS_NETWORK_STATE` (task 1961) so that "Wi-Fi only" can tell an unmetered connection from a metered one (and nothing else new). iOS needs no entitlement; App Transport Security is satisfied by HTTPS. The Data Safety and App Privacy answers are task 1983's.
 
 ## 9. Compatibility
 - **Old app, new pack:** `format`, `min_app_version` and per-story `min_app_version` make an old app skip what it cannot read, never fail.

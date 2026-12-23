@@ -45,6 +45,8 @@ import com.code7.kidsstories.progress.ProgressStore
 import com.code7.kidsstories.settings.AboutScreen
 import com.code7.kidsstories.settings.AppSettings
 import com.code7.kidsstories.settings.LicenceScreen
+import com.code7.kidsstories.settings.PackDownloads
+import com.code7.kidsstories.settings.StoryDownloads
 import com.code7.kidsstories.settings.SettingsNarrator
 import com.code7.kidsstories.settings.SettingsScreen
 import com.code7.kidsstories.settings.SettingsSounds
@@ -71,6 +73,8 @@ class AppContainer(
     val packs: PackStore? = null,
     val packUpdater: PackUpdater? = null,
     /** The daily schedule (task 1959); the real app shares it with [packUpdater] and [repository]. */
+    /** What the settings screen shows and does about downloads; null when there are none (tests, previews). */
+    val downloads: StoryDownloads? = packs?.let { s -> packUpdater?.let { PackDownloads(s, it) } },
     val schedule: DailySchedule = DailySchedule(MemoryScheduleStorage(), clock, { repository.scheduleIds() }),
     narratorFactory: () -> Narrator = ::platformNarrator,
     soundsFactory: () -> Sounds = ::platformSounds,
@@ -137,6 +141,7 @@ fun App(container: AppContainer = AppContainer.shared) {
                 onBack = nav::home,
                 sounds = container.sounds,
                 onAbout = nav::openAbout,
+                downloads = container.downloads,
             )
         }
 

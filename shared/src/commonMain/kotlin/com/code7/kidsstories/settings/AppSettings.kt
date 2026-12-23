@@ -35,7 +35,8 @@ fun cleanChildName(raw: String): String =
         .ifEmpty { ChildNameRules.FALLBACK }
 
 /**
- * What the grown-up can change: the child's name and whether sound is on.
+ * What the grown-up can change: the child's name, whether sound is on, and whether stories are downloaded (and
+ * only on Wi-Fi).
  *
  * `childName` and `soundOn` are Compose state, so screens recompose when they change. With a [store] every change is
  * also written to DataStore on [scope] (in order, so the last write wins); call [load] once before the first screen
@@ -44,11 +45,15 @@ fun cleanChildName(raw: String): String =
 class AppSettings(
     childName: String = DEFAULT_CHILD_NAME,
     soundOn: Boolean = true,
+    downloadsOn: Boolean = true,
+    wifiOnly: Boolean = true,
     private val store: DataStore<Preferences>? = null,
     private val scope: CoroutineScope? = null,
 ) {
     private var name by mutableStateOf(childName)
     private var sound by mutableStateOf(soundOn)
+    private var downloads by mutableStateOf(downloadsOn)
+    private var wifi by mutableStateOf(wifiOnly)
     private var lastWrite: Job? = null
 
     /** The saved name, already cleaned (see [cleanChildName]). */
@@ -67,11 +72,29 @@ class AppSettings(
             write { it[SOUND_KEY] = value }
         }
 
+    /** Whether the app may fetch new stories (task 1961). On by default; off means no network use at all. */
+    var downloadsOn: Boolean
+        get() = downloads
+        set(value) {
+            downloads = value
+            write { it[DOWNLOADS_KEY] = value }
+        }
+
+    /** Fetch stories only on Wi-Fi or another unmetered connection. On by default. */
+    var wifiOnly: Boolean
+        get() = wifi
+        set(value) {
+            wifi = value
+            write { it[WIFI_KEY] = value }
+        }
+
     /** Reads the saved values. Call it once before showing anything that reads the settings. */
     suspend fun load() {
         val saved = store?.readOrEmpty() ?: return
         saved[NAME_KEY]?.let { name = cleanChildName(it) }
         saved[SOUND_KEY]?.let { sound = it }
+        saved[DOWNLOADS_KEY]?.let { downloads = it }
+        saved[WIFI_KEY]?.let { wifi = it }
     }
 
     /** Suspends until every change made so far is on disk. */
@@ -96,5 +119,7 @@ class AppSettings(
         const val DEFAULT_CHILD_NAME = "Aditi"
         private val NAME_KEY = stringPreferencesKey("child_name")
         private val SOUND_KEY = booleanPreferencesKey("sound_on")
+        private val DOWNLOADS_KEY = booleanPreferencesKey("downloads_on")
+        private val WIFI_KEY = booleanPreferencesKey("wifi_only")
     }
 }

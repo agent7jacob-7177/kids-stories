@@ -42,6 +42,29 @@ class SettingsPersistenceTest {
         }
 
     @Test
+    fun downloadSwitchesDefaultOnAndSurviveANewInstance() =
+        runTest {
+            val temp = TempStore()
+            try {
+                val first = AppSettings(store = temp.open(), scope = temp.scope())
+                first.load()
+                assertTrue(first.downloadsOn)
+                assertTrue(first.wifiOnly)
+                first.downloadsOn = false
+                first.wifiOnly = false
+                first.awaitSaved()
+                temp.closeApp()
+
+                val second = AppSettings(store = temp.open(), scope = temp.scope())
+                second.load()
+                assertFalse(second.downloadsOn)
+                assertFalse(second.wifiOnly)
+            } finally {
+                temp.delete()
+            }
+        }
+
+    @Test
     fun quickEditsAreSavedInOrderAndAwaitSavedCoversThemAll() =
         runTest {
             // A name typed letter by letter, then the sound switch: every save must land, the last name last.

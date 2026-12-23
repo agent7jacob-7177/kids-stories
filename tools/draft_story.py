@@ -153,6 +153,53 @@ def hiding_prop_first(story: dict) -> None:
         pass
 
 
+def carry_scenes(story: dict, kit: dict) -> list:
+    """Keep friends and things in the picture: whatever every page leading here shows, this page shows too. Each
+    addition is kept only when the checker has nothing new to say about it. A snack that was dragged to a friend is
+    eaten, so it does not come along. Returns what was added."""
+    pages = {p["id"]: p for p in story["pages"]}
+    before: dict = {pid: [] for pid in pages}
+    for p in story["pages"]:
+        nexts = [o["next"] for o in p["help"]["options"]] if p["help"]["type"] == "choose" else [p.get("next")]
+        for n in nexts:
+            if n in before:
+                before[n].append(p["id"])
+    order, todo = [], [story["start"]]
+    while todo:  # a page comes after every page that leads to it
+        pid = todo.pop(0)
+        order.append(pid)
+        todo += [n for n, prev in before.items() if n not in order + todo and prev and all(b in order for b in prev)]
+    base = tuple(len(x) for x in validate(story, kit))
+    added = []
+
+    def attempt(items: list, item: dict, note: str) -> bool:
+        items.append(item)
+        if tuple(len(x) for x in validate(story, kit)) == base:
+            added.append(note)
+            return True
+        items.pop()
+        return False
+
+    for pid in order[1:]:
+        scene, prev = pages[pid]["scene"], [pages[b] for b in before[pid]]
+        here = {f["who"] for f in scene["friends"]}
+        for f in prev[0]["scene"]["friends"]:
+            if f["who"] in here or not all(f["who"] in {g["who"] for g in b["scene"]["friends"]} for b in prev):
+                continue
+            used = {g["spot"] for g in scene["friends"]}
+            spots = [f["spot"]] + list(kit["settings"][scene["setting"]]["spots"])
+            for spot in dict.fromkeys(sp for sp in spots if sp != "hidden" and sp not in used):
+                if attempt(scene["friends"], {"who": f["who"], "spot": spot, "pose": "happy"}, f"{pid}: {f['who']}"):
+                    break
+        kinds = {pr["kind"] for pr in scene["props"]}
+        for pr in prev[0]["scene"]["props"]:
+            eaten = any(b["help"].get("item") == pr["kind"] == "cookie" for b in prev)
+            shared = all(pr["kind"] in {q["kind"] for q in b["scene"]["props"]} for b in prev)
+            if pr["kind"] not in kinds and shared and not eaten:
+                attempt(scene["props"], dict(pr), f"{pid}: {pr['kind']}")
+    return added
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("brief", type=Path)
@@ -229,6 +276,7 @@ def main(argv=None) -> int:
         else:
             log["polish_discarded"] = errs[:10]
 
+    log["carried"] = carry_scenes(best, kit)
     log["result"] = "ok"
     log["total_seconds"] = round(time.time() - t0)
     a.out.write_text(json.dumps(best, indent=1, ensure_ascii=False) + "\n")

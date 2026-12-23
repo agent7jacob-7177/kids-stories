@@ -145,6 +145,11 @@
       "who": "pip",
       "spot": "middle",
       "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
      }
     ],
     "props": [
@@ -186,6 +191,11 @@
      {
       "who": "tully",
       "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "middle",
       "pose": "happy"
      }
     ],
@@ -319,6 +329,16 @@
       "who": "bo",
       "spot": "middle",
       "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "water",
+      "pose": "happy"
      }
     ],
     "props": [
@@ -355,6 +375,11 @@
      {
       "who": "pip",
       "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
       "pose": "happy"
      }
     ],

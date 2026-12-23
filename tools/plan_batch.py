@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Plan a batch of story briefs (docs/STORY_BATCHES.md). Deterministic for a seed. Stdlib only.
 
-usage: python3 tools/plan_batch.py --batch NAME --count N [--seed S] [--stories DIR]
+usage: python3 tools/plan_batch.py --batch NAME --count N [--seed S] [--bedtime N] [--stories DIR]
 
 Writes stories/batches/NAME/plan.json and stories/batches/NAME/briefs/<id>.json. It reads every story and brief
 under --stories (default stories/) except the batch being planned, and spreads settings, friends, help types,
@@ -119,7 +119,8 @@ def read_existing(stories_dir: Path, skip: Path) -> list:
 
 
 class Plan:
-    def __init__(self, kit: dict, existing: list, seed: int):
+    def __init__(self, kit: dict, existing: list, seed: int, quota: dict | None = None):
+        self.quota = quota
         self.kit, self.rng = kit, random.Random(seed)
         self.friends = [f for f, d in kit["friends"].items() if "public" in d["packs"]]
         self.taken = list(existing)
@@ -175,7 +176,10 @@ class Plan:
     def next_brief(self) -> dict:
         modes = ["day", "bedtime"]
         self.rng.shuffle(modes)
-        mode = min(modes, key=lambda m: (self.made[m], self.count["mode"][m]))
+        if self.quota:  # keep to the asked share of bedtime stories, spread through the batch
+            mode = max(self.quota, key=lambda m: ((self.quota[m] - self.made[m]) / max(1, self.quota[m]), m))
+        else:
+            mode = min(modes, key=lambda m: (self.made[m], self.count["mode"][m]))
         candidates = []
         for theme in THEMES:
             if mode not in theme[2]:
@@ -234,8 +238,8 @@ class Plan:
         }
 
 
-def plan(kit: dict, existing: list, count: int, seed: int) -> list:
-    p = Plan(kit, existing, seed)
+def plan(kit: dict, existing: list, count: int, seed: int, bedtime: int | None = None) -> list:
+    p = Plan(kit, existing, seed, None if bedtime is None else {"day": count - bedtime, "bedtime": bedtime})
     return [p.next_brief() for _ in range(count)]
 
 
@@ -244,16 +248,19 @@ def main(argv=None) -> int:
     ap.add_argument("--batch", required=True)
     ap.add_argument("--count", type=int, required=True)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--bedtime", type=int, help="how many of them are bedtime stories (default half)")
     ap.add_argument("--stories", type=Path, default=ROOT / "stories")
     a = ap.parse_args(argv)
     if not NAME.match(a.batch) or len(a.batch) > 40:
         raise SystemExit("--batch: lowercase letters, digits and hyphens, at most 40")
     if not 1 <= a.count <= 60:
         raise SystemExit("--count: 1 to 60")
+    if a.bedtime is not None and not 0 <= a.bedtime <= a.count:
+        raise SystemExit("--bedtime: 0 to --count")
     out = a.stories / "batches" / a.batch
     if (out / "drafts").exists():
         raise SystemExit(f"{out} already has drafts; plan under a new batch name")
-    briefs = plan(load_kit(), read_existing(a.stories, out), a.count, a.seed)
+    briefs = plan(load_kit(), read_existing(a.stories, out), a.count, a.seed, a.bedtime)
     (out / "briefs").mkdir(parents=True, exist_ok=True)
     for old in (out / "briefs").glob("*.json"):
         old.unlink()

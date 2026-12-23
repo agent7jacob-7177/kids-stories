@@ -105,6 +105,11 @@
       "who": "fern",
       "spot": "left",
       "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
      }
     ],
     "props": [
@@ -142,6 +147,11 @@
      {
       "who": "tully",
       "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
       "pose": "happy"
      }
     ],
@@ -248,6 +258,14 @@
      {
       "kind": "star",
       "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
      }
     ]
    },
@@ -304,6 +322,18 @@
      {
       "kind": "flower",
       "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
      }
     ]
    },
@@ -341,6 +371,11 @@
       "who": "tully",
       "spot": "right",
       "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
      }
     ],
     "props": [
@@ -350,6 +385,18 @@
      },
      {
       "kind": "cookie",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
       "count": 1
      }
     ]
@@ -395,6 +442,22 @@
      {
       "kind": "blanket",
       "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
      }
     ]
    },
@@ -427,11 +490,28 @@
       "who": "tully",
       "spot": "right",
       "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
      }
     ],
     "props": [
      {
       "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
       "count": 1
      }
     ]

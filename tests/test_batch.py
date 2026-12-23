@@ -25,6 +25,11 @@ def test_plan_is_deterministic_and_seeded():
     assert a != plan_batch.plan(KIT, existing(), 10, 8)
 
 
+def test_plan_keeps_the_asked_bedtime_share():
+    briefs = plan_batch.plan(KIT, existing(), 10, 1, bedtime=3)
+    assert Counter(b["mode"] for b in briefs) == {"day": 7, "bedtime": 3}
+
+
 def test_plan_spreads_and_stays_public():
     briefs = plan_batch.plan(KIT, existing(), 12, 1)
     assert Counter(b["mode"] for b in briefs) == {"day": 6, "bedtime": 6}
@@ -145,3 +150,24 @@ def test_run_calls_claude_with_sonnet_and_records(tmp_path):
     assert edit_batch.run(tmp_path, str(fake), 30) == 0
     log = json.loads((tmp_path / edit_batch.LOG).read_text())
     assert "--model sonnet" in log["result"] and "--tools Read,Edit" in log["result"] and log["cost_usd"] == 0.5
+
+
+def test_friends_and_things_stay_in_the_picture():
+    from draft_story import carry_scenes
+    from validate_story import load_kit, validate
+    kit = load_kit()
+    story = json.loads((ROOT / "stories/samples/edited/pips-big-paddle.json").read_text())
+    before = validate(story, kit)
+    pages = {p["id"]: p for p in story["pages"]}
+    follow = [(p, pages[p["next"]]) for p in story["pages"] if p.get("next")
+              and sum(q.get("next") == p["next"] for q in story["pages"]) == 1]
+    a, b = next((a, b) for a, b in follow
+                if len({f["who"] for f in a["scene"]["friends"]} & {f["who"] for f in b["scene"]["friends"]}) > 1)
+    both = {f["who"] for f in a["scene"]["friends"]} & {f["who"] for f in b["scene"]["friends"]}
+    used = json.dumps(b["help"])
+    gone = next(w for w in sorted(both) if w not in used)
+    b["scene"]["friends"] = [f for f in b["scene"]["friends"] if f["who"] != gone]
+    assert f"{b['id']}: {gone}" in carry_scenes(story, kit)
+    assert gone in {f["who"] for f in b["scene"]["friends"]}
+    assert [len(x) for x in validate(story, kit)] == [len(x) for x in before]
+    assert carry_scenes(story, kit) == []

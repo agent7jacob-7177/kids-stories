@@ -40,7 +40,7 @@ python3 tools/edit_batch.py report $B
 ## Step notes
 **Plan.** The same seed, count and stories on disk give the same briefs. The planner reads every story and brief
 under `stories/` except the batch itself, and prefers the theme, setting, hero and cast least like them. A batch is
-half day and half bedtime. Bedtime stories are set in the forest or on the snowy hill (the pond has no night). A
+half day and half bedtime, unless `--bedtime N` says otherwise. Bedtime stories are set in the forest or on the snowy hill (the pond has no night). A
 duckling, frog or turtle on the snowy hill is picked last. There are 13 themes, so large batches repeat them with
 other settings and friends; add to `THEMES` in `tools/plan_batch.py` as the kit grows. It will not re-plan a batch
 that already has drafts.
@@ -48,6 +48,9 @@ that already has drafts.
 **Draft.** A story that still fails after `--tries` (default 4) writes only its log; run it again. The brief's id,
 pack, mode, setting and cast are copied into the story. On a find page the `hide_in` prop is listed first, because
 the app and the review page draw the hidden friend behind the first hiding prop (the checker warns otherwise).
+
+The drafter then keeps friends and things in the picture from page to page (`carry_scenes`; the log lists what it
+added). A page that two branches lead to keeps only what both branches show.
 
 **Edit.** `prepare` copies the drafts to `edited/` and writes `edit_prompt.md`, which holds the review rules.
 `run` calls `claude -p --model sonnet` in the batch folder with only the Read and Edit tools and no MCP servers. It

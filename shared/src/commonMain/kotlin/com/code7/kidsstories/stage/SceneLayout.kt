@@ -84,9 +84,6 @@ internal fun layoutScene(
     return applyGiven(SceneLayout(props, friends, peeking), given)
 }
 
-/** Things at a prop sit this far up its height: an acorn on the blanket's cloth, a lantern on the log. */
-private const val STAYS_LIFT = 0.55f
-
 /**
  * Task 2190: what was given leaves the ground (no more copies than [GivenState.limits]), shows on the friend that has
  * it, or stays at the prop it was dragged to. A thing whose friend or prop is not on this page is not drawn.
@@ -101,7 +98,7 @@ private fun applyGiven(
         val place = props.firstOrNull { it.kind == thing.holder } ?: continue
         val geo = ArtGeometry.PROPS.getValue(place.kind)
         val index = props.count { it.kind == thing.kind }
-        props += PlacedProp(thing.kind, index, place.x, place.y - geo.h * STAYS_LIFT, place.zone)
+        props += PlacedProp(thing.kind, index, place.x, place.y - geo.h * GivenConst.STAYS_LIFT, place.zone)
     }
 
     fun dressed(f: PlacedFriend) = f.copy(worn = given.things.filter { it.holder == f.id && it.look.drawnOnFriend })

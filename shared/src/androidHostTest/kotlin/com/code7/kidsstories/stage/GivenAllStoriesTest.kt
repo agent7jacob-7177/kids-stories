@@ -21,6 +21,7 @@ import kotlin.test.fail
  * and the last colour at every colour moment, and checks that with the given things applied each page's help
  * moment still has everything it needs on the stage, and that a given thing is not also lying on the ground.
  */
+@Suppress("CyclomaticComplexMethod", "NestedBlockDepth", "MaxLineLength")
 class GivenAllStoriesTest {
     // Three pilot stories carry a `hide` flag on a prop that the app's strict decoder rejects; the walk ignores it.
     private val lenient = Json { ignoreUnknownKeys = true }

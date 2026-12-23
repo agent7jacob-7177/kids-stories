@@ -4,7 +4,7 @@ import com.code7.kidsstories.content.HelpSpec
 import com.code7.kidsstories.content.Page
 import com.code7.kidsstories.content.Story
 
-/** Food that a friend eats when the child drags it over (the drag moment shrinks it away). */
+/** Food a friend eats when dragged over (the drag moment shrinks it). */
 internal val FOOD_ITEMS = setOf("apple", "cookie", "acorn", "carrot")
 
 /** How a thing looks once it has been given (docs/STORY_FORMAT.md, "Given things"). */
@@ -29,7 +29,7 @@ enum class GivenLook {
     val drawnOnFriend: Boolean get() = this == WORN || this == OVER || this == HELD
 }
 
-/** [kind] was given to [holder] (a friend id, or a prop kind for [GivenLook.STAYS]); [color] is a kit colour or null. */
+/** [kind] was given to [holder]: a friend id, or a prop kind for [GivenLook.STAYS]. [color] is a kit colour or null. */
 data class GivenThing(
     val kind: String,
     val holder: String,
@@ -78,10 +78,33 @@ object GivenRules {
         current: Page,
     ): GivenState {
         val byId = story.pages.associateBy { it.id }
+        val walk = Walk()
+        for (step in trail) {
+            val page = byId[step.pageId] ?: continue
+            when (val help = page.help) {
+                is HelpSpec.Drag -> {
+                    walk.give(page, dragged(page, help))
+                }
+
+                is HelpSpec.Color -> {
+                    walk.pick(page, help, step.color)
+                }
+
+                else -> {}
+            }
+        }
+        val needed = needsOnGround(current.help)
+        return GivenState(
+            things = walk.things.filter { it.kind !in needed },
+            limits = walk.limits.filterKeys { it !in needed },
+        )
+    }
+
+    /** What has been given so far on one walk down a path. */
+    private class Walk {
         val things = ArrayList<GivenThing>()
         val limits = HashMap<String, Int>()
-        val picked = HashMap<String, String>()
-        val names = friendNames(story)
+        private val picked = HashMap<String, String>()
 
         fun give(
             page: Page,
@@ -95,37 +118,20 @@ object GivenRules {
             things.removeAll { it.kind == thing.kind && it.holder == thing.holder }
             things += thing.copy(color = picked[thing.kind])
         }
-        for (step in trail) {
-            val page = byId[step.pageId] ?: continue
-            when (val help = page.help) {
-                is HelpSpec.Drag -> {
-                    give(page, dragged(page, help))
-                }
 
-                is HelpSpec.Color -> {
-                    val color = step.color?.takeIf { it in help.options } ?: continue
-                    picked[help.target] = color
-                    for (i in things.indices) {
-                        if (things[i].kind == help.target &&
-                            things[i].color == null
-                        ) {
-                            things[i] = things[i].copy(color = color)
-                        }
-                    }
-                    if (help.target == "scarf") {
-                        val who = scarfRecipient(page, help, names)
-                        if (who != null) give(page, GivenThing("scarf", who, GivenLook.WORN))
-                    }
-                }
-
-                else -> {}
+        fun pick(
+            page: Page,
+            help: HelpSpec.Color,
+            color: String?,
+        ) {
+            if (color == null || color !in help.options) return
+            picked[help.target] = color
+            for (i in things.indices) {
+                if (things[i].kind == help.target && things[i].color == null) things[i] = things[i].copy(color = color)
             }
+            val who = if (help.target == "scarf") scarfRecipient(page, help) else null
+            if (who != null) give(page, GivenThing("scarf", who, GivenLook.WORN))
         }
-        val needed = needsOnGround(current.help)
-        return GivenState(
-            things = things.filter { it.kind !in needed },
-            limits = limits.filterKeys { it !in needed },
-        )
     }
 
     /**
@@ -173,21 +179,18 @@ object GivenRules {
         return GivenThing(help.item, help.to, look)
     }
 
-    /** The friend (on this page) whose possessive and the scarf are in the prompt: "What color should Fern's scarf be?" */
+    /** The friend on the page named in the prompt as "<Name>'s scarf", e.g. "What color should Fern's scarf be?". */
     private fun scarfRecipient(
         page: Page,
         help: HelpSpec.Color,
-        names: Map<String, String>,
     ): String? =
         page.scene.friends
             .map { it.who }
             .distinct()
             .firstOrNull { who ->
-                val name = names[who] ?: return@firstOrNull false
-                Regex(
-                    """\b${Regex.escape(name)}['’]s ${help.target}\b""",
-                    RegexOption.IGNORE_CASE,
-                ).containsMatchIn(help.prompt)
+                // Friend ids are the lower-case kit names: Bo, Fern, Hazel, Luna, Olive, Pip, Tully, Matt, Misha.
+                val name = Regex.escape(who.replaceFirstChar { it.uppercase() })
+                Regex("""\b$name['’]s ${help.target}\b""", RegexOption.IGNORE_CASE).containsMatchIn(help.prompt)
             }
 
     /** The kinds the help moment is about: they stay on the ground (or wherever the page puts them) on that page. */
@@ -202,11 +205,4 @@ object GivenRules {
             is HelpSpec.Color -> setOf(help.target)
             is HelpSpec.Choose -> emptySet()
         }
-
-    /** Friend ids are the lower-case names (kit friends: Bo, Fern, Hazel, Luna, Olive, Pip, Tully, Matt, Misha). */
-    private fun friendNames(story: Story): Map<String, String> =
-        story.pages
-            .flatMap { p -> p.scene.friends.map { it.who } }
-            .distinct()
-            .associateWith { id -> id.replaceFirstChar { it.uppercase() } }
 }

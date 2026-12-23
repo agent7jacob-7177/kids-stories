@@ -218,6 +218,20 @@ internal fun endPageFor(
     return story.pages.lastOrNull { it.end }
 }
 
+/** What the path gave to friends and places, as the end page's scene shows it (task 2190). */
+private fun endGiven(
+    story: Story,
+    path: String,
+    endPage: Page?,
+): GivenState =
+    if (endPage ==
+        null
+    ) {
+        GivenState.None
+    } else {
+        GivenRules.stateFor(story, GivenRules.trailForPath(story, path), endPage)
+    }
+
 private fun scenePageCanRender(page: Page?): Boolean {
     val scene = page?.scene
     val geo = scene?.let { ArtGeometry.SETTINGS[it.setting] }
@@ -280,10 +294,7 @@ fun EndScreen(
     val endPage = remember(story, path) { endPageFor(story, path) }
     val hasScene = remember(endPage) { scenePageCanRender(endPage) }
     val snowman = remember(story) { snowmanStartItems(story) }
-    val given =
-        remember(story, endPage) {
-            endPage?.let { GivenRules.stateFor(story, GivenRules.trailForPath(story, path), it) } ?: GivenState.None
-        }
+    val given = remember(story, path, endPage) { endGiven(story, path, endPage) }
     val foundSet = remember(pathsFound, path) { pathsFound + path }
 
     BoxWithConstraints(

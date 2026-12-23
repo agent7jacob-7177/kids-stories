@@ -17,6 +17,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.withTransform
@@ -63,8 +64,48 @@ internal object FriendNecks {
 }
 
 private val ScarfFallback = Color(0xFFE63946)
+private val ScarfStripe = Color.White.copy(alpha = 0.75f)
 
 private fun scarfColor(name: String?): Color = name?.let { ArtGeometry.PAINT[it] }?.let { Color(it) } ?: ScarfFallback
+
+private fun darker(c: Color) = Color(c.red * 0.72f, c.green * 0.72f, c.blue * 0.72f, 1f)
+
+/** Draws in the friend drawing's own units: scaled and moved so (0, 0) is the feet. */
+private fun DrawScope.inFriendUnits(draw: DrawScope.() -> Unit) {
+    val box = ArtGeometry.FRIEND_VIEW_BOX
+    withTransform({
+        scale(size.width / box[2], size.height / box[3], Offset.Zero)
+        translate(-box[0], -box[1])
+    }) { draw() }
+}
+
+private fun DrawScope.drawScarfBand(
+    neck: Neck,
+    c: Color,
+) {
+    rotate(neck.angle, Offset(neck.cx, neck.cy)) {
+        val tl = Offset(neck.cx - neck.w / 2, neck.cy - neck.h / 2)
+        val edge = Size(neck.w + 3f, neck.h + 3f)
+        drawRoundRect(darker(c), tl - Offset(1.5f, 1.5f), edge, CornerRadius(neck.h / 2 + 1.5f))
+        drawRoundRect(c, tl, Size(neck.w, neck.h), CornerRadius(neck.h / 2))
+        var x = tl.x + 10f
+        while (x < tl.x + neck.w - 6f) {
+            drawLine(ScarfStripe, Offset(x, tl.y + 3f), Offset(x + 3f, tl.y + neck.h - 3f), 3f, StrokeCap.Round)
+            x += 14f
+        }
+    }
+}
+
+private fun DrawScope.drawScarfEnd(
+    neck: Neck,
+    c: Color,
+) {
+    val tl = Offset(neck.endX - 7f, neck.endY - 4f)
+    drawRoundRect(darker(c), tl - Offset(1.5f, 1.5f), Size(17f, 34f), CornerRadius(6f))
+    drawRoundRect(c, tl, Size(14f, 31f), CornerRadius(5f))
+    drawLine(ScarfStripe, tl + Offset(3f, 10f), tl + Offset(11f, 12f), 3f, StrokeCap.Round)
+    drawLine(ScarfStripe, tl + Offset(3f, 20f), tl + Offset(11f, 22f), 3f, StrokeCap.Round)
+}
 
 /**
  * A scarf on [friendId]'s neck: in front of the body, then the friend's head drawn again over its top edge, then
@@ -79,67 +120,36 @@ internal fun FriendScarf(
 ) {
     val neck = FriendNecks.ALL[friendId] ?: return
     val c = scarfColor(color)
-    val dark = Color(c.red * 0.72f, c.green * 0.72f, c.blue * 0.72f, 1f)
     val box = ArtGeometry.FRIEND_VIEW_BOX
-    Canvas(Modifier.fillMaxSize()) {
-        withTransform({
-            scale(size.width / box[2], size.height / box[3], Offset.Zero)
-            translate(-box[0], -box[1])
-        }) {
-            rotate(neck.angle, Offset(neck.cx, neck.cy)) {
-                val tl = Offset(neck.cx - neck.w / 2, neck.cy - neck.h / 2)
-                drawRoundRect(
-                    dark,
-                    tl - Offset(1.5f, 1.5f),
-                    Size(neck.w + 3f, neck.h + 3f),
-                    CornerRadius(neck.h / 2 + 1.5f),
-                )
-                drawRoundRect(c, tl, Size(neck.w, neck.h), CornerRadius(neck.h / 2))
-                var x = tl.x + 10f
-                while (x < tl.x + neck.w - 6f) {
-                    drawLine(
-                        Color.White.copy(alpha = 0.75f),
-                        Offset(x, tl.y + 3f),
-                        Offset(x + 3f, tl.y + neck.h - 3f),
-                        3f,
-                        StrokeCap.Round,
-                    )
-                    x += 14f
-                }
-            }
-        }
-    }
+    Canvas(Modifier.fillMaxSize()) { inFriendUnits { drawScarfBand(neck, c) } }
     Image(
         painter,
         null,
         Modifier.fillMaxSize().drawWithContent {
             val kx = size.width / box[2]
             val ky = size.height / box[3]
-            val (l, t, r, b) = neck.head
-            clipRect((l - box[0]) * kx, (t - box[1]) * ky, (r - box[0]) * kx, (b - box[1]) * ky) {
-                this@drawWithContent.drawContent()
-            }
+            val head = neck.head
+            clipRect(
+                (head[0] - box[0]) * kx,
+                (head[1] - box[1]) * ky,
+                (head[2] - box[0]) * kx,
+                (head[3] - box[1]) * ky,
+            ) { this@drawWithContent.drawContent() }
         },
         contentScale = ContentScale.FillBounds,
         colorFilter = nightFilter,
     )
-    Canvas(Modifier.fillMaxSize()) {
-        withTransform({
-            scale(size.width / box[2], size.height / box[3], Offset.Zero)
-            translate(-box[0], -box[1])
-        }) {
-            val tl = Offset(neck.endX - 7f, neck.endY - 4f)
-            drawRoundRect(dark, tl - Offset(1.5f, 1.5f), Size(17f, 34f), CornerRadius(6f))
-            drawRoundRect(c, tl, Size(14f, 31f), CornerRadius(5f))
-            drawLine(Color.White.copy(alpha = 0.75f), tl + Offset(3f, 10f), tl + Offset(11f, 12f), 3f, StrokeCap.Round)
-            drawLine(Color.White.copy(alpha = 0.75f), tl + Offset(3f, 20f), tl + Offset(11f, 22f), 3f, StrokeCap.Round)
-        }
-    }
+    Canvas(Modifier.fillMaxSize()) { inFriendUnits { drawScarfEnd(neck, c) } }
 }
 
 /** How big a given prop looks next to a friend, against its size on the ground. */
-private const val HELD_SCALE = 0.72f
-private const val OVER_SCALE = 0.7f
+internal object GivenConst {
+    const val HELD_SCALE = 0.72f
+    const val OVER_SCALE = 0.7f
+
+    /** Things at a prop sit this far up its height: an acorn on the blanket's cloth, a lantern on the log. */
+    const val STAYS_LIFT = 0.55f
+}
 
 /**
  * What a friend holds in front of it, or has lying over its feet (a blanket), in the friend's box ([w] by [h] units,
@@ -154,13 +164,12 @@ internal fun FriendHeldThings(
     ctx: SceneCtx,
 ) {
     val footY = h * footFrac
-    for (thing in worn) {
+    for (thing in worn.filter { it.look == GivenLook.OVER || it.look == GivenLook.HELD }) {
         val geo = ArtGeometry.PROPS[thing.kind] ?: continue
-        val k = if (thing.look == GivenLook.OVER) OVER_SCALE else HELD_SCALE
+        val k = if (thing.look == GivenLook.OVER) GivenConst.OVER_SCALE else GivenConst.HELD_SCALE
         val pad = ArtGeometry.PROP_PAD * k
         val drawW = geo.w * k + 2 * pad
         val drawH = geo.h * k + 2 * pad
-        if (thing.look != GivenLook.OVER && thing.look != GivenLook.HELD) continue
         val painter = painterResource(Art.prop(thing.kind, thing.color?.takeIf { it in ArtGeometry.PAINT }))
         // The bottom of the drawing sits a little below the feet, in front of them.
         val left = w / 2 - drawW / 2

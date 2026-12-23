@@ -41,12 +41,23 @@ android {
                 keyPassword = ksKeyPassword
             }
         }
+        // Play upload key: set only by .github/workflows/android-release.yml (docs/ANDROID_RELEASE.md).
+        val uploadKeystore = providers.environmentVariable("ANDROID_UPLOAD_KEYSTORE").orNull
+        if (uploadKeystore != null) {
+            create("upload") {
+                storeFile = file(uploadKeystore)
+                storeType = "pkcs12"
+                storePassword = providers.environmentVariable("ANDROID_UPLOAD_KEYSTORE_PASSWORD").orNull
+                keyAlias = providers.environmentVariable("ANDROID_UPLOAD_KEY_ALIAS").orNull
+                keyPassword = providers.environmentVariable("ANDROID_UPLOAD_KEY_PASSWORD").orNull
+            }
+        }
     }
 
     buildTypes {
         release {
-            // Signed only when all four KS_* variables are set (scripts/publish_test_apk.sh); unsigned otherwise, as in CI.
-            signingConfig = signingConfigs.findByName("release")
+            // Upload key for Play (ANDROID_UPLOAD_*), else the test key (KS_*, scripts/publish_test_apk.sh), else unsigned, as in CI.
+            signingConfig = signingConfigs.findByName("upload") ?: signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

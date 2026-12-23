@@ -13,7 +13,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FORMAT = "kids-stories/0.1"
+FORMATS = ("kids-stories/0.1", "kids-stories/0.2")  # 0.2: docs/STORY_FORMAT.md, docs/PACK_FORMAT.md
+FORMAT = FORMATS[0]  # what tools/draft_story.py writes
 HELP_TYPES = {"tap", "find", "count", "say", "rub", "drag", "color", "choose"}
 BANNED = {
     "die", "died", "dies", "dead", "death", "kill", "killed", "blood", "monster", "monsters", "gun", "guns",
@@ -47,8 +48,8 @@ def validate(story: dict, kit: dict) -> tuple[list[str], list[str]]:
     fail, warn = E.append, W.append
 
     # ---- top level
-    if story.get("format") != FORMAT:
-        fail(f"format must be {FORMAT!r}")
+    if story.get("format") not in FORMATS:
+        fail(f"format must be one of {', '.join(FORMATS)}")
     sid = story.get("id", "")
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", sid or ""):
         fail("id must be a lowercase slug")

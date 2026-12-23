@@ -73,6 +73,58 @@ def load_kit(path: Path | None = None) -> dict:
     return json.loads((path or ROOT / "kit" / "kit.json").read_text())
 
 
+# The app's models (shared/.../content): field -> required. Its decoder is strict, so any other field, and any missing
+# required one, makes the app refuse the whole story.
+SHAPE = {
+    "story": {k: True for k in ("format", "id", "title", "pack", "mode", "setting", "theme", "refrain", "cast",
+                                "start", "pages")},
+    "page": {"id": True, "scene": True, "text": True, "help": True, "next": False, "end": False},
+    "scene": {"setting": True, "time": True, "friends": False, "props": False},
+    "friend": {"who": True, "spot": True, "pose": True},
+    "prop": {"kind": True, "count": False},
+    "option": {"who": True, "label": True, "next": True},
+    "tap": {"target": True}, "rub": {"target": True}, "say": {"target": True, "line": True},
+    "find": {"target": True, "hide_in": True}, "count": {"kind": True, "n": True},
+    "drag": {"item": True, "to": True}, "color": {"target": True, "options": True}, "choose": {"options": True},
+}
+
+
+def shape_parts(story: dict):
+    """(where, object, allowed fields) for every object in the story."""
+    yield "story", story, SHAPE["story"]
+    for p in story.get("pages") or []:
+        at = f"page {p.get('id')}"
+        yield at, p, SHAPE["page"]
+        sc, h = p.get("scene") or {}, p.get("help") or {}
+        yield f"{at} scene", sc, SHAPE["scene"]
+        for fr in sc.get("friends") or []:
+            yield f"{at} friend {fr.get('who')}", fr, SHAPE["friend"]
+        for pr in sc.get("props") or []:
+            yield f"{at} prop {pr.get('kind')}", pr, SHAPE["prop"]
+        if h.get("type") in SHAPE:
+            yield f"{at} help", h, {"type": True, "prompt": True, "after": False, **SHAPE[h["type"]]}
+            if h["type"] == "choose":
+                for o in h.get("options") or []:
+                    yield f"{at} option", o, SHAPE["option"]
+
+
+def shape_errors(story: dict) -> list[str]:
+    out = []
+    for at, obj, fields in shape_parts(story):
+        out += [f"{at}: the app does not know the field {k!r}" for k in obj if k not in fields]
+        out += [f"{at}: field {k!r} is missing" for k, needed in fields.items() if needed and k not in obj]
+    return out
+
+
+def tidy_shape(story: dict) -> None:
+    """What a draft may get wrong without harm: extra fields go, and a friend without a pose is happy."""
+    for _, obj, fields in list(shape_parts(story)):
+        for k in [k for k in obj if k not in fields]:
+            del obj[k]
+        if fields is SHAPE["friend"]:
+            obj.setdefault("pose", "happy")
+
+
 def validate(story: dict, kit: dict) -> tuple[list[str], list[str]]:
     E: list[str] = []
     W: list[str] = []
@@ -395,7 +447,7 @@ def validate(story: dict, kit: dict) -> tuple[list[str], list[str]]:
                 warn(f"bedtime ending {pth[-1]} should be a calm tap or rub")
             if not re.search(r"night|sleep", last.get("text", "") + last["help"].get("after", ""), re.I):
                 warn(f"bedtime ending {pth[-1]} should say good night")
-    return E + style, W
+    return E + shape_errors(story) + style, W
 
 
 def main(argv=None) -> int:

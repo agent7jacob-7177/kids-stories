@@ -133,8 +133,7 @@
     ],
     "props": [
      {
-      "kind": "bush",
-      "hide": true
+      "kind": "bush"
      },
      {
       "kind": "apple",

@@ -12,7 +12,8 @@
   by.addEventListener('change', () => { try { localStorage.setItem('review-by', by.value); } catch (e) { /* ignore */ } });
 
   // ---- one scene as one SVG, 1180x820, the same layout rules as the player
-  function scene(sc, uid) {
+  function scene(sc, uid, given) {
+    given = given || { things: [], limits: {} };
     const set = ART.SETTINGS[sc.setting], time = sc.time;
     const [top, bot] = set.sky[time] || Object.values(set.sky)[0];
     let o = `<svg class="pic rs" viewBox="0 0 1180 820" role="img" aria-label="Picture of this page"><defs><linearGradient id="sky${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset=".6" stop-color="${bot}"/></linearGradient>` +
@@ -33,16 +34,26 @@
       for (let i = 0; i < (pr.count || 1); i++) {
         const slot = slots.find(sl => !taken.has(sl.join())) || zs[i % zs.length]; taken.add(slot.join());
         const p = ART.PROPS[pr.kind], [x, y] = slot;
+        if (i >= (given.limits[pr.kind] ?? Infinity)) continue; // given away: off the ground (the slot stays taken)
         const g = `<g class="${pr.kind === 'snowman' ? 'snowman' : ''}" transform="translate(${x - (p.w + 80) / 2} ${y - p.h - 40})">${ART.propSVG(pr.kind)}</g>`;
         placed[pr.kind].push([x, y]);
         (zone === 'sky' || zone === 'air' ? air : props).push(g);
       }
     }
+    const hex = c => (c && ART.PAINT[c]) || undefined;
+    const itemAt = (kind, color, x, y, k) => { const p = ART.PROPS[kind]; return `<g transform="translate(${x - (p.w + 80) / 2 * k} ${y - (p.h + 40) * k}) scale(${k})">${ART.propSVG(kind, hex(color))}</g>`; };
+    for (const t of given.things.filter(t => t.look === 'stays')) {
+      const at = (placed[t.holder] || [])[0]; if (!at) continue;
+      (ART.ZONE_OF[t.holder] === 'sky' || ART.ZONE_OF[t.holder] === 'air' ? air : props).push(itemAt(t.kind, t.color, at[0], at[1] - ART.PROPS[t.holder].h * GIVEN.STAYS_LIFT, 1));
+    }
+    const wornBy = id => given.things.filter(t => t.holder === id && ['worn', 'over', 'held'].includes(t.look));
     const friend = (fr, x, y, hiding) => {
       const f = ART.FRIENDS[fr.who], s = f.scale * (fr.spot === 'tree' ? 0.72 : 1);
       const mirror = (f.faces === 'left' && x < 560) || (f.faces === 'right' && x > 620);
       const yy = hiding ? y + 34 * s : y;
-      const inner = `<svg x="${x - 90 * s}" y="${yy - 178 * s}" width="${180 * s}" height="${187 * s}" overflow="visible" viewBox="-100 -198 200 208" class="pose-${fr.pose || 'happy'}">${ART.friendSVG(fr.who).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/<ellipse class="shadow"[^>]*>/, fr.spot === 'water' || fr.spot === 'tree' || hiding ? '' : '$&')}</svg>`;
+      const scarf = wornBy(fr.who).find(t => t.look === 'worn');
+      const drawing = scarf ? GIVEN.dress(ART.friendSVG(fr.who), fr.who, hex(scarf.color) || ART.PAINT.red) : ART.friendSVG(fr.who);
+      const inner = `<svg x="${x - 90 * s}" y="${yy - 178 * s}" width="${180 * s}" height="${187 * s}" overflow="visible" viewBox="-100 -198 200 208" class="pose-${fr.pose || 'happy'}">${drawing.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/<ellipse class="shadow"[^>]*>/, fr.spot === 'water' || fr.spot === 'tree' || hiding ? '' : '$&')}</svg>`;
       const clip = fr.spot === 'water' ? ` clip-path="inset(0 0 15% 0)"` : '';
       return `<g class="pose-${fr.pose || 'happy'}"${clip} ${mirror ? `transform="translate(${2 * x} 0) scale(-1 1)"` : ''}>${inner}</g>`;
     };
@@ -51,7 +62,10 @@
       if (fr.spot === 'hidden') {
         const hp = (placed[hideKinds] || [])[0] || set.spots.middle;
         hidden.push(friend(fr, hp[0] + 10, hp[1] - 2, true));
-      } else { const [x, y] = set.spots[fr.spot] || set.spots.middle; front.push(friend(fr, x, y, false)); }
+      } else {
+        const [x, y] = set.spots[fr.spot] || set.spots.middle; front.push(friend(fr, x, y, false));
+        for (const t of wornBy(fr.who).filter(t => t.look !== 'worn')) front.push(itemAt(t.kind, t.color, x, y + 6, t.look === 'over' ? GIVEN.OVER_SCALE : GIVEN.HELD_SCALE));
+      }
     }
     o += hidden.join('') + props.join('') + air.join('') + front.join('');
     if (time === 'night') o += '<rect width="1180" height="820" fill="rgba(24,30,96,.5)" style="mix-blend-mode:multiply"/>';
@@ -86,7 +100,9 @@
     const h = p.help || {};
     const opts = h.type === 'choose' ? `<div class="opts">${h.options.map(o => `<div class="opt">${ART.friendSVG(o.who, true)}<b>${esc(nice(o.label))}</b><div class="next">→ page ${esc(o.next)}</div></div>`).join('')}</div>` : '';
     const nx = h.type === 'choose' ? '' : `<div class="next">${p.end ? 'The end' : '→ page ' + esc(p.next)}</div>`;
-    return `<div class="card" data-page="${esc(p.id)}">${scene(p.scene, uid + p.id)}<div class="cap"><div class="pg">Page ${esc(p.id)}</div>` +
+    // What the child sees: the given things of the shortest path to this page (the page itself has none of its own yet).
+    const given = GIVEN.stateFor(story, GIVEN.trailTo(story, p.id), p, fname);
+    return `<div class="card" data-page="${esc(p.id)}">${scene(p.scene, uid + p.id, given)}<div class="cap"><div class="pg">Page ${esc(p.id)}</div>` +
       `<div class="text">${esc(nice(p.text))}</div>${helpLine(p)}${opts}${nx}` +
       `<textarea class="note" rows="2" maxlength="600" placeholder="Note on this page (optional)" aria-label="Note on page ${esc(p.id)}">${esc(note)}</textarea></div></div>`;
   }

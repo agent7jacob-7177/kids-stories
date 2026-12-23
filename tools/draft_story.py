@@ -17,7 +17,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from validate_story import FORMATS, load_kit, validate  # noqa: E402
+from validate_story import FORMATS, load_kit, tidy_shape, validate  # noqa: E402
 
 RULES = """You write interactive picture-book stories for children aged 4 to 6, for a tablet app.
 The app (or a grown-up) reads each page aloud; the child helps the story along by touching the screen.
@@ -241,6 +241,7 @@ def main(argv=None) -> int:
             story = extract_json(content)
             story["format"] = FORMATS[1]
             story.update({k: brief[k] for k in ("id", "pack", "mode", "setting", "cast") if k in brief})
+            tidy_shape(story)
             hiding_prop_first(story)
         except (ValueError, TypeError, AttributeError) as e:
             entry["errors"] = [f"not valid JSON: {e}"]

@@ -60,6 +60,7 @@ import com.code7.kidsstories.art.generated.CelestialGeo
 import com.code7.kidsstories.art.generated.SettingGeo
 import com.code7.kidsstories.content.Pose
 import com.code7.kidsstories.content.Scene
+import com.code7.kidsstories.engine.GivenLook
 import com.code7.kidsstories.engine.StoryMemory
 import org.jetbrains.compose.resources.painterResource
 import kotlin.math.floor
@@ -171,7 +172,13 @@ internal fun FriendItem(
         val mirrored = Modifier.fillMaxSize().graphicsLayer { scaleX = if (f.mirror) -1f else 1f }
         // player.css:67 `.in-water`: the bottom 15% is cut off, as if the friend stood in the water.
         val clip = if (inWater) Modifier.drawWithContent { clipAboveWater { drawContent() } } else Modifier
-        Box(Modifier.fillMaxSize().then(clip)) { PaperImage(painter, ctx, mirrored, nightFilter) }
+        Box(Modifier.fillMaxSize().then(clip)) {
+            PaperImage(painter, ctx, mirrored, nightFilter)
+            f.worn.firstOrNull { it.look == GivenLook.WORN }?.let { scarf ->
+                Box(mirrored) { FriendScarf(f.id, scarf.color, painter, nightFilter) }
+            }
+        }
+        FriendHeldThings(f.worn, w, h, footFrac, ctx)
         if (inWater) WaterRipple(f.scale)
         TrackBounds(TargetRef.Friend(f.id), order, ctx, Modifier.fillMaxSize())
     }

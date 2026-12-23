@@ -538,6 +538,7 @@ window.ART = (function () {
         <g fill="#67C46F"><circle cx="178" cy="168" r="40"/><circle cx="94" cy="228" r="28"/><circle cx="286" cy="226" r="26"/></g>
         <g fill="#FF7EB6"><circle cx="420" cy="600" r="6"/><circle cx="436" cy="606" r="5"/><circle cx="880" cy="604" r="6"/><circle cx="1110" cy="560" r="6"/></g>
         <g fill="#FFD54A"><circle cx="452" cy="598" r="5"/><circle cx="1094" cy="566" r="5"/><circle cx="60" cy="560" r="6"/></g>`,
+      prefer: { blanket: [[466, 602]] },
       spots: { left: [330, 632], middle: [600, 646], right: [1010, 630], water: [738, 548], tree: [262, 352] },
       zones: {
         tree: [[110, 252], [205, 186], [290, 250], [160, 304], [238, 290]],
@@ -564,13 +565,14 @@ window.ART = (function () {
         <g fill="#56A866"><circle cx="1030" cy="120" r="44"/><circle cx="930" cy="190" r="30"/></g>
         <ellipse cx="1038" cy="366" rx="54" ry="66" fill="#5E3B22"/><ellipse cx="1038" cy="370" rx="46" ry="58" fill="#2A180C"/>
         <g fill="#4C9A56">${[120, 300, 470, 820, 900].map(x => `<path d="M${x} 600 q-10 -30 -24 -40 q18 6 24 20 q4 -26 -6 -46 q18 16 14 46 q10 -18 26 -24 q-16 14 -18 44Z"/>`).join('')}</g>`,
+      prefer: { blanket: [[400, 606]] },
       spots: { left: [250, 630], middle: [560, 642], right: [840, 630], tree: [1038, 418] },
       zones: {
         tree: [[960, 220], [1060, 170], [1120, 240], [1000, 280], [900, 200]],
         water: [],
         front: [[420, 652], [700, 654], [120, 648], [960, 652], [330, 656]],
         ground: [[400, 606], [700, 610], [100, 604], [1130, 640]],
-        sky: [[300, 170], [445, 250], [575, 160], [650, 300], [385, 330]],
+        sky: [[300, 170], [445, 250], [575, 160], [505, 345], [385, 330]],
         air: [[380, 440], [500, 380], [660, 450], [760, 390], [300, 360]],
       },
     },
@@ -599,7 +601,7 @@ window.ART = (function () {
         air: [[500, 400], [640, 360], [760, 420], [880, 380], [560, 450]],
       },
       windowGlow: [220, 481],
-      prefer: { snowman: [[528, 614]], gift: [[226, 604], [300, 606]], lantern: [[770, 620]], sled: [[1128, 600]] },
+      prefer: { blanket: [[760, 618]], snowman: [[528, 614]], gift: [[226, 604], [300, 606]], lantern: [[770, 620]], sled: [[1128, 600]] },
     },
   };
 
@@ -640,6 +642,90 @@ window.ART = (function () {
   return { PAINT, FRIENDS, friendSVG, PROPS, propSVG, ZONE_OF, SETTINGS, SUN, MOON, DEFS, HAND, cloud };
 })();
 </script>
+<script>/* Given things (task 2190): who has what, from the path the child took. The same rule as the app's GivenRules
+   (shared/.../engine/GivenThings.kt) and docs/STORY_FORMAT.md "Given things". Pure: no drawing except the scarf markup. */
+const GIVEN = (() => {
+  const FOOD = ['apple', 'cookie', 'acorn', 'carrot'];
+  const LOOKS = { worn: 'worn', over: 'over', held: 'held', stays: 'stays', gone: 'gone' };
+
+  function stateFor(story, trail, page, nameOf) {
+    const by = Object.fromEntries(story.pages.map(p => [p.id, p]));
+    const things = [], limits = {}, picked = {};
+    const give = (pg, thing) => {
+      const onGround = (pg.scene.props || []).filter(p => p.kind === thing.kind).reduce((n, p) => n + Math.max(1, p.count || 1), 0);
+      limits[thing.kind] = Math.max(0, Math.min(limits[thing.kind] ?? onGround, onGround) - 1);
+      const i = things.findIndex(t => t.kind === thing.kind && t.holder === thing.holder);
+      if (i >= 0) things.splice(i, 1);
+      things.push(Object.assign({}, thing, { color: picked[thing.kind] || null }));
+    };
+    for (const step of trail) {
+      const pg = by[step.id]; if (!pg) continue;
+      const h = pg.help || {};
+      if (h.type === 'drag') {
+        const toFriend = (pg.scene.friends || []).some(f => f.who === h.to);
+        const look = h.to === 'snowman' && (h.item === 'carrot' || h.item === 'scarf') ? LOOKS.gone
+          : !toFriend ? LOOKS.stays : FOOD.includes(h.item) ? LOOKS.gone
+          : h.item === 'scarf' ? LOOKS.worn : h.item === 'blanket' ? LOOKS.over : LOOKS.held;
+        give(pg, { kind: h.item, holder: h.to, look });
+      } else if (h.type === 'color') {
+        const color = (h.options || []).includes(step.color) ? step.color : null;
+        if (!color) continue;
+        picked[h.target] = color;
+        things.forEach(t => { if (t.kind === h.target && !t.color) t.color = color; });
+        if (h.target === 'scarf') {
+          const who = [...new Set((pg.scene.friends || []).map(f => f.who))].find(w => new RegExp(`\\b${nameOf(w)}['’]s ${h.target}\\b`, 'i').test(h.prompt || ''));
+          if (who) give(pg, { kind: 'scarf', holder: who, look: LOOKS.worn });
+        }
+      }
+    }
+    const hp = page.help || {};
+    const need = new Set([hp.type === 'count' ? hp.kind : hp.type === 'drag' ? hp.item : hp.type === 'choose' ? null : hp.target]);
+    return { things: things.filter(t => !need.has(t.kind)), limits: Object.fromEntries(Object.entries(limits).filter(([k]) => !need.has(k))) };
+  }
+
+  // The pages before `pageId` on the shortest way from the start (the review page draws single pages), first colour at each colour moment.
+  function trailTo(story, pageId) {
+    const by = Object.fromEntries(story.pages.map(p => [p.id, p]));
+    const nexts = p => p.help && p.help.type === 'choose' ? p.help.options.map(o => o.next) : (p.next ? [p.next] : []);
+    const prev = { [story.start]: null }, queue = [story.start];
+    while (queue.length) {
+      const id = queue.shift(); if (id === pageId) break;
+      for (const n of nexts(by[id] || {})) if (by[n] && !(n in prev)) { prev[n] = id; queue.push(n); }
+    }
+    if (!(pageId in prev)) return [];
+    const ids = []; for (let id = prev[pageId]; id != null; id = prev[id]) ids.unshift(id);
+    return ids.map(id => ({ id, color: by[id].help.type === 'color' ? by[id].help.options[0] : null }));
+  }
+
+  // Where a scarf sits, in the friend drawing's units: band centre, width, height, angle, end of the scarf.
+  const NECKS = {
+    bo: [0, -56, 66, 16, 0, 14, -46], pip: [-14, -62, 76, 16, 0, 14, -52], fern: [0, -44, 104, 16, 0, 30, -38],
+    tully: [60, -52, 38, 16, 30, 56, -38], olive: [0, -66, 100, 16, 0, 22, -58], hazel: [-28, -48, 42, 16, 85, -34, -34],
+    luna: [0, -76, 70, 16, 0, 16, -68], matt: [0, -92, 66, 16, 0, 16, -82], misha: [0, -92, 62, 16, 0, 16, -82],
+  };
+  function darker(hex) { const n = parseInt(String(hex).slice(1), 16); const f = c => Math.round(c * 0.72); return `rgb(${f(n >> 16 & 255)},${f(n >> 8 & 255)},${f(n & 255)})`; }
+  function scarfSVG(id, hex) {
+    const n = NECKS[id]; if (!n) return '';
+    const [cx, cy, w, h, ang, ex, ey] = n, d = darker(hex), stripes = [];
+    for (let x = -w / 2 + 10; x < w / 2 - 6; x += 14) stripes.push(`M${x} ${-h / 2 + 3} l3 ${h - 6}`);
+    return `<g class="given-scarf"><g transform="translate(${cx} ${cy}) rotate(${ang})"><rect x="${-w / 2 - 1.5}" y="${-h / 2 - 1.5}" width="${w + 3}" height="${h + 3}" rx="${h / 2 + 1.5}" fill="${d}"/>` +
+      `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="${hex}"/><path d="${stripes.join(' ')}" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75" fill="none"/></g>` +
+      `<rect x="${ex - 8.5}" y="${ey - 5.5}" width="17" height="34" rx="6" fill="${d}"/><rect x="${ex - 7}" y="${ey - 4}" width="14" height="31" rx="5" fill="${hex}"/>` +
+      `<path d="M${ex - 4} ${ey + 6} l8 2 M${ex - 4} ${ey + 16} l8 2" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/></g>`;
+  }
+  // Puts the scarf on a friend drawing (the svg string): before the head group, so the head covers its top edge; the
+  // turtle's head is drawn before its shell, so its scarf goes on last.
+  function dress(svg, id, hex) {
+    const s = scarfSVG(id, hex); if (!s) return svg;
+    if (id === 'tully') return svg.replace(/<\/g>\s*<\/svg>\s*$/, s + '</g></svg>');
+    return svg.replace('<g class="head">', s + '<g class="head">');
+  }
+
+  // Props after what was given: copies beyond the limit leave the ground, a thing at a place is added on it.
+  const STAYS_LIFT = 0.55, HELD_SCALE = 0.72, OVER_SCALE = 0.7;
+  return { stateFor, trailTo, dress, scarfSVG, FOOD, STAYS_LIFT, HELD_SCALE, OVER_SCALE };
+})();
+</script>
 <script>/* Story player prototype: renders kids-stories/0.1 stories as layered, touchable scenes. */
 (function () {
   'use strict';
@@ -659,7 +745,7 @@ window.ART = (function () {
   const stage = $('#stage');
   const L = {};
   ['sky', 'far', 'mid', 'props', 'tint', 'emit', 'friends', 'fx'].forEach(n => (L[n] = $('#scene .' + n)));
-  const S = { look: 'paper', muted: Q.get('mute') === '1', story: null, page: null, path: [], choices: [], mem: {}, help: null, token: 0, refs: null };
+  const S = { look: 'paper', muted: Q.get('mute') === '1', story: null, page: null, path: [], pick: {}, choices: [], mem: {}, help: null, token: 0, refs: null };
   let scale = 1;
   if (Q.get('frame') === '0') document.body.classList.add('noframe');
   document.body.insertAdjacentHTML('afterbegin', ART.DEFS);
@@ -891,8 +977,9 @@ window.ART = (function () {
   })();
 
   // ---------------------------------------------------------------- scene
-  function makeFriend(id, pose, x, y) {
-    const el = div(`friend f-${id} pose-${pose}`, `<div class="fpop"><div class="fwrap"><div class="flook">${ART.friendSVG(id)}</div></div></div>`);
+  function makeFriend(id, pose, x, y, scarf) {
+    const svg = scarf ? GIVEN.dress(ART.friendSVG(id), id, ART.PAINT[scarf.color] || ART.PAINT.red) : ART.friendSVG(id);
+    const el = div(`friend f-${id} pose-${pose}`, `<div class="fpop"><div class="fwrap"><div class="flook">${svg}</div></div></div>`);
     el.dataset.who = id; el._pose = pose; el.style.setProperty('--s', ART.FRIENDS[id].scale);
     if (x != null) { place(el, x, y); face(el, id, x); }
     el.addEventListener('pointerdown', e => onDown(e, el, 'friend', id));
@@ -942,6 +1029,9 @@ window.ART = (function () {
 
     const refs = { friends: {}, props: {} };
     const taken = new Set();
+    // Given things (task 2190): what the path so far gave away is not on the ground; it is on the friend, or at its place.
+    const given = GIVEN.stateFor(S.story, S.path.slice(0, -1).map(id => ({ id, color: S.pick[id] || null })), page, id => KIT.friends[id].name);
+    const wornBy = id => given.things.filter(t => t.holder === id && ['worn', 'over', 'held'].includes(t.look));
     for (const pr of sc.props || []) {
       const zone = ART.ZONE_OF[pr.kind]; const zs = (set.zones[zone] && set.zones[zone].length ? set.zones[zone] : set.zones.ground);
       const slots = [...((set.prefer || {})[pr.kind] || []), ...zs];
@@ -949,24 +1039,40 @@ window.ART = (function () {
       for (let i = 0; i < (pr.count || 1); i++) {
         const slot = slots.find(sl => !taken.has(sl.join())) || zs[i % zs.length]; taken.add(slot.join());
         const [x, y] = slot;
+        if (i >= (given.limits[pr.kind] ?? Infinity)) continue; // the slot stays taken, so nothing else moves
         const el = makeProp(pr.kind, x, y);
         (zone === 'sky' || zone === 'air' ? L.emit : L.props).append(el);
         refs.props[pr.kind].push(el);
       }
     }
+    for (const t of given.things.filter(t => t.look === 'stays')) {
+      const place = (refs.props[t.holder] || [])[0]; if (!place) continue;
+      const el = makeProp(t.kind, +place.dataset.x, +place.dataset.y - ART.PROPS[t.holder].h * GIVEN.STAYS_LIFT);
+      if (t.color) paint(el, t.color);
+      (ART.ZONE_OF[t.holder] === 'sky' || ART.ZONE_OF[t.holder] === 'air' ? L.emit : L.props).append(el);
+      el.style.pointerEvents = 'none'; (refs.props[t.kind] = refs.props[t.kind] || []).push(el);
+    }
+    // A thing held in front of a friend, or lying over its feet.
+    const withFriend = (el, id, x, y) => {
+      for (const t of wornBy(id).filter(t => t.look !== 'worn')) {
+        const item = makeProp(t.kind, x, y + 6); if (t.color) paint(item, t.color);
+        const svg = $('svg', item); svg.style.transform = `scale(${t.look === 'over' ? GIVEN.OVER_SCALE : GIVEN.HELD_SCALE})`; svg.style.transformOrigin = '50% calc(100% - 40px)';
+        item.style.pointerEvents = 'none'; item.classList.add('given-thing'); L.friends.append(item);
+      }
+    };
     for (const fr of sc.friends || []) {
       if (fr.spot === 'hidden') {
         const hideKind = (h.type === 'find' && h.target === fr.who && h.hide_in) || (sc.props || []).map(p => p.kind).find(k => KIT.props[k] && KIT.props[k].hide);
         const hp = refs.props[hideKind] && refs.props[hideKind][0];
         const [x, y] = hp ? [+hp.dataset.x, +hp.dataset.y] : set.spots.middle;
-        const el = makeFriend(fr.who, fr.pose || 'happy', x + 10, y - 2); el.classList.add('hiding');
+        const el = makeFriend(fr.who, fr.pose || 'happy', x + 10, y - 2, wornBy(fr.who).find(t => t.look === 'worn')); el.classList.add('hiding');
         L.props.insertBefore(el, hp || null); refs.friends[fr.who] = el; continue;
       }
       const [x, y] = set.spots[fr.spot] || set.spots.middle;
-      const el = makeFriend(fr.who, fr.pose || 'happy', x, y);
+      const el = makeFriend(fr.who, fr.pose || 'happy', x, y, wornBy(fr.who).find(t => t.look === 'worn'));
       if (fr.spot === 'water') el.classList.add('in-water');
       if (fr.spot === 'tree') el.classList.add('in-tree');
-      L.friends.append(el); refs.friends[fr.who] = el;
+      L.friends.append(el); refs.friends[fr.who] = el; withFriend(el, fr.who, x, y);
     }
     if (time === 'night' && set.windowGlow) { const g = div('halo'); place(g, set.windowGlow[0], set.windowGlow[1]); g.style.setProperty('--r', '230px'); L.emit.append(g); }
     for (const el of refs.props.lantern || []) { const g = div('halo'); place(g, +el.dataset.x, +el.dataset.y - 48); g.style.setProperty('--r', '230px'); if (S.mem.lanternDim) g.classList.add('dim'); L.emit.append(g); el._halo = g; }
@@ -1158,7 +1264,7 @@ window.ART = (function () {
       ctx.h.options.forEach(c => { const d = div('dot'); d.style.background = ART.PAINT[c] || c; d.dataset.c = c; pal.append(d); });
       L.fx.append(pal);
       const pick = c => {
-        if (ctx.done) return; paint(el, c); (S.mem.color = S.mem.color || {})[kind] = c; ctx.picked = c;
+        if (ctx.done) return; paint(el, c); (S.mem.color = S.mem.color || {})[kind] = c; ctx.picked = c; S.pick[ctx.page.id] = c;
         if (kind === 'scarf') { S.mem.snowman = Object.assign(S.mem.snowman || {}, { scarf: true, scarfColor: c }); (ctx.refs.props.snowman || []).forEach(sm => { sm.classList.add('has-scarf'); paint(sm, c, '.sm-scarf'); }); }
         sparkleAround(el, 6); SFX.sparkle(); pal.remove(); done(ctx);
       };
@@ -1249,7 +1355,7 @@ window.ART = (function () {
   function showNext(on) { $('#card .next').classList.toggle('show', !!on); }
 
   async function startStory(id) {
-    const story = BYID[id]; S.story = story; S.path = []; S.choices = []; S.mem = {};
+    const story = BYID[id]; S.story = story; S.path = []; S.pick = {}; S.choices = []; S.mem = {};
     S.mem.snowman = snowmanStart(story);
     stage.classList.toggle('bedtime', story.mode === 'bedtime');
     stage.classList.toggle('family', story.pack === 'family');
@@ -1396,11 +1502,14 @@ window.ART = (function () {
     if (scr === 'home' || scr === 'friends') showScreen(scr);
     else {
       const story = BYID[Q.get('story')] || STORIES[0];
-      S.story = story; S.mem = {}; stage.classList.toggle('bedtime', story.mode === 'bedtime'); stage.classList.toggle('family', story.pack === 'family');
+      S.story = story; S.mem = {}; S.pick = {}; stage.classList.toggle('bedtime', story.mode === 'bedtime'); stage.classList.toggle('family', story.pack === 'family');
       $('#card .badge').textContent = 'Family pack · ' + CHILD;
       S.mem.snowman = snowmanStart(story); if (Q.has('nose')) S.mem.snowman.nose = Q.get('nose') === '1'; if (Q.has('scarf')) { S.mem.snowman.scarf = true; S.mem.snowman.scarfColor = Q.get('scarf'); }
       if (scr === 'end') { S.choices = [0, 0]; S.page = story.pages[story.pages.length - 1]; S.refs = renderScene(S.page); $('#scene').classList.add('live'); setCard(fill(S.page.text)); showEnd(); }
-      else goTo(Q.get('page') || story.start);
+      else { // a single page, as the child would see it after the shortest way here (given things included)
+        const pid = Q.get('page') || story.start, tr = GIVEN.trailTo(story, pid);
+        S.path = tr.map(t => t.id); tr.forEach(t => { if (t.color) S.pick[t.id] = t.color; }); goTo(pid);
+      }
     }
   } else if (DEMO) {
     showScreen('home');

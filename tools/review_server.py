@@ -80,6 +80,7 @@ def review_html() -> str:
     html = (PAGE_PARTS / "review.html").read_text()
     for key, val in (("/*CSS*/", (PAGE_PARTS / "review.css").read_text()), ("/*KIT*/", kit),
                      ("/*ART*/", (ROOT / "prototype" / "src" / "art.js").read_text()),
+                     ("/*GIVEN*/", (ROOT / "prototype" / "src" / "given.js").read_text()),
                      ("/*REVIEW*/", (PAGE_PARTS / "review.js").read_text())):
         assert html.count(key) == 1, key
         html = html.replace(key, val)

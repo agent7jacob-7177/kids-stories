@@ -198,8 +198,7 @@
     ],
     "props": [
      {
-      "kind": "snow-pile",
-      "hide": true
+      "kind": "snow-pile"
      },
      {
       "kind": "cookie",

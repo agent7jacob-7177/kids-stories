@@ -8,6 +8,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -209,6 +210,7 @@ private fun StoryRoute(
     }
     // The friends' own life (task 1335): tap, repeat, hold to pet, idle. One per story screen.
     val life = remember(story.id) { FriendLife() }
+    var colors by remember(story.id) { mutableStateOf(emptyMap<String, String>()) }
     StoryScreen(
         story = story,
         kit = library.kit,
@@ -218,8 +220,9 @@ private fun StoryRoute(
         childName = container.settings.childName,
         friendModifier = { id -> Modifier.friendLife(id, life) },
         onUnconsumedTap = life::onTap,
-        onEnd = { path -> nav.storyEnded(story.id, path) },
+        onEnd = { path -> nav.storyEnded(story.id, path, colors) },
         life = life,
+        onColors = { colors = it },
     )
 }
 
@@ -249,5 +252,6 @@ private fun EndRoute(
         bedtime = story.mode == StoryMode.BEDTIME,
         kit = library.kit,
         tomorrow = tomorrow,
+        colors = here.colors,
     )
 }

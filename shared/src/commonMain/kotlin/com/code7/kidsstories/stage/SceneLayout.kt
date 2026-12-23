@@ -7,6 +7,9 @@ import com.code7.kidsstories.content.HelpSpec
 import com.code7.kidsstories.content.Pose
 import com.code7.kidsstories.content.Scene
 import com.code7.kidsstories.content.Story
+import com.code7.kidsstories.engine.GivenLook
+import com.code7.kidsstories.engine.GivenState
+import com.code7.kidsstories.engine.GivenThing
 
 /**
  * A prop copy with its slot. [inEmit] props (zones sky and air) are drawn above the tint, like the prototype's emit
@@ -31,6 +34,8 @@ internal data class PlacedFriend(
     val mirror: Boolean,
     /** Set on a revealed friend: where it hid, so the scene can animate its arc to ([x], [y]). */
     val arcFrom: Pt? = null,
+    /** What the friend wears or holds (task 2190): [GivenLook.WORN], [GivenLook.OVER] and [GivenLook.HELD] things. */
+    val worn: List<GivenThing> = emptyList(),
 ) {
     val scale: Float
         get() = ArtGeometry.FRIENDS.getValue(id).scale * if (spot == "tree") ArtGeometry.IN_TREE_SCALE else 1f
@@ -52,6 +57,7 @@ internal class SceneLayout(
 internal fun layoutScene(
     scene: Scene,
     revealed: Set<String> = emptySet(),
+    given: GivenState = GivenState.None,
 ): SceneLayout {
     val geo = requireNotNull(ArtGeometry.SETTINGS[scene.setting]) { "Unknown setting: ${scene.setting}" }
     val taken = HashSet<Pt>()
@@ -75,7 +81,32 @@ internal fun layoutScene(
             .map { it.spot }
             .toSet()
     val (friends, peeking) = placeFriends(scene, geo, props, friendSpots, revealed)
-    return SceneLayout(props, friends, peeking)
+    return applyGiven(SceneLayout(props, friends, peeking), given)
+}
+
+/**
+ * Task 2190: what was given leaves the ground (no more copies than [GivenState.limits]), shows on the friend that has
+ * it, or stays at the prop it was dragged to. A thing whose friend or prop is not on this page is not drawn.
+ */
+private fun applyGiven(
+    layout: SceneLayout,
+    given: GivenState,
+): SceneLayout {
+    if (given.things.isEmpty() && given.limits.isEmpty()) return layout
+    val props = layout.props.filter { p -> p.index < (given.limits[p.kind] ?: Int.MAX_VALUE) }.toMutableList()
+    for (thing in given.things.filter { it.look == GivenLook.STAYS }) {
+        val place = props.firstOrNull { it.kind == thing.holder } ?: continue
+        val geo = ArtGeometry.PROPS.getValue(place.kind)
+        val index = props.count { it.kind == thing.kind }
+        props += PlacedProp(thing.kind, index, place.x, place.y - geo.h * GivenConst.STAYS_LIFT, place.zone)
+    }
+
+    fun dressed(f: PlacedFriend) = f.copy(worn = given.things.filter { it.holder == f.id && it.look.drawnOnFriend })
+    return SceneLayout(
+        props,
+        layout.friends.map(::dressed),
+        layout.peeking.map { PeekingFriend(dressed(it.friend), it.behind) },
+    )
 }
 
 /**

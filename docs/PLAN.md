@@ -185,6 +185,7 @@ Decided by Jacob on 2026-12-15 (#1315 and in chat).
 - **Plan v0.4 approved** (Jacob, 2026-12-21).
 - **Price and countries for 1.0:** free, US first (Jacob, 2026-12-21, #1350). No purchases, subscriptions or ads.
 - **Devices for 1.0:** Android phones as well as tablets; iPad only on Apple (Jacob, 2026-12-23, after #1987).
+- **New friends and places:** drawn by us in the same style as the kit, not AI-drawn (Jacob, 2026-12-23, #1964; `docs/STYLE_GUIDE.md`).
 - **Pilot stories:** all 10 approved (Jacob, 2026-12-23, #1955).
 - **Domain:** gigglehollow.com is not registered (Jacob, 2026-12-15).
 - **Narration voice:** Jacob found the built-in speech voices "very robotic" and picked sample **D** (2026-12-15) from four open-weight voices (`docs/design/voice/`). D is Qwen3-TTS VoiceDesign, Apache-2.0, rendered offline. Every spoken line ships as a pre-rendered clip in that voice. The voice is locked by cloning sample D with the Qwen3-TTS Base model, and word timings come from forced alignment (task 1363). The app and the prototype play the clips (task 1362). The platform voice is only the fallback for lines with no clip, such as another child's name.

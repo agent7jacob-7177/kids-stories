@@ -1,13 +1,13 @@
 # Style guide and kit list (task 1964)
 
-Source: Jacob's decision on #1348 (2026-12-22, `docs/design/art-options/index.html`). Release 1.0 keeps the current kit in **A** (our own vector art, polished). New settings and friends are **B** (AI-drawn with FLUX.2 [klein] 4B on our own GPU, cut into parts, matched to A), or drawn in A's style in code if B cannot be matched. Every hex value below is read from `prototype/src/art.js` unless marked otherwise. The finished sample is `docs/design/style/sample-a.png` (made by `docs/design/style/render_sample.py`).
+Source: Jacob's decisions on #1348 (2026-12-22) and #1964 (2026-12-23). **All art is our own vector art, drawn in code in one style.** Release 1.0 polishes the kit we have; the new settings and friends are drawn in the same style. AI pictures are used at most as ideas, never as art in the app. Every hex value below is read from `prototype/src/art.js` unless marked otherwise. The finished samples are `docs/design/style/sample-a.png` and `sample-otto-drawn.jpg`, made by the scripts beside them. "A" below means this style.
 
 ## 1. The look
 
 | Thing | Rule |
 |---|---|
 | Line | **No outlines.** Shapes are solid colour. Ink `#3b2f2f` is used only for eyes, brows, mouths and small marks. Detail is a second, lighter or darker shape on top (belly, wing, cheek), not a line. |
-| Paper edge | Polished A: every cut-out piece gets one even cream edge `#FFFBEF`, wobbled by a little noise so it looks hand-cut. Widths in stage units: far hills 2, mid layer 3, props 2.5, friends 4. B art gets the same edge by script (see section 6). |
+| Paper edge | Polished A: every cut-out piece gets one even cream edge `#FFFBEF`, wobbled by a little noise so it looks hand-cut. Widths in stage units: far hills 2, mid layer 3, props 2.5, friends 4. |
 | Paper texture | Fractal-noise fibre over the whole stage (`.grain`), about 32% opacity, plus a very faint vignette. Same for every setting. |
 | Light | Warm, from the sun at the upper right. A soft warm glow `rgba(255,236,170,.30)` from the sun's side. Night and sunset scenes use the setting's own sky colours; the light stays warm (lantern, window, moon halo), never grey. |
 | Shadow | By depth: the nearer the piece, the bigger, softer and darker the drop shadow. Far hills dy 3 / blur 2.2 / 28%; mid layer dy 7 / blur 4.5 / 38%; props dy 5 / blur 2.6 / 42%; friends dy 9 / blur 4 / 45%. Shadow colour `#3B2A1A` (friends `#2B1E10`). Pieces standing on the ground also get a flat oval contact shadow `#2B1E10` at 15%. Shadows fall straight down; do not cast sideways. |
@@ -220,30 +220,26 @@ Sounds today are the friend's `sound` word (in the table above) plus the app's e
 
 Check the finished scene against the safe areas in section 2 before cutting.
 
-## 6. Rules for an AI-drawn friend (B)
+## 6. Rules for a new friend
 
-An image from the model is accepted only if it can be cut into the same groups as an A friend.
-
-1. **One animal, side or three-quarter view, whole body, feet on the ground**, plain white background, facing left or right as the drawing says in `faces` (the code mirrors it when needed). Eyes open, a small smile, no text.
-2. **Style line** first in every prompt (as in `docs/design/art-options/b-prompts.md`): flat, paper cut-out, soft solid colours, no outlines. Reject any picture with outlines, texture, gradients on the body, or realistic fur.
-3. **Palette:** main, light and dark colour only, taken from section 1's rules; after the render, snap the colours to those three plus ink. Colours must differ from the existing seven.
-4. **Parts to cut out**, each as its own transparent layer in the same 200 x 208 box (feet at 0,0, scale given in the kit): `fbody` (body, legs, feet), `head` (with ears if they sit on the head, tuft), eyes open `eo`, happy `eh`, sleepy `es` (drawn by script in A's eye style, not taken from the model), `brow` (script), cheeks (script), and the limb or tail groups the friend's moves use. The model's own eyes are removed and replaced, so every friend blinks and changes pose the same way.
-5. **Overlap:** every cut part needs a 6 to 10 unit hidden overlap under its neighbour (neck under head, wing root under body) so a turn does not show a gap.
-6. **Neck line and front:** a clear neck for the scarf (a row in the scarf table), and a plain front for a held gift and feet that a blanket can cover.
-7. **Poses:** sleepy and worried are the same cut parts with swapped face layers, not new pictures. Do not paint them into the body.
-8. **Paper edge and shadow** are added by script, after the cut, with the same filter values as section 1. No hand edits to the body without a note in `b-notes.md` (the copyright note on the options page asks for a record of human edits).
-9. **Matching test:** put the cut friend beside Pip and Fern in the sample scene. If it reads as a different book (outlines, texture, different edge, different eye style), redraw in code in A's style instead.
-10. **Record:** model, revision, seed, prompt, tries and clean-up go in a notes file beside the art, as in `b-notes.md`. No private or family content in prompts.
+1. **Draw it in code**, as `OTTO` in `docs/design/style/render_friend.py`: viewBox `-100 -198 200 208`, feet at (0,0), about 25 plain shapes, no outlines, no gradients.
+2. **Read as the animal at 100 px.** Put the animal's own marks first (an otter: long body, thick tail, wide cream muzzle).
+3. **Palette:** one main, one light and one dark colour plus ink, not close to an existing friend's main colour.
+4. **Parts from the start:** the groups of section 3 (`fbody`, `head`, and the ears, wings, arms or tail its moves use), each with 6 to 10 units hidden under its neighbour, so a turn shows no gap.
+5. **Eyes, brows and cheeks** come from the helpers in `art.js` (`eyes`, `worried`, `cheek`), so every friend blinks and changes pose the same way. Sleepy and worried swap the face layers only.
+6. **Neck and front:** a clear neck for the scarf (a row in the scarf table), a plain front for a held gift, and visible feet that a blanket can cover.
+7. **Matching test:** stand the friend beside Pip and Fern in the sample scene and look at it at full size and at phone size.
+8. **Known characters:** check it against the "avoid" line in section 4.2 when the first picture exists.
 
 ## 7. Re-sized art tasks
 
-Sizes were L, M, L, M. With the source chosen (A for the kit we have, B only for the 5 new settings and about 11 new friends) they become:
+Sizes were L, M, L, M. With one style for everything they become:
 
 | Order | Task | Was | Now | Why |
 |---|---|---|---|---|
 | 1 | #1965 Final art for the current kit | L | **S** | Polish is a render pass over drawings that exist (edge, shadows, grass, light); remaining work is splitting each friend into the part layers of section 3 and finishing the 3 settings. |
 | 2 (with 3) | #1966 Put the final art into the app and the prototype | M | **M** | Unchanged: the app currently has one drawing per pose and bakes the art by `tools/art_export`; it needs part layers, the polish (filters or baked bitmaps) and new goldens. |
-| 3 (with 2) | #1967 New art: 5 settings, about 11 friends | L | **M** | Pictures come from our own GPU in minutes; the work is the cutting, matching and checking, in two batches (settings first, then friends). Reserve `gpu:agent07` first. If B cannot be matched, it falls back to code and grows toward L. |
+| 3 (with 2) | #1967 New art: 5 settings, about 12 friends | L | **M**, in 3 parts | Drawn in code from the kit list, each friend about 25 shapes with its parts ready. No GPU. |
 | 4 | #1968 Extend the kit in the tools and app | M | **S** | After this guide the entries are a list: `kit.json`, validator, narration clips, new part origins in `player.css`. Not S if the app also needs new part moves. |
 
 1966 and 1967 can run in parallel once 1965 fixes the parts and the look; 1968 waits for both. These are proposed sizes; the task database is not edited here.
@@ -254,3 +250,7 @@ Sizes were L, M, L, M. With the source chosen (A for the kit we have, B only for
 - The polish is SVG filters in the render script. Whether the app can draw them live or needs baked bitmaps is not decided (UNVERIFIED), and it affects #1966's size.
 - The held-gift position is described only as "in front, at 0.72"; exact offsets are in `player.js` and the app's scene code and were not copied here.
 - All proposed names, sounds, settings and props need Jacob's OK. No trademark search was done.
+
+## 9. Why drawn and not AI (2026-12-23)
+
+Otto the otter was made both ways in the sample scene: `sample-otto-drawn.jpg` and `sample-otto-ai.jpg` (FLUX.2 [klein] 4B, seed 52, the only one of 6 tries that read as an otter). The AI one has other eyes and another face, and would still have to be cut into parts and partly redrawn. Jacob chose drawing (2026-12-23).

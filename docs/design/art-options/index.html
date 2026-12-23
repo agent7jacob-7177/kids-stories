@@ -54,10 +54,10 @@
 <p class="sub">One page, the pond (Pip and Fern), four ways to make the whole kit. Prepared for the decision on #1348 (task 1963). Checked 2026-12-22. Anything marked <b>UNVERIFIED</b> could not be confirmed on the live source. Nothing was bought, and no account was made.</p>
 
 <section class="rec">
-  <h2>Recommendation: keep and polish A now. Try B only for the new friends, and only if the 3-pose test passes.</h2>
+  <h2>Recommendation: polish A for the first store release. B passed its test and is a real option for the new friends.</h2>
   <ol>
     <li><b>Final art for the store release (3 settings, 21 props, 7 friends): A, polished.</b> It costs no money, it already animates in the app, and we hold all the files. Nothing we found in C fits, and D costs $17,800 to $86,000, which is not $0.</li>
-    <li><b>The 5 new settings and about 11 new friends (the daily-story kit, #1967): decide after the B render.</b> If B's three poses of Pip come out as one character, B can draw new friends fast on our own GPU at no cash cost. If they do not, we draw them in the same vector style as A, by hand and in code. B's licence is clear (Apache-2.0), but see the copyright limit below.</li>
+    <li><b>The 5 new settings and about 11 new friends (the daily-story kit, #1967): B is worth using, if you like the look.</b> B's three poses of Pip came out as one duckling (section B), at no cash cost. The work that remains is cutting each friend into moving parts and matching B's style to A's, so the shelf looks like one book. The alternative is to draw them in A's style in code. B's licence is clear (Apache-2.0), but see the copyright limit below.</li>
     <li><b>D (an illustrator) stays the upgrade path</b> if Jacob later wants art that is clearly human-made and fully protectable, and has a budget. Ask for a fixed quote against the numbers below before any money is spent.</li>
     <li><b>C (a bought pack) is not recommended.</b> The three real candidates cover none of Pip, Fern, Tully or Olive as layered parts, and the licences are either unclear or forbid taking art out of the app (details below).</li>
   </ol>
@@ -74,17 +74,18 @@
 <p class="small">What polish cannot do: the shapes stay simple. The friends are still one pose each with the eyes swapped, so it will not look as rich as a hand-painted book.</p>
 
 <h2>B. AI-drawn, one style, then clean-up</h2>
-<p><span class="tag pend">render pending</span> This run had no GPU. The exact prompts are in <a href="b-prompts.md"><code>b-prompts.md</code></a>. agent07 renders them on gpu:agent07 afterwards, and these slots show the pictures as soon as the files are in this folder.</p>
+<p>Rendered on our own GPU on 2026-12-22 with FLUX.2 [klein] 4B. Prompts: <a href="b-prompts.md"><code>b-prompts.md</code></a>. Settings and results: <a href="b-notes.md"><code>b-notes.md</code></a>. Nothing was redrawn by hand: the friends were cut out by a script and placed on the scene.</p>
 <div class="shots">
-  <figure><img src="b-pond-clean.png" alt="B: the pond scene, AI-drawn and cleaned up" onerror="this.outerHTML='<div class=&quot;ph&quot;>Render pending: b-pond-clean.png<br>The pond scene, cleaned up</div>'"><figcaption>The pond scene (b-pond-clean.png). The raw render goes in b-pond-raw.png.</figcaption></figure>
-  <figure><img src="b-page.png" alt="B: Pip and Fern on the pond page" onerror="this.outerHTML='<div class=&quot;ph&quot;>Render pending: b-page.png<br>Pip and Fern on the pond page</div>'"><figcaption>Pip and Fern on the page (b-page.png), built from separate pieces.</figcaption></figure>
+  <figure><img src="b-pond-raw.png" alt="B: the pond scene, AI-drawn"><figcaption>The pond scene, straight from the model.</figcaption></figure>
+  <figure><img src="b-page.png" alt="B: Pip and Fern on the pond page"><figcaption>Pip and Fern on the page, built from separate pieces.</figcaption></figure>
 </div>
 <p><b>Consistency check: three poses of Pip.</b> This is the test that decides B. The poses must read as one duckling: same shape, same colours, same beak, only the eyes and brows change.</p>
 <div class="shots">
-  <figure><img src="b-pip-happy.png" alt="B: Pip happy" onerror="this.outerHTML='<div class=&quot;ph&quot;>Render pending: b-pip-happy.png</div>'"><figcaption>Pip, happy</figcaption></figure>
-  <figure><img src="b-pip-sleepy.png" alt="B: Pip sleepy" onerror="this.outerHTML='<div class=&quot;ph&quot;>Render pending: b-pip-sleepy.png</div>'"><figcaption>Pip, sleepy</figcaption></figure>
-  <figure><img src="b-pip-worried.png" alt="B: Pip worried" onerror="this.outerHTML='<div class=&quot;ph&quot;>Render pending: b-pip-worried.png</div>'"><figcaption>Pip, worried</figcaption></figure>
+  <figure><img src="b-pip-happy.png" alt="B: Pip happy"><figcaption>Pip, happy</figcaption></figure>
+  <figure><img src="b-pip-sleepy.png" alt="B: Pip sleepy"><figcaption>Pip, sleepy</figcaption></figure>
+  <figure><img src="b-pip-worried.png" alt="B: Pip worried"><figcaption>Pip, worried</figcaption></figure>
 </div>
+<p><b>Result: passed.</b> All four seeds were tried and one was chosen. Shape, colours, wing and beak stay the same across the three poses. Two flaws: the worried face looks a little cross, and the sleepy face shows two closed eyes where the others show one. Both are eye and brow parts we would redraw anyway. This was one friend in one view; other friends and turning poses are not tested.</p>
 <p><b>For comparison, Pip's three poses in A today</b> (the same drawing, with the eyes and brows swapped):</p>
 <figure><img src="a-poses.png" alt="Pip in A: happy, sleepy, worried"><figcaption>A: Pip happy, sleepy, worried.</figcaption></figure>
 
@@ -138,7 +139,7 @@
     <div data-o="D">$17,800 low, $44,000 typical, $86,000 high (above).</div></div>
   <div class="row"><div>Time</div>
     <div data-o="A">Polish pass: days. The full new kit: weeks. Our estimate, not measured.</div>
-    <div data-o="B">Not yet measured. The render will log the time per image. Clean-up by hand will be the slow part.</div>
+    <div data-o="B">About 5 to 8 seconds per picture. Picking, cutting into moving parts and redrawing eyes by hand is the slow part, and is not measured.</div>
     <div data-o="C">Days to buy. Weeks to redraw what is missing.</div>
     <div data-o="D">12 to 24 weeks for one freelancer. Our estimate (UNVERIFIED).</div></div>
   <div class="row"><div>Rights in a store app</div>
@@ -163,7 +164,7 @@
     <div data-o="D">Not an issue if the contract says the work is human-made.</div></div>
   <div class="row"><div>Fit to our look</div>
     <div data-o="A">It is the look the family tested.</div>
-    <div data-o="B">To be seen in the render.</div>
+    <div data-o="B">Close: the same paper cut-out idea, softer and richer. It needs matching next to A.</div>
     <div data-o="C">Poor to partial.</div>
     <div data-o="D">Best fit, set by a style guide we write (#1964).</div></div>
 </div>

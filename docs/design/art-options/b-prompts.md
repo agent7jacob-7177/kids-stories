@@ -1,6 +1,6 @@
 # Option B: prompts for the render (task 1963)
 
-Status: **render pending**. The planning run had no GPU, so nothing here has been drawn yet. agent07 renders these on gpu:agent07 (reserve it first) and drops the results next to this file as the `b-*.png` files listed at the bottom. The model choice and its licence check are on the comparison page (`index.html`, section B).
+Status: **rendered on 2026-12-22**, see `b-notes.md`. The model choice and its licence check are on the comparison page (`index.html`, section B).
 
 Settings that go with every render: 1180×820 for the scene, 1024×1024 for a character. Fixed seed per character (write the seed in the file name). Four candidates per prompt, keep the best one. No upscaling tricks that add detail. Keep the raw output beside the cleaned one so we can show what the clean-up changed.
 
@@ -41,7 +41,6 @@ This one is only here to show how the model does with two characters in one pict
 | File | What |
 |---|---|
 | `b-pond-raw.png` | the scene, straight from the model |
-| `b-pond-clean.png` | the scene after clean-up |
 | `b-pip-happy.png`, `b-pip-sleepy.png`, `b-pip-worried.png` | the three poses of Pip, cleaned, on a transparent background |
 | `b-pip-raw-strip.png` | the same three, straight from the model, side by side |
 | `b-page.png` | Pip and Fern on the pond page, built from the pieces |

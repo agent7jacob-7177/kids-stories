@@ -24,6 +24,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:launchMode="singleTask"
             android:screenOrientation="sensorLandscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -31,13 +32,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- A family story pack (.ghpack, a zip) opened from a file manager or mail. It is only held; a
+            <!-- A family story pack (.ghpack, a zip) opened from a file manager or mail (never from a web link: not BROWSABLE). It is only held; a
                  grown-up must confirm it in settings before anything is imported (docs/PACK_FORMAT.md 12). -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
 
                 <data android:scheme="content" />
                 <data android:mimeType="application/zip" />

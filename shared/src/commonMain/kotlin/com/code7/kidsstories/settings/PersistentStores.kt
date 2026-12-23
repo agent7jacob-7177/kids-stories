@@ -16,6 +16,7 @@ import com.code7.kidsstories.pack.FamilyImporter
 import com.code7.kidsstories.pack.FamilyPackManager
 import com.code7.kidsstories.pack.PackStore
 import com.code7.kidsstories.pack.PackUpdater
+import com.code7.kidsstories.pack.keepOutOfBackup
 import com.code7.kidsstories.pack.onUnmeteredNetwork
 import com.code7.kidsstories.pack.packsRootPath
 import com.code7.kidsstories.pack.platformPackTransport
@@ -72,6 +73,8 @@ internal fun persistentContainer(): AppContainer {
     // touch it (task 1974).
     val familyRoot = packsRootPath().toPath().parent!! / "family"
     val familyStore = PackStore(familyRoot.toString())
+    keepOutOfBackup(familyRoot.toString())
+    keepOutOfBackup(packsRootPath())
     val settings = AppSettings(store = store, scope = scope)
     // One schedule feeds the updater, the repository and Home (task 1959); it reads the repository's ids.
     lateinit var repository: ContentRepository

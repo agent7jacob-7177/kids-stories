@@ -240,6 +240,7 @@ The file may come from anywhere (AirDrop, Files, a download), so it is checked a
 - Refused: a path with `..`, a leading `/`, a `\`, a `:` or any character outside section 7's set; a symbolic link or any entry that is not a plain file or directory; two entries with the same name; an encrypted entry or a method other than stored and deflate; zip64, a comment or a damaged directory; a file not named in the index, or an index entry whose file is absent; a file that is not exactly what `index.json` says (`bytes`, `sha256`).
 - Limits: file at most 64 MiB; at most 4000 entries; `index.json` 256 KiB; story file 64 KiB; `narration.json` 256 KiB; clip 256 KiB; all files of one story 4 MiB; all unpacked bytes 64 MiB.
 - Zip bombs: the header's sizes are never trusted. An entry is read through a counter that stops at its limit; more real bytes than the limit, or than the header claims, refuses the file.
+- The `family/` and `packs/` folders are kept out of iCloud and computer backups on iPad; Android backup is off for the app. After restoring a device, the grown-up adds the file again.
 - Nothing is run, opened or followed from the file. Names are never used as on-device paths: stories are stored as `family/stories/<id>-<sha8>/`.
 
 ### 12.6 App and tool

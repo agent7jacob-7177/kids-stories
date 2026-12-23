@@ -20,3 +20,6 @@ internal actual fun onUnmeteredNetwork(): Boolean =
     } catch (ignored: SecurityException) {
         false
     }
+
+/** Nothing to do: `android:allowBackup` is false in the manifest. */
+internal actual fun keepOutOfBackup(path: String) = Unit

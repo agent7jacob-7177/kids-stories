@@ -4,7 +4,7 @@
 
 **Android: phones too. iOS: iPad only, as today.**
 
-- **Evidence.** After the fixes in this task all three stories ran from the gift to the end screen, with no crash and no touch target under 48 dp, on a small phone (640 x 360 dp), a large phone (915 x 411 dp), an opened foldable (840 x 700 dp), and the tablet upright on Android 16 (see "Walks" for which build each walk used). The two real problems for phones (the text card covering the scene, and 10 dp labels) were small, are fixed, and are held by goldens. The Play closed test needs 12 testers who mostly have phones (docs/PLAN.md), and they would otherwise be unable to install the app or would see a layout built for another screen.
+- **Evidence.** After the fixes in this task all three stories ran from the gift to the end screen, with no crash and no touch target under 48 dp, on a small phone (640 x 360 dp), a large phone (915 x 411 dp), an opened foldable (840 x 700 dp), and the tablet upright on Android 16 (see "Walks" for which build each walk used; the closed foldable only ran the bedtime story). The two real problems for phones (the text card covering the scene, and 10 dp labels) were small, are fixed, and are held by goldens. The Play closed test needs 12 testers who mostly have phones (docs/PLAN.md), and they would otherwise be unable to install the app or would see a layout built for another screen.
 - **What phones cost on Android.** Nothing in the manifest changes. The Play listing needs phone screenshots (task 1991 already plans them). The remaining list below (mostly grown-up screens) is polish, not a blocker; it belongs to task 1974 (`settings/`).
 - **Why not tablets only on Android.** Restricting would mean `<supports-screens android:requiresSmallestWidthDp="600" />` in the manifest (Play filters the device list by it; UNVERIFIED here, I did not try it in a Play Console) and would exclude the testers' own phones, so the closed test could not reach 12 people. It also would not make the app safe: on Android 16+ a tablet or an open foldable ignores the landscape lock (the app targets SDK 37; Android's own guide says there is no opt-out at 37), so the app must handle upright and split windows anyway.
 - **Why iOS stays iPad only.** `iosApp/project.yml` has `TARGETED_DEVICE_FAMILY: "2"`. Offering iPhone means `"1,2"`, an iPhone landscape pass with the Dynamic Island and the home indicator (I could not run any iPhone simulator for this task, so none of it is checked), iPhone screenshots in App Store Connect (Apple asks for the largest iPhone size when iPhone is supported, and the 13-inch iPad size when iPad is; exact pixel sizes UNVERIFIED, check Apple's page), and a second round of Kids Category review. The Play testers do not use iOS, so there is nothing to gain for the test. Revisit after 1.0 once an iPhone walk like the one below exists.
@@ -20,8 +20,8 @@ The app is a fixed 1180 x 820 stage scaled to fit. On a phone held sideways the 
 | Small phone | 640 x 360 dp, 2.0 density | 3 stories | question with keyboard up: Cancel and Check hidden (below) |
 | Large phone | 915 x 411 dp, 2.625 | 3 stories | the same |
 | Foldable open | 840 x 700 dp, 2.625 | 3 stories | Cancel and Check visible |
-| Foldable closed | 797 x 411 dp, landscape override | see "Walks" | see "Walks" |
-| Tablet upright, Android 16 | 800 x 1280 dp, 2.0 | see "Walks" | see "Walks" |
+| Foldable closed | 797 x 411 dp, landscape override | bedtime story | the same as the large phone |
+| Tablet upright, Android 16 | 800 x 1280 dp, 2.0 | 3 stories | all pass |
 
 ## Walks (which build)
 
@@ -29,7 +29,8 @@ Honest account, because the build changed while I walked:
 
 - Small phone: walked on the build before the label and shelf fixes (the card fix was in), then again on the final build (`final_small`, result below).
 - Large phone and opened foldable: the build before the 12 dp label floor (card fix and arrows in). The label floor only changes text that was under 12 dp, so these walks do not show it; the goldens do.
-- RESULTS_PLACEHOLDER
+- Final build (this PR's code before the rebase, only comments changed since): small phone `final_small`, all three stories, 0 touch targets under 48 dp, 0 crashes, labels 12 dp or more (the audit's "small text" lines are line boxes of 12 to 16 dp). Foldable closed (override 2092 x 1080 px at 420 dpi, 797 x 411 dp): the bedtime story only, then the gate check. Tablet upright (`wm size` 1600 x 2560 at 320 dpi, 800 x 1280 dp, Android 16): all three stories and the gate check, 14 of 14 checks, 0 small targets. The device rotation setting could not be used for "upright": every `uiautomator dump` resets it, so the screen is overridden to portrait instead.
+- Gate check on the final build: 13 of 14 on the small phone, the large phone and the closed foldable (the one failure is the hidden Cancel and Check, item 1 below); 14 of 14 on the open foldable and the upright tablet.
 
 ## What was wrong and is fixed
 
@@ -59,6 +60,6 @@ In the player, home and end (mine, not fixed on purpose):
 7. The prompt banner text is 13 dp on the small phone (30 units x 0.44) and 15 dp on the large one. Readable; not raised.
 8. The system's font size setting does nothing in the story, Home or end screens: all text is set from stage units (`Dp.toSp()` cancels the font scale). Not a phone problem, an accessibility gap.
 9. **Upright tablet / split window.** The stage keeps its shape, so in a tall window it is a strip with paper above and below; the card sits on the strip. Works, but a lot of unused space. A layout that puts the card in the spare space below would be the next step.
-10. Camera cut-outs: the stage is centred and the cut-out sat in the paper bars on every emulator used, but the emulator's screenshots do not draw the cut-out, so this is UNVERIFIED on real hardware.
+10. Camera cut-outs: the stage is centred, so on phones it starts 60 dp or more from the side, but the emulator's screenshots do not draw the cut-out, so nothing was seen cut off by it. UNVERIFIED on real hardware, in particular for Settings and About, which are full width.
 11. The emulator's two-display Pixel Fold ignored the landscape lock when its screen was overridden to a closed-fold size (the app opened upright at 360 dp wide). I do not know whether a real closed Fold behaves that way (UNVERIFIED); real phones under 600 dp keep the lock.
 12. Not tested at all: a real phone, a real foldable, iPhone, Android 8 to 14 (the emulators were Android 16), the pack download.

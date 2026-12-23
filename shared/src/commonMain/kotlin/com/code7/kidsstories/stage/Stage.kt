@@ -19,7 +19,7 @@ import com.code7.kidsstories.art.generated.ArtGeometry
 
 /** What a phone's small stage changes (task 1987); a tablet, scaled to 0.7 and more, is not affected by any of it. */
 object StageSizing {
-    /** Text on Home and the end screen is never drawn under this many dp, and its line height never under [MIN_LINE_DP]. */
+    /** Text on Home and the end screen is never drawn under this many dp; a line height never under [MIN_LINE_DP]. */
     const val MIN_TEXT_DP = 12f
     const val MIN_LINE_DP = 14.5f
 

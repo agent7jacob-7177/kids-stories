@@ -91,7 +91,7 @@ fun appMeets(
 }
 
 /** The first problem of [file] against its size [limit] and the [expectedPath], or null. */
-private fun checkFileRef(
+internal fun checkFileRef(
     file: PackFileRef,
     expectedPath: String,
     limit: Long,
@@ -201,6 +201,7 @@ fun storyProblem(
     text: String,
     id: String,
     kit: Kit,
+    pack: String = "public",
 ): String? {
     val story: Story =
         try {
@@ -212,7 +213,7 @@ fun storyProblem(
         }
     if (story.id != id) return "story id differs from the index"
     if (story.format != "kids-stories/0.1" && story.format != "kids-stories/0.2") return "story format"
-    if (story.pack != "public") return "story is not public"
+    if (story.pack != pack) return "story is not $pack"
     if (story.pages.size > PackLimits.MAX_PAGES) return "too many pages"
     val pageIds = story.pages.map { it.id }.toSet()
     if (story.start !in pageIds) return "start page missing"

@@ -26,5 +26,17 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window.rootViewController = MainViewControllerKt.MainViewController()
         window.makeKeyAndVisible()
         self.window = window
+        // A story pack opened or AirDropped at launch is only held; settings asks a grown-up before it is used.
+        for context in connectionOptions.urlContexts { hold(context.url) }
+    }
+
+    /// A story pack opened or AirDropped while the app runs.
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        for context in URLContexts { hold(context.url) }
+    }
+
+    private func hold(_ url: URL) {
+        guard url.isFileURL else { return }
+        FamilyPackOpenKt.receiveOpenedFamilyPack(url: url)
     }
 }

@@ -119,9 +119,10 @@ def walk(apk, out):
     adb("shell", "input", "keyevent", "KEYCODE_ENTER")
     time.sleep(2)
     shot(out, "3_settings")
-    # Settings now has the download controls (task 1961), so About can be below the fold: scroll for it.
+    # Settings has the download controls (task 1961) and "Add a story pack" (task 1974), so About can be
+    # below the fold: scroll for it.
     about = find("About")
-    for _ in range(4):
+    for _ in range(8):
         if about:
             break
         adb("shell", "input", "swipe", "1280", "1200", "1280", "500", "400")

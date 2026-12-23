@@ -38,10 +38,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
@@ -51,6 +48,7 @@ import androidx.compose.ui.unit.sp
 import com.code7.kidsstories.card.fredokaFontFamily
 import com.code7.kidsstories.home.bounceTap
 import com.code7.kidsstories.nav.BackButton
+import com.code7.kidsstories.pack.rememberPackFilePicker
 import com.code7.kidsstories.sound.NoSounds
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.sound.Sounds
@@ -74,6 +72,11 @@ fun SettingsScreen(
     sounds: Sounds = NoSounds,
     onAbout: () -> Unit = {},
     downloads: StoryDownloads? = null,
+    family: FamilyPacks? = null,
+    /** The system file picker; a test passes a stand-in. */
+    rememberPicker: @Composable (String, (String?) -> Unit) -> () -> Unit = { target, done ->
+        rememberPackFilePicker(target, done)
+    },
 ) {
     val fredoka = fredokaFontFamily()
     Box(Modifier.fillMaxSize().background(Color(0xFFFFF6E6))) {
@@ -86,6 +89,7 @@ fun SettingsScreen(
             NameField(settings, sounds)
             SoundSwitch(settings, sounds)
             if (downloads != null) DownloadsSection(settings, downloads, sounds)
+            if (family != null) FamilySection(family, sounds, rememberPicker)
 
             // About button
             Box(
@@ -343,7 +347,7 @@ private fun DownloadsSection(
 }
 
 @Composable
-private fun ActionRow(
+internal fun ActionRow(
     label: String,
     tag: String,
     sounds: Sounds,

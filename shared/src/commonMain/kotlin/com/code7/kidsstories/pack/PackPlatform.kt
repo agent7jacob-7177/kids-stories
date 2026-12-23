@@ -11,3 +11,9 @@ internal expect fun platformPackTransport(wifiOnly: () -> Boolean): PackTranspor
  * told not to use the cellular network, so a Wi-Fi-only check on cellular fails as a network error instead.
  */
 internal expect fun onUnmeteredNetwork(): Boolean
+
+/**
+ * Keeps the folder at [path] (created if missing) out of the device's cloud and computer backups, so a private family
+ * pack never leaves the device. iOS marks the folder; Android's backup is off for the whole app (`allowBackup`).
+ */
+internal expect fun keepOutOfBackup(path: String)

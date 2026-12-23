@@ -59,3 +59,6 @@ Home's shelf is a sideways-scrolling row, newest story first, with a round arrow
 
 ## Settings downloads (task 1961)
 Settings now has the story-download controls between the sound switch and About (`Download stories`, `Wi-Fi only`, the storage line, `Check for new stories`, `Remove downloaded stories`), so About can be below the fold on the tablet. `gate_check.py` swipes up to find it, and it checks "Back from About is Settings" by the `Download stories` row. Not run on an emulator for this task (UNVERIFIED); the Robolectric tests (`SettingsDownloadsTest`, `GrownUpBackTest`) cover the controls. The Wi-Fi-only setting on a real device (Android `ConnectivityManager`, iOS `allowsCellularAccess`) is also UNVERIFIED.
+
+## Family story pack check (task 1974)
+`tools/qa/family_check.py APK GOOD BAD NEWER OUT` on the tablet emulator uses the real system file picker: a pack for a newer app is refused, a good one is added and its story is on the shelf after a restart, a pack opened from another app waits for the grown-up's yes and does not start the app twice, a newer version replaces the old one, and Remove asks first. 2026-12-22: 14/14. The packs are built from `tests/fixtures/family-example-src` (see the script's header). iPad: the document picker, AirDrop and the backup exclusion were only compiled; check them in task 2100.

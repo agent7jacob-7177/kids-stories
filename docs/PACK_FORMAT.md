@@ -207,4 +207,43 @@ The checker does not test what only a server can do (redirects, `Content-Length`
 - The pack builder's command line and the publishing job (1957).
 - Where today's story, teaser and shelf go on screen (1959, 1960).
 - The settings screen (1961): switch, "Check now", storage used, remove old stories.
-- Family pack import from a file (1974) reuses sections 3, 6 and 7 with the file picked instead of a URL; it is a separate contract.
+- Family pack import from a file (1974): section 12.
+
+## 12. Family pack file (task 1974)
+A private story pack for one family, carried as **one file** and never downloaded. It reuses sections 3, 6 and 7 (layout, staging, "list first and files after", size rules) with a picked file instead of a URL. Nothing is uploaded and no permission is added. The public rules of section 1 do not apply to it: family stories may use `pack: "family"` and `{child}`. They are still never in a public pack. Private packs are kept in a private repo that is **not** this one; this repo holds only the contract, the app and the tool, and tests use invented content ("Family Test Story").
+
+### 12.1 The file
+- Extension `.ghpack`: a plain **zip** (stored or deflate, no encryption, no zip64, no archive comment, no multi-disk). Entries are exactly the folder layout of section 3: `index.json`, `stories/<id>.json`, `voice/<id>/narration.json`, `voice/<id>/<name>.m4a`. No other file, no `__MACOSX/` or `.DS_Store`. Directory entries are allowed if their path is safe. `tools/build_family_pack.py` writes it (section 12.6).
+- `index.json` is `kids-stories-family-pack/1`, **not** the public format string, so an app or tool that reads a public index ignores it by design:
+```json
+{"format": "kids-stories-family-pack/1", "pack_id": "family-test", "name": "Family Test Pack",
+ "pack_version": 1, "generated_at": "2027-01-01T00:00:00Z", "min_app_version": "1.0.0",
+ "stories": [{"id": "family-test-story", "title": "Family Test Story", "mode": "day", "setting": "pond",
+   "story": {"path": "stories/family-test-story.json", "sha256": "…", "bytes": 1234},
+   "narration": null}]}
+```
+- `pack_id`: slug, at most 40 characters. `name`: 1 to 60 characters, no control characters (shown in settings only). `pack_version`: integer of 1 or more. `min_app_version`: as in section 3.1; an older app refuses the file. `stories`: 1 to 50 entries, same fields as section 3.1 with `story` required and `narration` optional; `bundled`, `withdrawn` and `teaser_friend` have no meaning here (a `true` `bundled` or `withdrawn` refuses the file). Entries have no schedule order: family stories are not scheduled.
+- Story files are `kids-stories/0.1` or `0.2`, `pack` must be **`family`**, and they pass the same on-device checks as a download (section 6.4: strict decode, `id` equals the index id, at most 18 pages, every `next`, setting, friend, prop and colour exists in the bundled kit).
+- Clips and `narration.json`: as in section 3.2, with `{child}` lines keyed by the spoken line after the fill-in as the renderer produced it.
+
+### 12.2 Ids
+A family story id is a slug (section 3.1) and may **not** equal a bundled id, an id in the applied public index (any entry, withdrawn included), or an id of a downloaded public story. Such a file is refused whole, with nothing changed. If a public index published **later** uses an id a family story already has, the public story wins and the family copy is hidden on the shelf (still on disk, still counted, until the family pack is replaced or removed).
+
+### 12.3 Newer version, one pack
+One family pack is installed at a time. A file with the same `pack_id` and a **higher** `pack_version` replaces it as a whole (a story missing from the new file leaves the shelf). The same or a lower `pack_version` is refused ("already added"). A different `pack_id` is refused until the grown-up removes the installed one. Replacing is one step: the new stories are fully installed first and the list (`installed.json`) switches in one atomic rename; the old folders are deleted after it.
+
+### 12.4 Art for family friends
+**This version supports only friends already drawn in the app.** Friend art is drawn by code in the app (`art/generated/`), not carried as data, and a vector or image format from a file is too large a step now; it is not half-built. A family story may use any friend of `kit/kit.json` including family-only friends, so **the app must keep the drawings of `matt` and `misha` and their kit entries** for a family pack to show them. Task 1984 (taking family content out of the app) must keep that art or first add art-from-file; until then a "build without family content" shows family stories only if those friends stay in the app. A story with a friend the kit lacks is refused. Voice clips and stories live in the file and not in the app.
+
+### 12.5 Untrusted input
+The file may come from anywhere (AirDrop, Files, a download), so it is checked as hostile input. It is copied to the app's private `family/tmp/`, verified there and installed in one step. **Every failure leaves the device exactly as it was.**
+- Refused: a path with `..`, a leading `/`, a `\`, a `:` or any character outside section 7's set; a symbolic link or any entry that is not a plain file or directory; two entries with the same name; an encrypted entry or a method other than stored and deflate; zip64, a comment or a damaged directory; a file not named in the index, or an index entry whose file is absent; a file that is not exactly what `index.json` says (`bytes`, `sha256`).
+- Limits: file at most 64 MiB; at most 4000 entries; `index.json` 256 KiB; story file 64 KiB; `narration.json` 256 KiB; clip 256 KiB; all files of one story 4 MiB; all unpacked bytes 64 MiB.
+- Zip bombs: the header's sizes are never trusted. An entry is read through a counter that stops at its limit; more real bytes than the limit, or than the header claims, refuses the file.
+- The `family/` and `packs/` folders are kept out of iCloud and computer backups on iPad; Android backup is off for the app. After restoring a device, the grown-up adds the file again.
+- Nothing is run, opened or followed from the file. Names are never used as on-device paths: stories are stored as `family/stories/<id>-<sha8>/`.
+
+### 12.6 App and tool
+- The app: settings (behind the grown-up gate) has "Add a story pack" and, once installed, the pack's name, story count and size with its own "Remove" and a confirm. Android uses the system file picker (no storage permission). iPad uses the document picker. A `.ghpack` opened or AirDropped into the app is only **held**; a grown-up must confirm it in settings, behind the gate, before anything is imported.
+- Family stories live in their own store (`family/`). A public update, "Remove downloaded stories" and a withdrawn entry never touch them, and "Remove" of the family pack touches nothing else. They show on the shelf with the family tag, can be read at once, and are never today's gift or tomorrow's silhouette. The daily schedule of section 5 does not change.
+- `python3 tools/build_family_pack.py STORIES_DIR OUT.ghpack`: STORIES_DIR holds `pack.json` (`pack_id`, `name`, `pack_version`), `stories/*.json` and optionally `voice/<id>/narration.json` and clips. It checks everything section 12.1 and 12.5 list, and **refuses to write into this repo**. Keep the source folder and the `.ghpack` outside it.

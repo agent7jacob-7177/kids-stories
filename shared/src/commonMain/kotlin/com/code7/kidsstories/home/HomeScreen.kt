@@ -28,8 +28,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -196,6 +199,7 @@ fun HomeScreen(
         val scale = minOf(maxWidth.value / ArtGeometry.STAGE_W, maxHeight.value / ArtGeometry.STAGE_H)
         val units = Units(scale, LocalDensity.current)
         val offsetY = (maxHeight.value - ArtGeometry.STAGE_H * scale) / 2
+        val side = (maxWidth.value / scale - ArtGeometry.STAGE_W) / 2
         Backdrop(scale, offsetY)
         Box(
             Modifier
@@ -208,7 +212,7 @@ fun HomeScreen(
                 FriendsButton(fredoka, sounds, onFriendsBook)
                 Tomorrow(fredoka, tomorrow)
                 Gift(fredoka, today, sounds, animate, onOpenStory)
-                Shelf(fredoka, kit, shelf, childName, sounds, onOpenStory)
+                Shelf(fredoka, kit, shelf, childName, sounds, onOpenStory, side)
             }
         }
         Box(Modifier.align(Alignment.TopEnd).padding(12.dp)) { GrownUpGate(onSettings, sounds) }
@@ -612,12 +616,17 @@ private fun Units.Shelf(
     childName: String,
     sounds: Sounds,
     onOpenStory: (String) -> Unit,
+    side: Float,
 ) {
-    val plankW = ArtGeometry.STAGE_W - 2 * HomeConst.PLANK_SIDE
+    // [side]: units between the stage and the screen's edge. The row and a long plank run to the real edge, so a book
+    // that continues off screen is cut by the screen and not in mid-air.
+    val books = stories.size * (HomeConst.BOOK_W + HomeConst.BOOK_GAP) + HomeConst.BOOK_GAP
+    val screenW = ArtGeometry.STAGE_W + 2 * side
+    val plankW = books.coerceIn(ArtGeometry.STAGE_W - 2 * HomeConst.PLANK_SIDE, screenW)
     Box(
         Modifier
-            .offset(dp(HomeConst.PLANK_SIDE), dp(HomeConst.SHELF_BOTTOM))
-            .size(dp(plankW), dp(HomeConst.PLANK_H))
+            .offset(dp((ArtGeometry.STAGE_W - plankW) / 2), dp(HomeConst.SHELF_BOTTOM))
+            .requiredSize(dp(plankW), dp(HomeConst.PLANK_H))
             .softShadow(this@Shelf, dy = 10f, blur = 20f, radius = 8f)
             .clip(RoundedCornerShape(dp(8f)))
             .background(Color(0xFFB9814B))
@@ -632,11 +641,12 @@ private fun Units.Shelf(
     // Only the covers on screen are composed; a swipe or the arrows move along the row, newest first.
     LazyRow(
         Modifier
-            .fillMaxWidth()
-            .offset(y = dp(HomeConst.SHELF_BOTTOM - HomeConst.BOOK_H))
+            .offset(dp(-side), dp(HomeConst.SHELF_BOTTOM - HomeConst.BOOK_H))
+            .wrapContentWidth(Alignment.Start, unbounded = true)
+            .requiredWidth(dp(screenW))
             .testTag("shelf"),
         state = list,
-        contentPadding = PaddingValues(horizontal = dp(HomeConst.SHELF_PAD)),
+        contentPadding = PaddingValues(horizontal = dp(HomeConst.SHELF_PAD + side)),
         horizontalArrangement = Arrangement.spacedBy(dp(HomeConst.BOOK_GAP), Alignment.CenterHorizontally),
         verticalAlignment = Alignment.Bottom,
     ) {
@@ -644,14 +654,14 @@ private fun Units.Shelf(
     }
     val arrowY = HomeConst.SHELF_BOTTOM - HomeConst.BOOK_H / 2 - HomeConst.ARROW / 2
     if (canBack) {
-        ShelfButton("shelf-back", 8f, arrowY, sounds, "Earlier stories", ShelfIcon.LEFT) {
+        ShelfButton("shelf-back", 8f - side, arrowY, sounds, "Earlier stories", ShelfIcon.LEFT) {
             coroutines.launch {
                 list.animateScrollToItem((list.firstVisibleItemIndex - HomeConst.FITS).coerceAtLeast(0))
             }
         }
     }
     if (canForward) {
-        val x = ArtGeometry.STAGE_W - 8f - HomeConst.ARROW
+        val x = ArtGeometry.STAGE_W + side - 8f - HomeConst.ARROW
         ShelfButton("shelf-forward", x, arrowY, sounds, "More stories", ShelfIcon.RIGHT) {
             coroutines.launch {
                 list.animateScrollToItem((list.firstVisibleItemIndex + HomeConst.FITS).coerceAtMost(stories.lastIndex))
@@ -660,7 +670,7 @@ private fun Units.Shelf(
     }
     if (many && bedtimeAt >= 0) {
         val moonY = HomeConst.SHELF_BOTTOM - HomeConst.BOOK_H - HomeConst.ARROW - 20f
-        ShelfButton("shelf-bedtime", 8f, moonY, sounds, "Bedtime stories", ShelfIcon.MOON) {
+        ShelfButton("shelf-bedtime", 8f - side, moonY, sounds, "Bedtime stories", ShelfIcon.MOON) {
             coroutines.launch { list.animateScrollToItem(bedtimeAt) }
         }
     }
@@ -707,14 +717,21 @@ private fun Units.ShelfButton(
                     val pen = Stroke(w * 0.2f, cap = StrokeCap.Round, join = StrokeJoin.Round)
                     drawPath(path, Color.White, style = pen)
                 }
+
                 ShelfIcon.MOON -> {
                     val moonPath =
                         Path().apply {
-                            addOval(androidx.compose.ui.geometry.Rect(0f, 0f, w, h))
+                            addOval(
+                                androidx.compose.ui.geometry
+                                    .Rect(0f, 0f, w, h),
+                            )
                         }
                     val bite =
                         Path().apply {
-                            addOval(androidx.compose.ui.geometry.Rect(w * 0.3f, -h * 0.1f, w * 1.15f, h * 0.8f))
+                            addOval(
+                                androidx.compose.ui.geometry
+                                    .Rect(w * 0.3f, -h * 0.1f, w * 1.15f, h * 0.8f),
+                            )
                         }
                     val crescent = Path()
                     crescent.op(moonPath, bite, androidx.compose.ui.graphics.PathOperation.Difference)

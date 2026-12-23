@@ -7,6 +7,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -55,6 +56,7 @@ class AppSettings(
     private var downloads by mutableStateOf(downloadsOn)
     private var wifi by mutableStateOf(wifiOnly)
     private var lastWrite: Job? = null
+    private val loaded = CompletableDeferred<Unit>()
 
     /** The saved name, already cleaned (see [cleanChildName]). */
     var childName: String
@@ -90,12 +92,23 @@ class AppSettings(
 
     /** Reads the saved values. Call it once before showing anything that reads the settings. */
     suspend fun load() {
-        val saved = store?.readOrEmpty() ?: return
+        val saved =
+            store?.readOrEmpty() ?: run {
+                loaded.complete(Unit)
+                return
+            }
         saved[NAME_KEY]?.let { name = cleanChildName(it) }
         saved[SOUND_KEY]?.let { sound = it }
         saved[DOWNLOADS_KEY]?.let { downloads = it }
         saved[WIFI_KEY]?.let { wifi = it }
+        loaded.complete(Unit)
     }
+
+    /**
+     * Suspends until [load] has read the saved values. The story check starts with the app, beside [load]; without
+     * this wait it would see the default "downloads on" and go online although a grown-up switched downloads off.
+     */
+    suspend fun awaitLoaded() = loaded.await()
 
     /** Suspends until every change made so far is on disk. */
     suspend fun awaitSaved() {

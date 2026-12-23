@@ -28,16 +28,26 @@ class PackDownloads(
 
     override suspend fun checkNow(): CheckOutcome =
         when (val r = updater.checkNow()) {
-            is PackResult.Updated -> if (r.installedIds.isEmpty()) CheckOutcome.UP_TO_DATE else CheckOutcome.NEW_STORIES
-            is PackResult.NotModified -> CheckOutcome.UP_TO_DATE
-            is PackResult.Failed -> CheckOutcome.FAILED
-            is PackResult.Skipped ->
+            is PackResult.Updated -> {
+                if (r.installedIds.isEmpty()) CheckOutcome.UP_TO_DATE else CheckOutcome.NEW_STORIES
+            }
+
+            is PackResult.NotModified -> {
+                CheckOutcome.UP_TO_DATE
+            }
+
+            is PackResult.Failed -> {
+                CheckOutcome.FAILED
+            }
+
+            is PackResult.Skipped -> {
                 when (r.reason) {
                     SkipReason.DISABLED -> CheckOutcome.OFF
                     SkipReason.NEEDS_WIFI -> CheckOutcome.WAITING_FOR_WIFI
                     SkipReason.RUNNING -> CheckOutcome.BUSY
                     else -> CheckOutcome.UP_TO_DATE
                 }
+            }
         }
 
     override suspend fun removeDownloaded(): Boolean = updater.removeDownloaded()

@@ -10,8 +10,8 @@ import com.code7.kidsstories.settings.AboutScreen
 import com.code7.kidsstories.settings.AppSettings
 import com.code7.kidsstories.settings.CheckOutcome
 import com.code7.kidsstories.settings.LicenceScreen
-import com.code7.kidsstories.settings.StoryDownloads
 import com.code7.kidsstories.settings.SettingsScreen
+import com.code7.kidsstories.settings.StoryDownloads
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test

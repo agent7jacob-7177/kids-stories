@@ -154,8 +154,9 @@ class PackStore(
      * [IOException] when `installed.json` cannot be written.
      */
     internal fun removeAllDownloaded(nowMs: Long) {
+        // First the list, then the files: if this stops half way, no story is listed whose files are gone.
+        saveInstalled(installed().copy(stories = emptyList()))
         quietly { fs.deleteRecursively(storiesDir) }
-        saveInstalled(InstalledState())
         saveMeta(meta().copy(lastCheckMs = nowMs, lastAttemptMs = nowMs))
         cleanTmp()
     }

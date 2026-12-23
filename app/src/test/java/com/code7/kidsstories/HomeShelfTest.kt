@@ -78,7 +78,10 @@ class HomeShelfTest {
     private fun exists(tag: String) = rule.onAllNodesWithTagCount(tag) > 0
 
     private fun androidx.compose.ui.test.junit4.ComposeContentTestRule.onAllNodesWithTagCount(tag: String) =
-        onAllNodes(androidx.compose.ui.test.hasTestTag(tag)).fetchSemanticsNodes().size
+        onAllNodes(
+            androidx.compose.ui.test
+                .hasTestTag(tag),
+        ).fetchSemanticsNodes().size
 
     @Test
     fun goldenOneBook() {

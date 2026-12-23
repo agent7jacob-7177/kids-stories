@@ -8,6 +8,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import okio.FileSystem
 import okio.Path.Companion.toPath
@@ -59,6 +60,35 @@ class SettingsPersistenceTest {
                 second.load()
                 assertFalse(second.downloadsOn)
                 assertFalse(second.wifiOnly)
+            } finally {
+                temp.delete()
+            }
+        }
+
+    /** The story check starts beside load(): it must wait for the saved "off" and never act on the default "on". */
+    @Test
+    fun theStoryCheckWaitsForTheSavedSwitch() =
+        runTest {
+            val temp = TempStore()
+            try {
+                val first = AppSettings(store = temp.open(), scope = temp.scope())
+                first.load()
+                first.downloadsOn = false
+                first.awaitSaved()
+                temp.closeApp()
+
+                val second = AppSettings(store = temp.open(), scope = temp.scope())
+                var seen: Boolean? = null
+                val check =
+                    launch {
+                        second.awaitLoaded()
+                        seen = second.downloadsOn
+                    }
+                testScheduler.runCurrent()
+                assertEquals(null, seen, "nothing is decided before the settings are read")
+                second.load()
+                check.join()
+                assertEquals(false, seen)
             } finally {
                 temp.delete()
             }

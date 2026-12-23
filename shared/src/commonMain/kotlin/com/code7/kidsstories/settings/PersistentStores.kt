@@ -84,7 +84,10 @@ internal fun persistentContainer(): AppContainer {
             bundledIds = { repository.bundledIds().toSet() },
             loadKit = { repository.kit() },
             schedule = schedule,
-            enabled = { settings.downloadsOn },
+            enabled = {
+                settings.awaitLoaded()
+                settings.downloadsOn
+            },
             networkAllowed = { !settings.wifiOnly || onUnmeteredNetwork() },
         )
     return AppContainer(

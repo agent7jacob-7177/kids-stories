@@ -20,7 +20,7 @@ Task 1990. Each row is a sentence (or idea) in `texts.json`. The listing itself 
 | Children see no links and no store | The only link out is "Privacy policy" in `settings/AboutScreen.kt`, behind the gate. No purchase code | Yes |
 | Two stories are inside the app and work without internet | `docs/PACK_FORMAT.md` rule 1; `stories/samples/edited/` (goodnight-bo, pips-big-paddle) | Yes (task 1984 took the third, a family story, out). A third approved public story may be added after #1955; then change the count here and in `texts.json` |
 | Stories written with AI help and checked by people; no chatbot; voice is computer-made | `settings/AboutScreen.kt` (`AboutInfo.STORIES_AI`, `VOICE_AI`) and `docs/STORE_COMPLIANCE.md` section 4. The listing uses the same words | Yes. The art line is left out until the art source is decided (#1348) |
-| Made for tablets, in landscape | `iosApp/project.yml` (`TARGETED_DEVICE_FAMILY: "2"`, iPad only), `app/src/main/AndroidManifest.xml` (`sensorLandscape`), `docs/PLAN.md` | iPad: yes. Google says "tablets" only: phones are #1987 (UNVERIFIED) |
+| Apple: made for iPad, in landscape. Google: made for phones and tablets, held sideways | `iosApp/project.yml` (`TARGETED_DEVICE_FAMILY: "2"`, iPad only), `app/src/main/AndroidManifest.xml` (`sensorLandscape`, no screen-size limit), `docs/PHONES.md` (walks on two phone sizes, a foldable and a tablet) | Yes (Jacob, 2026-12-23). Checked on emulators; not yet on a real phone |
 | No camera, microphone, location, contacts or notifications | `app/src/main/AndroidManifest.xml` (only `INTERNET` and `ACCESS_NETWORK_STATE`), `iosApp/iosApp/Info.plist`, `iosApp/iosApp/PrivacyInfo.xcprivacy` | Yes. Re-run the merged-manifest audit at 1994 |
 
 ## Left out on purpose
@@ -31,4 +31,4 @@ Task 1990. Each row is a sentence (or idea) in `texts.json`. The listing itself 
 - "COPPA compliant" and any other legal-compliance claim. The checker (`tools/check_store_texts.py`) rejects these words.
 - "Bedtime mode" as a setting.
 - The art source (#1348 is open).
-- Phones, Fire tablets, the Play Age Signals and Declared Age Range APIs.
+- iPhones, Fire tablets, the Play Age Signals and Declared Age Range APIs.

@@ -94,9 +94,9 @@ Sources: FTC six-step plan <https://www.ftc.gov/business-guidance/resources/chil
 - 1995 Final OK: age band, Kids Category, counsel answers.
 - 1996 App Store submission: reviewer notes for Kids Category, the gate and the download.
 
-## 7. Gaps (no task covers these)
+## 7. Gaps found, and where they went
 
-Agent07 opens the rows. Sizes: XS under an hour, S a few hours.
+G1 and G4: #2100. G2: #2101. G3: #2102 (Apple's page confirms the January 12, 2027 date for all apps; it asks for the answers with an app update or questionnaire change, so Build 3 on TestFlight does not wait for it). G5: added to #1985, #1986 and #1990. G6: added to #1991.
 
 | ID | Title | Why | Size | Blocks |
 |---|---|---|---|---|

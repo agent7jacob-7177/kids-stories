@@ -96,7 +96,7 @@ Sources: FTC six-step plan <https://www.ftc.gov/business-guidance/resources/chil
 
 ## 7. Gaps found, and where they went
 
-G1 and G4: #2100. G2: #2101. G3: #2102 (Apple's page confirms the January 12, 2027 date for all apps; it asks for the answers with an app update or questionnaire change, so Build 3 on TestFlight does not wait for it). G5: added to #1985, #1986 and #1990. G6: added to #1991.
+G1 and G4: #2100. G2: #2101, decided on 2026-12-23: both stores get "no data collected", without a lawyer check. G3: #2102 (Apple's page confirms the January 12, 2027 date for all apps; it asks for the answers with an app update or questionnaire change, so Build 3 on TestFlight does not wait for it). G5: added to #1985, #1986 and #1990. G6: added to #1991.
 
 | ID | Title | Why | Size | Blocks |
 |---|---|---|---|---|

@@ -141,7 +141,7 @@ class ContentRepositoryTest : PlatformTestBase() {
                                     PropPlacement(kind = "flower", count = 1),
                                 ),
                         ),
-                    text = "The sun is going down, but Bo the bunny could not sleep.",
+                    text = "The sun was going down, but Bo the bunny could not sleep.",
                     help =
                         HelpSpec.Count(
                             kind = "mushroom",

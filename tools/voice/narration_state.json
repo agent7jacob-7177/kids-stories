@@ -1068,6 +1068,62 @@
     ]
    ]
   },
+  "2999c13489": {
+   "aligned": true,
+   "conf": 0.966,
+   "cos": 0.9886,
+   "cps": 12.326,
+   "duration": 4.46,
+   "file": "the-snowy-surprise/2999c13489.m4a",
+   "first": {
+    "conf": 0.966,
+    "cos": 0.9886,
+    "cps": 12.326,
+    "wer": 0.0
+   },
+   "hyp": "matt whispers merry christmas aditya good night",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Matt whispers, “Merry Christmas, Aditya! Good night!”",
+   "tries": 1,
+   "wer": 0.0,
+   "words": [
+    [
+     0.181,
+     0.402
+    ],
+    [
+     0.502,
+     0.984
+    ],
+    [
+     1.788,
+     2.069
+    ],
+    [
+     2.15,
+     2.632
+    ],
+    [
+     2.853,
+     3.355
+    ],
+    [
+     3.777,
+     3.938
+    ],
+    [
+     4.018,
+     4.279
+    ]
+   ]
+  },
   "2d03f5da01": {
    "aligned": true,
    "conf": 0.899,
@@ -1772,20 +1828,20 @@
     ]
    ]
   },
-  "4688fd985a": {
+  "4bb5167a91": {
    "aligned": true,
-   "conf": 0.992,
-   "cos": 0.9907,
-   "cps": 14.512,
-   "duration": 4.077,
-   "file": "goodnight-bo/4688fd985a.m4a",
+   "conf": 0.968,
+   "cos": 0.9894,
+   "cps": 13.421,
+   "duration": 4.454,
+   "file": "goodnight-bo/4bb5167a91.m4a",
    "first": {
-    "conf": 0.992,
-    "cos": 0.9907,
-    "cps": 14.512,
-    "wer": 0.083
+    "conf": 0.968,
+    "cos": 0.9894,
+    "cps": 13.421,
+    "wer": 0.0
    },
-   "hyp": "the sun is going down but boh the bunny could not sleep",
+   "hyp": "the sun was going down but bo the bunny could not sleep",
    "kinds": [
     "text"
    ],
@@ -1794,57 +1850,57 @@
    "seed": 1363,
    "skipped": 0,
    "story": "goodnight-bo",
-   "text": "The sun is going down, but Bo the bunny could not sleep.",
+   "text": "The sun was going down, but Bo the bunny could not sleep.",
    "tries": 1,
-   "wer": 0.083,
+   "wer": 0.0,
    "words": [
     [
-     0.141,
-     0.221
+     0.1,
+     0.201
     ],
     [
-     0.341,
-     0.522
+     0.281,
+     0.482
     ],
     [
-     0.643,
-     0.703
+     0.582,
+     0.702
     ],
     [
-     0.763,
-     1.024
+     0.782,
+     1.083
     ],
     [
-     1.104,
-     1.365
+     1.164,
+     1.485
     ],
     [
-     1.787,
-     1.908
+     2.167,
+     2.287
     ],
     [
-     2.088,
-     2.249
+     2.428,
+     2.588
     ],
     [
-     2.43,
-     2.51
+     2.769,
+     2.849
     ],
     [
-     2.59,
-     2.851
+     2.929,
+     3.21
     ],
     [
-     2.952,
-     3.113
+     3.29,
+     3.451
     ],
     [
-     3.213,
-     3.394
+     3.531,
+     3.712
     ],
     [
-     3.514,
-     3.856
+     3.872,
+     4.213
     ]
    ]
   },
@@ -2717,6 +2773,98 @@
     [
      3.195,
      3.757
+    ]
+   ]
+  },
+  "70cdd666bb": {
+   "aligned": true,
+   "conf": 0.884,
+   "cos": 0.9898,
+   "cps": 16.667,
+   "duration": 5.42,
+   "file": "the-snowy-surprise/70cdd666bb.m4a",
+   "first": {
+    "conf": 0.884,
+    "cos": 0.9898,
+    "cps": 16.667,
+    "wer": 0.188
+   },
+   "hyp": "mad and mitha are building a snow friend for edidya a special surprise just for you",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Matt and Misha are building a snow friend for Aditya. A special surprise, just for you!",
+   "tries": 1,
+   "wer": 0.188,
+   "words": [
+    [
+     0.141,
+     0.361
+    ],
+    [
+     0.442,
+     0.522
+    ],
+    [
+     0.562,
+     0.903
+    ],
+    [
+     1.064,
+     1.164
+    ],
+    [
+     1.225,
+     1.546
+    ],
+    [
+     1.606,
+     1.646
+    ],
+    [
+     1.726,
+     1.927
+    ],
+    [
+     2.048,
+     2.248
+    ],
+    [
+     2.288,
+     2.389
+    ],
+    [
+     2.469,
+     2.871
+    ],
+    [
+     3.453,
+     3.493
+    ],
+    [
+     3.573,
+     3.935
+    ],
+    [
+     4.015,
+     4.477
+    ],
+    [
+     4.617,
+     4.798
+    ],
+    [
+     4.838,
+     4.938
+    ],
+    [
+     5.019,
+     5.3
     ]
    ]
   },
@@ -4116,6 +4264,82 @@
     ]
    ]
   },
+  "b1dfa89631": {
+   "aligned": true,
+   "conf": 0.869,
+   "cos": 0.9893,
+   "cps": 13.292,
+   "duration": 5.03,
+   "file": "the-snowy-surprise/b1dfa89631.m4a",
+   "first": {
+    "conf": 0.869,
+    "cos": 0.9893,
+    "cps": 13.292,
+    "wer": 0.083
+   },
+   "hyp": "they rap a present for aditya a special surprise just for you",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "They wrap a present for Aditya. A special surprise, just for you!",
+   "tries": 1,
+   "wer": 0.083,
+   "words": [
+    [
+     0.12,
+     0.24
+    ],
+    [
+     0.341,
+     0.561
+    ],
+    [
+     0.661,
+     0.701
+    ],
+    [
+     0.741,
+     1.102
+    ],
+    [
+     1.162,
+     1.283
+    ],
+    [
+     1.363,
+     1.824
+    ],
+    [
+     2.585,
+     2.625
+    ],
+    [
+     2.685,
+     3.046
+    ],
+    [
+     3.126,
+     3.627
+    ],
+    [
+     4.108,
+     4.309
+    ],
+    [
+     4.409,
+     4.509
+    ],
+    [
+     4.589,
+     4.95
+    ]
+   ]
+  },
   "b3371bd3ac": {
    "aligned": true,
    "conf": 0.995,
@@ -4968,6 +5192,66 @@
     ]
    ]
   },
+  "c6b8bc9d5b": {
+   "aligned": true,
+   "conf": 0.938,
+   "cos": 0.9888,
+   "cps": 14.327,
+   "duration": 3.64,
+   "file": "the-snowy-surprise/c6b8bc9d5b.m4a",
+   "first": {
+    "conf": 0.938,
+    "cos": 0.9888,
+    "cps": 14.327,
+    "wer": 0.125
+   },
+   "hyp": "luna gives a tiny awoo merry christmas adidya",
+   "kinds": [
+    "after"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1363,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Luna gives a tiny “Awoo!” Merry Christmas, Aditya!",
+   "tries": 1,
+   "wer": 0.125,
+   "words": [
+    [
+     0.141,
+     0.402
+    ],
+    [
+     0.463,
+     0.664
+    ],
+    [
+     0.744,
+     0.784
+    ],
+    [
+     0.845,
+     1.227
+    ],
+    [
+     1.408,
+     1.669
+    ],
+    [
+     2.192,
+     2.453
+    ],
+    [
+     2.534,
+     2.976
+    ],
+    [
+     3.117,
+     3.6
+    ]
+   ]
+  },
   "c9ae1634d9": {
    "aligned": true,
    "conf": 0.983,
@@ -5137,6 +5421,66 @@
     [
      2.388,
      2.669
+    ]
+   ]
+  },
+  "d1a2119901": {
+   "aligned": true,
+   "conf": 0.968,
+   "cos": 0.9891,
+   "cps": 12.894,
+   "duration": 3.69,
+   "file": "the-snowy-surprise/d1a2119901.m4a",
+   "first": {
+    "conf": 0.847,
+    "cos": 0.9888,
+    "cps": 15.358,
+    "wer": 0.5
+   },
+   "hyp": "now the scarf which color would aditya like",
+   "kinds": [
+    "text"
+   ],
+   "mode": "day",
+   "repeated": 0,
+   "seed": 1365,
+   "skipped": 0,
+   "story": "the-snowy-surprise",
+   "text": "Now the scarf. Which color would Aditya like?",
+   "tries": 3,
+   "wer": 0.0,
+   "words": [
+    [
+     0.18,
+     0.341
+    ],
+    [
+     0.441,
+     0.521
+    ],
+    [
+     0.602,
+     1.003
+    ],
+    [
+     1.644,
+     1.805
+    ],
+    [
+     1.925,
+     2.226
+    ],
+    [
+     2.286,
+     2.427
+    ],
+    [
+     2.567,
+     3.008
+    ],
+    [
+     3.108,
+     3.369
     ]
    ]
   },
@@ -6304,6 +6648,33 @@
   "cos_whole": 0.9937
  },
  "frozen": true,
+ "name_check": [
+  {
+   "large-v3-turbo": "Luna gives a tiny awoo. Merry Christmas, Aditya.",
+   "medium.en": "Luna gives a tiny a-woo. Merry Christmas, Adeepya!",
+   "text": "Luna gives a tiny “Awoo!” Merry Christmas, Aditya!"
+  },
+  {
+   "large-v3-turbo": "Matt and Misha are building a snow friend for Aditya, a special surprise just for you.",
+   "medium.en": "Matt and Misha are building a snow friend for Aditya, a special surprise just for you!",
+   "text": "Matt and Misha are building a snow friend for Aditya. A special surprise, just for you!"
+  },
+  {
+   "large-v3-turbo": "Matt whispers, Merry Christmas, Aditya. Good night.",
+   "medium.en": "Matt whispers, Merry Christmas, Aditya! Good night!",
+   "text": "Matt whispers, “Merry Christmas, Aditya! Good night!”"
+  },
+  {
+   "large-v3-turbo": "Now the scarf. Which color would Adit you like?",
+   "medium.en": "Now the scarf. Which color would Aditya like?",
+   "text": "Now the scarf. Which color would Aditya like?"
+  },
+  {
+   "large-v3-turbo": "They wrap a present for Aditya, a special surprise just for you.",
+   "medium.en": "They wrap a present for Aditya, a special surprise just for you!",
+   "text": "They wrap a present for Aditya. A special surprise, just for you!"
+  }
+ ],
  "thresholds": {
   "cos_min": 0.9802,
   "cos_p5": 0.9802,

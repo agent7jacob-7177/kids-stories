@@ -98,7 +98,7 @@ class ClipNarrator(
      */
     private suspend fun loadIndex(): Map<String, ClipEntry> =
         try {
-            MANIFEST_JSON.decodeFromString(Manifest.serializer(), loadManifest()).clips
+            MANIFEST_JSON.decodeFromString(Manifest.serializer(), loadManifest()).clips.mapKeys { normalise(it.key) }
         } catch (ce: CancellationException) {
             throw ce
         } catch (_: Exception) {
@@ -111,9 +111,10 @@ class ClipNarrator(
 
     /**
      * Normalise [text] the same way the manifest keys are built: trim leading/trailing whitespace, then collapse
-     * every run of internal whitespace to a single space.
+     * every run of internal whitespace to a single space. Case is ignored on both sides, so a name typed as "aditya"
+     * still finds its clip.
      */
-    private fun normalise(text: String): String = text.trim().replace(WHITESPACE_RUN, " ")
+    private fun normalise(text: String): String = text.trim().replace(WHITESPACE_RUN, " ").lowercase()
 
     /** What a clip entry looks like. */
     @Serializable

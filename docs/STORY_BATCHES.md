@@ -1,0 +1,80 @@
+# Story batches (task 1952)
+
+Local Qwen gets a story's structure right but not its writing (`stories/samples/REVIEW.md`). A batch is therefore
+drafted locally, then one Claude Code Sonnet run edits only the text, a script proves that nothing else changed, the
+checker runs, and a person reviews the storyboard. Batches hold public stories only: no `{child}`, no family friends.
+
+```
+stories/batches/<batch>/
+  plan.json, briefs/<id>.json    step 1
+  drafts/<id>.json + .log.json   step 2 (never edited)
+  edited/<id>.json               step 3; these are what is reviewed and shipped
+  edit_prompt.md, edit_manifest.json, edit_log.json
+```
+
+## The flow
+Run from the repo root. `B` is the batch folder.
+
+```
+B=stories/batches/<batch>
+
+# 1. Plan
+python3 tools/plan_batch.py --batch <batch> --count 10 --seed 1
+
+# 2. Draft, one story at a time (free, local model on port 8336)
+for f in $B/briefs/*.json; do python3 tools/draft_story.py $f --out $B/drafts/$(basename $f); done
+
+# 3. Edit the text: one prompt and one Sonnet run for the whole batch, then the proof
+python3 tools/edit_batch.py prepare $B
+python3 tools/edit_batch.py run $B
+python3 tools/edit_batch.py verify $B
+
+# 4. Check, then review
+python3 tools/validate_story.py $B/edited/*.json        # must be 0 errors
+python3 tools/review_server.py --bind 127.0.0.1 --stories $B/edited --batch <batch>
+
+# Time and cost per story
+python3 tools/edit_batch.py report $B
+```
+
+## Step notes
+**Plan.** The same seed, count and stories on disk give the same briefs. The planner reads every story and brief
+under `stories/` except the batch itself, and prefers the theme, setting, hero and cast least like them. A batch is
+half day and half bedtime, unless `--bedtime N` says otherwise. Bedtime stories are set in the forest or on the snowy hill (the pond has no night). A
+duckling, frog or turtle on the snowy hill is picked last. There are 13 themes, so large batches repeat them with
+other settings and friends; add to `THEMES` in `tools/plan_batch.py` as the kit grows. It will not re-plan a batch
+that already has drafts.
+
+**Draft.** A story that still fails after `--tries` (default 4) writes only its log; run it again. The brief's id,
+pack, mode, setting and cast are copied into the story. On a find page the `hide_in` prop is listed first, because
+the app and the review page draw the hidden friend behind the first hiding prop (the checker warns otherwise).
+
+The drafter then keeps friends and things in the picture from page to page (`carry_scenes`; the log lists what it
+added). A page that two branches lead to keeps only what both branches show.
+
+**Edit.** `prepare` copies the drafts to `edited/` and writes `edit_prompt.md`, which holds the review rules.
+`run` calls `claude -p --model sonnet` in the batch folder with only the Read and Edit tools and no MCP servers. It
+uses the CLI's existing login, meant to be the subscription; the script never sets or reads an API key, so run it
+from a shell that does not export one. `prepare --force` throws the edits away and starts again.
+
+**Verify** fails if anything differs from the drafts except `title`, `refrain`, page `text`, help `prompt`, `after`,
+`bubble` and choice `label`; if a label no longer names its friend; if a field is added, removed or emptied; or if a
+draft changed after `prepare`. Fix the file and run it again, or `prepare --force`.
+
+**Review.** Read the `STRUCTURE:` lines at the end of the edit run: they name what text could not fix. The checker
+does not see whether a thing or a friend stays in the picture from page to page, so look for that on the storyboard.
+
+## Time and cost
+Measured on the two trial stories (`stories/batches/trial`), with the local model shared with other work:
+
+| Story | Local draft | Attempts | Local tokens | Cash |
+|---|---|---|---|---|
+| `luna-little-band` (day) | 506 s | 2 | 30.7k | $0 |
+| `hazel-sleepover` (bedtime) | 364 s | 2 | 25.5k | $0 |
+
+An earlier hazel draft (149 s, passed first try) was thrown away after it showed the hiding-prop problem above.
+
+The trial's text edit was done by hand inside the task's own Sonnet session (33 s for both stories, after the drafts
+had been read). **UNVERIFIED:** the time, usage and cost of `edit_batch.py run`, which has only been tested with a
+stand-in for the CLI. The first real batch records them in `edit_log.json`; `cost_usd` there is the CLI's list-price
+figure, not a charge to a subscription.

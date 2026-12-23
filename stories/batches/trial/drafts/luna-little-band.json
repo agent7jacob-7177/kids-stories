@@ -1,0 +1,407 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "luna-little-band",
+ "title": "Luna's Little Band",
+ "pack": "public",
+ "mode": "day",
+ "setting": "pond",
+ "theme": "Every friend has a sound, and together they make a song.",
+ "refrain": "One little song, loud and strong!",
+ "cast": [
+  "luna",
+  "pip",
+  "tully",
+  "bo"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lily-pad",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Luna wants to make a song. She opens her big, happy mouth.",
+   "help": {
+    "type": "say",
+    "target": "luna",
+    "line": "Awoo!",
+    "prompt": "Luna makes her sound! Can you make it too?",
+    "after": "Luna says, \"Awoo!\""
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lily-pad",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The spring sun shines on the pond. She wants to make a song. One little song, loud and strong!",
+   "help": {
+    "type": "count",
+    "kind": "lily-pad",
+    "n": 3,
+    "prompt": "How many lily pads float in the water?",
+    "after": "Three lily pads float by the bank."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lily-pad",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Who should help Luna start the song?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Luna first?",
+    "options": [
+     {
+      "who": "pip",
+      "label": "Pip the duckling",
+      "next": "p4a"
+     },
+     {
+      "who": "tully",
+      "label": "Tully the turtle",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lily-pad",
+      "count": 3
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pip hops to the bank. She brings a soft blanket.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "red",
+     "blue",
+     "yellow"
+    ],
+    "prompt": "Which color do you pick for Pip's blanket?",
+    "after": "A {color} blanket, soft and neat!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lily-pad",
+      "count": 3
+     },
+     {
+      "kind": "log",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Tully hides near the trees to help.",
+   "help": {
+    "type": "find",
+    "target": "tully",
+    "hide_in": "log",
+    "prompt": "Can you find Tully in the log?",
+    "after": "Tully pops out and wiggles his toes!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lily-pad",
+      "count": 3
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Luna has a bright flower. She wants to place it just right. One little song, loud and strong!",
+   "help": {
+    "type": "drag",
+    "item": "flower",
+    "to": "pip",
+    "prompt": "Can you drag the flower to Pip?",
+    "after": "The flower goes to Pip’s spot."
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lily-pad",
+      "count": 3
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The sun goes down. She waits for a friend to join.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins Luna at the end?",
+    "options": [
+     {
+      "who": "bo",
+      "label": "Bo the bunny",
+      "next": "p8a"
+     },
+     {
+      "who": "pip",
+      "label": "Pip the duckling",
+      "next": "p8b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lily-pad",
+      "count": 3
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Bo thumps his soft feet. He adds a happy beat. One little song, loud and strong!",
+   "help": {
+    "type": "tap",
+    "target": "bo",
+    "prompt": "Can you tap Bo to keep the beat?",
+    "after": "Bo taps his toes to the tune."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lily-pad",
+      "count": 3
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pip flaps her wings. She adds a sweet note. One little song, loud and strong!",
+   "help": {
+    "type": "tap",
+    "target": "pip",
+    "prompt": "Can you tap Pip to finish the song?",
+    "after": "Pip gives a happy little dance."
+   },
+   "end": true
+  }
+ ]
+}

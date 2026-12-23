@@ -86,6 +86,7 @@ This is the bundled `files/voice/manifest.json` (task 1363) split per story, plu
 - `file` is a plain file name in the same folder. Clips are AAC `.m4a`, mono.
 - A line with no clip is simply absent: the app falls back to the platform voice for that line, as it does today. The "Let's do it together!" clip and other `common/` lines stay bundled in the app.
 - Bedtime clips are already slowed (0.85x), as in the bundled manifest.
+- **Lookup (task 2235).** The app finds a clip by its line for the story that is playing: that story's own clips first (downloaded or family), then the bundled ones, then any other installed story's. The same line may therefore be in a day and a bedtime story, each with its own clip. When only a clip of the other pace exists, the app changes its speed: 0.85 in a bedtime story (as for `common/` clips), 1/0.85 in a day story; word times stay in clip time. The same holds for a tap on a single word.
 
 ## 4. Which files are fetched, and when
 | File | When |

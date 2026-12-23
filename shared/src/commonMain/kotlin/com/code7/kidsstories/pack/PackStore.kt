@@ -40,7 +40,7 @@ class PackStore(
 
     private var installedCache: InstalledState? = null
     private var indexCache: PackIndex? = null
-    private var voiceCache: Map<String, PackClipRef>? = null
+    private var storyVoiceCache: Map<String, Map<String, PackClipRef>>? = null
     private val revisionFlow = MutableStateFlow(0)
 
     /** Goes up every time what is installed or applied changes, so a screen can reload its list. */
@@ -114,7 +114,7 @@ class PackStore(
             throw IOException("cannot write installed.json")
         }
         installedCache = state
-        voiceCache = null
+        storyVoiceCache = null
         revisionFlow.value++
     }
 
@@ -125,7 +125,7 @@ class PackStore(
     ) {
         if (!writeBytes(indexFile, bytes)) throw IOException("cannot write index.json")
         indexCache = index
-        voiceCache = null
+        storyVoiceCache = null
         revisionFlow.value++
     }
 
@@ -218,26 +218,32 @@ class PackStore(
 
     /**
      * The narration clips of every visible-or-not installed story, keyed by spoken line (as in the bundled manifest).
-     * A story without `narration.json` adds nothing; an unreadable one is left out.
+     * A story without `narration.json` adds nothing; an unreadable one is left out. A line in several stories keeps
+     * the first one's clip; [voiceLinesByStory] tells which story each line belongs to.
      */
     fun voiceLines(): Map<String, PackClipRef> {
-        voiceCache?.let { return it }
-        val lines = HashMap<String, PackClipRef>()
+        val lines = LinkedHashMap<String, PackClipRef>()
+        for (own in voiceLinesByStory().values) {
+            for ((text, clip) in own) if (text !in lines) lines[text] = clip
+        }
+        return lines
+    }
+
+    /** The same clips grouped by story id (task 2235), so a story can prefer its own. Cached until the next install. */
+    fun voiceLinesByStory(): Map<String, Map<String, PackClipRef>> {
+        storyVoiceCache?.let { return it }
+        val byStory = LinkedHashMap<String, Map<String, PackClipRef>>()
         for (s in installed().stories) {
             if (s.skipped || s.narrationSha256 == null) continue
             val dir = storyDir(s.dir)
             val narration = readJson(dir / "narration.json", PackNarration.serializer()) ?: continue
+            val own = HashMap<String, PackClipRef>()
             for ((text, clip) in narration.clips) {
-                if (isPlainName(clip.file)) {
-                    if (text !in
-                        lines
-                    ) {
-                        lines[text] = PackClipRef((dir / clip.file).toString(), clip.words)
-                    }
-                }
+                if (isPlainName(clip.file)) own[text] = PackClipRef((dir / clip.file).toString(), clip.words)
             }
+            byStory[s.id] = own
         }
-        return lines.also { voiceCache = it }
+        return byStory.also { storyVoiceCache = it }
     }
 
     /** The bytes of a downloaded clip. */

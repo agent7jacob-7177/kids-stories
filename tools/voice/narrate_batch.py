@@ -104,40 +104,6 @@ def gather(batch, decisions_file, only):
     return approved, left_out
 
 
-def known_stories(batch):
-    """Every story file that could end up on a device beside this batch's: bundled, this batch, other batches."""
-    dirs = [N.STORIES, Path(batch), *sorted((N.ROOT / "stories/batches").glob("*/edited"))]
-    files = {f.resolve(): f for d in dirs for f in sorted(d.glob("*.json"))}
-    return [json.loads(f.read_text(encoding="utf-8")) for f in files.values()]
-
-
-def clashes(stories, others, bundled):
-    """Warnings for lines of `stories` that exist in both a day and a bedtime story: the app finds clips by text
-    only, so one of the two can get the other's clip."""
-    where = {}
-    for s in others:
-        for l in story_lines(s):
-            e = where.setdefault(key(l["text"]), {"day": set(), "bedtime": set()})
-            e[l["mode"]].add(f"{s['id']} {'/'.join(l['pages'])}")
-    out = {}
-    for s in stories:
-        for l in story_lines(s):
-            k = key(l["text"])
-            e = where.get(k, {"day": set(), "bedtime": set()})
-            mode, common = bundled.get(k, (None, False))
-            if common:
-                continue
-            if mode and mode != l["mode"]:
-                effect = f"the app plays the bundled {mode} clip in the {l['mode']} story too"
-            elif not mode and e["day"] and e["bedtime"]:
-                effect = "the app plays whichever installed story it reads first, so one mode gets the other's clip"
-            else:
-                continue
-            out[k] = (f"day/bedtime clash \"{l['text']}\": day [{', '.join(sorted(e['day']))}], "
-                      f"bedtime [{', '.join(sorted(e['bedtime']))}]; {effect}")
-    return [out[k] for k in sorted(out)]
-
-
 # ------------------------------------------------------------------ state
 def frozen_thresholds():
     st = N.load_state()
@@ -405,7 +371,7 @@ def run(cmd, batch, decisions, out, only=None, report=None, renderer=None, max_m
     name = batch.parent.name if batch.name == "edited" else batch.name
     stories, left_out = gather(batch, decisions, only)
     bundled, th = bundled_lines(), frozen_thresholds()
-    warnings = clashes([s for _, s in stories], known_stories(batch), bundled)
+    warnings = []   # a line shared by a day and a bedtime story needs no warning: the app picks the clip by story and speed (task 2235)
     for sid, why in sorted(left_out.items()):
         print(f"left out {sid}: {why}")
     for w in warnings:

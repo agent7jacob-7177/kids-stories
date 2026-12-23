@@ -31,6 +31,12 @@ interface Narrator {
         say(word, rate)
     }
 
+    /**
+     * Tells the narrator which story is playing (`null` for none), so a recording of the same line that belongs to
+     * that story can be chosen first (task 2235). The default ignores it.
+     */
+    fun startStory(storyId: String?) {}
+
     /** Cancels speech at once. A suspended [say] returns. */
     fun stop()
 }

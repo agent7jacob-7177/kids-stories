@@ -66,6 +66,7 @@ internal class StorySession(
     private val met = mutableSetOf<String>()
 
     init {
+        narrator.startStory(story.id)
         life?.let {
             it.bind(LifeStage({ refs }, fx, sounds, kit, coroutines))
             fx.life = it

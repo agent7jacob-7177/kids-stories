@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import com.code7.kidsstories.AppContainer
 import com.code7.kidsstories.content.ContentRepository
+import com.code7.kidsstories.content.StoryMode
 import com.code7.kidsstories.home.DayClock
 import com.code7.kidsstories.narration.ClipNarrator
 import com.code7.kidsstories.pack.DailySchedule
@@ -119,6 +120,17 @@ internal fun persistentContainer(): AppContainer {
         schedule = schedule,
         settings = settings,
         progress = PersistentProgressStore(store),
-        narratorFactory = { ClipNarrator(packs = packs, family = familyStore) },
+        narratorFactory = { clipNarrator(packs, familyStore, repository) },
     )
 }
+
+/** The recorded-clip narrator over the downloaded stores; [ClipNarrator] asks the repository for a story's pace. */
+private fun clipNarrator(
+    packs: PackStore,
+    family: PackStore,
+    repository: ContentRepository,
+) = ClipNarrator(
+    packs = packs,
+    family = family,
+    isBedtime = { id -> runCatching { repository.story(id).mode == StoryMode.BEDTIME }.getOrNull() },
+)

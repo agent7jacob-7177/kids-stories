@@ -138,20 +138,19 @@ def test_bundled_lines_are_left_to_the_app(tmp_path, capsys):
     assert go(tmp_path, b, fake) == 0
     log_line = "Can you tap the log to find Fern?"   # bundled from the day story pips-big-paddle
     assert log_line not in fake.texts
-    out = capsys.readouterr().out
-    assert f'WARN day/bedtime clash "{log_line}"' in out and "bundled day clip in the bedtime story" in out
+    assert "clash" not in capsys.readouterr().out   # the app plays it at the right pace (task 2235)
 
 
-def test_day_and_bedtime_clash_inside_a_batch(tmp_path, capsys):
+def test_day_and_bedtime_line_gets_one_clip_per_mode(tmp_path, capsys):
     def edit(story):
         if story["id"] == "tully-surprise":
             story["mode"] = "bedtime"
     b = batch(tmp_path, ["hazel-tidy-up", "tully-surprise"], edit=edit)
     fake = Fake()
     assert go(tmp_path, b, fake) == 0
-    assert fake.texts.count(SHARED) == 2   # one clip per mode; the app still picks by text alone
+    assert fake.texts.count(SHARED) == 2   # one clip per mode; the app picks by story
     assert narration(tmp_path, "hazel-tidy-up")[SHARED] != narration(tmp_path, "tully-surprise")[SHARED]
-    assert f'WARN day/bedtime clash "{SHARED}"' in capsys.readouterr().out
+    assert "clash" not in capsys.readouterr().out
 
 
 def test_flagged_first_with_reason_and_report(tmp_path):

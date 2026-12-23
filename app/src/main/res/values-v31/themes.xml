@@ -4,7 +4,7 @@
     <style name="Theme.KidsStories" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">#FFF5DF</item>
         <item name="android:windowSplashScreenBackground">#FFF5DF</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
     </style>
 
 </resources>

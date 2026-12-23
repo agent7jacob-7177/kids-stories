@@ -88,3 +88,40 @@ n samples && n report && n page
   wav2vec2 does not know names ("Tully" reads as "till he"), so a name can fail the
   content check however good the take is; those are listed in the report as flagged.
 - Bedtime clips are slowed with `atempo=0.85` before alignment.
+
+## Pack narration (`narrate.py --batch`, task 1956)
+
+Renders the approved stories of one batch for a story pack. Same voice, settings, QA and frozen thresholds as above
+(it only reads `narration_state.json`; it never writes it, the app's clips or the manifest). Needs the same venv.
+Check `free -g` first (at least 10 GB available), never stop qwen-local, and do not run Gradle during a render.
+
+```sh
+B="--batch stories/batches/pilot/edited --decisions $HOME/.local/share/giggle-hollow-review/pilot.json \
+   --out $HOME/.cache/kids-stories-voice/batches/pilot"
+n render $B           # missing clips only; --story ID (repeatable) limits it; --max-minutes N stops between clips
+n fix $B              # re-QA; re-render failures that still have tries left
+n report $B           # stories/batches/pilot/narration_report.md (--report PATH to change it)
+n page $B             # <out>/narration.html, listening page, flagged clips first
+python3 tools/build_pack.py --batch stories/batches/pilot/edited $HOME/.local/share/giggle-hollow-review/pilot.json \
+  --previous none --narration $HOME/.cache/kids-stories-voice/batches/pilot --out <new folder>
+```
+
+(`n` is the function above; `report` and `page` load no model.)
+
+- **`--out`** must be outside the repository and is never committed. It holds `<id>/narration.json` and clips
+  (`docs/PACK_FORMAT.md` 3.2), and the batch's state: `narration_state.json` (hashes, seeds, QA numbers, compute
+  seconds, failed lines), `_clips/` and `_raw/`. Keep the folder: it is what makes a run resumable.
+- **Only approved stories** (`review_store.approved_stories()`) are rendered; the rest are listed. A story that is no
+  longer approved loses its `narration.json`.
+- **Resume:** state is saved after every clip, so run the same command again after a kill. A line that fails is
+  recorded, the run goes on, and the exit code is 1 while any line has no clip. Flagged clips do not change the exit code.
+- **Spoken lines:** page text, help prompt and after line (one per colour). Choose labels, `help.line` bubbles and
+  counted numbers are not spoken.
+- **Bundled lines** (same text as a clip in the app's manifest, case ignored) are left out of the pack: the app
+  always prefers its own clip. "Let's do it together!" is one of them.
+- **Shared lines:** a line in two stories is rendered once per mode and copied into both stories' folders, because
+  either story may be on a device without the other.
+- **Day/bedtime clash:** the app finds a clip by its text alone. If a line is in a day story and a bedtime story, one
+  of them can play the other's clip (wrong pace). The tool prints `WARN day/bedtime clash` and lists it in the
+  report and on the page. It checks the bundled stories and every `stories/batches/*/edited`, not family packs.
+  The fix is to edit the story text (which needs a new approval).

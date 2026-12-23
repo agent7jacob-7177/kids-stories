@@ -26,6 +26,9 @@ prototype/src/player.js). The cache key of a clip is a hash of the normalised
 text, the reference audio + transcript and the render settings; the file name is
 that hash, so a new story only renders its new lines. `narration_state.json`
 (committed) holds the per-clip QA numbers and the thresholds.
+
+Pack stories (task 1956): render, fix, report and page take --batch EDITED_DIR --decisions FILE --out DIR
+[--story ID ...] and then work on that batch only, see narrate_batch.py. Nothing above changes without --batch.
 """
 import argparse, hashlib, json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
@@ -766,6 +769,21 @@ if __name__ == "__main__":
     ap.add_argument("--story", action="append", help="render: only this story id (repeatable); common lines always")
     ap.add_argument("--freeze", action="store_true", help="render: freeze QA thresholds after this pass")
     ap.add_argument("--recompute", action="store_true", help="fix: recompute thresholds first (unless frozen)")
+    ap.add_argument("--batch", help="a batch's edited/ folder: narrate its approved stories for a pack")
+    ap.add_argument("--decisions", help="with --batch: the review decisions file")
+    ap.add_argument("--out", help="with --batch: output folder outside the repository")
+    ap.add_argument("--report", help="with --batch report: where to write (default stories/batches/<batch>/)")
+    ap.add_argument("--max-minutes", type=float, help="with --batch: start no new clip after this; run again to go on")
     a = ap.parse_args()
+    if a.batch:
+        if a.cmd not in ("render", "fix", "report", "page") or a.freeze or a.recompute:
+            ap.error("--batch works with render, fix, report and page, and never changes thresholds")
+        if not (a.decisions and a.out):
+            ap.error("--batch needs --decisions and --out")
+        import narrate_batch
+        sys.exit(narrate_batch.run(a.cmd, a.batch, a.decisions, a.out, a.story, a.report,
+                                   max_minutes=a.max_minutes))
+    if a.decisions or a.out or a.report or a.max_minutes is not None:
+        ap.error("--decisions, --out, --report and --max-minutes go with --batch")
     {"make-ref": cmd_make_ref, "render": cmd_render, "fix": cmd_fix, "samples": cmd_samples, "manifest": cmd_manifest,
      "report": cmd_report, "page": cmd_page, "prune": cmd_prune}[a.cmd](a)

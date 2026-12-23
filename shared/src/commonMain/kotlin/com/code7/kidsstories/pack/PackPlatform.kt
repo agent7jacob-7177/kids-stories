@@ -1,0 +1,7 @@
+package com.code7.kidsstories.pack
+
+/** The app's private folder for downloaded packs (never shared, not a user-visible folder). */
+internal expect fun packsRootPath(): String
+
+/** The platform's plain HTTPS GET (section 7 timeouts: 10 s to connect, 30 s with no data). */
+internal expect fun platformPackTransport(): PackTransport

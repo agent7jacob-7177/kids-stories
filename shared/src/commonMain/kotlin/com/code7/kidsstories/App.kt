@@ -5,11 +5,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.code7.kidsstories.content.ContentRepository
 import com.code7.kidsstories.content.Story
 import com.code7.kidsstories.content.StoryMode
@@ -30,6 +33,8 @@ import com.code7.kidsstories.nav.AppNav
 import com.code7.kidsstories.nav.Destination
 import com.code7.kidsstories.nav.SystemBack
 import com.code7.kidsstories.nav.rememberAppNav
+import com.code7.kidsstories.pack.PackStore
+import com.code7.kidsstories.pack.PackUpdater
 import com.code7.kidsstories.player.StoryScreen
 import com.code7.kidsstories.progress.InMemoryProgressStore
 import com.code7.kidsstories.progress.ProgressStore
@@ -42,6 +47,7 @@ import com.code7.kidsstories.settings.SettingsSounds
 import com.code7.kidsstories.settings.persistentContainer
 import com.code7.kidsstories.sound.Sounds
 import com.code7.kidsstories.sound.platformSounds
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /** Warm paper background of every screen. */
 internal val PaperColor = Color(0xFFFFF5DF)
@@ -57,6 +63,9 @@ class AppContainer(
     val settings: AppSettings = AppSettings(),
     val progress: ProgressStore = InMemoryProgressStore(),
     val clock: DayClock = DayClock.System,
+    /** The downloaded stories and their updater (task 1958); null in tests and previews: bundled stories only. */
+    val packs: PackStore? = null,
+    val packUpdater: PackUpdater? = null,
     narratorFactory: () -> Narrator = ::platformNarrator,
     soundsFactory: () -> Sounds = ::platformSounds,
 ) {
@@ -75,7 +84,11 @@ class AppContainer(
 fun App(container: AppContainer = AppContainer.shared) {
     val nav = rememberAppNav()
     SystemBack(nav)
-    val library by produceState<Library?>(null, container) {
+    // Check for new stories at app start and when the app comes back to the front (at most once a day, see
+    // PackUpdater). It runs in the app's own scope, so a rotation does not cancel a download.
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { container.packUpdater?.launchCheck() }
+    val packRevision by (container.packs?.revision ?: MutableStateFlow(0)).collectAsState()
+    val library by produceState<Library?>(null, container, packRevision) {
         val kit = container.repository.kit()
         value = Library(kit, container.repository.storyIds().map { container.repository.story(it) })
     }

@@ -1,0 +1,59 @@
+{
+ "format": "kids-stories-narration/1",
+ "story": "pip-and-the-stepping-stones",
+ "voice": "D",
+ "clips": {
+  "Pip the duckling woke up with a big idea. Splish, splash, here we go!": {
+   "file": "09226eff44.m4a",
+   "duration": 0.6,
+   "words": [
+    [0.0, 0.034],
+    [0.043, 0.077],
+    [0.086, 0.12],
+    [0.129, 0.163],
+    [0.171, 0.206],
+    [0.214, 0.249],
+    [0.257, 0.291],
+    [0.3, 0.334],
+    [0.343, 0.377],
+    [0.386, 0.42],
+    [0.429, 0.463],
+    [0.471, 0.506],
+    [0.514, 0.549],
+    [0.557, 0.591]
+   ],
+   "sha256": "09226eff441980d0e3a496fa5cdf10347e41b5bb0d758f39fd3ba59ab6ea4cb8",
+   "bytes": 3059
+  },
+  "Can you tap Pip to say good morning?": {
+   "file": "8250054ab6.m4a",
+   "duration": 0.6,
+   "words": [
+    [0.0, 0.06],
+    [0.075, 0.135],
+    [0.15, 0.21],
+    [0.225, 0.285],
+    [0.3, 0.36],
+    [0.375, 0.435],
+    [0.45, 0.51],
+    [0.525, 0.585]
+   ],
+   "sha256": "8250054ab645b7c4b62ea65f15e97eaf9ba9f3cc0b95504a4686cd5a9fccd029",
+   "bytes": 3141
+  },
+  "Pip flapped her little wings. Quack!": {
+   "file": "8f948c8f94.m4a",
+   "duration": 0.6,
+   "words": [
+    [0.0, 0.08],
+    [0.1, 0.18],
+    [0.2, 0.28],
+    [0.3, 0.38],
+    [0.4, 0.48],
+    [0.5, 0.58]
+   ],
+   "sha256": "8f948c8f94288568232985ee5074bb601dfa9e1e9e8cbca203001db1aedc28ca",
+   "bytes": 3196
+  }
+ }
+}

@@ -254,3 +254,7 @@ Sizes were L, M, L, M. With the source chosen (A for the kit we have, B only for
 - The polish is SVG filters in the render script. Whether the app can draw them live or needs baked bitmaps is not decided (UNVERIFIED), and it affects #1966's size.
 - The held-gift position is described only as "in front, at 0.72"; exact offsets are in `player.js` and the app's scene code and were not copied here.
 - All proposed names, sounds, settings and props need Jacob's OK. No trademark search was done.
+
+## 9. First new friend: drawn or AI (2026-12-23)
+
+Otto the otter was made both ways in the sample scene: `docs/design/style/sample-otto-drawn.jpg` (code, about 25 shapes, already in the parts of section 3) and `sample-otto-ai.jpg` (FLUX.2 [klein] 4B, seed 52, the only one of 6 tries that read as an otter). The AI version fails the matching test of section 6, rule 9: small plain eyes, a different face, and parts that still have to be cut and redrawn. **Recommendation: draw new friends in code in A's style**, and use the model only for ideas. Waits for Jacob's OK.

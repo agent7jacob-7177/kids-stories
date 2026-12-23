@@ -1,0 +1,147 @@
+import json
+import shutil
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import draft_story  # noqa: E402
+import edit_batch  # noqa: E402
+import plan_batch  # noqa: E402
+from validate_story import load_kit, validate  # noqa: E402
+
+KIT = load_kit()
+TRIAL = ROOT / "stories" / "batches" / "trial"
+
+
+def existing():
+    return plan_batch.read_existing(ROOT / "stories" / "samples", ROOT / "none")
+
+
+def test_plan_is_deterministic_and_seeded():
+    a = plan_batch.plan(KIT, existing(), 10, 7)
+    assert a == plan_batch.plan(KIT, existing(), 10, 7)
+    assert a != plan_batch.plan(KIT, existing(), 10, 8)
+
+
+def test_plan_spreads_and_stays_public():
+    briefs = plan_batch.plan(KIT, existing(), 12, 1)
+    assert Counter(b["mode"] for b in briefs) == {"day": 6, "bedtime": 6}
+    assert {b["setting"] for b in briefs} == set(KIT["settings"])
+    assert len({b["theme_key"] for b in briefs}) >= 9
+    assert len({b["id"] for b in briefs}) == 12
+    assert {f for b in briefs for f in b["cast"]} == {f for f, d in KIT["friends"].items() if "public" in d["packs"]}
+    for b in briefs:
+        assert b["pack"] == "public" and "{child}" not in json.dumps(b)
+        assert b["mode"] in plan_batch.SETTINGS[b["setting"]]
+        assert len(set(b["help_types"])) == 5
+        for p in b["props"]:
+            assert b["setting"] in KIT["props"][p]["settings"]
+
+
+def test_plan_avoids_what_exists(tmp_path):
+    first = plan_batch.plan(KIT, existing(), 1, 3)[0]
+    again = plan_batch.plan(KIT, existing() + [{**first, "help": Counter()}], 1, 3)[0]
+    assert again["id"] != first["id"] and again["theme_key"] != first["theme_key"]
+
+
+def test_plan_cli_ignores_its_own_batch(tmp_path):
+    args = ["--batch", "b", "--count", "2", "--stories", str(tmp_path)]
+    assert plan_batch.main(args) == 0
+    first = (tmp_path / "batches" / "b" / "plan.json").read_text()
+    assert plan_batch.main(args) == 0
+    assert (tmp_path / "batches" / "b" / "plan.json").read_text() == first
+
+
+def test_draft_puts_hide_in_first():
+    s = {"pages": [{"help": {"type": "find", "hide_in": "log"},
+                    "scene": {"props": [{"kind": "leaf-pile"}, {"kind": "blanket"}, {"kind": "log"}]}}]}
+    draft_story.hiding_prop_first(s)
+    assert [p["kind"] for p in s["pages"][0]["scene"]["props"]] == ["log", "leaf-pile", "blanket"]
+
+
+def test_trial_batch_passes():
+    for f in sorted((TRIAL / "edited").glob("*.json")):
+        assert validate(json.loads(f.read_text()), KIT) == ([], []), f.name
+    assert edit_batch.verify(TRIAL) == 0
+
+
+def make_batch(tmp_path):
+    (tmp_path / "drafts").mkdir()
+    for f in edit_batch.stories(TRIAL / "drafts"):
+        shutil.copy(f, tmp_path / "drafts" / f.name)
+    assert edit_batch.prepare(tmp_path, False) == 0
+    return tmp_path / "edited" / "luna-little-band.json"
+
+
+def change(path, fn):
+    s = json.loads(path.read_text())
+    fn(s)
+    path.write_text(json.dumps(s))
+
+
+def test_verify_allows_every_text_field(tmp_path):
+    f = make_batch(tmp_path)
+
+    def rewrite(s):
+        s["title"] = s["refrain"] = "New words"
+        for p in s["pages"]:
+            p["text"] = "New words."
+            p["help"]["prompt"] = "New words?"
+            if "after" in p["help"]:
+                p["help"]["after"] = "New {color} words."
+            if p["help"]["type"] == "choose":
+                for o in p["help"]["options"]:
+                    o["label"] = KIT["friends"][o["who"]]["name"] + " helps"
+    change(f, rewrite)
+    assert edit_batch.verify(tmp_path) == 0
+
+
+def test_verify_rejects_structure_changes(tmp_path):
+    f = make_batch(tmp_path)
+    original = f.read_text()
+
+    def page(s, kind):
+        return next(p for p in s["pages"] if p["help"]["type"] == kind)
+
+    changes = {
+        "id": lambda s: s["pages"][0].update(id="p0"),
+        "fork": lambda s: page(s, "choose")["help"]["options"][0].update(next="p6"),
+        "who": lambda s: page(s, "choose")["help"]["options"][0].update(who="bo", label="Bo"),
+        "label": lambda s: page(s, "choose")["help"]["options"][0].update(label="Someone else"),
+        "help type": lambda s: page(s, "tap")["help"].update(type="rub"),
+        "cast": lambda s: s["cast"].append("hazel"),
+        "scene": lambda s: s["pages"][0]["scene"].update(time="sunset"),
+        "color options": lambda s: page(s, "color")["help"]["options"].reverse(),
+        "say line": lambda s: page(s, "say")["help"].update(line="Moo!"),
+        "number type": lambda s: page(s, "count")["help"].update(n=3.0),
+        "new field": lambda s: s["pages"][0]["help"].update(bubble="Hi"),
+        "theme": lambda s: s.update(theme="Other"),
+        "emptied text": lambda s: s["pages"][0].update(text=""),
+    }
+    for name, fn in changes.items():
+        f.write_text(original)
+        change(f, fn)
+        assert edit_batch.verify(tmp_path) == 1, name
+
+
+def test_verify_rejects_touched_drafts_and_extra_files(tmp_path):
+    f = make_batch(tmp_path)
+    extra = f.with_name("extra.json")
+    extra.write_text("{}")
+    assert edit_batch.verify(tmp_path) == 1
+    extra.unlink()
+    change(tmp_path / "drafts" / f.name, lambda s: s.update(title="Changed"))
+    assert edit_batch.verify(tmp_path) == 1
+
+
+def test_run_calls_claude_with_sonnet_and_records(tmp_path):
+    make_batch(tmp_path)
+    fake = tmp_path / "fake-claude"
+    fake.write_text(f"#!{sys.executable}\nimport json, sys\nsys.stdin.read()\n"
+                    "print(json.dumps({'result': ' '.join(sys.argv[1:]), 'total_cost_usd': 0.5}))\n")
+    fake.chmod(0o755)
+    assert edit_batch.run(tmp_path, str(fake), 30) == 0
+    log = json.loads((tmp_path / edit_batch.LOG).read_text())
+    assert "--model sonnet" in log["result"] and "--tools Read,Edit" in log["result"] and log["cost_usd"] == 0.5

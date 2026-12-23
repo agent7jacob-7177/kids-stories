@@ -1,0 +1,40 @@
+{
+ "brief": "hazel-sleepover.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 138,
+   "usage": {
+    "completion_tokens": 11551,
+    "prompt_tokens": 3202,
+    "total_tokens": 14753,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p3b: drag item 'log' must be a draggable prop on the page"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 226,
+   "usage": {
+    "completion_tokens": 4516,
+    "prompt_tokens": 6257,
+    "total_tokens": 10773,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "result": "ok",
+ "total_seconds": 364
+}

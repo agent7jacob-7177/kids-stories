@@ -244,6 +244,9 @@ def validate(story: dict, kit: dict) -> tuple[list[str], list[str]]:
                 fail(f"{at}: find target {tg!r} must be a friend with spot 'hidden' on the page")
             if hide not in kinds or not kit["props"].get(hide, {}).get("hide"):
                 fail(f"{at}: find hide_in {hide!r} must be a hiding prop on the page")
+            elif hide != next((pr.get("kind") for pr in props
+                               if kit["props"].get(pr.get("kind"), {}).get("hide")), hide):
+                warn(f"{at}: list {hide!r} before the other hiding props, or the app draws the friend behind those")
         elif t == "count":
             k, n = h.get("kind"), h.get("n")
             if k not in kinds:

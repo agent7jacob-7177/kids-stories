@@ -300,7 +300,8 @@ window.ART = (function () {
       `<g class="es">${pts.map(p => sleepEye(p[0], p[1], r)).join('')}</g>`;
   }
   const cheek = (x, y, rx = 9, ry = 6) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#FF8FA3" opacity=".55"/>`;
-  const worried = (pts) => `<g class="brow">${pts.map(([x, y]) => `<path d="M${x - 9} ${y + 3} Q${x} ${y - 5} ${x + 9} ${y + 3}" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+  // Worried brows: the end nearer the nose is higher. pts = [[x, y, side]], side 1 when the nose is to the right of the eye.
+  const worried = (pts) => `<g class="brow">${pts.map(([x, y, side]) => `<path d="M${x - 9} ${y + 4 * side} Q${x + 2 * side} ${y - 3} ${x + 9} ${y - 4 * side}" stroke="${INK}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
 
   // ---------- paper edge: plain vector, no filters (task 1965). The piece's own outer shapes are drawn once more
   // behind it, flat cream with a round cream stroke, so the app's vector converter can carry it.
@@ -354,7 +355,7 @@ window.ART = (function () {
           <circle cx="-22" cy="-112" r="42" fill="#FFD54A"/>
           <path d="M-34 -146 C-36 -166 -16 -172 -14 -156 C-8 -168 8 -162 0 -144Z" fill="#F7C232"/>
           <path d="M-54 -112 C-74 -116 -88 -108 -86 -100 C-84 -92 -70 -90 -52 -96Z" fill="#FF9F43"/>
-          ${eyes([[-32, -122]], 8)}${worried([[-32, -136, 1]])}
+          ${eyes([[-32, -122]], 8)}${worried([[-32, -137, -1]])}
           ${cheek(-20, -100)}
         </g>
       </g>` },
@@ -368,7 +369,7 @@ window.ART = (function () {
           <ellipse cx="0" cy="-76" rx="60" ry="34" fill="#66BB4A"/>
           <circle cx="-34" cy="-92" r="27" fill="#66BB4A"/><circle cx="34" cy="-92" r="27" fill="#66BB4A"/>
           <circle cx="-34" cy="-95" r="18" fill="#fff"/><circle cx="34" cy="-95" r="18" fill="#fff"/>
-          ${eyes([[-32, -95], [36, -95]], 9)}${worried([[-34, -122, 1], [34, -122, -1]])}
+          ${eyes([[-32, -95], [36, -95]], 9)}${worried([[-34, -110, 1], [34, -110, -1]])}
           <path d="M-30 -62 Q0 -42 30 -62" stroke="#2F4A22" stroke-width="5" fill="none" stroke-linecap="round"/>
           ${cheek(-50, -64)}${cheek(50, -64)}
         </g>
@@ -380,7 +381,7 @@ window.ART = (function () {
         <ellipse cx="-62" cy="-10" rx="16" ry="11" fill="#9CCF7E"/><ellipse cx="-22" cy="-8" rx="16" ry="11" fill="#9CCF7E"/><ellipse cx="22" cy="-10" rx="16" ry="11" fill="#9CCF7E"/>
         <g class="head">
           <path d="M24 -40 C28 -68 54 -84 76 -78 C92 -72 94 -44 76 -34 C58 -26 38 -28 24 -40Z" fill="#9CCF7E"/>
-          ${eyes([[72, -62]], 6.5)}${worried([[72, -75, -1]])}
+          ${eyes([[72, -62]], 6.5)}${worried([[72, -75, 1]])}
           <path d="M64 -44 Q74 -38 84 -46" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>
           ${cheek(62, -48, 7, 5)}
         </g>
@@ -435,7 +436,7 @@ window.ART = (function () {
           <path d="M-26 -72 C-58 -74 -82 -58 -90 -44 C-92 -34 -80 -28 -66 -26 C-48 -24 -26 -26 -18 -36Z" fill="#F3D9B1"/>
           <circle cx="-88" cy="-44" r="7" fill="${INK}"/>
           <circle cx="-26" cy="-70" r="8" fill="#C99B74"/>
-          ${eyes([[-50, -56]], 6)}${worried([[-50, -68, 1]])}${cheek(-40, -40, 7, 5)}
+          ${eyes([[-50, -56]], 6)}${worried([[-50, -68, -1]])}${cheek(-40, -40, 7, 5)}
         </g>
       </g>` },
     luna: { scale: 0.86, moves: ['howl', 'wag'], draw: () => `
@@ -612,9 +613,9 @@ window.ART = (function () {
         <path d="M560 820 C560 700 640 600 640 498 L676 498 C690 600 640 700 700 820Z" fill="#B99B6B" opacity=".55"/>
         <path d="M-20 820 L-20 100 C10 90 40 92 70 100 C64 300 60 560 80 820Z" fill="#6B4528"/>
         <g fill="#2F6E45"><circle cx="20" cy="70" r="110"/><circle cx="120" cy="20" r="80"/></g>
-        <ellipse cx="1040" cy="672" rx="120" ry="13" fill="#2B1E10" opacity=".16"/><path d="M944 668 C964 640 968 560 966 480 C964 400 972 340 984 300 L1092 300 C1104 340 1108 400 1104 480 C1102 560 1108 640 1134 668 C1090 680 990 680 944 668Z" fill="#7A4E2D"/>
+        <ellipse cx="1040" cy="672" rx="120" ry="13" fill="#2B1E10" opacity=".16"/><path d="M944 668 C964 640 968 560 966 480 C964 400 974 320 988 250 L1088 250 C1102 320 1108 400 1104 480 C1102 560 1108 640 1134 668 C1090 680 990 680 944 668Z" fill="#7A4E2D"/>
         <path d="M1000 640 C1010 560 1004 470 1014 400" stroke="#644027" stroke-width="5" fill="none"/>
-        <g fill="#3E8E4F"><circle cx="940" cy="210" r="96"/><circle cx="1050" cy="160" r="112"/><circle cx="1150" cy="220" r="90"/><circle cx="1010" cy="270" r="70"/></g>
+        <g fill="#3E8E4F"><circle cx="940" cy="210" r="96"/><circle cx="1050" cy="160" r="112"/><circle cx="1150" cy="220" r="90"/><circle cx="1010" cy="270" r="70"/><circle cx="1084" cy="250" r="58"/></g>
         <g fill="#56A866"><circle cx="1030" cy="120" r="44"/><circle cx="930" cy="190" r="30"/></g>
         <ellipse cx="1038" cy="366" rx="54" ry="66" fill="#5E3B22"/><ellipse cx="1038" cy="370" rx="46" ry="58" fill="#2A180C"/>
         <g fill="#4C9A56">${[120, 300, 470, 820, 900].map(x => `<path d="M${x} 600 q-10 -30 -24 -40 q18 6 24 20 q4 -26 -6 -46 q18 16 14 46 q10 -18 26 -24 q-16 14 -18 44Z"/>`).join('')}</g>`,

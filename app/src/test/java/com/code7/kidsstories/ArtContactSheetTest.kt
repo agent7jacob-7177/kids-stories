@@ -15,6 +15,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
 import com.code7.kidsstories.art.Art
+import com.code7.kidsstories.art.GrassRow
 import com.code7.kidsstories.art.SettingLayer
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.content.Pose
@@ -101,6 +102,17 @@ class ArtContactSheetTest {
                             ArtGeometry.STAGE_H.toFloat(),
                         )
                 }
+            }
+        }
+        for (id in ArtGeometry.SETTINGS.keys) {
+            for (row in GrassRow.entries) {
+                list +=
+                    Item(
+                        "grass_${id.replace('-', '_')}_${row.name.lowercase()}",
+                        Art.grass(id, row),
+                        ArtGeometry.STAGE_W.toFloat(),
+                        ArtGeometry.STAGE_H.toFloat(),
+                    )
             }
         }
         list += Item("sun", Art.sun, SUN_SIZE, SUN_SIZE)

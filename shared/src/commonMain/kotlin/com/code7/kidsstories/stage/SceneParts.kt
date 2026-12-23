@@ -80,6 +80,8 @@ internal class SceneCtx(
     val pop: Animatable<Float, *>,
     val time: LongState,
     val night: Boolean,
+    /** Snow on the ground: ground shadows are stronger and cooler so white friends and props stand out (task 1966). */
+    val snow: Boolean = false,
     /** False in goldens: nothing idles (no ray spin, no firefly float). */
     val animate: Boolean = true,
 ) {
@@ -152,22 +154,24 @@ internal fun Modifier.pop(
         }
     }
 
-/** A drawing with the paper look's drop shadow under it (see [Look]). [modifier] sizes and mirrors both. */
+/** A drawing with the paper look's drop shadow under it (see [Look], [ShadowDepth]). [modifier] sizes and mirrors both. */
 @Composable
 internal fun PaperImage(
     painter: Painter,
     ctx: SceneCtx,
     modifier: Modifier = Modifier.fillMaxSize(),
     colorFilter: ColorFilter? = null,
+    depth: ShadowDepth = ShadowDepth.PROP,
 ) {
     val tint = ColorFilter.tint(ctx.look.shadowColor, BlendMode.SrcIn)
-    for (tap in ctx.look.shadowTaps) {
+    val shadow = depth.taps()
+    for (tap in shadow.offsets) {
         Image(
             painter,
             null,
             Modifier.offset(ctx.u(tap.x), ctx.u(tap.y)).then(modifier),
             contentScale = ContentScale.FillBounds,
-            alpha = ctx.look.shadowTapAlpha,
+            alpha = shadow.alpha,
             colorFilter = tint,
         )
     }

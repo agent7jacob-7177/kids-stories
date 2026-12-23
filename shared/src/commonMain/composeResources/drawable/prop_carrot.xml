@@ -3,8 +3,13 @@
     android:width="144dp" android:height="120dp"
     android:viewportWidth="144" android:viewportHeight="120">
   <group android:translateX="72" android:translateY="80">
+  <path android:pathData="M-26 -10 C-20 -22 10 -30 22 -24 C24 -20 -10 -6 -26 -10Z" android:fillColor="#FFFBEF" android:strokeColor="#FFFBEF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+  <path android:pathData="M-12 -16 l3 5 M0 -20 l3 6 M10 -22 l2 5" android:fillColor="#FFFBEF" android:strokeColor="#FFFBEF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
   <path android:pathData="M-26 -10 C-20 -22 10 -30 22 -24 C24 -20 -10 -6 -26 -10Z" android:fillColor="#F77F00"/>
   <path android:pathData="M-12 -16 l3 5 M0 -20 l3 6 M10 -22 l2 5" android:fillColor="#000000" android:strokeColor="#D95F02" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="miter"/>
   <path android:pathData="M20 -24 C28 -38 34 -36 30 -24 M22 -24 C34 -30 38 -24 30 -20" android:strokeColor="#4CAF50" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="miter"/>
+  <group android:rotation="-10" android:pivotX="4" android:pivotY="-22">
+  <path android:pathData="M-6 -22a10 2.2 0 1 0 20 0a10 2.2 0 1 0 -20 0z" android:fillColor="#fff" android:fillAlpha=".35"/>
+  </group>
   </group>
 </vector>

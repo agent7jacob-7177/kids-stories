@@ -3,9 +3,12 @@
 package com.code7.kidsstories.stage
 
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -15,7 +18,12 @@ import androidx.compose.ui.graphics.PaintingStyle
 import androidx.compose.ui.graphics.PointMode
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.withTransform
+import kotlin.math.max
+import kotlin.math.pow
+import kotlin.math.sqrt
 import kotlin.random.Random
 
 /**
@@ -51,7 +59,109 @@ enum class Look(
     ),
 }
 
+/**
+ * How far a drawing sits from the page, as the approved scenes (`docs/design/style/render_kit.py`) shadow them: a
+ * nearer drawing throws a longer, darker shadow. [dy] is the drop in stage units (negative: the shadow falls upwards,
+ * for the grass along the bottom edge), [blur] the width of the soft edge, [alpha] the strength of the whole shadow.
+ */
+enum class ShadowDepth(
+    val dy: Float,
+    val blur: Float,
+    val alpha: Float,
+) {
+    FAR(3f, 2.2f, 0.28f),
+    MID(7f, 4.5f, 0.38f),
+    PROP(5f, 2.6f, 0.42f),
+    FRIEND(9f, 4f, 0.45f),
+    GRASS_BACK(-2f, 2.2f, 0.28f),
+    GRASS_FRONT(-3f, 3.4f, 0.40f),
+}
+
+/** The five tinted copies that stand in for a blurred drop shadow, and the alpha of each. */
+internal class ShadowTaps(
+    val offsets: List<Offset>,
+    val alpha: Float,
+)
+
+private const val SHADOW_SPREAD = 0.75f
+private const val SHADOW_COPIES = 5
+
+private val shadowTapsByDepth: Map<ShadowDepth, ShadowTaps> by lazy {
+    ShadowDepth.entries.associateWith { d ->
+        val s = d.blur * SHADOW_SPREAD
+        ShadowTaps(
+            listOf(
+                Offset(0f, d.dy),
+                Offset(s, d.dy - s),
+                Offset(-s, d.dy - s),
+                Offset(s, d.dy + s),
+                Offset(-s, d.dy + s),
+            ),
+            // Five stacked copies must add up to the depth's alpha: 1 - (1 - a)^5 = alpha.
+            1f - (1f - d.alpha).pow(1f / SHADOW_COPIES),
+        )
+    }
+}
+
+internal fun ShadowDepth.taps(): ShadowTaps = shadowTapsByDepth.getValue(this)
+
+/**
+ * The warm light and the soft edge shade of the approved scenes (render_kit.py `.light`): a warm glow high on the
+ * right and a faint brown vignette. Two radial gradients, no blur filter. Plain alpha over the finished scene.
+ */
+internal fun Modifier.sceneLight(): Modifier =
+    drawBehind {
+        drawEllipseGradient(
+            Offset(size.width * LIGHT_X, size.height * LIGHT_Y),
+            Brush.radialGradient(
+                0f to LookColors.LightWarm,
+                LIGHT_WARM_STOP to LookColors.LightWarm.copy(alpha = 0f),
+                1f to LookColors.LightWarm.copy(alpha = 0f),
+                center = Offset.Zero,
+                radius = 1f,
+            ),
+        )
+        drawEllipseGradient(
+            Offset(size.width * 0.5f, size.height * VIGNETTE_Y),
+            Brush.radialGradient(
+                0f to LookColors.Vignette.copy(alpha = 0f),
+                VIGNETTE_START to LookColors.Vignette.copy(alpha = 0f),
+                1f to LookColors.Vignette,
+                center = Offset.Zero,
+                radius = 1f,
+            ),
+            VIGNETTE_REACH,
+        )
+    }
+
+private const val LIGHT_X = 0.84f
+private const val LIGHT_Y = 0.24f
+private const val LIGHT_WARM_STOP = 0.5f
+private const val VIGNETTE_Y = 0.55f
+private const val VIGNETTE_START = 0.65f / 1.25f
+private const val VIGNETTE_REACH = 1.25f
+
+/** CSS `radial-gradient(ellipse ...)`: farthest-corner, so the radii are root 2 times the farthest side. */
+private fun DrawScope.drawEllipseGradient(
+    centre: Offset,
+    brush: Brush,
+    reach: Float = 1f,
+) {
+    val rx = sqrt(2f) * max(centre.x, size.width - centre.x) * reach
+    val ry = sqrt(2f) * max(centre.y, size.height - centre.y) * reach
+    withTransform({
+        translate(centre.x, centre.y)
+        scale(rx, ry, pivot = Offset.Zero)
+    }) {
+        drawRect(brush, Offset(-centre.x / rx, -centre.y / ry), Size(size.width / rx, size.height / ry))
+    }
+}
+
 internal object LookColors {
+    /** render_kit.py `.light`: rgba(255,236,170,.30) and rgba(60,40,20,.10). */
+    val LightWarm = Color(0x4DFFECAA)
+    val Vignette = Color(0x1A3C2814)
+
     /** art.js:184 and :226, the ground shadows under friends and props. */
     val GroundShadow = Color(0xFF2B1E10)
 

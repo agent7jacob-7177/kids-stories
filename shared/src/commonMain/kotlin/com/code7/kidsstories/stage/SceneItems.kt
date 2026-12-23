@@ -94,10 +94,16 @@ internal fun PropItem(
             if (p.zone in GroundZones) {
                 Canvas(Modifier.fillMaxSize()) {
                     val k = size.width / (geo.w + 2 * pad)
-                    val rx = geo.w * SceneConstants.PROP_SHADOW_RX * k
+                    val rx =
+                        geo.w * (if (ctx.snow) SceneConstants.SNOW_PROP_SHADOW_RX else SceneConstants.PROP_SHADOW_RX) *
+                            k
                     val ry = max(SceneConstants.PROP_SHADOW_MIN_RY, geo.w * SceneConstants.PROP_SHADOW_RY) * k
                     drawOval(
-                        LookColors.GroundShadow.copy(alpha = SceneConstants.PROP_SHADOW_ALPHA),
+                        if (ctx.snow) {
+                            Color(SceneConstants.SNOW_SHADOW_COLOR).copy(alpha = SceneConstants.SNOW_PROP_SHADOW_ALPHA)
+                        } else {
+                            LookColors.GroundShadow.copy(alpha = SceneConstants.PROP_SHADOW_ALPHA)
+                        },
                         Offset(size.width / 2 - rx, (pad + geo.h - 1f) * k - ry),
                         Size(2 * rx, 2 * ry),
                     )
@@ -168,12 +174,12 @@ internal fun FriendItem(
             .then(extra)
             .pop(ctx, SceneConstants.POP_DELAY_FRIENDS),
     ) {
-        if (f.spot != "tree" && !inWater) FriendShadow()
+        if (f.spot != "tree" && !inWater) FriendShadow(ctx.snow)
         val mirrored = Modifier.fillMaxSize().graphicsLayer { scaleX = if (f.mirror) -1f else 1f }
         // player.css:67 `.in-water`: the bottom 15% is cut off, as if the friend stood in the water.
         val clip = if (inWater) Modifier.drawWithContent { clipAboveWater { drawContent() } } else Modifier
         Box(Modifier.fillMaxSize().then(clip)) {
-            PaperImage(painter, ctx, mirrored, nightFilter)
+            PaperImage(painter, ctx, mirrored, nightFilter, ShadowDepth.FRIEND)
             f.worn.firstOrNull { it.look == GivenLook.WORN }?.let { scarf ->
                 Box(mirrored) { FriendScarf(f.id, scarf.color, painter, nightFilter) }
             }
@@ -203,15 +209,19 @@ private fun ContentDrawScope.clipAboveWater(draw: ContentDrawScope.() -> Unit) {
 
 /** art.js:184: the ellipse under a friend's feet, in view-box units. */
 @Composable
-private fun FriendShadow() {
+private fun FriendShadow(snow: Boolean) {
     val box = ArtGeometry.FRIEND_VIEW_BOX
     Canvas(Modifier.fillMaxSize()) {
         val kx = size.width / box[2]
         val ky = size.height / box[3]
-        val rx = SceneConstants.FRIEND_SHADOW_RX * kx
-        val ry = SceneConstants.FRIEND_SHADOW_RY * ky
+        val rx = (if (snow) SceneConstants.SNOW_FRIEND_SHADOW_RX else SceneConstants.FRIEND_SHADOW_RX) * kx
+        val ry = (if (snow) SceneConstants.SNOW_FRIEND_SHADOW_RY else SceneConstants.FRIEND_SHADOW_RY) * ky
         drawOval(
-            LookColors.GroundShadow.copy(alpha = SceneConstants.FRIEND_SHADOW_ALPHA),
+            if (snow) {
+                Color(SceneConstants.SNOW_SHADOW_COLOR).copy(alpha = SceneConstants.SNOW_FRIEND_SHADOW_ALPHA)
+            } else {
+                LookColors.GroundShadow.copy(alpha = SceneConstants.FRIEND_SHADOW_ALPHA)
+            },
             Offset(size.width / 2 - rx, (-box[1] - 1f) * ky - ry),
             Size(2 * rx, 2 * ry),
         )

@@ -114,8 +114,8 @@ object ArtGeometry {
             spots = mapOf("left" to Pt(330.0f, 632.0f), "middle" to Pt(600.0f, 646.0f), "right" to Pt(1010.0f, 630.0f), "water" to Pt(738.0f, 548.0f), "tree" to Pt(262.0f, 352.0f)),
             zones = mapOf(
                 "tree" to listOf(Pt(110.0f, 252.0f), Pt(205.0f, 186.0f), Pt(290.0f, 250.0f), Pt(160.0f, 304.0f), Pt(238.0f, 290.0f)),
-                "water" to listOf(Pt(505.0f, 516.0f), Pt(618.0f, 490.0f), Pt(842.0f, 504.0f), Pt(925.0f, 532.0f), Pt(590.0f, 545.0f)),
-                "front" to listOf(Pt(470.0f, 650.0f), Pt(770.0f, 652.0f), Pt(120.0f, 646.0f), Pt(1130.0f, 640.0f), Pt(880.0f, 650.0f)),
+                "water" to listOf(Pt(505.0f, 516.0f), Pt(618.0f, 490.0f), Pt(842.0f, 504.0f), Pt(925.0f, 532.0f), Pt(478.0f, 552.0f)),
+                "front" to listOf(Pt(470.0f, 650.0f), Pt(770.0f, 652.0f), Pt(58.0f, 694.0f), Pt(1130.0f, 640.0f), Pt(880.0f, 650.0f)),
                 "ground" to listOf(Pt(800.0f, 606.0f), Pt(112.0f, 612.0f), Pt(1126.0f, 600.0f), Pt(466.0f, 602.0f)),
                 "sky" to listOf(Pt(180.0f, 210.0f), Pt(360.0f, 170.0f), Pt(520.0f, 230.0f), Pt(700.0f, 170.0f), Pt(860.0f, 230.0f)),
                 "air" to listOf(Pt(420.0f, 420.0f), Pt(560.0f, 380.0f), Pt(860.0f, 400.0f), Pt(960.0f, 340.0f), Pt(620.0f, 430.0f)),

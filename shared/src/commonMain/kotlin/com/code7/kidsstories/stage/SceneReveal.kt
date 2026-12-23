@@ -132,7 +132,7 @@ internal fun PeekingFriendItem(
                 translationY = PeekMotion.offsetY(ctx.time.longValue, ctx.animate) * ctx.unitPx
             },
         ) {
-            PaperImage(painter, ctx, mirrored, nightFilter)
+            PaperImage(painter, ctx, mirrored, nightFilter, ShadowDepth.FRIEND)
             f.worn.firstOrNull { it.look == GivenLook.WORN }?.let { scarf ->
                 Box(mirrored) { FriendScarf(f.id, scarf.color, painter, nightFilter) }
             }

@@ -66,7 +66,8 @@ function poseSvg(svg, pose) {
   svg = removeGroup(svg, 'eh');
   if (pose !== 'sleepy') svg = removeGroup(svg, 'es');
   if (pose === 'sleepy') svg = removeGroup(svg, 'eo');
-  if (pose !== 'worried') svg = removeGroup(svg, 'brow');
+  if (pose !== 'worried') { svg = removeGroup(svg, 'brow'); svg = removeGroup(svg, 'wmouth'); }
+  else svg = removeGroup(svg, 'smile'); // worried friends have a small worried mouth instead of the smile
   return svg;
 }
 
@@ -101,6 +102,7 @@ function blissSvg(svg) {
   svg = removeShadow(svg).replace('overflow="visible"', '');
   svg = removeGroup(svg, 'eo');
   svg = removeGroup(svg, 'es');
+  svg = removeGroup(svg, 'wmouth');
   return removeGroup(svg, 'brow');
 }
 
@@ -186,6 +188,10 @@ for (const [sid, set] of Object.entries(ART.SETTINGS)) {
       add(`setting_${id(sid)}_${time}_${layer}`, `<svg viewBox="0 0 1180 820" width="1180" height="820">${body}</svg>`);
     }
   }
+}
+// The front grass (task 1966): two rows per setting, each its own stage-sized item so SCENE can shadow and tint them.
+for (const [sid, rows] of Object.entries(ART.GRASS)) {
+  for (const row of ['back', 'front']) add(`grass_${id(sid)}_${row}`, `<svg viewBox="0 0 1180 820" width="1180" height="820">${rows[row]}</svg>`);
 }
 add('sun', removeGroup(ART.SUN, 'eh'));
 add('moon', removeGroup(ART.MOON, 'eh'));

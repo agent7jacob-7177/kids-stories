@@ -81,13 +81,16 @@ class WindowSizeScreenshotTest {
         rule.waitForIdle()
     }
 
-    private fun renderStory() {
-        val story = stories.first { it.id == "goodnight-bo" }
+    private fun renderStory(
+        storyId: String = "goodnight-bo",
+        page: String = "p1",
+    ) {
+        val story = stories.first { it.id == storyId }
         rule.mainClock.autoAdvance = false
         rule.setContent {
             CompositionLocalProvider(LocalAnimateScene provides false) {
                 StoryScreen(
-                    story = story.copy(start = "p1"),
+                    story = story.copy(start = page),
                     kit = kit,
                     narrator = QuickNarrator,
                     sounds = NoSounds,
@@ -252,6 +255,25 @@ class WindowSizeScreenshotTest {
         assertInsideWindow(cardText.getUnclippedBoundsInRoot(), root, "card text")
         assertCardSmallAndTouchable()
         rule.onRoot().captureRoboImage("src/test/screenshots/window_story_phone.png")
+    }
+
+    /** The other two settings on the same small phone window (task 1966): the pond by day and the snowy hill by day. */
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-land-mdpi")
+    fun storyPhonePond() {
+        renderStory("pips-big-paddle", "p1")
+        assertStageLetterboxed()
+        assertCardSmallAndTouchable()
+        rule.onRoot().captureRoboImage("src/test/screenshots/window_story_phone_pond.png")
+    }
+
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-land-mdpi")
+    fun storyPhoneSnow() {
+        renderStory(TestStories.SNOW_ID, TestStories.snow.start)
+        assertStageLetterboxed()
+        assertCardSmallAndTouchable()
+        rule.onRoot().captureRoboImage("src/test/screenshots/window_story_phone_snow.png")
     }
 
     @Test

@@ -101,6 +101,17 @@ internal object SceneConstants {
     const val PROP_SHADOW_ALPHA = 0.15f
 
     /**
+     * On snow the ground shadows are stronger, a little wider and a cool blue-grey, so white Bo, the snowman and the
+     * snow pile stand out (task 1966; note N642).
+     */
+    const val SNOW_SHADOW_COLOR = 0xFF2E3F63L
+    const val SNOW_FRIEND_SHADOW_ALPHA = 0.34f
+    const val SNOW_FRIEND_SHADOW_RX = 66f
+    const val SNOW_FRIEND_SHADOW_RY = 11f
+    const val SNOW_PROP_SHADOW_ALPHA = 0.30f
+    const val SNOW_PROP_SHADOW_RX = 0.50f
+
+    /**
      * player.css:239-240 pop-up: .75 s, delays far 0, mid .08, props .18, friends .28 s, starting at
      * rotateX(-78deg).
      */

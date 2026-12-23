@@ -201,7 +201,7 @@ fun HomeScreen(
                 Shelf(fredoka, kit, shelf, childName, sounds, onOpenStory)
             }
         }
-        Box(Modifier.align(Alignment.TopEnd).padding(12.dp)) { GrownUpGate(onSettings) }
+        Box(Modifier.align(Alignment.TopEnd).padding(12.dp)) { GrownUpGate(onSettings, sounds) }
     }
 }
 

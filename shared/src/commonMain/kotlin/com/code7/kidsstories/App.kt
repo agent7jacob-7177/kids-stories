@@ -42,7 +42,9 @@ import com.code7.kidsstories.pack.PackUpdater
 import com.code7.kidsstories.player.StoryScreen
 import com.code7.kidsstories.progress.InMemoryProgressStore
 import com.code7.kidsstories.progress.ProgressStore
+import com.code7.kidsstories.settings.AboutScreen
 import com.code7.kidsstories.settings.AppSettings
+import com.code7.kidsstories.settings.LicenceScreen
 import com.code7.kidsstories.settings.SettingsNarrator
 import com.code7.kidsstories.settings.SettingsScreen
 import com.code7.kidsstories.settings.SettingsSounds
@@ -130,7 +132,24 @@ fun App(container: AppContainer = AppContainer.shared) {
         }
 
         Destination.Settings -> {
-            SettingsScreen(container.settings, onBack = nav::home, sounds = container.sounds)
+            SettingsScreen(
+                container.settings,
+                onBack = nav::home,
+                sounds = container.sounds,
+                onAbout = nav::openAbout,
+            )
+        }
+
+        Destination.About -> {
+            AboutScreen(
+                onBack = { nav.back() },
+                onLicence = nav::openLicence,
+                sounds = container.sounds,
+            )
+        }
+
+        is Destination.Licence -> {
+            LicenceScreen(here.file, onBack = { nav.back() }, sounds = container.sounds)
         }
     }
 }

@@ -183,6 +183,22 @@ def judge(tag, line, frames, timed=True):
     check(f"{tag}: every move is within 0.25 s of a word start in the clip", worst <= 0.25, f"worst {worst:.2f} s")
 
 
+def pass_gate():
+    """Holds the lock and answers the grown-ups' question (task 1985), which leads to the settings."""
+    gate = find(GATE)
+    if not gate:
+        return
+    adb("shell", "input", "swipe", *map(str, (gate[0], gate[1], gate[0], gate[1], 3700)), timeout=60)
+    time.sleep(2.5)
+    for n in nodes():
+        m = re.search(r"what is (\d+) × (\d+)", n[0])
+        if m:
+            adb("shell", "input", "text", str(int(m[1]) * int(m[2])))
+            adb("shell", "input", "keyevent", "KEYCODE_ENTER")
+            time.sleep(2)
+            return
+
+
 emu = subprocess.Popen([EMU, "-avd", AVD, "-no-window", "-no-snapshot", "-no-boot-anim"],
                        stdin=subprocess.DEVNULL, stdout=open(f"{OUT}/emulator.log", "w"), stderr=subprocess.STDOUT)
 try:
@@ -204,10 +220,7 @@ try:
         judge(story, page1_line(story, "Aditi"), record(story, date, 14 if story == "goodnight-bo" else 12))
 
     launch("121712002026.00")
-    gate = find(GATE)
-    if gate:
-        adb("shell", "input", "swipe", *map(str, (gate[0], gate[1], gate[0], gate[1], 3600)), timeout=60)
-        time.sleep(1.5)
+    pass_gate()
     field = find("Aditi")
     if field:
         tap(field)

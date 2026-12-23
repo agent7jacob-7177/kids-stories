@@ -104,10 +104,6 @@ def tap(xy):
     adb("shell", "input", "tap", str(xy[0]), str(xy[1]))
 
 
-def hold(xy, ms):
-    adb("shell", "input", "swipe", str(xy[0]), str(xy[1]), str(xy[0]), str(xy[1]), str(ms), timeout=60)
-
-
 def check(name, ok, detail=""):
     results.append((name, ok))
     print(f"{'PASS' if ok else 'FAIL'}  {name}" + (f"  ({detail})" if detail else ""), flush=True)
@@ -224,13 +220,26 @@ def open_story(date, tag):
     return since, film(tag, 7.5)
 
 
+def pass_gate():
+    """Holds the lock and answers the grown-ups' question (task 1985), which leads to the settings."""
+    gate = find(GATE)
+    if not gate:
+        return
+    adb("shell", "input", "swipe", *map(str, (gate[0], gate[1], gate[0], gate[1], 3700)), timeout=60)
+    time.sleep(2.5)
+    for n in nodes():
+        m = re.search(r"what is (\d+) × (\d+)", n[0])
+        if m:
+            adb("shell", "input", "text", str(int(m[1]) * int(m[2])))
+            adb("shell", "input", "keyevent", "KEYCODE_ENTER")
+            time.sleep(2)
+            return
+
+
 def set_name(old, new):
     """Replaces the child's name in the grown-up settings; False when the field was not found."""
     launch("121712002026.00")
-    gate = find(GATE)
-    if gate:
-        hold(gate, 3600)
-        time.sleep(1.5)
+    pass_gate()
     field = find(old)
     if not field:
         return False

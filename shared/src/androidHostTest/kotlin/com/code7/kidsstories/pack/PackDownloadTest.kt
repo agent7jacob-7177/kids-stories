@@ -79,6 +79,7 @@ class PackDownloadTest {
         schedule = { unlocked },
         enabled = { enabled },
         base = server.base,
+        appVersion = "1.0.0",
         nowMs = { now },
         storageCapBytes = cap,
     )

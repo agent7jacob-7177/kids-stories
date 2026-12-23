@@ -14,6 +14,7 @@ package com.code7.kidsstories.pack
 
 import com.code7.kidsstories.content.ContentRepository
 import com.code7.kidsstories.content.Kit
+import com.code7.kidsstories.platform.appVersionName
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -64,8 +65,8 @@ sealed interface PackResult {
 
 /** Reads the app's version (the first release is 1.0.0). */
 object PackApp {
-    /** The app version the pack's `min_app_version` is compared with. UNVERIFIED: keep equal to the store version. */
-    const val VERSION = "1.0.0"
+    /** The app version the pack's `min_app_version` is compared with: the real one, from the platform. */
+    val VERSION: String get() = appVersionName()
 }
 
 /**

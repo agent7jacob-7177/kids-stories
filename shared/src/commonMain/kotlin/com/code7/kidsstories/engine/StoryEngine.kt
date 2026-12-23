@@ -33,6 +33,8 @@ data class EngineState(
     val ended: Boolean,
     val memory: StoryMemory,
     val path: String,
+    /** What the path so far has given to friends and places (task 2190); empty at the start and after a restart. */
+    val given: GivenState = GivenState.None,
 )
 
 /**
@@ -51,6 +53,8 @@ class StoryEngine(
     private var path = ""
     private var memory = StoryMemory()
     private var lastColor: String? = null
+    private val trail = mutableListOf<TrailStep>()
+    private var pickedHere: String? = null
 
     private val mutableState = MutableStateFlow(snapshot())
     val state: StateFlow<EngineState> = mutableState.asStateFlow()
@@ -69,6 +73,7 @@ class StoryEngine(
             help is HelpSpec.Color && result is HelpResult.ColorPicked && result.color in help.options -> {
                 memory = memory.copy(colors = memory.colors + (help.target to result.color))
                 lastColor = result.color
+                pickedHere = result.color
             }
 
             help is HelpSpec.Drag -> {
@@ -105,13 +110,23 @@ class StoryEngine(
     fun restart() {
         memory = StoryMemory()
         lastColor = null
+        trail.clear()
+        pickedHere = null
         path = ""
         ended = false
         pageNumber = 0
-        goTo(story.start)
+        goTo(story.start, record = false)
     }
 
-    private fun goTo(id: String) {
+    /** The colours picked on the way here, by page id: the end screen needs them to dress the friends the same way. */
+    fun pickedColors(): Map<String, String> = trail.mapNotNull { step -> step.color?.let { step.pageId to it } }.toMap()
+
+    private fun goTo(
+        id: String,
+        record: Boolean = true,
+    ) {
+        if (record) trail += TrailStep(page.id, pickedHere.takeIf { page.help is HelpSpec.Color })
+        pickedHere = null
         page = pageOf(id)
         pageNumber++
         helpFinished = false
@@ -138,5 +153,6 @@ class StoryEngine(
             ended = ended,
             memory = memory,
             path = path,
+            given = GivenRules.stateFor(story, trail, page),
         )
 }

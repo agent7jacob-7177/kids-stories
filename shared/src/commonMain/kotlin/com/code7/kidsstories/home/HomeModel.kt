@@ -10,6 +10,12 @@ class Library(
     val kit: Kit,
     val stories: List<Story>,
 ) {
+    /**
+     * Only family stories may say the child's name (docs/PACK_FORMAT.md), so without one the app has no use for it
+     * and Settings does not ask (task 1984).
+     */
+    val usesChildName: Boolean get() = stories.any { it.pack == "family" }
+
     companion object {
         /**
          * The library with the family-only friends (Matt and Misha, whose art stays in the app) left out of the kit

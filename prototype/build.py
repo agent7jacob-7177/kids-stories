@@ -33,6 +33,7 @@ def build_html(files: list, child: str = "friend") -> tuple:
            .replace("__FREDOKA__", font("Fredoka.woff2")))
     html = (HERE / "src" / "index.html").read_text()
     for key, val in (("/*CSS*/", css), ("/*DATA*/", data), ("/*ART*/", (HERE / "src" / "art.js").read_text()),
+                     ("/*GIVEN*/", (HERE / "src" / "given.js").read_text()),
                      ("/*PLAYER*/", (HERE / "src" / "player.js").read_text())):
         assert html.count(key) == 1, key
         html = html.replace(key, val)

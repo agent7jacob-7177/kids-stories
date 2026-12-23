@@ -9,8 +9,7 @@ from the TTS engine's pid instead. Screenshots taken while a line plays show whe
 
 Checks:
  1. Each story: page 1's line plays from its clip, the pill moves. The app gives one story a day (task 1959), so after a
-    fresh install the launches on Dec 16 and 17 show the two bundled stories in id order (tap Skip on the first-run
-    screen of Dec 16 first; the name stays "friend").
+    fresh install the launches on Dec 16 and 17 show the two bundled stories in id order.
  2. Word tap: tapping the first word of the line plays a short span of the clip from the app, not the TTS engine.
  3. Bedtime pace: the shared "Let's do it together!" clip takes about 1/0.85 longer in the bedtime story.
 usage: python3 narration_check.py APK MANIFEST STORIES_DIR OUTDIR [AVD]
@@ -204,10 +203,6 @@ def launch(date):
     adb("shell", "am", "force-stop", PKG)
     adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
     time.sleep(7)
-    skip = find("Skip")  # the first-run name screen (task 1984): skip it, the name stays "friend"
-    if skip:
-        tap(skip)
-        time.sleep(2)
 
 
 def open_story(date, tag):

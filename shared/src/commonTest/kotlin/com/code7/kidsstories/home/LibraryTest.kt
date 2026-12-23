@@ -33,6 +33,15 @@ class LibraryTest : PlatformTestBase() {
         }
 
     @Test
+    fun onlyAFamilyStoryMakesTheAppAskForTheName() =
+        runTest {
+            val stories = repository.storyIds().map { repository.story(it) }
+            assertFalse(Library.of(repository.kit(), stories).usesChildName)
+            val family = stories.first().copy(id = "family-test-story", pack = "family")
+            assertTrue(Library.of(repository.kit(), stories + family).usesChildName)
+        }
+
+    @Test
     fun theFullKitStillHasThemForPackChecks() =
         runTest {
             assertEquals(9, repository.kit().friends.size)

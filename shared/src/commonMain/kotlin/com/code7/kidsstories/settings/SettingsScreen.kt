@@ -73,6 +73,8 @@ fun SettingsScreen(
     onAbout: () -> Unit = {},
     downloads: StoryDownloads? = null,
     family: FamilyPacks? = null,
+    /** False hides the child's name: the app passes false until a family story, which may say it, is installed. */
+    showName: Boolean = true,
     /** The system file picker; a test passes a stand-in. */
     rememberPicker: @Composable (String, (String?) -> Unit) -> () -> Unit = { target, done ->
         rememberPackFilePicker(target, done)
@@ -86,7 +88,7 @@ fun SettingsScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text("Grown-ups", fontFamily = fredoka, fontWeight = FontWeight.Bold, fontSize = 52.sp, color = Orange)
-            NameField(settings, sounds)
+            if (showName) NameField(settings, sounds)
             SoundSwitch(settings, sounds)
             if (downloads != null) DownloadsSection(settings, downloads, sounds)
             if (family != null) FamilySection(family, sounds, rememberPicker)

@@ -25,6 +25,7 @@ import androidx.compose.ui.layout.ContentScale
 import com.code7.kidsstories.art.Art
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.art.generated.Pt
+import com.code7.kidsstories.engine.GivenLook
 import org.jetbrains.compose.resources.painterResource
 import kotlin.math.PI
 import kotlin.math.cos
@@ -130,7 +131,13 @@ internal fun PeekingFriendItem(
             Modifier.fillMaxSize().graphicsLayer {
                 translationY = PeekMotion.offsetY(ctx.time.longValue, ctx.animate) * ctx.unitPx
             },
-        ) { PaperImage(painter, ctx, mirrored, nightFilter) }
+        ) {
+            PaperImage(painter, ctx, mirrored, nightFilter)
+            f.worn.firstOrNull { it.look == GivenLook.WORN }?.let { scarf ->
+                Box(mirrored) { FriendScarf(f.id, scarf.color, painter, nightFilter) }
+            }
+            FriendHeldThings(f.worn, w, h, footFrac, ctx)
+        }
     }
 }
 

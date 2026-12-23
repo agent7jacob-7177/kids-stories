@@ -50,7 +50,8 @@ class SettingsFamilyTest {
 
     @Test
     fun nothingShowsWithoutAFamilyStore() {
-        rule.setContent { SettingsScreen(AppSettings(), onBack = {}, sounds = NoSounds) }
+        rule.setContent { SettingsScreen(AppSettings(), onBack = {}, sounds = NoSounds, showName = false) }
+        rule.onNodeWithTag("name-field").assertDoesNotExist()
         rule.onAllNodesWithTag("family-add").assertCountEquals(0)
     }
 

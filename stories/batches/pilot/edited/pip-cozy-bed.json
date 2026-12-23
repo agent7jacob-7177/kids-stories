@@ -80,7 +80,6 @@
     ]
    },
    "text": "Pip drags out a big blanket for her bed. Soft leaves, soft bed, for a sleepy head.",
-   "refrain": "Soft leaves, soft bed, for a sleepy head.",
    "help": {
     "type": "color",
     "target": "blanket",
@@ -159,8 +158,7 @@
     "props": [
      {
       "kind": "log",
-      "count": 1,
-      "hide": true
+      "count": 1
      },
      {
       "kind": "blanket",
@@ -265,7 +263,6 @@
     ]
    },
    "text": "Pip pats the leaves flat and feels a happy quack coming. Soft leaves, soft bed, for a sleepy head.",
-   "refrain": "Soft leaves, soft bed, for a sleepy head.",
    "help": {
     "type": "say",
     "target": "pip",
@@ -381,7 +378,6 @@
     ]
    },
    "text": "Tully creeps into the bed beside Pip, slow and sleepy. Soft leaves, soft bed, for a sleepy head.",
-   "refrain": "Soft leaves, soft bed, for a sleepy head.",
    "help": {
     "type": "tap",
     "target": "tully",
@@ -432,7 +428,6 @@
     ]
    },
    "text": "Fern hops into the bed beside Pip and gives a big, slow yawn. Soft leaves, soft bed, for a sleepy head.",
-   "refrain": "Soft leaves, soft bed, for a sleepy head.",
    "help": {
     "type": "rub",
     "target": "fern",

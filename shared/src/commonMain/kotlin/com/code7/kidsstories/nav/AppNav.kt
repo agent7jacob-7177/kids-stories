@@ -15,9 +15,11 @@ sealed interface Destination {
         val id: String,
     ) : Destination
 
+    /** [colors]: page id to the colour picked there. Not saved when the system closes the app. */
     data class End(
         val id: String,
         val path: String,
+        val colors: Map<String, String> = emptyMap(),
     ) : Destination
 
     data object FriendsBook : Destination
@@ -51,8 +53,9 @@ class AppNav(
     fun storyEnded(
         id: String,
         path: String,
+        colors: Map<String, String> = emptyMap(),
     ) {
-        current = Destination.End(id, path)
+        current = Destination.End(id, path, colors)
     }
 
     /** From the end screen: the same story again. */

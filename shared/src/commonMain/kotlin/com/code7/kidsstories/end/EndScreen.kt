@@ -74,6 +74,8 @@ import com.code7.kidsstories.content.Pose
 import com.code7.kidsstories.content.Story
 import com.code7.kidsstories.content.StoryMode
 import com.code7.kidsstories.content.displayName
+import com.code7.kidsstories.engine.GivenRules
+import com.code7.kidsstories.engine.GivenState
 import com.code7.kidsstories.engine.StoryMemory
 import com.code7.kidsstories.home.bounceTap
 import com.code7.kidsstories.home.tomorrowFriend
@@ -217,6 +219,15 @@ internal fun endPageFor(
     return story.pages.lastOrNull { it.end }
 }
 
+/** What the path gave to friends and places, as the end page's scene shows it (task 2190). */
+private fun endGiven(
+    story: Story,
+    path: String,
+    colors: Map<String, String>,
+    endPage: Page?,
+): GivenState =
+    endPage?.let { GivenRules.stateFor(story, GivenRules.trailForPath(story, path, colors), it) } ?: GivenState.None
+
 private fun scenePageCanRender(page: Page?): Boolean {
     val scene = page?.scene
     val geo = scene?.let { ArtGeometry.SETTINGS[it.setting] }
@@ -251,6 +262,7 @@ fun EndScreen(
     kit: Kit? = null,
     animate: Boolean = true,
     tomorrow: String? = tomorrowFriend(story),
+    colors: Map<String, String> = emptyMap(),
 ) {
     LaunchedEffect(story.id, path) {
         sounds.play(Sfx.YAY)
@@ -279,6 +291,7 @@ fun EndScreen(
     val endPage = remember(story, path) { endPageFor(story, path) }
     val hasScene = remember(endPage) { scenePageCanRender(endPage) }
     val snowman = remember(story) { snowmanStartItems(story) }
+    val given = remember(story, path, colors, endPage) { endGiven(story, path, colors, endPage) }
     val foundSet = remember(pathsFound, path) { pathsFound + path }
 
     BoxWithConstraints(
@@ -302,6 +315,7 @@ fun EndScreen(
                     modifier = Modifier.fillMaxSize(),
                     animate = false,
                     snowmanItems = snowman,
+                    given = given,
                 )
             }
         }

@@ -2,7 +2,7 @@
 """Giggle Hollow word highlight check on the tablet emulator (task 1396): does the word pill follow the narration?
 
 For each story's page 1 (one story a day, so after a fresh install the launches on Dec 16 and 17 show the two bundled stories
-in id order; Skip is tapped on the first-run name screen) the screen is recorded with screenrecord while the gift is tapped.
+in id order) the screen is recorded with screenrecord while the gift is tapped.
 The video is cut into 10 frames a second; in each frame the card's word pill (day #FFE08A, night #5B4E9A) is found
 and its centre noted. Each time the pill moves to a new word, the time is compared with the clip's word start times
 in the voice manifest (aligned on the first word).
@@ -82,10 +82,6 @@ def launch(date):
     adb("shell", "am", "force-stop", PKG)
     adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
     time.sleep(7)
-    skip = find("Skip")  # the first-run name screen (task 1984): skip it, the name stays "friend"
-    if skip:
-        tap(skip)
-        time.sleep(2)
 
 
 def pill(img):

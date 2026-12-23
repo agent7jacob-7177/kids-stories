@@ -138,7 +138,7 @@ class SceneHitTest {
         assertEquals(800f, layoutScene(pond).props.first { it.kind == "log" }.x)
         val fern = layoutScene(pond, revealed = setOf("fern")).friends.single { it.id == "fern" }
         assertEquals(Triple("right", 1010f, 630f), Triple(fern.spot, fern.x, fern.y))
-        // snow fixture p2 (the removed family story had the same page): Luna comes out of the snow pile to (650, 642), as in the prototype.
+        // snow fixture p2: Luna comes out of the snow pile to (650, 642), as in the prototype.
         val hill =
             Scene(
                 setting = "snowy-hill",

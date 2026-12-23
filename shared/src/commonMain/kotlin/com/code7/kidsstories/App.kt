@@ -8,6 +8,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -45,7 +46,6 @@ import com.code7.kidsstories.progress.ProgressStore
 import com.code7.kidsstories.settings.AboutScreen
 import com.code7.kidsstories.settings.AppSettings
 import com.code7.kidsstories.settings.FamilyPacks
-import com.code7.kidsstories.settings.FirstRunScreen
 import com.code7.kidsstories.settings.LicenceScreen
 import com.code7.kidsstories.settings.PackDownloads
 import com.code7.kidsstories.settings.SettingsNarrator
@@ -118,11 +118,6 @@ fun App(container: AppContainer = AppContainer.shared) {
         container.settings.load()
         value = true
     }
-    if (settingsLoaded && container.settings.needsName) {
-        // A new install (task 1984): ask the grown-up once. It comes before Home, so the schedule and the stories wait.
-        FirstRunScreen(onDone = container.settings::finishFirstRun, sounds = container.sounds)
-        return
-    }
     val loaded = library
     if (loaded == null || !settingsLoaded) {
         Box(Modifier.fillMaxSize().background(PaperColor))
@@ -154,6 +149,7 @@ fun App(container: AppContainer = AppContainer.shared) {
                 onAbout = nav::openAbout,
                 downloads = container.downloads,
                 family = container.family,
+                showName = loaded.usesChildName,
             )
         }
 
@@ -216,6 +212,7 @@ private fun StoryRoute(
     }
     // The friends' own life (task 1335): tap, repeat, hold to pet, idle. One per story screen.
     val life = remember(story.id) { FriendLife() }
+    var colors by remember(story.id) { mutableStateOf(emptyMap<String, String>()) }
     StoryScreen(
         story = story,
         kit = library.kit,
@@ -225,8 +222,9 @@ private fun StoryRoute(
         childName = container.settings.childName,
         friendModifier = { id -> Modifier.friendLife(id, life) },
         onUnconsumedTap = life::onTap,
-        onEnd = { path -> nav.storyEnded(story.id, path) },
+        onEnd = { path -> nav.storyEnded(story.id, path, colors) },
         life = life,
+        onColors = { colors = it },
     )
 }
 
@@ -256,5 +254,6 @@ private fun EndRoute(
         bedtime = story.mode == StoryMode.BEDTIME,
         kit = library.kit,
         tomorrow = tomorrow,
+        colors = here.colors,
     )
 }

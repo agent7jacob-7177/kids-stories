@@ -65,12 +65,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import com.code7.kidsstories.narration.wordIndexAt
 import com.code7.kidsstories.narration.wordRanges
+import com.code7.kidsstories.stage.StageSizing
 import kotlinx.coroutines.launch
 import kotlin.math.pow
 
 private object CardMetrics {
     const val STAGE_W = 1180f
-    const val MIN_HIT_DP = 96f
+
+    /** The story text is never set smaller than this, however small the stage (task 1987). */
+    const val MIN_TEXT_DP = 16f
     const val ANDIKA_ASCENT_EM = 2500f / 2048f
     const val ANDIKA_DESCENT_EM = 800f / 2048f
 }
@@ -133,11 +136,13 @@ fun StoryCard(
     BoxWithConstraints(modifier.fillMaxSize()) {
         val unit = maxWidth.value / CardMetrics.STAGE_W
         val su = { v: Float -> (v * unit).dp }
-        // Buttons are drawn 72 stage units wide but their touch slot is at least 96 dp. The extra size is taken out of
-        // the padding and gap beside the button, so the text keeps the prototype's width. On a stage under about
-        // 1011 dp wide (a phone, split screen, a larger display size) the padding and gap are used up: they stop at 0,
-        // and the text gives up the rest. A negative padding throws, which crashed every story page (task 1387).
-        val slot = max(su(72f), CardMetrics.MIN_HIT_DP.dp)
+        // Buttons are drawn 72 stage units wide but their touch slot is at least 96 dp (56 dp on a stage under about
+        // 590 dp wide, so on a phone the card is no taller than on a tablet and does not cover the scene's bottom).
+        // The extra size is taken out of the padding and gap beside the button, so the text keeps the prototype's
+        // width. On a stage under about 1011 dp wide (a phone, split screen, a larger display size) the padding and
+        // gap are used up: they stop at 0, and the text gives up the rest. A negative padding throws, which crashed
+        // every story page (task 1387).
+        val slot = max(su(72f), StageSizing.minTouchDp(unit).dp)
         val extra = slot - su(72f)
         val side = (su(20f) - extra / 2).coerceAtLeast(0.dp)
         val gap = (su(18f) - extra / 2).coerceAtLeast(0.dp)
@@ -242,8 +247,9 @@ private fun CardText(
     modifier: Modifier,
 ) {
     val density = LocalDensity.current
-    val fontSize = with(density) { (33f * unit).dp.toSp() }
-    val lineHeight = with(density) { (33f * 1.36f * unit).dp.toSp() }
+    val textDp = maxOf(33f * unit, CardMetrics.MIN_TEXT_DP)
+    val fontSize = with(density) { textDp.dp.toSp() }
+    val lineHeight = with(density) { (textDp * 1.36f).dp.toSp() }
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val ranges = remember(text) { wordRanges(text) }
     val bounce = remember { Animatable(0f) }

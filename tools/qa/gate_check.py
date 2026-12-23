@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Giggle Hollow grown-up gate check on the tablet emulator (task 1985): the hold, the question with the soft keyboard
 up, a wrong and a right answer, Settings, About, a licence page and Back all the way to Home.
-usage: python3 gate_check.py APK OUTDIR [AVD]"""
+usage: python3 gate_check.py APK OUTDIR [AVD]
+KS_WM_SIZE ("WxH" pixels) and KS_WM_DENSITY (dpi) make the emulator another screen (phones, task 1987); both are reset."""
 import os
 import re
 import subprocess
 import sys
 import time
 import xml.etree.ElementTree as ET
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from touch_audit import audit  # noqa: E402
 
 SDK = os.path.expanduser("~/Android/Sdk")
 ADB, EMU = f"{SDK}/platform-tools/adb", f"{SDK}/emulator/emulator"
@@ -27,6 +31,8 @@ def shot(out, name):
                          timeout=60).stdout
     with open(f"{out}/{name}.png", "wb") as f:
         f.write(png)
+    if os.environ.get("KS_AUDIT"):
+        audit(name)
 
 
 def nodes():
@@ -75,6 +81,15 @@ def keyboard_top():
     return int(m[1]) if m else None
 
 
+def swipe_up():
+    """Scrolls the page by dragging up the middle of the screen as it is now (landscape or not): the size is read from
+    the screenshot's PNG header."""
+    png = subprocess.run([ADB, "exec-out", "screencap", "-p"], capture_output=True, stdin=subprocess.DEVNULL,
+                         timeout=60).stdout
+    w, h = int.from_bytes(png[16:20], "big"), int.from_bytes(png[20:24], "big")
+    adb("shell", "input", "swipe", str(w // 2), str(h * 3 // 4), str(w // 2), str(h // 4), "400")
+
+
 def check(name, ok, detail=""):
     results.append(ok)
     print(f"{'PASS' if ok else 'FAIL'}  {name}" + (f"  ({detail})" if detail else ""), flush=True)
@@ -106,11 +121,22 @@ def walk(apk, out):
     check("Cancel and Check are above the keyboard", all(b and (top is None or b[3] <= top) for b in buttons),
           f"{buttons} keyboard {top}")
     adb("shell", "input", "text", "1")
-    tap(find("Check") or NOWHERE)
+    if find("Check"):
+        tap(find("Check"))
+    else:  # a phone held sideways: the buttons are under the keyboard (task 1987), so use the keyboard's own done key
+        adb("shell", "input", "keyevent", "KEYCODE_ENTER")
+        time.sleep(1.5)
     q2 = question()
     check("a wrong answer gives a new question", q2 is not None and q2[1] != q[1], q2 and q2[1])
     shot(out, "2_wrong")
-    tap(find("Cancel") or NOWHERE)
+    if find("Cancel"):
+        tap(find("Cancel"))
+    else:
+        for _ in range(3):
+            if question() is None:
+                break
+            adb("shell", "input", "keyevent", "KEYCODE_BACK")
+            time.sleep(1.5)
     check("Cancel closes it", question() is None and find(GATE) is not None)
     tap(lock, 3700)
     time.sleep(1.5)
@@ -125,7 +151,7 @@ def walk(apk, out):
     for _ in range(8):
         if about:
             break
-        adb("shell", "input", "swipe", "1280", "1200", "1280", "500", "400")
+        swipe_up()
         time.sleep(1)
         about = find("About")
     check("the right answer opens Settings", about is not None)
@@ -137,7 +163,7 @@ def walk(apk, out):
     for _ in range(4):
         if page:
             break
-        adb("shell", "input", "swipe", "1280", "1200", "1280", "500", "400")
+        swipe_up()
         time.sleep(1)
         page = find("Apache License 2.0")
     version = re.search(r"versionName=(\S+)", adb("shell", "dumpsys", "package", PKG))
@@ -149,7 +175,9 @@ def walk(apk, out):
         tap(find("Back") or NOWHERE)
         check("Back from the licence is About", find("Version") is not None or find("Credits") is not None)
     tap(find("Back") or NOWHERE)
-    check("Back from About is Settings", find("Download stories") is not None and find("Credits") is None)
+    shot(out, "6_back_from_about")
+    # Settings opens at the top again, where its title is (a small screen may not show "Download stories" there).
+    check("Back from About is Settings", find("Grown-ups") is not None and find("Credits") is None)
     tap(find("Back") or NOWHERE)
     check("Back from Settings is Home", find(GATE) is not None)
     crash = adb("logcat", "-b", "crash", "-d").strip()
@@ -170,9 +198,18 @@ def main():
                 break
             time.sleep(2)
         time.sleep(5)
+        if os.environ.get("KS_WM_SIZE"):
+            adb("shell", "wm", "size", os.environ["KS_WM_SIZE"])
+        if os.environ.get("KS_WM_DENSITY"):
+            adb("shell", "wm", "density", os.environ["KS_WM_DENSITY"])
+        if os.environ.get("KS_USER_ROTATION"):
+            adb("shell", "settings", "put", "system", "accelerometer_rotation", "0")
+            adb("shell", "settings", "put", "system", "user_rotation", os.environ["KS_USER_ROTATION"])
         walk(apk, out)
         done = True
     finally:
+        adb("shell", "wm", "size", "reset")
+        adb("shell", "wm", "density", "reset")
         adb("emu", "kill")
         try:
             emu.wait(timeout=60)

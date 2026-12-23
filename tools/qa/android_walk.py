@@ -5,6 +5,9 @@ open the gift, and let every page's help run by itself (the auto help), then tap
 Screenshots every page after its help. usage: python3 android_walk.py APK OUTDIR [AVD] [DAYS] [FIRST_DAY]
 The app is installed fresh and launched on every day from 0, because the schedule counts the days it has seen;
 days before FIRST_DAY are launched but not walked.
+KS_WM_SIZE ("WxH" in pixels) and KS_WM_DENSITY (dpi) make the emulator a different screen with `wm size` and `wm density`
+(phone, foldable and tablet walks of task 1987); both are reset at the end.
+KS_USER_ROTATION (0-3) turns the screen: a tablet is held upright with 1 (Android 16+ does not keep the app sideways there).
 KS_PAGE_S (default 150) is how long a page may take before the walk calls it stuck: a bedtime page at bedtime pace
 with its auto help (the breathing page of goodnight-bo) can take more than 60 s on the emulator."""
 import datetime as dt
@@ -17,6 +20,9 @@ import io
 import xml.etree.ElementTree as ET
 
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from touch_audit import audit  # noqa: E402
 
 SDK = os.path.expanduser("~/Android/Sdk")
 ADB, EMU = f"{SDK}/platform-tools/adb", f"{SDK}/emulator/emulator"
@@ -39,6 +45,8 @@ def shot(name):
     png = subprocess.run([ADB, "exec-out", "screencap", "-p"], capture_output=True, stdin=subprocess.DEVNULL, timeout=60).stdout
     with open(f"{OUT}/{name}.png", "wb") as f:
         f.write(png)
+    if os.environ.get("KS_AUDIT"):
+        audit(name)
 
 
 def nodes():
@@ -106,6 +114,14 @@ try:
     adb("shell", "settings", "put", "global", "auto_time", "0")
     for s in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
         adb("shell", "settings", "put", "global", s, "0")
+    if os.environ.get("KS_WM_SIZE"):
+        adb("shell", "wm", "size", os.environ["KS_WM_SIZE"])
+    if os.environ.get("KS_WM_DENSITY"):
+        adb("shell", "wm", "density", os.environ["KS_WM_DENSITY"])
+    if os.environ.get("KS_USER_ROTATION"):  # 1 = turned a quarter: a tablet held upright
+        adb("shell", "settings", "put", "system", "accelerometer_rotation", "0")
+        adb("shell", "settings", "put", "system", "user_rotation", os.environ["KS_USER_ROTATION"])
+    print("screen:", adb("shell", "wm", "size").strip().replace("\n", " "), adb("shell", "wm", "density").strip().replace("\n", " "))
     adb("uninstall", PKG)
     print("install:", adb("install", "-r", APK, timeout=300).strip().splitlines()[-1])
     adb("logcat", "-b", "crash", "-c")
@@ -160,6 +176,8 @@ try:
     if crash:
         problems.append("crash buffer not empty")
 finally:
+    adb("shell", "wm", "size", "reset")
+    adb("shell", "wm", "density", "reset")
     adb("shell", "settings", "put", "global", "auto_time", "1")
     adb("emu", "kill")
     try:

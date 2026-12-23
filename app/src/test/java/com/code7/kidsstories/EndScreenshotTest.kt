@@ -61,6 +61,29 @@ class EndScreenshotTest {
         rule.onRoot().captureRoboImage("src/test/screenshots/end_pip.png")
     }
 
+    /** A small phone held sideways, 640 x 360 dp (task 1987): the card and its text still fit, the labels are 12 dp. */
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-land-mdpi")
+    fun endOfPipsBigPaddleOnAPhone() {
+        val story = stories.first { it.id == "pips-big-paddle" }
+        val paths = allPaths(story)
+        rule.setContent {
+            EndScreen(
+                story = story,
+                path = paths.first(),
+                pathsFound = setOf(paths.first()),
+                allPaths = paths,
+                onReadAgain = {},
+                onHome = {},
+                sounds = NoSounds,
+                childName = "Aditi",
+                kit = kit,
+                animate = false,
+            )
+        }
+        rule.onRoot().captureRoboImage("src/test/screenshots/end_pip_phone.png")
+    }
+
     @Test
     fun endOfGoodnightBoBeforeDim() {
         val story = stories.first { it.id == "goodnight-bo" }
@@ -94,5 +117,19 @@ class EndScreenshotTest {
             )
         }
         rule.onRoot().captureRoboImage("src/test/screenshots/end_friends.png")
+    }
+
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-land-mdpi")
+    fun friendsBookOnAPhone() {
+        rule.setContent {
+            FriendsBook(
+                kit = kit,
+                met = setOf("pip", "bo", "luna"),
+                sounds = NoSounds,
+                onBack = {},
+            )
+        }
+        rule.onRoot().captureRoboImage("src/test/screenshots/end_friends_phone.png")
     }
 }

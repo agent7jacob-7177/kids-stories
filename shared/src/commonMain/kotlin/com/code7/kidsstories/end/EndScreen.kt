@@ -82,6 +82,7 @@ import com.code7.kidsstories.sound.Sounds
 import com.code7.kidsstories.stage.Look
 import com.code7.kidsstories.stage.SceneRefs
 import com.code7.kidsstories.stage.SceneView
+import com.code7.kidsstories.stage.StageSizing
 import com.code7.kidsstories.stage.snowmanStartItems
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
@@ -151,7 +152,14 @@ internal class EndUnits(
 ) {
     fun dp(v: Float): Dp = (v * k).dp
 
-    fun sp(v: Float): TextUnit = with(density) { dp(v).toSp() }
+    /**
+     * Text size for [v] stage units, but not under 12 dp: on a phone's small stage (k about 0.44) the smallest label
+     * ("Animal Friends", 22 units) would be under 10 dp (task 1987). A tablet (k 0.7 and up) never reaches the floor.
+     */
+    fun sp(v: Float): TextUnit = with(density) { maxOf(v * k, StageSizing.MIN_TEXT_DP).dp.toSp() }
+
+    /** A line height for [v] stage units, with the floor that goes with [sp]'s. */
+    fun spLine(v: Float): TextUnit = with(density) { maxOf(v * k, StageSizing.MIN_LINE_DP).dp.toSp() }
 
     fun px(v: Float): Float = v * k * density.density
 }
@@ -387,7 +395,7 @@ private fun EndUnits.EndCard(
                 fontFamily = font,
                 fontWeight = FontWeight.Bold,
                 fontSize = sp(EndConst.TITLE_SIZE),
-                lineHeight = sp(EndConst.TITLE_SIZE),
+                lineHeight = spLine(EndConst.TITLE_SIZE),
                 color = if (bedtime) EndConst.TitleNight else EndConst.TitleDay,
                 textAlign = TextAlign.Center,
             )
@@ -609,7 +617,7 @@ private fun EndUnits.TomorrowCard(
                 fontFamily = font,
                 fontWeight = FontWeight.Bold,
                 fontSize = sp(EndConst.TOMORROW_TEXT_SIZE),
-                lineHeight = sp(EndConst.TOMORROW_TEXT_LINE),
+                lineHeight = spLine(EndConst.TOMORROW_TEXT_LINE),
                 color = EndConst.Ink,
                 textAlign = TextAlign.Center,
             )

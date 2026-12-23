@@ -147,6 +147,30 @@ class WindowSizeScreenshotTest {
         assertEquals("Stage vertically centred", topMargin, bottomMargin, 1f)
     }
 
+    /**
+     * Task 1987: the buttons keep a touch slot of at least 48 dp even on a phone's small stage, and the card (whose
+     * buttons sit in it, so their top is the card's top within a few dp) leaves the scene's top 80% free, which is
+     * where the count moment's mushrooms and the snow friend stand.
+     */
+    private fun assertCardSmallAndTouchable() {
+        val stage = rule.onNodeWithTag("stage").getUnclippedBoundsInRoot()
+        val stageH = stage.bottom.value - stage.top.value
+        for (node in listOf(
+            rule.onNodeWithContentDescription("Read this page again"),
+            rule.onNodeWithTag(CardTags.NEXT_PAGE_SLOT),
+        )) {
+            val b = node.getUnclippedBoundsInRoot()
+            assertTrue(
+                "touch slot ${b.right - b.left} x ${b.bottom - b.top} dp is under 48",
+                (b.right - b.left).value >= 48f && (b.bottom - b.top).value >= 48f,
+            )
+            assertTrue(
+                "card reaches up to ${b.top - stage.top} of $stageH dp",
+                (b.top.value - stage.top.value) >= 0.8f * stageH,
+            )
+        }
+    }
+
     @Test
     @Config(qualifiers = "w900dp-h900dp-mdpi")
     fun homeSquare() {
@@ -194,6 +218,7 @@ class WindowSizeScreenshotTest {
         assertInsideWindow(speaker.getUnclippedBoundsInRoot(), root, "Read this page again")
         val nextSlot = rule.onNodeWithTag(CardTags.NEXT_PAGE_SLOT)
         assertInsideWindow(nextSlot.getUnclippedBoundsInRoot(), root, "next arrow slot")
+        assertCardSmallAndTouchable()
         rule.onRoot().captureRoboImage("src/test/screenshots/window_story_square.png")
     }
 
@@ -211,7 +236,22 @@ class WindowSizeScreenshotTest {
         assertInsideWindow(speaker.getUnclippedBoundsInRoot(), root, "Read this page again")
         val nextSlot = rule.onNodeWithTag(CardTags.NEXT_PAGE_SLOT)
         assertInsideWindow(nextSlot.getUnclippedBoundsInRoot(), root, "next arrow slot")
+        assertCardSmallAndTouchable()
         rule.onRoot().captureRoboImage("src/test/screenshots/window_story_split.png")
+    }
+
+    /** A small phone held sideways (640 x 360 dp): task 1987. */
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-land-mdpi")
+    fun storyPhone() {
+        renderStory()
+        assertStageLetterboxed()
+        val root = rule.onRoot().getUnclippedBoundsInRoot()
+        val cardText = rule.onNodeWithText("Bo the bunny", substring = true)
+        cardText.assertIsDisplayed()
+        assertInsideWindow(cardText.getUnclippedBoundsInRoot(), root, "card text")
+        assertCardSmallAndTouchable()
+        rule.onRoot().captureRoboImage("src/test/screenshots/window_story_phone.png")
     }
 
     @Test
@@ -228,6 +268,7 @@ class WindowSizeScreenshotTest {
         assertInsideWindow(speaker.getUnclippedBoundsInRoot(), root, "Read this page again")
         val nextSlot = rule.onNodeWithTag(CardTags.NEXT_PAGE_SLOT)
         assertInsideWindow(nextSlot.getUnclippedBoundsInRoot(), root, "next arrow slot")
+        assertCardSmallAndTouchable()
         rule.onRoot().captureRoboImage("src/test/screenshots/window_story_wide.png")
     }
 

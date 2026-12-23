@@ -57,6 +57,7 @@ import com.code7.kidsstories.art.Art
 import com.code7.kidsstories.art.SettingLayer
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.art.generated.CelestialGeo
+import com.code7.kidsstories.art.generated.PropGeo
 import com.code7.kidsstories.art.generated.SettingGeo
 import com.code7.kidsstories.content.Pose
 import com.code7.kidsstories.content.Scene
@@ -91,24 +92,7 @@ internal fun PropItem(
             .pop(ctx, SceneConstants.POP_DELAY_PROPS),
     ) {
         if (!hidden) {
-            if (p.zone in GroundZones) {
-                Canvas(Modifier.fillMaxSize()) {
-                    val k = size.width / (geo.w + 2 * pad)
-                    val rx =
-                        geo.w * (if (ctx.snow) SceneConstants.SNOW_PROP_SHADOW_RX else SceneConstants.PROP_SHADOW_RX) *
-                            k
-                    val ry = max(SceneConstants.PROP_SHADOW_MIN_RY, geo.w * SceneConstants.PROP_SHADOW_RY) * k
-                    drawOval(
-                        if (ctx.snow) {
-                            Color(SceneConstants.SNOW_SHADOW_COLOR).copy(alpha = SceneConstants.SNOW_PROP_SHADOW_ALPHA)
-                        } else {
-                            LookColors.GroundShadow.copy(alpha = SceneConstants.PROP_SHADOW_ALPHA)
-                        },
-                        Offset(size.width / 2 - rx, (pad + geo.h - 1f) * k - ry),
-                        Size(2 * rx, 2 * ry),
-                    )
-                }
-            }
+            if (p.zone in GroundZones) PropGroundShadow(geo, ctx)
             val propRes =
                 if (p.kind == "lantern" && ctx.memory.lanternDim) {
                     Art.lanternDim
@@ -141,6 +125,29 @@ internal fun PropItem(
             }
         }
         TrackBounds(ref, order, ctx, Modifier.offset(ctx.u(pad), ctx.u(pad)).size(ctx.u(geo.w), ctx.u(geo.h)))
+    }
+}
+
+/** The ellipse under a grounded prop (art.js `propSVG`), stronger and cooler on snow so white props stand out. */
+@Composable
+private fun PropGroundShadow(
+    geo: PropGeo,
+    ctx: SceneCtx,
+) {
+    val pad = ArtGeometry.PROP_PAD
+    Canvas(Modifier.fillMaxSize()) {
+        val k = size.width / (geo.w + 2 * pad)
+        val rx = geo.w * (if (ctx.snow) SceneConstants.SNOW_PROP_SHADOW_RX else SceneConstants.PROP_SHADOW_RX) * k
+        val ry = max(SceneConstants.PROP_SHADOW_MIN_RY, geo.w * SceneConstants.PROP_SHADOW_RY) * k
+        drawOval(
+            if (ctx.snow) {
+                Color(SceneConstants.SNOW_SHADOW_COLOR).copy(alpha = SceneConstants.SNOW_PROP_SHADOW_ALPHA)
+            } else {
+                LookColors.GroundShadow.copy(alpha = SceneConstants.PROP_SHADOW_ALPHA)
+            },
+            Offset(size.width / 2 - rx, (pad + geo.h - 1f) * k - ry),
+            Size(2 * rx, 2 * ry),
+        )
     }
 }
 

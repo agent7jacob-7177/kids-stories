@@ -53,7 +53,6 @@ import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.code7.kidsstories.art.Art
-import com.code7.kidsstories.art.GrassRow
 import com.code7.kidsstories.art.SettingLayer
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.art.generated.CelestialGeo
@@ -199,46 +198,6 @@ internal fun BackdropLayer(
             )
         }
     }
-}
-
-/**
- * The front grass (task 1966): two rows of tufts along the bottom edge, drawn over the friends and props, under the
- * time tint, the light and the grain. It is two images and takes no touch (no pointer input, no [TrackBounds]), so
- * taps and drags go through it to the scene, and no spot, prop or hint is placed where it grows (the lowest spot is y 656, the grass starts near y 760).
- */
-@Composable
-internal fun GrassLayer(
-    scene: Scene,
-    ctx: SceneCtx,
-) {
-    val tint = grassTint(scene.time)
-    SceneLayer {
-        Box(Modifier.fillMaxSize().pop(ctx, SceneConstants.POP_DELAY_FRIENDS)) {
-            PaperImage(
-                painterResource(Art.grass(scene.setting, GrassRow.BACK)),
-                ctx,
-                colorFilter = tint,
-                depth = ShadowDepth.GRASS_BACK,
-            )
-            PaperImage(
-                painterResource(Art.grass(scene.setting, GrassRow.FRONT)),
-                ctx,
-                colorFilter = tint,
-                depth = ShadowDepth.GRASS_FRONT,
-            )
-        }
-    }
-}
-
-/**
- * The time tint is multiplied over the scene below the friends (see [tintFor]); the grass is above it, so it is
- * multiplied by the same colour here: an opaque colour of `1 - a + a * c` per channel, applied as a modulate.
- */
-private fun grassTint(time: String): ColorFilter? {
-    val t = tintFor(time) ?: return null
-
-    fun f(c: Float) = 1f - t.alpha + t.alpha * c
-    return ColorFilter.tint(Color(f(t.red), f(t.green), f(t.blue)), BlendMode.Modulate)
 }
 
 @Composable

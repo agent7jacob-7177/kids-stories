@@ -83,12 +83,14 @@ internal class ShadowTaps(
     val alpha: Float,
 )
 
-private const val SHADOW_SPREAD = 0.75f
-private const val SHADOW_COPIES = 5
+private object ShadowSpec {
+    const val SPREAD = 0.75f
+    const val COPIES = 5
+}
 
 private val shadowTapsByDepth: Map<ShadowDepth, ShadowTaps> by lazy {
     ShadowDepth.entries.associateWith { d ->
-        val s = d.blur * SHADOW_SPREAD
+        val s = d.blur * ShadowSpec.SPREAD
         ShadowTaps(
             listOf(
                 Offset(0f, d.dy),
@@ -98,7 +100,7 @@ private val shadowTapsByDepth: Map<ShadowDepth, ShadowTaps> by lazy {
                 Offset(-s, d.dy + s),
             ),
             // Five stacked copies must add up to the depth's alpha: 1 - (1 - a)^5 = alpha.
-            1f - (1f - d.alpha).pow(1f / SHADOW_COPIES),
+            1f - (1f - d.alpha).pow(1f / ShadowSpec.COPIES),
         )
     }
 }
@@ -112,34 +114,36 @@ internal fun ShadowDepth.taps(): ShadowTaps = shadowTapsByDepth.getValue(this)
 internal fun Modifier.sceneLight(): Modifier =
     drawBehind {
         drawEllipseGradient(
-            Offset(size.width * LIGHT_X, size.height * LIGHT_Y),
+            Offset(size.width * LightSpec.X, size.height * LightSpec.Y),
             Brush.radialGradient(
                 0f to LookColors.LightWarm,
-                LIGHT_WARM_STOP to LookColors.LightWarm.copy(alpha = 0f),
+                LightSpec.WARM_STOP to LookColors.LightWarm.copy(alpha = 0f),
                 1f to LookColors.LightWarm.copy(alpha = 0f),
                 center = Offset.Zero,
                 radius = 1f,
             ),
         )
         drawEllipseGradient(
-            Offset(size.width * 0.5f, size.height * VIGNETTE_Y),
+            Offset(size.width * 0.5f, size.height * LightSpec.VIGNETTE_Y),
             Brush.radialGradient(
                 0f to LookColors.Vignette.copy(alpha = 0f),
-                VIGNETTE_START to LookColors.Vignette.copy(alpha = 0f),
+                LightSpec.VIGNETTE_START to LookColors.Vignette.copy(alpha = 0f),
                 1f to LookColors.Vignette,
                 center = Offset.Zero,
                 radius = 1f,
             ),
-            VIGNETTE_REACH,
+            LightSpec.VIGNETTE_REACH,
         )
     }
 
-private const val LIGHT_X = 0.84f
-private const val LIGHT_Y = 0.24f
-private const val LIGHT_WARM_STOP = 0.5f
-private const val VIGNETTE_Y = 0.55f
-private const val VIGNETTE_START = 0.65f / 1.25f
-private const val VIGNETTE_REACH = 1.25f
+private object LightSpec {
+    const val X = 0.84f
+    const val Y = 0.24f
+    const val WARM_STOP = 0.5f
+    const val VIGNETTE_Y = 0.55f
+    const val VIGNETTE_START = 0.65f / 1.25f
+    const val VIGNETTE_REACH = 1.25f
+}
 
 /** CSS `radial-gradient(ellipse ...)`: farthest-corner, so the radii are root 2 times the farthest side. */
 private fun DrawScope.drawEllipseGradient(

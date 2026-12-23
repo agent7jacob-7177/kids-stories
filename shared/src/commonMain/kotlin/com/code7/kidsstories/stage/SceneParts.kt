@@ -154,7 +154,10 @@ internal fun Modifier.pop(
         }
     }
 
-/** A drawing with the paper look's drop shadow under it (see [Look], [ShadowDepth]). [modifier] sizes and mirrors both. */
+/**
+ * A drawing with the paper look's drop shadow under it (see [Look], [ShadowDepth]). [modifier] sizes and mirrors
+ * both.
+ */
 @Composable
 internal fun PaperImage(
     painter: Painter,

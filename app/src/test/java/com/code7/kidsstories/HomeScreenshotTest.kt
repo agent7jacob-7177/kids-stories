@@ -8,8 +8,6 @@ import com.code7.kidsstories.content.Story
 import com.code7.kidsstories.end.EndScreen
 import com.code7.kidsstories.engine.allPaths
 import com.code7.kidsstories.home.HomeScreen
-import com.code7.kidsstories.home.shelf
-import com.code7.kidsstories.home.todayStory
 import com.code7.kidsstories.sound.NoSounds
 import com.github.takahirom.roborazzi.captureRoboImage
 import kotlinx.coroutines.runBlocking
@@ -42,12 +40,12 @@ class HomeScreenshotTest {
     }
 
     private fun home(read: Set<String>) {
-        val today = checkNotNull(todayStory(stories, EPOCH_DAY))
+        val today = stories.first { it.id == "pips-big-paddle" }
         rule.setContent {
             HomeScreen(
                 kit = kit,
                 today = today,
-                shelf = shelf(stories, read),
+                shelf = stories.filter { it.id in read },
                 childName = "Aditi",
                 sounds = NoSounds,
                 onOpenStory = {},
@@ -78,9 +76,5 @@ class HomeScreenshotTest {
             EndScreen(story, paths.first(), setOf(paths.first()), paths, onReadAgain = {}, onHome = {})
         }
         rule.onRoot().captureRoboImage("src/test/screenshots/home_end.png")
-    }
-
-    private companion object {
-        const val EPOCH_DAY = 20_002L
     }
 }

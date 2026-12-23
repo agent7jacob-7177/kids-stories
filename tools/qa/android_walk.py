@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Giggle Hollow device walk: for each of N days, set the emulator's date so a different bundled story is today's,
+"""Giggle Hollow device walk: for each of N days, set the emulator's date a day later, so the app unlocks the next
+bundled story (one a day since task 1959; with no index the order is the story ids) and it is today's,
 open the gift, and let every page's help run by itself (the auto help), then tap Next until the end screen.
 Screenshots every page after its help. usage: python3 android_walk.py APK OUTDIR [AVD] [DAYS] [FIRST_DAY]
+The app is installed fresh and launched on every day from 0, because the schedule counts the days it has seen;
+days before FIRST_DAY are launched but not walked.
 KS_PAGE_S (default 150) is how long a page may take before the walk calls it stuck: a bedtime page at bedtime pace
 with its auto help (the breathing page of goodnight-bo) can take more than 60 s on the emulator."""
 import datetime as dt
@@ -107,13 +110,15 @@ try:
     print("install:", adb("install", "-r", APK, timeout=300).strip().splitlines()[-1])
     adb("logcat", "-b", "crash", "-c")
     base = dt.date.today()
-    for day in range(FIRST, DAYS):
+    for day in range(DAYS):
         d = base + dt.timedelta(days=day)
         adb("shell", "date", d.strftime("%m%d") + "1200" + d.strftime("%Y") + ".00")
         print(f"\n== day {day}: device date", adb("shell", "date").strip())
         adb("shell", "am", "force-stop", PKG)
         adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
         time.sleep(7)
+        if day < FIRST:
+            continue
         shot(f"d{day}_00_home")
         gift = find("Today's story")
         print("gift:", gift)

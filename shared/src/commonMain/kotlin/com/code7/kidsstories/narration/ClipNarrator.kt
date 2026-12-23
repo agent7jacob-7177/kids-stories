@@ -1,6 +1,8 @@
 package com.code7.kidsstories.narration
 
 import com.code7.kidsstories.narration.internal.ClipPlayerProvider
+import com.code7.kidsstories.pack.PackClipRef
+import com.code7.kidsstories.pack.PackStore
 import com.code7.kidsstories.resources.Res
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.Serializable
@@ -20,6 +22,7 @@ class ClipNarrator(
     private val clipPlayer: () -> ClipPlayer = { ClipPlayerProvider.provide() },
     private val loadManifest: suspend () -> String = { Res.readBytes("files/voice/manifest.json").decodeToString() },
     private val readClip: suspend (String) -> ByteArray = { path -> Res.readBytes(path) },
+    private val packs: PackStore? = null,
 ) : Narrator {
     /** Loaded once, cached. */
     private var index: Map<String, ClipEntry>? = null
@@ -37,7 +40,7 @@ class ClipNarrator(
     ) {
         stop()
         val idx = index ?: loadIndex().also { index = it }
-        val entry = idx[normalise(text)]
+        val entry = idx[normalise(text)] ?: packClip(text)
         if (entry == null) {
             inner().say(text, rate, onWord)
             return
@@ -49,7 +52,7 @@ class ClipNarrator(
             return
         }
         try {
-            val clipBytes = readClip("files/voice/${entry.file}")
+            val clipBytes = clipBytes(entry)
             clipPlayer().play(clipBytes, words, clipRate(entry, rate), onWord)
         } catch (ce: CancellationException) {
             throw ce
@@ -70,14 +73,14 @@ class ClipNarrator(
     ) {
         stop()
         val idx = index ?: loadIndex().also { index = it }
-        val entry = idx[normalise(text)]
+        val entry = idx[normalise(text)] ?: packClip(text)
         val span = entry?.words?.getOrNull(wordIndex)
         if (entry == null || span == null || span.size < 2) {
             inner().sayWord(text, wordIndex, rate)
             return
         }
         try {
-            val clipBytes = readClip("files/voice/${entry.file}")
+            val clipBytes = clipBytes(entry)
             clipPlayer().playSpan(clipBytes, span[0], span[1], clipRate(entry, rate))
         } catch (ce: CancellationException) {
             throw ce
@@ -85,6 +88,29 @@ class ClipNarrator(
             inner().sayWord(text, wordIndex, rate)
         }
     }
+
+    /** A downloaded story's clip for [text] (`docs/PACK_FORMAT.md` section 3.2), or null. Bundled clips win. */
+    private fun packClip(text: String): ClipEntry? {
+        val lines = packs?.voiceLines() ?: return null
+        // voiceLines() returns a new map after an install; normalise its keys the way the bundled ones are.
+        val normalised =
+            packLines?.takeIf { it.first === lines }?.second
+                ?: lines.mapKeys { normalise(it.key) }.also { packLines = lines to it }
+        return normalised[normalise(text)]?.let {
+            ClipEntry(file = it.path, duration = 0.0, words = it.words, downloaded = true)
+        }
+    }
+
+    private var packLines: Pair<Map<String, PackClipRef>, Map<String, PackClipRef>>? = null
+
+    private suspend fun clipBytes(entry: ClipEntry): ByteArray =
+        if (entry.downloaded) {
+            packs!!.readClip(
+                PackClipRef(entry.file, entry.words),
+            )
+        } else {
+            readClip("files/voice/${entry.file}")
+        }
 
     /** 0.85 for a `common/` clip in a bedtime story, else 1.0. */
     private fun clipRate(
@@ -122,6 +148,7 @@ class ClipNarrator(
         val file: String,
         val duration: Double,
         val words: List<List<Double>>,
+        val downloaded: Boolean = false,
     )
 
     /** Only the clips are read; `voice` (with its nested render settings) and `notes` are for people. */

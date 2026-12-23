@@ -1,0 +1,63 @@
+{
+ "format": "kids-stories-pack/1",
+ "pack_version": 1,
+ "generated_at": "2027-01-01T00:00:00Z",
+ "min_app_version": "1.0.0",
+ "stories": [
+  {
+   "id": "goodnight-bo",
+   "title": "Goodnight, Bo",
+   "mode": "bedtime",
+   "setting": "forest",
+   "teaser_friend": "olive",
+   "bundled": true
+  },
+  {
+   "id": "pips-big-paddle",
+   "title": "Pip and the Big Pond",
+   "mode": "day",
+   "setting": "pond",
+   "teaser_friend": "pip",
+   "bundled": true
+  },
+  {
+   "id": "pip-and-the-stepping-stones",
+   "title": "Pip and the Stepping Stones",
+   "mode": "day",
+   "setting": "pond",
+   "teaser_friend": "tully",
+   "story": {
+    "path": "stories/pip-and-the-stepping-stones.json",
+    "sha256": "14ca826a44e4827279a81fdb3525c48b19ead387d40e9e40dc8d7fe74c4f3afd",
+    "bytes": 5609
+   },
+   "narration": {
+    "path": "voice/pip-and-the-stepping-stones/narration.json",
+    "sha256": "5749a116e3a9d3982256d1074e4b9d4117eba76885d4ff1d7bae3a9d0c1b71d9",
+    "bytes": 1317
+   }
+  },
+  {
+   "id": "pip-and-the-big-splash",
+   "title": "Pip and the Big Splash",
+   "mode": "day",
+   "setting": "pond",
+   "teaser_friend": "bo",
+   "story": {
+    "path": "stories/pip-and-the-big-splash.json",
+    "sha256": "36bd571fbfe21cf4aafd1469e7da035497a05f4e3493ac58d2e0305b3ca1e2ee",
+    "bytes": 5599
+   },
+   "narration": null,
+   "min_app_version": "1.0.0"
+  },
+  {
+   "id": "the-withdrawn-example",
+   "title": "A Withdrawn Story",
+   "mode": "day",
+   "setting": "pond",
+   "teaser_friend": "fern",
+   "withdrawn": true
+  }
+ ]
+}

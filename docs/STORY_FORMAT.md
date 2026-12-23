@@ -1,9 +1,18 @@
-# Story format v0.1 (`kids-stories/0.1`)
+# Story format v0.2 (`kids-stories/0.2`)
 
 The contract between the story writer (local model, or a person), the checker (`tools/validate_story.py`)
 and the player (the prototype now, the KMP app later). Stories are data; the art is a fixed kit
 (`kit/kit.json`). A story may only use the settings, props and friends in the kit, so a new story
 needs no new art.
+
+## What changed in v0.2 (task 1949)
+v0.2 changes the contract around the story, not the story's shape: every page, help moment and story-shape rule below is as in v0.1.
+- `format` is `kids-stories/0.2`. Stories that ship in a downloadable pack (`docs/PACK_FORMAT.md`) must use it. The three bundled stories stay `kids-stories/0.1` and need no edit; the checker and the app accept both values.
+- `id` has a length limit (40) and must be unique and permanent: it names the file, the pack entry, the narration folder and the saved progress.
+- Pack stories are `pack: public` only: no `{child}`, no `matt` or `misha`, nothing private. The checker already enforces both.
+- Narration is not in the story file. Clips and word timings are in the pack's `narration.json`, keyed by the spoken text, so the text of a line and the key of its clip must stay in step (`PACK_FORMAT.md` 3.2).
+- The story file carries nothing about the schedule or the unlock day; the order is the pack index's.
+- New fields: none. The app decodes stories strictly, so a field it does not know makes the story invalid; any later field needs a new `format` value and a new app first.
 
 ## File
 
@@ -11,12 +20,12 @@ One JSON object per story, `stories/<pack>/<id>.json`.
 
 | Field | Type | Rule |
 |---|---|---|
-| `format` | string | `"kids-stories/0.1"` |
-| `id` | slug | lowercase, hyphens |
+| `format` | string | `"kids-stories/0.2"`; `"kids-stories/0.1"` is still accepted |
+| `id` | slug | lowercase, hyphens, at most 40 characters. Equals the file name. Unique across the bundled stories and every pack, and never reused |
 | `title` | string | at most 40 characters |
 | `pack` | `public` \| `family` | family stories only ship to the family's own devices |
 | `mode` | `day` \| `bedtime` | bedtime: calm, ends at night with a tap or rub and a good night |
-| `setting` | kit setting | one setting per story (v0.1) |
+| `setting` | kit setting | one setting per story |
 | `theme` | string | one line |
 | `refrain` | string | the line that repeats (at least 3 times per path is the aim) |
 | `cast` | friend ids | kit friends; family-only friends (Matt, Misha) only in the family pack |
@@ -83,6 +92,7 @@ No scary or dangerous content, villains, brands or TV characters. The checker ba
 
 ```
 python3 tools/validate_story.py stories/samples/*.json   # FAIL lines block a story, WARN lines go to the reviewer
+python3 tools/check_pack.py PACK_DIR                     # a whole pack: docs/PACK_FORMAT.md
 python3 -m pytest -q tests
 ```
 

@@ -20,6 +20,18 @@ class ContentRepositoryTest : PlatformTestBase() {
             )
         }
 
+    /**
+     * The app loads the library again on every resume (task 1959). The player keys its session on the story and the
+     * kit, so a second load must equal the first, or coming back to the app would restart a story half way through.
+     */
+    @Test
+    fun loadingAgainGivesEqualStoriesAndKit() =
+        runTest {
+            val again = ContentRepository()
+            assertEquals(repository.kit(), again.kit())
+            repository.bundledIds().forEach { assertEquals(repository.story(it), again.story(it)) }
+        }
+
     @Test
     fun kitDecodesSettingsAndMetadata() =
         runTest {

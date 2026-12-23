@@ -78,3 +78,113 @@ def test_banned_word_fails():
     s = copy.deepcopy(GOOD)
     s["pages"][0]["text"] = "Pip saw a scary monster."
     assert any("banned word" in e for e in errs(s))
+
+
+# ── Rule 1: refrain ≤ 4 per path ──────────────────────────────────────
+
+def test_refrain_max_4_passes():
+    s = copy.deepcopy(GOOD)
+    s["refrain"] = "The pond is wide."
+    # Put the refrain on exactly 3 pages along one path
+    p1 = next(p for p in s["pages"] if p["id"] == "p1")
+    p2 = next(p for p in s["pages"] if p["id"] == "p2")
+    p5 = next(p for p in s["pages"] if p["id"] == "p5")
+    p1["text"] = "The pond is wide. Pip is happy."
+    p2["text"] = "The pond is wide. Fern is here."
+    p5["text"] = "The pond is wide. Friends help Pip!"
+    errs_list = errs(s)
+    assert not any("refrain appears" in e and "max 4" in e for e in errs_list)
+
+
+def test_refrain_max_4_fails():
+    s = copy.deepcopy(GOOD)
+    s["refrain"] = "The pond is wide."
+    # Put the refrain on all pages (6+ pages along a path)
+    for p in s["pages"]:
+        if p.get("text"):
+            p["text"] = "The pond is wide. " + p["text"]
+    errs_list = errs(s)
+    assert any("refrain appears" in e and "max 4" in e for e in errs_list)
+
+
+# ── Rule 2: color reply contains {color} ─────────────────────────────
+
+def test_color_reply_has_color_placeholder_passes():
+    s = copy.deepcopy(GOOD)
+    # The example fixture already has a color help with {color}
+    color_page = next(p for p in s["pages"] if p["help"]["type"] == "color")
+    color_page["help"]["after"] = "A soft {color} blanket for Pip."
+    assert not any("color help.after" in e for e in errs(s))
+
+
+def test_color_reply_has_color_placeholder_fails():
+    s = copy.deepcopy(GOOD)
+    color_page = next(p for p in s["pages"] if p["help"]["type"] == "color")
+    color_page["help"]["after"] = "A soft blue blanket for Pip."
+    assert any("color help.after must contain" in e for e in errs(s))
+
+
+# ── Rule 3: pronouns match the friend ────────────────────────────────
+
+def pronouns(text, *on_page):
+    from validate_story import pronoun_check
+    return pronoun_check(text, KIT, on_page)
+
+
+def test_right_pronouns_are_silent():
+    she = next(f for f, d in KIT["friends"].items() if d["pronoun"] == "she")
+    name = KIT["friends"][she]["name"]
+    assert pronouns(f"{name} shook her wet feet. She was happy.", she) == ([], [])
+
+
+def test_wrong_pronoun_fails_in_every_form():
+    she = next(f for f, d in KIT["friends"].items() if d["pronoun"] == "she")
+    for w in ("he", "him", "his"):
+        assert len(pronouns(f"{KIT['friends'][she]['name']} and {w} hat.", she)[0]) == 1
+
+
+def test_pronoun_of_an_unnamed_friend_warns():
+    she = next(f for f, d in KIT["friends"].items() if d["pronoun"] == "she")
+    he = next(f for f, d in KIT["friends"].items() if d["pronoun"] == "he")
+    e, w = pronouns(f"{KIT['friends'][she]['name']} waved. He smiled.", she, he)
+    assert e == [] and len(w) == 1
+
+
+def test_wording_errors_do_not_hide_the_refrain_rule():
+    raw = json.loads((ROOT / "stories" / "samples" / "goodnight-bo.json").read_text())
+    found = errs(raw)
+    assert any("{color}" in e for e in found) and any("max 4" in e for e in found)
+
+
+# ── Rule 4: page text names help target or hiding place ──────────────
+
+def test_page_text_names_help_target_passes():
+    s = copy.deepcopy(GOOD)
+    # The example fixture already has text that names the target
+    assert not any("page text does not name" in e for e in errs(s))
+
+
+def test_page_text_names_help_target_warns():
+    s = copy.deepcopy(GOOD)
+    # Change the text so it doesn't mention the help target
+    p1 = next(p for p in s["pages"] if p["id"] == "p1")
+    p1["text"] = "The sun is shining on the water."
+    # We just need to verify the WARN appears when text doesn't name target
+    # The fixture's p1 has help type "tap" targeting "pip"
+    # If text doesn't mention pip, we should get a warn
+    from validate_story import validate
+    errs_list, warns_list = validate(s, KIT)
+    assert any("page text does not name" in w for w in warns_list)
+
+
+# ── Log files skipped ────────────────────────────────────────────────
+
+def test_log_json_skipped():
+    import subprocess
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "validate_story.py"),
+         str(ROOT / "stories" / "samples" / "pips-big-paddle.log.json")],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 0
+    assert result.stdout.strip() == ""

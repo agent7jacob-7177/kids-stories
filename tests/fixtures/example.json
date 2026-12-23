@@ -51,7 +51,7 @@
     {"id": "p7b",
      "scene": {"setting": "pond", "time": "sunset", "friends": [{"who": "pip", "spot": "middle", "pose": "happy"}, {"who": "fern", "spot": "water", "pose": "happy"}], "props": [{"kind": "flower", "count": 1}]},
      "text": "Fern picked a flower for Pip.",
-     "help": {"type": "color", "target": "flower", "options": ["yellow", "pink", "blue"], "prompt": "What colour should the flower be?", "after": "Beautiful! What a happy day by the pond."},
+     "help": {"type": "color", "target": "flower", "options": ["yellow", "pink", "blue"], "prompt": "What colour should the flower be?", "after": "A beautiful {color} flower for Pip. So pretty!"},
      "end": true}
   ]
 }

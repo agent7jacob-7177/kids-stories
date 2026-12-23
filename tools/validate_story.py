@@ -24,6 +24,9 @@ BANNED = {
 PATH_MIN, PATH_MAX = 7, 10
 MAX_PAGES = 18
 
+GENDER = {"he": "he", "him": "he", "his": "he", "himself": "he",
+          "she": "she", "her": "she", "hers": "she", "herself": "she"}
+
 
 def words(s: str) -> list[str]:
     return re.findall(r"[A-Za-z{}'-]+", s or "")
@@ -38,6 +41,34 @@ def norm(s: str) -> str:
     return re.sub(r"[^a-z ]", "", (s or "").lower()).strip()
 
 
+def pronoun_check(text: str, kit: dict, on_page) -> tuple[list[str], list[str]]:
+    """(errors, warnings) for he/she words in one line of text. FAIL: no friend on the page or named in the line
+    has that pronoun. WARN: somebody on the page has it, but the friends the line names do not."""
+    toks = [w.lower().removesuffix("'s") for w in words(text)]
+    named = {f for f, d in kit["friends"].items() if d["name"].lower() in toks}
+    have = {kit["friends"][f]["pronoun"] for f in named | {f for f in on_page if f in kit["friends"]}}
+    have_named = {kit["friends"][f]["pronoun"] for f in named}
+    E, W = [], []
+    for w in dict.fromkeys(t for t in toks if t in GENDER):
+        g = GENDER[w]
+        if g not in have and "{child}" not in text:
+            E.append(f"pronoun {w!r} fits no friend here (see pronoun in kit.json)")
+        elif g not in have or (named and g not in have_named):
+            W.append(f"pronoun {w!r} does not fit {', '.join(sorted(named)) or 'a friend here'}: check who it means")
+    return E, W
+
+
+def names_help_target(text: str, h: dict, kit: dict) -> bool:
+    """True when the page text names the friend the child helps or the place they hide. A prop target (count the
+    mushrooms) is left out: the prompt names it, and a warning on every such page would only be noise."""
+    keys = [k for k in (h.get("target"), h.get("hide_in")) if isinstance(k, str) and k]
+    if h.get("target") not in kit["friends"]:
+        return True
+    low = text.lower()
+    return not keys or any(n.lower() in low for k in keys
+                           for n in (kit["friends"].get(k, {}).get("name", k), k.replace("-", " ")))
+
+
 def load_kit(path: Path | None = None) -> dict:
     return json.loads((path or ROOT / "kit" / "kit.json").read_text())
 
@@ -46,6 +77,7 @@ def validate(story: dict, kit: dict) -> tuple[list[str], list[str]]:
     E: list[str] = []
     W: list[str] = []
     fail, warn = E.append, W.append
+    style = []  # wording errors, see below
 
     # ---- top level
     if story.get("format") not in FORMATS:
@@ -161,6 +193,10 @@ def validate(story: dict, kit: dict) -> tuple[list[str], list[str]]:
             warn(f"{at}: text has {sentences(text)} sentences (aim for 1-2)")
         h = p.get("help") or {}
         prompt, after = h.get("prompt", ""), h.get("after", "")
+        for line in (text, prompt, after):
+            err, wrn = pronoun_check(line, kit, on_page)
+            style += [f"{at}: {e}" for e in err]
+            W += [f"{at}: {w}" for w in wrn]
         if not prompt.strip().endswith("?"):
             fail(f"{at}: help.prompt must be a question ending with '?'")
         if len(words(prompt)) > 16:
@@ -232,6 +268,8 @@ def validate(story: dict, kit: dict) -> tuple[list[str], list[str]]:
                 fail(f"{at}: color target {tg!r} must be a colourable prop on the page")
             if len(opts) != 3 or len(set(opts)) != 3 or any(o not in kit["colors"] for o in opts):
                 fail(f"{at}: color options must be 3 different kit colours")
+            if "{color}" not in after:
+                style.append(f"{at}: color help.after must contain {{color}}")
         elif t == "choose":
             opts = h.get("options") or []
             if len(opts) != 2:
@@ -252,9 +290,12 @@ def validate(story: dict, kit: dict) -> tuple[list[str], list[str]]:
                 fail(f"{at}: page has both next and end")
             elif not p.get("end") and p.get("next") not in byid:
                 fail(f"{at}: next {p.get('next')!r} is not a page (or set end: true)")
+        if t != "choose" and not names_help_target(text, h, kit):
+            warn(f"{at}: page text does not name the help target or its hiding place")
 
+    # Wording errors do not stop the path checks below; structure errors do.
     if E:
-        return E, W
+        return E + style, W
 
     # ---- graph
     def succ(pid):
@@ -281,7 +322,7 @@ def validate(story: dict, kit: dict) -> tuple[list[str], list[str]]:
 
     dfs(start, [])
     if E:
-        return E, W
+        return E + style, W
     reach = {x for pth in paths for x in pth}
     for pid in byid:
         if pid not in reach:
@@ -302,6 +343,8 @@ def validate(story: dict, kit: dict) -> tuple[list[str], list[str]]:
             hits = sum(1 for x in pth if refrain in norm(byid[x].get("text", "")))
             if hits < 2:
                 warn(f"refrain appears {hits}x on path ending {pth[-1]} (aim for 3)")
+            if hits > 4:
+                fail(f"refrain appears {hits}x on path ending {pth[-1]} (max 4)")
     # rejoin: first choice must rejoin within 2 pages; second may rejoin or end within 3 pages each
     def within(pid, k):
         seen, frontier = {pid}, {pid}
@@ -344,7 +387,7 @@ def validate(story: dict, kit: dict) -> tuple[list[str], list[str]]:
                 warn(f"bedtime ending {pth[-1]} should be a calm tap or rub")
             if not re.search(r"night|sleep", last.get("text", "") + last["help"].get("after", ""), re.I):
                 warn(f"bedtime ending {pth[-1]} should say good night")
-    return E, W
+    return E + style, W
 
 
 def main(argv=None) -> int:
@@ -355,6 +398,8 @@ def main(argv=None) -> int:
     kit = load_kit(a.kit)
     bad = 0
     for f in a.files:
+        if f.name.endswith(".log.json"):
+            continue
         try:
             story = json.loads(f.read_text())
         except (OSError, json.JSONDecodeError) as e:

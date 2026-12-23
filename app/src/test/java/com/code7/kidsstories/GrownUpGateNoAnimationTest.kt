@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import com.code7.kidsstories.settings.GrownUpGate
+import com.code7.kidsstories.sound.NoSounds
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -33,7 +34,7 @@ class GrownUpGateNoAnimationTest {
 
     private fun gate() {
         rule.mainClock.autoAdvance = false
-        rule.setContent { GrownUpGate { opened++ } }
+        rule.setContent { GrownUpGate(onOpen = { opened++ }, sounds = NoSounds) }
     }
 
     @Test
@@ -44,16 +45,18 @@ class GrownUpGateNoAnimationTest {
         assertEquals(0, opened)
         rule.onNodeWithTag("grown-up-gate").performTouchInput { up() }
         rule.mainClock.advanceTimeBy(3_000)
+        rule.onNodeWithTag("gate-question").assertDoesNotExist()
         assertEquals(0, opened)
     }
 
     @Test
-    fun threeSecondsStillOpenWithAnimationsOff() {
+    fun threeSecondsStillShowTheQuestionWithAnimationsOff() {
         gate()
         rule.onNodeWithTag("grown-up-gate").performTouchInput { down(center) }
         rule.mainClock.advanceTimeBy(2_000)
-        assertEquals(0, opened)
+        rule.onNodeWithTag("gate-question").assertDoesNotExist()
         rule.mainClock.advanceTimeBy(1_100)
-        assertEquals(1, opened)
+        rule.onNodeWithTag("gate-question").assertExists()
+        assertEquals(0, opened)
     }
 }

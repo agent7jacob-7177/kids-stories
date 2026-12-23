@@ -9,9 +9,12 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import com.code7.kidsstories.AppContainer
 import com.code7.kidsstories.content.ContentRepository
+import com.code7.kidsstories.home.DayClock
 import com.code7.kidsstories.narration.ClipNarrator
+import com.code7.kidsstories.pack.DailySchedule
 import com.code7.kidsstories.pack.PackStore
 import com.code7.kidsstories.pack.PackUpdater
+import com.code7.kidsstories.pack.onUnmeteredNetwork
 import com.code7.kidsstories.pack.packsRootPath
 import com.code7.kidsstories.pack.platformPackTransport
 import kotlinx.coroutines.CoroutineScope
@@ -63,19 +66,36 @@ internal fun persistentContainer(): AppContainer {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1))
     val store = createPreferencesDataStore(settingsFilePath(), scope)
     val packs = PackStore(packsRootPath())
-    val repository = ContentRepository(packs = packs)
+    val settings = AppSettings(store = store, scope = scope)
+    // One schedule feeds the updater, the repository and Home (task 1959); it reads the repository's ids.
+    lateinit var repository: ContentRepository
+    val schedule =
+        DailySchedule(
+            storage = PersistentScheduleStorage(store),
+            clock = DayClock.System,
+            sequence = { repository.scheduleIds() },
+            teasers = { repository.scheduleTeasers() },
+        )
+    repository = ContentRepository(packs = packs, schedule = schedule)
     val updater =
         PackUpdater(
             store = packs,
-            transport = platformPackTransport(),
+            transport = platformPackTransport { settings.wifiOnly },
             bundledIds = { repository.bundledIds().toSet() },
             loadKit = { repository.kit() },
+            schedule = schedule,
+            enabled = {
+                settings.awaitLoaded()
+                settings.downloadsOn
+            },
+            networkAllowed = { !settings.wifiOnly || onUnmeteredNetwork() },
         )
     return AppContainer(
         repository = repository,
         packs = packs,
         packUpdater = updater,
-        settings = AppSettings(store = store, scope = scope),
+        schedule = schedule,
+        settings = settings,
         progress = PersistentProgressStore(store),
         narratorFactory = { ClipNarrator(packs = packs) },
     )

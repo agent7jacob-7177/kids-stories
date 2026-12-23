@@ -7,8 +7,6 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
 import com.code7.kidsstories.content.ContentRepository
 import com.code7.kidsstories.home.HomeScreen
-import com.code7.kidsstories.home.shelf
-import com.code7.kidsstories.home.todayStory
 import com.code7.kidsstories.settings.AppSettings
 import com.code7.kidsstories.settings.GrownUpGate
 import com.code7.kidsstories.settings.SettingsScreen
@@ -37,20 +35,21 @@ class SettingsScreenshotTest {
 
     private fun gateOnly() {
         rule.mainClock.autoAdvance = false
-        rule.setContent { GrownUpGate { opened++ } }
+        rule.setContent { GrownUpGate(onOpen = { opened++ }, sounds = NoSounds) }
     }
 
     @Test
-    fun gateOpensOnlyAfterThreeSeconds() {
+    fun theQuestionComesAfterThreeSecondsNotBefore() {
         gateOnly()
         rule.onNodeWithTag("grown-up-gate").performTouchInput { down(center) }
-        rule.mainClock.advanceTimeBy(2_000)
+        rule.mainClock.advanceTimeBy(2_900)
+        rule.onNodeWithTag("gate-question").assertDoesNotExist()
+        rule.mainClock.advanceTimeBy(300)
+        rule.onNodeWithTag("gate-question").assertExists()
         assertEquals(0, opened)
-        rule.mainClock.advanceTimeBy(1_100)
-        assertEquals(1, opened)
         rule.onNodeWithTag("grown-up-gate").performTouchInput { up() }
         rule.mainClock.advanceTimeBy(3_000)
-        assertEquals(1, opened)
+        assertEquals(0, opened)
     }
 
     @Test
@@ -87,8 +86,8 @@ class SettingsScreenshotTest {
         rule.setContent {
             HomeScreen(
                 kit = kit,
-                today = checkNotNull(todayStory(stories, 20_002)),
-                shelf = shelf(stories, emptySet()),
+                today = stories.first { it.id == "pips-big-paddle" },
+                shelf = emptyList(),
                 childName = "Aditi",
                 sounds = NoSounds,
                 onOpenStory = {},

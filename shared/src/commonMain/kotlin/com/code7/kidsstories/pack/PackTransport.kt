@@ -30,7 +30,14 @@ class PackResponse(
 )
 
 /**
- * One plain GET, platform side. It never follows redirects, keeps no cookies, sends no custom headers except
+ * Sent with every request in place of what the platform would add by itself: Android's default `User-Agent` names the
+ * device model and Android build, and iOS sends the device's language. Children's apps may not pass device information
+ * to others (docs/STORE_COMPLIANCE.md A2), so every device sends the same words.
+ */
+val PLAIN_HEADERS = mapOf("User-Agent" to "GiggleHollow", "Accept-Language" to "en")
+
+/**
+ * One plain GET, platform side. It never follows redirects, keeps no cookies, adds only [PLAIN_HEADERS] and
  * `If-None-Match`, and never reads a body unless [openBody] returns a sink for the response. Connection problems
  * throw [PackNetworkException]; a failure of the sink is passed on as it is (a full disk is not a network error).
  */

@@ -3,6 +3,8 @@
 
     <!-- Only for the story-pack download (docs/PACK_FORMAT.md section 8): plain HTTPS GETs of public files. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Only to tell Wi-Fi from a metered connection for the "Wi-Fi only" setting; asks the user nothing. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- Android 11+: without this the text-to-speech engine cannot be bound. -->
     <queries>

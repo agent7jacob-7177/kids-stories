@@ -31,11 +31,14 @@ import kotlin.coroutines.resumeWithException
 
 /**
  * [PackTransport] on `NSURLSession`. An ephemeral session with no cookie storage and no cache; redirects are not
- * followed (the 3xx answer is handed back); the only header added is `If-None-Match`. The 30 s timeout is the
+ * followed (the 3xx answer is handed back);
+ * the headers added are [PLAIN_HEADERS] and `If-None-Match`. The 30 s timeout is the
  * "no data" interval; a separate 10 s connect timeout is not available here (UNVERIFIED on a device).
  */
 @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
-class UrlSessionPackTransport : PackTransport {
+class UrlSessionPackTransport(
+    private val wifiOnly: () -> Boolean = { false },
+) : PackTransport {
     override suspend fun get(
         url: String,
         ifNoneMatch: String?,
@@ -45,6 +48,11 @@ class UrlSessionPackTransport : PackTransport {
             val config = NSURLSessionConfiguration.ephemeralSessionConfiguration()
             config.HTTPCookieStorage = null
             config.HTTPShouldSetCookies = false
+            // Wi-Fi only (task 1961): no cellular and no expensive (personal hotspot) network. UNVERIFIED on a device.
+            if (wifiOnly()) {
+                config.allowsCellularAccess = false
+                config.allowsExpensiveNetworkAccess = false
+            }
             config.URLCache = null
             config.requestCachePolicy = NSURLRequestReloadIgnoringLocalCacheData
             config.timeoutIntervalForRequest = PackLimits.READ_TIMEOUT_MS / MS.toDouble()
@@ -54,6 +62,7 @@ class UrlSessionPackTransport : PackTransport {
                 return@suspendCancellableCoroutine
             }
             val request = NSMutableURLRequest.requestWithURL(target)
+            PLAIN_HEADERS.forEach { (name, value) -> request.setValue(value, forHTTPHeaderField = name) }
             if (ifNoneMatch != null) request.setValue(ifNoneMatch, forHTTPHeaderField = "If-None-Match")
             val delegate =
                 Delegate(openBody) { result -> if (cont.isActive) result.fold(cont::resume, cont::resumeWithException) }

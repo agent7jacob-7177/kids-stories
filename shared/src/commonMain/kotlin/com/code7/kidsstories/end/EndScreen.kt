@@ -221,7 +221,8 @@ private fun scenePageCanRender(page: Page?): Boolean {
 /**
  * The end of a story (prototype `#end`): plays [Sfx.YAY] once on appearance, shows the title (day, bedtime or family),
  * the story's cast in their pop-up art, how many ways this story can go the child has found as paw dots, "Read again"
- * and "Home" buttons, and tomorrow's silhouette card. At [bedtime], dims to `rgba(6,6,22,.86)` after 3.5 s.
+ * and "Home" buttons, and the silhouette card of [tomorrow]
+ * (the same friend as on Home; null until it is known). At [bedtime], dims to `rgba(6,6,22,.86)` after 3.5 s.
  *
  * Beyond the contract's 6-argument signature (task 1337), adds defaulted parameters [sounds], [childName], [bedtime],
  * [kit], and [animate] (false freezes transitions for goldens).
@@ -240,6 +241,7 @@ fun EndScreen(
     bedtime: Boolean = story.mode == StoryMode.BEDTIME,
     kit: Kit? = null,
     animate: Boolean = true,
+    tomorrow: String? = tomorrowFriend(story),
 ) {
     LaunchedEffect(story.id, path) {
         sounds.play(Sfx.YAY)
@@ -321,10 +323,7 @@ fun EndScreen(
                     onReadAgain = onReadAgain,
                     onHome = onHome,
                 )
-                TomorrowCard(
-                    friend = tomorrowFriend(story),
-                    font = fredoka,
-                )
+                if (tomorrow != null) TomorrowCard(friend = tomorrow, font = fredoka)
             }
         }
     }
@@ -600,7 +599,7 @@ private fun EndUnits.TomorrowCard(
                     id = friend,
                     font = font,
                     questionSize = sp(64f),
-                    questionOffsetY = dp(EndConst.TOMORROW_SIL_H * 0.44f - 38f),
+                    questionOffsetY = dp(EndConst.TOMORROW_SIL_H * 0.64f - 38f),
                     shadowBlurPx = 0f,
                     shadowDyPx = px(3f),
                 )

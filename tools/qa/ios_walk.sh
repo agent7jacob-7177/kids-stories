@@ -1,8 +1,8 @@
 #!/bin/bash
 # Giggle Hollow walk on the iPad simulator (Build 2, row 1342), run on a build Mac (agentaa7) as the login user.
 # Builds the app for the simulator from the kids-stories tree in SRC, then for each of the three bundled stories
-# (KS_DAY_SHIFT 0, 1, 2 = three consecutive days, so all three stories whatever today is; task 1541) installs it
-# fresh, opens today's gift and lets every page's help run by itself, screenshotting each page once its Next arrow
+# (KS_DAY_SHIFT 0, 1, 2 = three consecutive days of one fresh install: one story a day, task 1959) installs once
+# and opens each day's gift and lets every page's help run by itself, screenshotting each page once its Next arrow
 # shows and the end screen. usage: ios_walk.sh SRC OUT [UDID]   (UDID: default the first booted iPad)
 # Exits non-zero when the build fails or a story does not reach its end screen with screenshots.
 set -u
@@ -59,9 +59,12 @@ appId: com.code7.kidsstories
 Y
 xcrun simctl boot "$U" 2>/dev/null; xcrun simctl bootstatus "$U" -b >/dev/null
 fails=0
+# One fresh install, then the days in order: the app unlocks one story a day (task 1959), so shift 0, 1, 2 give stories
+# 1, 2, 3 (the bundled ids in order). Installing again for each shift would show story 1 every time.
+xcrun simctl terminate "$U" $B 2>/dev/null; xcrun simctl uninstall "$U" $B 2>/dev/null; xcrun simctl install "$U" "$APP"
 for shift in 0 1 2; do
   D="$OUT/shift$shift"; mkdir -p "$D"
-  xcrun simctl terminate "$U" $B 2>/dev/null; xcrun simctl uninstall "$U" $B 2>/dev/null; xcrun simctl install "$U" "$APP"
+  xcrun simctl terminate "$U" $B 2>/dev/null
   SIMCTL_CHILD_TZ=America/New_York SIMCTL_CHILD_KS_DAY_SHIFT=$shift xcrun simctl launch "$U" $B >/dev/null; sleep 6
   start=$(date +%s)
   (cd "$D" && maestro --device "$U" test "$OUT/walk.yaml" > maestro.log 2>&1); rc=$?

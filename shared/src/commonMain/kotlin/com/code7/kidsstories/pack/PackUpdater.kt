@@ -14,6 +14,7 @@ package com.code7.kidsstories.pack
 
 import com.code7.kidsstories.content.ContentRepository
 import com.code7.kidsstories.content.Kit
+import com.code7.kidsstories.platform.appVersionName
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -25,18 +26,18 @@ import kotlinx.coroutines.sync.withLock
 import okio.IOException
 import kotlin.time.Clock
 
-/** How many stories the schedule has unlocked. The schedule (task 1959) supplies the real one. */
+/** How many stories the schedule has unlocked; `DailySchedule` (task 1959) supplies the real count. */
 fun interface PackSchedule {
     suspend fun unlocked(): Int
 
     companion object {
-        /** Until the schedule exists only the first position is today's; nothing from a pack is shown. */
+        /** For tests with no schedule: only the first position is unlocked. */
         val Interim = PackSchedule { 1 }
     }
 }
 
 /** Why a check did not run. */
-enum class SkipReason { DISABLED, NOT_DUE, RUNNING, UNKNOWN_FORMAT, NEEDS_NEWER_APP, OLDER_PACK }
+enum class SkipReason { DISABLED, NEEDS_WIFI, NOT_DUE, RUNNING, UNKNOWN_FORMAT, NEEDS_NEWER_APP, OLDER_PACK }
 
 /** The answer of one check (the WOTW pattern: a result, not an exception). */
 sealed interface PackResult {
@@ -64,8 +65,8 @@ sealed interface PackResult {
 
 /** Reads the app's version (the first release is 1.0.0). */
 object PackApp {
-    /** The app version the pack's `min_app_version` is compared with. UNVERIFIED: keep equal to the store version. */
-    const val VERSION = "1.0.0"
+    /** The app version the pack's `min_app_version` is compared with: the real one, from the platform. */
+    val VERSION: String get() = appVersionName()
 }
 
 /**
@@ -81,6 +82,8 @@ class PackUpdater(
     private val loadKit: suspend () -> Kit,
     private val schedule: PackSchedule = PackSchedule.Interim,
     private val enabled: suspend () -> Boolean = { true },
+    /** False when the grown-up asked for Wi-Fi only and the device is not on one: the check waits, no request. */
+    private val networkAllowed: suspend () -> Boolean = { true },
     private val base: PackBase = PackBase(),
     private val appVersion: String = PackApp.VERSION,
     private val storageCapBytes: Long = PackLimits.INSTALLED_CAP_BYTES,
@@ -99,8 +102,23 @@ class PackUpdater(
     /** "Check now" from settings: skips the waiting, not the on/off switch. */
     suspend fun checkNow(): PackResult = run(force = true)
 
+    /**
+     * "Remove downloaded stories" from settings: waits for a running check, then [PackStore.removeAllDownloaded].
+     * Returns false when the device could not be updated (nothing is half removed from the shelf's point of view).
+     */
+    suspend fun removeDownloaded(): Boolean =
+        lock.withLock {
+            try {
+                store.removeAllDownloaded(nowMs())
+                true
+            } catch (e: IOException) {
+                false
+            }
+        }
+
     private suspend fun run(force: Boolean): PackResult {
         if (!enabled()) return PackResult.Skipped(SkipReason.DISABLED)
+        if (!networkAllowed()) return PackResult.Skipped(SkipReason.NEEDS_WIFI)
         if (!lock.tryLock()) return PackResult.Skipped(SkipReason.RUNNING)
         try {
             val now = nowMs()

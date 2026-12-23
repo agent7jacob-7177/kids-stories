@@ -29,6 +29,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,6 +40,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -52,24 +54,29 @@ import com.code7.kidsstories.nav.BackButton
 import com.code7.kidsstories.sound.NoSounds
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.sound.Sounds
+import kotlinx.coroutines.launch
 
-private val Ink = Color(0xFF3B2F2F)
-private val Orange = Color(0xFFE8590C)
+internal val Ink = Color(0xFF3B2F2F)
+internal val Orange = Color(0xFFE8590C)
 
 /**
  * Settings for grown-ups: the child's name (letters, spaces, hyphens and apostrophes, at most 20; empty means
- * "friend"), the sound switch, and a note that nothing leaves the device. Every change is saved at once. Every
+ * "friend"), the sound switch, story downloads (on or off, Wi-Fi only, storage used, check now, remove downloaded
+ * stories after a confirm; only when [downloads] is given), the way to About, and a note on what the app sends.
+ * Every change is saved at once. Every
  * control is at least 96 dp tall, bounces and plays POP through [sounds] (a switch that turns sound off is silent).
+ *
  */
 @Composable
 fun SettingsScreen(
     settings: AppSettings,
     onBack: () -> Unit,
     sounds: Sounds = NoSounds,
+    onAbout: () -> Unit = {},
+    downloads: StoryDownloads? = null,
 ) {
     val fredoka = fredokaFontFamily()
     Box(Modifier.fillMaxSize().background(Color(0xFFFFF6E6))) {
-        BackButton(sounds, onBack, Modifier.padding(12.dp))
         Column(
             Modifier.align(Alignment.Center).width(640.dp).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(24.dp),
@@ -78,14 +85,38 @@ fun SettingsScreen(
             Text("Grown-ups", fontFamily = fredoka, fontWeight = FontWeight.Bold, fontSize = 52.sp, color = Orange)
             NameField(settings, sounds)
             SoundSwitch(settings, sounds)
+            if (downloads != null) DownloadsSection(settings, downloads, sounds)
+
+            // About button
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 96.dp)
+                    .testTag("about-button")
+                    .bounceTap(sounds, "About") { onAbout() }
+                    .background(Color.White, RoundedCornerShape(28.dp))
+                    .padding(horizontal = 28.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(
+                    "About",
+                    fontFamily = fredoka,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 36.sp,
+                    color = Ink,
+                )
+            }
+
             Text(
-                "Everything stays on this device. Nothing is sent anywhere: no accounts, no ads, no tracking.",
+                privacyNote(settings.downloadsOn),
                 fontFamily = fredoka,
                 fontSize = 22.sp,
                 color = Color(0xFF6B5B5B),
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).testTag("privacy-note"),
             )
         }
+        // Last, so it stays above the scrolling column when a narrow window makes them overlap.
+        BackButton(sounds, onBack, Modifier.padding(12.dp))
     }
 }
 
@@ -149,25 +180,37 @@ private fun NameField(
 private fun SoundSwitch(
     settings: AppSettings,
     sounds: Sounds,
+) = SwitchRow("Sound", settings.soundOn, "sound-switch", sounds) {
+    settings.soundOn = !settings.soundOn
+    sounds.play(Sfx.POP)
+}
+
+/** A white row with a label and an on/off switch, at least 96 dp tall; the pop is played by [onToggle]. */
+@Composable
+private fun SwitchRow(
+    label: String,
+    on: Boolean,
+    tag: String,
+    sounds: Sounds,
+    dim: Boolean = false,
+    onToggle: () -> Unit,
 ) {
     val fredoka = fredokaFontFamily()
-    val on = settings.soundOn
     Row(
         Modifier
             .fillMaxWidth()
             .heightIn(min = 96.dp)
-            .testTag("sound-switch")
+            .testTag(tag)
             // Play the pop after the change, so turning sound on is heard and turning it off is silent.
-            .bounceTap(sounds, "Sound", sound = null) {
-                settings.soundOn = !settings.soundOn
-                sounds.play(Sfx.POP)
-            }.semantics { stateDescription = if (on) "on" else "off" }
+            .bounceTap(sounds, label, sound = null, onClick = onToggle)
+            .semantics { stateDescription = if (on) "on" else "off" }
+            .graphicsLayer { alpha = if (dim) 0.55f else 1f }
             .background(Color.White, RoundedCornerShape(28.dp))
             .padding(horizontal = 28.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text("Sound", fontFamily = fredoka, fontWeight = FontWeight.Bold, fontSize = 36.sp, color = Ink)
+        Text(label, fontFamily = fredoka, fontWeight = FontWeight.Bold, fontSize = 36.sp, color = Ink)
         Box(
             Modifier
                 .size(width = 120.dp, height = 64.dp)
@@ -177,5 +220,149 @@ private fun SoundSwitch(
         ) {
             Box(Modifier.size(52.dp).background(Color.White, CircleShape))
         }
+    }
+}
+
+/** The note under the controls. True to what the app does: it fetches stories and sends nothing about the child. */
+internal fun privacyNote(downloadsOn: Boolean): String =
+    if (downloadsOn) {
+        "The app fetches new stories from a public web page and sends nothing about your child: no name, no play, " +
+            "no account. Like any web page, it can see the device's internet address. No ads, no tracking."
+    } else {
+        "Downloads are off, so the app is not using the internet at all. Your child's name and play stay on this " +
+            "device. No accounts, no ads, no tracking."
+    }
+
+/** What the grown-up reads about removing stories; the two cases differ in whether they may come back. */
+internal fun removeWarning(downloadsOn: Boolean): String =
+    "This deletes the stories that were downloaded. The stories that came with the app, your child's name and " +
+        "which stories they have read stay. " +
+        if (downloadsOn) {
+            "Deleted stories can download again in about a day. To keep them gone, switch downloads off first."
+        } else {
+            "Downloads are off, so they will not come back unless you switch downloads on."
+        }
+
+private fun CheckOutcome.message(): String =
+    when (this) {
+        CheckOutcome.NEW_STORIES -> "New stories were added."
+        CheckOutcome.UP_TO_DATE -> "No new stories right now."
+        CheckOutcome.OFF -> "Downloads are off."
+        CheckOutcome.WAITING_FOR_WIFI -> "Waiting for Wi-Fi."
+        CheckOutcome.BUSY -> "Already checking."
+        CheckOutcome.FAILED -> "Could not reach the stories. Nothing changed."
+    }
+
+@Suppress("LongMethod")
+@Composable
+private fun DownloadsSection(
+    settings: AppSettings,
+    downloads: StoryDownloads,
+    sounds: Sounds,
+) {
+    val fredoka = fredokaFontFamily()
+    val scope = rememberCoroutineScope()
+    var used by remember { mutableStateOf<Long?>(null) }
+    var message by remember { mutableStateOf<String?>(null) }
+    var confirming by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
+    LaunchedEffect(downloads) { used = downloads.usedBytes() }
+    val on = settings.downloadsOn
+    Column(verticalArrangement = Arrangement.spacedBy(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        SwitchRow("Download stories", on, "downloads-switch", sounds) {
+            settings.downloadsOn = !settings.downloadsOn
+            message = null
+            sounds.play(Sfx.POP)
+        }
+        SwitchRow("Wi-Fi only", settings.wifiOnly, "wifi-switch", sounds, dim = !on) {
+            settings.wifiOnly = !settings.wifiOnly
+            sounds.play(Sfx.POP)
+        }
+        Text(
+            used?.let { "Downloaded stories use ${formatBytes(it)}." } ?: "Counting stories…",
+            fontFamily = fredoka,
+            fontWeight = FontWeight.Bold,
+            fontSize = 26.sp,
+            color = Ink,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).testTag("storage-used"),
+        )
+        ActionRow("Check for new stories", "check-now", sounds, enabled = on && !busy) {
+            busy = true
+            message = "Checking…"
+            scope.launch {
+                message = downloads.checkNow().message()
+                used = downloads.usedBytes()
+                busy = false
+            }
+        }
+        message?.let {
+            Text(
+                it,
+                fontFamily = fredoka,
+                fontSize = 24.sp,
+                color = Ink,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).testTag("download-message"),
+            )
+        }
+        ActionRow("Remove downloaded stories", "remove-downloads", sounds, enabled = !busy) { confirming = true }
+        if (confirming) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .testTag("remove-confirm")
+                    .background(Color(0xFFFFE3D3), RoundedCornerShape(28.dp))
+                    .padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Text(
+                    "Remove all downloaded stories?",
+                    fontFamily = fredoka,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 30.sp,
+                    color = Ink,
+                )
+                Text(removeWarning(on), fontFamily = fredoka, fontSize = 24.sp, color = Ink)
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Box(Modifier.weight(1f)) {
+                        ActionRow("Remove", "remove-yes", sounds, enabled = !busy) {
+                            busy = true
+                            scope.launch {
+                                val ok = downloads.removeDownloaded()
+                                message = if (ok) "Downloaded stories removed." else "Could not remove them."
+                                used = downloads.usedBytes()
+                                confirming = false
+                                busy = false
+                            }
+                        }
+                    }
+                    Box(Modifier.weight(1f)) { ActionRow("Keep them", "remove-no", sounds) { confirming = false } }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ActionRow(
+    label: String,
+    tag: String,
+    sounds: Sounds,
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) {
+    val fredoka = fredokaFontFamily()
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 96.dp)
+            .testTag(tag)
+            .bounceTap(sounds, label) { if (enabled) onClick() }
+            .semantics { if (!enabled) disabled() }
+            .graphicsLayer { alpha = if (enabled) 1f else 0.55f }
+            .background(Color.White, RoundedCornerShape(28.dp))
+            .padding(horizontal = 28.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(label, fontFamily = fredoka, fontWeight = FontWeight.Bold, fontSize = 32.sp, color = Ink)
     }
 }

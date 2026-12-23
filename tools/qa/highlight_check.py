@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Giggle Hollow word highlight check on the tablet emulator (task 1396): does the word pill follow the narration?
 
-For each story's page 1 (Dec 16, 17, 18 = the three bundled stories, child Aditi) and for the snowy story with the
+For each story's page 1 (child Aditi; one story a day, so after a fresh install the launches on Dec 16, 17, 18 show the
+three bundled stories in id order, and a later launch on Dec 17 still shows the last, the snowy one) and for the snowy story with the
 child's name set to Zoe (no clip, platform voice), the screen is recorded with screenrecord while the gift is tapped.
 The video is cut into 10 frames a second; in each frame the card's word pill (day #FFE08A, night #5B4E9A) is found
 and its centre noted. Each time the pill moves to a new word, the time is compared with the clip's word start times
@@ -182,6 +183,22 @@ def judge(tag, line, frames, timed=True):
     check(f"{tag}: every move is within 0.25 s of a word start in the clip", worst <= 0.25, f"worst {worst:.2f} s")
 
 
+def pass_gate():
+    """Holds the lock and answers the grown-ups' question (task 1985), which leads to the settings."""
+    gate = find(GATE)
+    if not gate:
+        return
+    adb("shell", "input", "swipe", *map(str, (gate[0], gate[1], gate[0], gate[1], 3700)), timeout=60)
+    time.sleep(2.5)
+    for n in nodes():
+        m = re.search(r"what is (\d+) × (\d+)", n[0])
+        if m:
+            adb("shell", "input", "text", str(int(m[1]) * int(m[2])))
+            adb("shell", "input", "keyevent", "KEYCODE_ENTER")
+            time.sleep(2)
+            return
+
+
 emu = subprocess.Popen([EMU, "-avd", AVD, "-no-window", "-no-snapshot", "-no-boot-anim"],
                        stdin=subprocess.DEVNULL, stdout=open(f"{OUT}/emulator.log", "w"), stderr=subprocess.STDOUT)
 try:
@@ -198,15 +215,12 @@ try:
         adb("shell", "settings", "put", "global", s, "0")
     adb("uninstall", PKG)
     print("install:", adb("install", "-r", APK, timeout=300).strip().splitlines()[-1])
-    for date, story in (("121612002026.00", "pips-big-paddle"), ("121712002026.00", "the-snowy-surprise"),
-                        ("121812002026.00", "goodnight-bo")):
+    for date, story in (("121612002026.00", "goodnight-bo"), ("121712002026.00", "pips-big-paddle"),
+                        ("121812002026.00", "the-snowy-surprise")):
         judge(story, page1_line(story, "Aditi"), record(story, date, 14 if story == "goodnight-bo" else 12))
 
     launch("121712002026.00")
-    gate = find(GATE)
-    if gate:
-        adb("shell", "input", "swipe", *map(str, (gate[0], gate[1], gate[0], gate[1], 3600)), timeout=60)
-        time.sleep(1.5)
+    pass_gate()
     field = find("Aditi")
     if field:
         tap(field)

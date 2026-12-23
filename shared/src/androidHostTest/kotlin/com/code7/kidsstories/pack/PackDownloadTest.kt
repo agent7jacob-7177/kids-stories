@@ -51,6 +51,7 @@ class PackDownloadTest {
     private var now = 1_800_000_000_000L
     private var unlocked = 3
     private var enabled = true
+    private var network = true
     private val kit: Kit = ContentJson.decodeFromString(Kit.serializer(), File("../kit/kit.json").readText())
     private val bundled = setOf("goodnight-bo", "pips-big-paddle")
 
@@ -78,7 +79,9 @@ class PackDownloadTest {
         loadKit = { kit },
         schedule = { unlocked },
         enabled = { enabled },
+        networkAllowed = { network },
         base = server.base,
+        appVersion = "1.0.0",
         nowMs = { now },
         storageCapBytes = cap,
     )
@@ -426,6 +429,43 @@ class PackDownloadTest {
     }
 
     @Test
+    fun `wifi only without wifi waits and makes no request, and the next check is not delayed`() {
+        network = false
+        assertEquals(PackResult.Skipped(SkipReason.NEEDS_WIFI), check(force = true))
+        assertEquals(0, server.seen.size)
+        network = true
+        assertIs<PackResult.Updated>(check())
+    }
+
+    @Test
+    fun `removing downloaded stories deletes them and nothing else, and they do not come straight back`() {
+        assertIs<PackResult.Updated>(check())
+        assertTrue(store.usedBytes() > 0)
+        val applied = store.appliedIndex()
+        val u = updater()
+        assertTrue(runBlocking { u.removeDownloaded() })
+        assertEquals(0L, store.usedBytes())
+        assertEquals(null, store.installed().find(STONES))
+        assertEquals(emptyList(), store.visibleIds(10))
+        // The applied index (so the schedule) stays, and a reopened store agrees.
+        assertEquals(applied?.packVersion, store.appliedIndex()?.packVersion)
+        assertEquals(null, PackStore(File(dir, "packs").path).installed().find(STONES))
+        // The automatic check does not run again for a day, so nothing is fetched behind the grown-up's back.
+        val requests = server.seen.size
+        now += DAY - 1
+        assertEquals(PackResult.Skipped(SkipReason.NOT_DUE), check(u))
+        assertEquals(requests, server.seen.size)
+        // After a day it may fetch again; with downloads off it does not.
+        now += 2
+        enabled = false
+        assertEquals(PackResult.Skipped(SkipReason.DISABLED), check(u))
+        assertEquals(requests, server.seen.size)
+        enabled = true
+        assertIs<PackResult.Updated>(check(u))
+        assertTrue(store.usedBytes() > 0)
+    }
+
+    @Test
     fun `checks run at most once a day and a 304 keeps the shelf`() {
         assertIs<PackResult.Updated>(check())
         val requests = server.seen.size
@@ -573,6 +613,22 @@ class PackDownloadTest {
         server.overrides.clear()
         now += DAY
         assertEquals(listOf(SPLASH), assertIs<PackResult.Updated>(check()).installedIds)
+    }
+
+    @Test
+    fun `every request looks the same whatever the device is`() {
+        System.setProperty("http.agent", "Dalvik/2.1.0 (Linux; U; Android 15; Pixel Tablet Build/X)")
+        assertIs<PackResult.Updated>(check())
+        val allowed =
+            setOf("host", "connection", "accept", "accept-encoding", "accept-language", "user-agent") +
+                setOf("cache-control", "pragma") // Java's "no-cache", because caching is off
+        server.seen.forEach { r ->
+            val sent = r.headers.mapKeys { it.key.lowercase() }
+            assertEquals("GiggleHollow", sent["user-agent"])
+            assertEquals("en", sent["accept-language"])
+            assertEquals(emptySet(), sent.keys - allowed, "unexpected header on ${r.path}")
+            assertEquals(null, r.query)
+        }
     }
 
     @Test

@@ -8,11 +8,14 @@ from the TTS engine's pid instead. Screenshots taken while a line plays show whe
 #FFE08A, night pill #5B4E9A).
 
 Checks:
- 1. Each story (Dec 16, 17, 18 = the three bundled stories): page 1's line plays from its clip, the pill moves.
+ 1. Each story: page 1's line plays from its clip, the pill moves. The app gives one story a day (task 1959), so after a
+    fresh install the launches on Dec 16, 17, 18 show the three bundled stories in id order. Once all are out, a launch
+    on Dec 17 (a date not after the last one counted) still shows the last story, the snowy one.
  2. Word tap: tapping the first word of the line plays a short span of the clip from the app, not the TTS engine.
  3. Bedtime pace: the shared "Let's do it together!" clip takes about 1/0.85 longer in the bedtime story.
  4. Name fallback: with the child's name set to Zoe, the snowy story's first line (no clip) is spoken by the TTS
     engine, and the pill still moves.
+ 5. Second child: with the name set to aditya (typed without the capital), the same line plays Aditya's own clip.
 usage: python3 narration_check.py APK MANIFEST STORIES_DIR OUTDIR [AVD]
 """
 import datetime as dt
@@ -99,10 +102,6 @@ def has_text(part):
 
 def tap(xy):
     adb("shell", "input", "tap", str(xy[0]), str(xy[1]))
-
-
-def hold(xy, ms):
-    adb("shell", "input", "swipe", str(xy[0]), str(xy[1]), str(xy[0]), str(xy[1]), str(ms), timeout=60)
 
 
 def check(name, ok, detail=""):
@@ -221,6 +220,45 @@ def open_story(date, tag):
     return since, film(tag, 7.5)
 
 
+def pass_gate():
+    """Holds the lock and answers the grown-ups' question (task 1985), which leads to the settings."""
+    gate = find(GATE)
+    if not gate:
+        return
+    adb("shell", "input", "swipe", *map(str, (gate[0], gate[1], gate[0], gate[1], 3700)), timeout=60)
+    time.sleep(2.5)
+    for n in nodes():
+        m = re.search(r"what is (\d+) × (\d+)", n[0])
+        if m:
+            adb("shell", "input", "text", str(int(m[1]) * int(m[2])))
+            adb("shell", "input", "keyevent", "KEYCODE_ENTER")
+            time.sleep(2)
+            return
+
+
+def set_name(old, new):
+    """Replaces the child's name in the grown-up settings; False when the field was not found."""
+    launch("121712002026.00")
+    pass_gate()
+    field = find(old)
+    if not field:
+        return False
+    tap(field)
+    time.sleep(1)
+    adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
+    for _ in range(8):
+        adb("shell", "input", "keyevent", "KEYCODE_DEL")
+    adb("shell", "input", "text", new)
+    time.sleep(1)
+    adb("shell", "input", "keyevent", "KEYCODE_BACK")
+    time.sleep(1)
+    back = find("Back")
+    if back:
+        tap(back)
+        time.sleep(1.5)
+    return True
+
+
 def wait_for(since, app, frames, limit):
     t0 = time.time()
     while time.time() - t0 < limit:
@@ -252,8 +290,8 @@ try:
     pace = {}
     first_word = None
 
-    for date, story in (("121612002026.00", "pips-big-paddle"), ("121712002026.00", "the-snowy-surprise"),
-                        ("121812002026.00", "goodnight-bo")):
+    for date, story in (("121612002026.00", "goodnight-bo"), ("121712002026.00", "pips-big-paddle"),
+                        ("121812002026.00", "the-snowy-surprise")):
         line, mode = page1_line(story, "Aditi")
         want = frames_of(line)
         since, shots = open_story(date, f"{story}_p1")
@@ -313,27 +351,9 @@ try:
         check("bedtime pace measured", False, f"walls {pace}")
 
     # Name fallback: set the child's name to Zoe in the grown-up settings, then open the snowy story.
-    launch("121712002026.00")
-    gate = find(GATE)
-    if gate:
-        hold(gate, 3600)
-        time.sleep(1.5)
-    field = find("Aditi")
-    check("settings open with the name field", field is not None)
-    if field:
-        tap(field)
-        time.sleep(1)
-        adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
-        for _ in range(8):
-            adb("shell", "input", "keyevent", "KEYCODE_DEL")
-        adb("shell", "input", "text", "Zoe")
-        time.sleep(1)
-        adb("shell", "input", "keyevent", "KEYCODE_BACK")
-        time.sleep(1)
-        back = find("Back")
-        if back:
-            tap(back)
-            time.sleep(1.5)
+    ok = set_name("Aditi", "Zoe")
+    check("settings open with the name field", ok)
+    if ok:
         line, _ = page1_line("the-snowy-surprise", "Zoe")
         since, shots = open_story("121712002026.00", "snowy_zoe_p1")
         time.sleep(4)
@@ -351,6 +371,18 @@ try:
         print(f"    info: word pill seen at {seen[:6]} (moving: {ok}); timing is highlight_check.py's job")
         shot = Image.open(io.BytesIO(png()))
         shot.save(f"{OUT}/snowy_zoe_after.png")
+
+    ok = set_name("Zoe", "aditya")
+    check("settings show the saved name", ok)
+    if ok:
+        want = frames_of(page1_line("the-snowy-surprise", "Aditya")[0])
+        since, _ = open_story("121712002026.00", "snowy_aditya_p1")
+        app, tts = pid(PKG), pid(TTS)
+        t = wait_for(since, app, want, 20)
+        ts = tracks(since)
+        print("\n== the-snowy-surprise with aditya:", describe(ts, app, tts))
+        check("Aditya's clip plays from the app", t is not None, f"want {want} frames")
+        check("no TTS track for Aditya", not any(x["pid"] == tts for x in ts.values()))
     crash = adb("logcat", "-b", "crash", "-d").strip()
     check("no crash", not crash, crash[:1500])
     print(f"\n{sum(ok for _, ok in results)}/{len(results)} checks passed")

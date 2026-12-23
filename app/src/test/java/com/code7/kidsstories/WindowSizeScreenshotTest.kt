@@ -17,8 +17,6 @@ import com.code7.kidsstories.content.Kit
 import com.code7.kidsstories.content.Story
 import com.code7.kidsstories.help.HelpTimings
 import com.code7.kidsstories.home.HomeScreen
-import com.code7.kidsstories.home.shelf
-import com.code7.kidsstories.home.todayStory
 import com.code7.kidsstories.narration.Narrator
 import com.code7.kidsstories.player.LocalAnimateScene
 import com.code7.kidsstories.player.StoryScreen
@@ -66,12 +64,12 @@ class WindowSizeScreenshotTest {
     }
 
     private fun renderHome() {
-        val today = checkNotNull(todayStory(stories, EPOCH_DAY))
+        val today = stories.first { it.id == "pips-big-paddle" }
         rule.setContent {
             HomeScreen(
                 kit = kit,
                 today = today,
-                shelf = shelf(stories, setOf("goodnight-bo", "the-snowy-surprise")),
+                shelf = stories.filter { it.id in setOf("goodnight-bo", "the-snowy-surprise") },
                 childName = "Aditi",
                 sounds = NoSounds,
                 onOpenStory = {},
@@ -234,7 +232,6 @@ class WindowSizeScreenshotTest {
     }
 
     private companion object {
-        const val EPOCH_DAY = 20_002L
         val EPSILON_DP = 0.5.dp
     }
 }

@@ -34,7 +34,11 @@ tap() { printf -- '- tapOn:\n    %s\n    waitToSettleTimeoutMs: 500\n    retryTa
   tap "point: \"$POINT\""; wait_s 3000
 } > tap.yaml
 xcrun simctl terminate "$U" $B 2>/dev/null; xcrun simctl uninstall "$U" $B 2>/dev/null; xcrun simctl install "$U" "$APP"
-SIMCTL_CHILD_KS_DAY_SHIFT=$SHIFT xcrun simctl launch "$U" $B > /dev/null; sleep 6
+# One story a day (task 1959): launch on each day from 0 up to SHIFT so the app unlocks the stories in order.
+for d in $(seq 0 "$SHIFT"); do
+  xcrun simctl terminate "$U" $B 2>/dev/null
+  SIMCTL_CHILD_KS_DAY_SHIFT=$d xcrun simctl launch "$U" $B > /dev/null; sleep 6
+done
 xcrun simctl spawn "$U" log stream --style compact --level debug --predicate 'process == "iosApp"' > log.txt 2>&1 &
 LP=$!; sleep 1
 maestro --device "$U" test tap.yaml > maestro.log 2>&1; rc=$?; echo "maestro exit $rc"

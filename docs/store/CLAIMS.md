@@ -1,0 +1,34 @@
+# What the listings claim, and the file that proves it
+
+Task 1990. Each row is a sentence (or idea) in `texts.json`. The listing itself carries no file names. "In 1.0" says whether the claim depends on work that is planned but not merged on 2026-12-22 (read `docs/PLAN.md`); those rows must be re-checked at task 1994 (release candidate) with the real build.
+
+| Claim in the listing | Proof (file) | In 1.0? |
+|---|---|---|
+| Your child helps on every page: tap, find, count, rub, drag, pick a friend | `kit/kit.json` `help_types`; one `help` per page in `stories/samples/*.json`; `shared/src/commonMain/kotlin/com/code7/kidsstories/help/*Moment.kt` | Yes (built) |
+| "Three bells need counting", "a lantern needs dimming", "a friend is hiding" | `stories/samples/the-snowy-surprise.json` (count, bell, 3), `goodnight-bo.json` (lantern dim, `engine/StoryEngine.kt`), `help/FindMoment.kt` | Yes. Re-check if 1984 changes the bundled stories |
+| If your child waits, the page helps itself | `help/HelpMoment.kt` (`autoMs = 16_000`), `help/HelpHost.kt` | Yes |
+| Pick a friend and the story goes a different way; every ending is happy | `help/ChooseMoment.kt`, `engine/Paths.kt`; two forks per story (`docs/STORY_FORMAT.md`) | Yes. "Every ending is happy" is a story rule (`tools/validate_story.py`), not code |
+| A warm voice reads each story aloud, words light up, tap a word to hear it | `narration/ClipNarrator.kt`, bundled clips in `shared/src/commonMain/composeResources/files/voice/`, `card/StoryCard.kt` (`onWordTap`), `player/StoryScreen.kt` | Yes. UNVERIFIED that the clips for 1.0 hold no real child's name: task 1984 and 1558 (clips with a child's name were rendered for one family) |
+| Tap, pet or tickle a friend | `friends/FriendLife.kt` (tap reaction, hold = pet, rub) | Yes |
+| Animal Friends book fills in as your child meets them | `end/FriendsBook.kt`, `progress/ProgressStore.kt` | Yes. The book shows non-public friends tagged "Family" until 1984 removes them; do not take a screenshot of it before then |
+| A story to open each day, gift box, tomorrow's silhouette, shelf of stories read | `home/HomeScreen.kt`, `home/HomeModel.kt`, `pack/DailySchedule.kt`, `docs/PACK_FORMAT.md` section 5 | **Depends on #1962** (publish the pilot pack). The app code is merged (#1959, #1960). With only the three bundled stories there is nothing new each day. If the pack is not live at 1.0, drop the "new story each day" sentences in the promotional text, description and What's New |
+| Some stories are for the end of the day: read more slowly, sleepy animals, screen dims | `stories/samples/goodnight-bo.json` (`mode: bedtime`), `narration/ClipNarrator.kt` (`BEDTIME_COMMON_RATE = 0.85f`), `end/EndScreen.kt` (dim after a bedtime story), `help/` bedtime variants. This is a property of a story. There is no setting | Yes |
+| Free; no ads, purchases, subscriptions or accounts | `docs/PLAN.md` Decisions (free, no purchases or ads); `app/src/main/AndroidManifest.xml` (no billing, no ads SDK); no sign-in code | Yes. Audit at 1994 (G4 in `docs/STORE_COMPLIANCE.md`) |
+| Child's name, if typed in, and play stay on the device | `settings/AppSettings.kt` (DataStore), `settings/PersistentProgressStore.kt`; privacy page "What stays on the device" | Yes. The store version must start with no name ("friend"): task 1984 |
+| Downloads new stories from a public web page; can be switched off or limited to Wi-Fi | `settings/SettingsScreen.kt` ("Download stories", "Wi-Fi only"), `settings/StoryDownloads.kt`, `pack/PackTransport.kt`, `docs/PACK_FORMAT.md` section 8. On by default (agent07, after #1985); Wi-Fi only on by default (`settings/AppSettings.kt`) | Yes |
+| Grown-up area behind a lock: hold three seconds, answer a question | `settings/GrownUpGate.kt`, `settings/GateMath.kt` (two-digit multiplication, new each time) | Yes |
+| Children see no links and no store | The only link out is "Privacy policy" in `settings/AboutScreen.kt`, behind the gate. No purchase code | Yes |
+| Three stories are inside the app and work without internet | `docs/PACK_FORMAT.md` rule 1; `stories/samples/edited/` (goodnight-bo, pips-big-paddle, the-snowy-surprise) | Yes. Re-check the count after 1984 |
+| Stories written with AI help and checked by people; no chatbot; voice is computer-made | `settings/AboutScreen.kt` (`AboutInfo.STORIES_AI`, `VOICE_AI`) and `docs/STORE_COMPLIANCE.md` section 4. The listing uses the same words | Yes. The art line is left out until the art source is decided (#1348) |
+| Made for tablets, in landscape | `iosApp/project.yml` (`TARGETED_DEVICE_FAMILY: "2"`, iPad only), `app/src/main/AndroidManifest.xml` (`sensorLandscape`), `docs/PLAN.md` | iPad: yes. Google says "tablets" only: phones are #1987 (UNVERIFIED) |
+| No camera, microphone, location, contacts or notifications | `app/src/main/AndroidManifest.xml` (only `INTERNET` and `ACCESS_NETWORK_STATE`), `iosApp/iosApp/Info.plist`, `iosApp/iosApp/PrivacyInfo.xcprivacy` | Yes. Re-run the merged-manifest audit at 1994 |
+
+## Left out on purpose
+
+- The children's names, Matt and Misha, family stories and the family pack (not in the store version; `docs/PLAN.md`).
+- The MIT license and the open-source repository.
+- Any "educational", learning, school-readiness or development claim, and any age-benefit claim. We cannot prove one.
+- "COPPA compliant" and any other legal-compliance claim. The checker (`tools/check_store_texts.py`) rejects these words.
+- "Bedtime mode" as a setting.
+- The art source (#1348 is open).
+- Phones, Fire tablets, the Play Age Signals and Declared Age Range APIs.

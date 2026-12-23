@@ -1,0 +1,65 @@
+{
+ "brief": "olive-picnic.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 121,
+   "usage": {
+    "completion_tokens": 10596,
+    "prompt_tokens": 3187,
+    "total_tokens": 13783,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p2: say line must be 'Hoo-hoo!' for olive",
+    "page p7a: say line must be 'Thump-thump!' for bo"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 249,
+   "usage": {
+    "completion_tokens": 2699,
+    "prompt_tokens": 5565,
+    "total_tokens": 8264,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p2: say line must be 'Hoo-hoo!' for olive",
+    "page p7a: say line must be 'Thump-thump!' for bo"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair2",
+   "seconds": 313,
+   "usage": {
+    "completion_tokens": 3846,
+    "prompt_tokens": 7943,
+    "total_tokens": 11789,
+    "prompt_tokens_details": {
+     "cached_tokens": 5561
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "carried": [
+  "p4a: hazel",
+  "p4a: bo",
+  "p4b: luna",
+  "p4b: bo"
+ ],
+ "result": "ok",
+ "total_seconds": 683
+}

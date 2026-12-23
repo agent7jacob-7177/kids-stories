@@ -1,0 +1,547 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "bo-a-helping-paw",
+ "title": "Bo's Big Snow Fort",
+ "pack": "public",
+ "mode": "day",
+ "setting": "snowy-hill",
+ "theme": "It is brave to ask for help, and friends like helping.",
+ "refrain": "They push the snow and make it tall.",
+ "cast": [
+  "bo",
+  "luna",
+  "hazel",
+  "olive"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bell",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Bo stands by the hill. He wants a big snow fort.",
+   "help": {
+    "type": "count",
+    "kind": "bell",
+    "n": 2,
+    "prompt": "How many little bells do you see?",
+    "after": "Two shiny bells, ready to ring."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Bo needs a warm scarf.",
+   "help": {
+    "type": "drag",
+    "item": "scarf",
+    "to": "bo",
+    "prompt": "Can you drag the scarf to Bo?",
+    "after": "The scarf slides closer. Now Bo feels ready."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The fort feels too heavy. Bo needs help.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who does Bo ask first?",
+    "options": [
+     {
+      "who": "luna",
+      "label": "Luna the wolf pup",
+      "next": "p4a"
+     },
+     {
+      "who": "hazel",
+      "label": "Hazel the hedgehog",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Luna hops over quickly. She helps Bo build.",
+   "help": {
+    "type": "say",
+    "target": "luna",
+    "line": "Awoo!",
+    "prompt": "What sound does Luna make?",
+    "after": "\"Awoo!\" Luna is happy to help."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Hazel waddles over slowly. She shares her snacks.",
+   "help": {
+    "type": "rub",
+    "target": "hazel",
+    "prompt": "Can you rub Hazel’s little nose?",
+    "after": "She smiles and gives a happy snuffle."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Friends gather by the hilltop. They start to play.",
+   "help": {
+    "type": "find",
+    "target": "bo",
+    "hide_in": "snow-pile",
+    "prompt": "Can you tap the snow pile to find Bo?",
+    "after": "Bo pops out with a big smile."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "They build a snowman beside the hill. They push the snow and make it tall.",
+   "help": {
+    "type": "say",
+    "target": "bo",
+    "line": "Thump-thump!",
+    "prompt": "What sound does Bo make?",
+    "after": "\"Thump-thump!\" Bo feels brave and strong."
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Bo shares the gift. They say thank you.",
+   "help": {
+    "type": "drag",
+    "item": "gift",
+    "to": "bo",
+    "prompt": "Can you drag the gift to Bo?",
+    "after": "The gift lands softly in the snow."
+   },
+   "next": "p8"
+  },
+  {
+   "id": "p8",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The fort is ready! Hazel waves goodbye. Bo looks up at the sky.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins the fun now?",
+    "options": [
+     {
+      "who": "olive",
+      "label": "Olive the owl",
+      "next": "p9a"
+     },
+     {
+      "who": "luna",
+      "label": "Luna the wolf pup",
+      "next": "p9b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p9a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive flies down from the sky. They push the snow and make it tall.",
+   "help": {
+    "type": "say",
+    "target": "olive",
+    "line": "Hoo-hoo!",
+    "prompt": "What sound does Olive make?",
+    "after": "\"Hoo-hoo!\" Olive brings the perfect gift."
+   },
+   "end": true
+  },
+  {
+   "id": "p9b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Luna hops up the hill. They push the snow and make it tall.",
+   "help": {
+    "type": "rub",
+    "target": "luna",
+    "prompt": "Can you rub Luna's happy paws?",
+    "after": "She curls up warm and cozy."
+   },
+   "end": true
+  }
+ ]
+}

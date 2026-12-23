@@ -1,0 +1,28 @@
+{
+ "brief": "hazel-tidy-up.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 198,
+   "usage": {
+    "completion_tokens": 11661,
+    "prompt_tokens": 3202,
+    "total_tokens": 14863,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "carried": [
+  "p7a: luna",
+  "p7a: pip",
+  "p7b: pip"
+ ],
+ "result": "ok",
+ "total_seconds": 198
+}

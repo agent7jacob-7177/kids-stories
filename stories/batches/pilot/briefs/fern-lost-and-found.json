@@ -1,0 +1,33 @@
+{
+ "id": "fern-lost-and-found",
+ "pack": "public",
+ "mode": "day",
+ "setting": "pond",
+ "season": "summer",
+ "theme_key": "something-lost",
+ "theme": "Looking carefully, together, finds things.",
+ "hero": "fern",
+ "cast": [
+  "fern",
+  "luna",
+  "hazel",
+  "pip"
+ ],
+ "premise": "Fern cannot find a favorite thing, and friends help look in one place after another. It is summer. Friends: Fern the frog (she), Luna the wolf pup (she), Hazel the hedgehog (she), Pip the duckling (she). It can start by day and end at sunset.",
+ "help_types": [
+  "say",
+  "tap",
+  "drag",
+  "count",
+  "rub"
+ ],
+ "choices": [
+  "First choice: who helps Fern first, Luna or Hazel. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Fern at the end, Pip or Luna. Each one brings a different ending."
+ ],
+ "props": [
+  "bush",
+  "flower"
+ ],
+ "ideas": "Use these help types besides the two choices: say, tap, drag, count, rub. Things that fit: bush, flower. Write American English."
+}

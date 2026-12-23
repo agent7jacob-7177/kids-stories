@@ -1,0 +1,30 @@
+{
+ "id": "bo-a-helping-paw",
+ "pack": "public",
+ "mode": "day",
+ "setting": "snowy-hill",
+ "season": "winter",
+ "theme_key": "asking-for-help",
+ "theme": "It is brave to ask for help, and friends like helping.",
+ "hero": "bo",
+ "cast": [
+  "bo",
+  "luna",
+  "hazel",
+  "olive"
+ ],
+ "premise": "Bo wants to do one thing that feels too big to do alone. It is winter. Friends: Bo the bunny (he), Luna the wolf pup (she), Hazel the hedgehog (she), Olive the owl (she). Every page is at day.",
+ "help_types": [
+  "drag",
+  "say",
+  "rub",
+  "count",
+  "find"
+ ],
+ "choices": [
+  "First choice: who helps Bo first, Luna or Hazel. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Bo at the end, Olive or Luna. Each one brings a different ending."
+ ],
+ "props": [],
+ "ideas": "Use these help types besides the two choices: drag, say, rub, count, find. Hiding places here: snow-pile. Write American English."
+}

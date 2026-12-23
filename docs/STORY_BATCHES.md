@@ -75,6 +75,20 @@ Measured on the two trial stories (`stories/batches/trial`), with the local mode
 An earlier hazel draft (149 s, passed first try) was thrown away after it showed the hiding-prop problem above.
 
 The trial's text edit was done by hand inside the task's own Sonnet session (33 s for both stories, after the drafts
-had been read). **UNVERIFIED:** the time, usage and cost of `edit_batch.py run`, which has only been tested with a
-stand-in for the CLI. The first real batch records them in `edit_log.json`; `cost_usd` there is the CLI's list-price
-figure, not a charge to a subscription.
+had been read).
+
+**The pilot (`stories/batches/pilot`, 10 stories, 2026-12-22).** Drafts: 198 s to 1052 s each, 91 minutes for the ten
+that passed plus one failed first try, $0. Text edit of all ten with Claude Sonnet: 315 s in one run, 1.10 at the
+CLI's list price (0.11 a story), which is not a charge to a subscription.
+
+What the person who read them still had to fix, and what now prevents it:
+
+| Found | Now |
+|---|---|
+| Two stories used a word on the checker's list | the checker (it already failed them) |
+| Stars went from 5 to 1, or 4 to 0, as night fell | the checker warns |
+| A star sat on the sun on counting pages; the blanket stood behind the tree, the snowman or the lantern | fixed places in `prototype/src/art.js` |
+| An acorn to drag was behind the leaf pile | the drafter lists small things last, so they are drawn in front |
+| Apples "all around" in the words, but on the tree in the picture (apples always hang on the pond's tree) | look for it on the storyboard |
+| A blanket missing for two pages; a friend gone without a word | look for it on the storyboard |
+| A scarf or present that was given lies on the ground again on the next page | app change, its own task |

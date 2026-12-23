@@ -1,0 +1,32 @@
+{
+ "id": "olive-star-count",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "forest",
+ "season": "autumn",
+ "theme_key": "counting-stars",
+ "theme": "Saying good night to the sky.",
+ "hero": "olive",
+ "cast": [
+  "olive",
+  "fern",
+  "hazel",
+  "bo"
+ ],
+ "premise": "Olive wants to say good night to the stars before sleeping. It is autumn. Friends: Olive the owl (she), Fern the frog (she), Hazel the hedgehog (she), Bo the bunny (he). It starts at sunset and ends at night.",
+ "help_types": [
+  "say",
+  "count",
+  "rub",
+  "color",
+  "find"
+ ],
+ "choices": [
+  "First choice: who helps Olive first, Fern or Hazel. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Olive at the end, Bo or Fern. Each one brings a different ending."
+ ],
+ "props": [
+  "star"
+ ],
+ "ideas": "Use these help types besides the two choices: say, count, rub, color, find. Things that fit: star. Hiding places here: bush, leaf-pile, log. Write American English."
+}

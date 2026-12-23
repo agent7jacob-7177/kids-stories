@@ -1,0 +1,585 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "fern-sleepy-time",
+ "title": "Fern's Quiet Night",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "forest",
+ "theme": "Winding down for sleep, one calm step at a time.",
+ "refrain": "Soft and slow, the day is done.",
+ "cast": [
+  "fern",
+  "pip",
+  "tully",
+  "luna"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Fern hops by the old oak tree. She feels wide awake. Soft and slow, the day is done.",
+   "help": {
+    "type": "tap",
+    "target": "lantern",
+    "prompt": "Can you tap the glowing lantern?",
+    "after": "A soft glow lights up the path."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pip and Tully want to help Fern rest. Who should help first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who should help Fern first?",
+    "options": [
+     {
+      "who": "pip",
+      "label": "Pip the duckling",
+      "next": "p3a"
+     },
+     {
+      "who": "tully",
+      "label": "Tully the turtle",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pip brings a soft blanket to the mossy log. She wants to keep her friend warm.",
+   "help": {
+    "type": "drag",
+    "item": "blanket",
+    "to": "fern",
+    "prompt": "Can you drag the blanket to Fern?",
+    "after": "Pip wraps the blanket around Fern."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Tully points to the sky. He wants to count the bright lights.",
+   "help": {
+    "type": "count",
+    "kind": "star",
+    "n": 4,
+    "prompt": "How many little stars do you see?",
+    "after": "Four stars twinkle above the trees."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Fern feels cozy and calm. She closes her eyes for a moment. Soft and slow, the day is done.",
+   "help": {
+    "type": "find",
+    "target": "pip",
+    "hide_in": "bush",
+    "prompt": "Can you tap the bush to find your friend?",
+    "after": "Pip peeks out and gives a happy hug."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     }
+    ]
+   },
+   "text": "The quiet forest waits for a little sound. She hears a gentle noise.",
+   "help": {
+    "type": "say",
+    "target": "fern",
+    "line": "Ribbit!",
+    "prompt": "Can you tap Fern to hear her little sound?",
+    "after": "She whispers, Ribbit! and yawns big."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     }
+    ]
+   },
+   "text": "It is time to rest. Who will stay with Fern?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will stay with Fern?",
+    "options": [
+     {
+      "who": "luna",
+      "label": "Luna the wolf pup",
+      "next": "p7a"
+     },
+     {
+      "who": "pip",
+      "label": "Pip the duckling",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Luna curls up beside the cozy log. She brings calm to the forest.",
+   "help": {
+    "type": "tap",
+    "target": "luna",
+    "prompt": "Can you tap Luna to say good night?",
+    "after": "She closes her eyes and whispers, Good night."
+   },
+   "next": "p8a"
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Pip snuggles close to the soft blanket. She brings warmth to the moss.",
+   "help": {
+    "type": "tap",
+    "target": "pip",
+    "prompt": "Can you tap Pip to say good night?",
+    "after": "She tucks in her wings and whispers, Good night."
+   },
+   "next": "p8b"
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Luna breathes slow and steady. Soft and slow, the day is done.",
+   "help": {
+    "type": "tap",
+    "target": "fern",
+    "prompt": "Can you tap Fern to say good night?",
+    "after": "She smiles and drifts off to sleep."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Pip breathes slow and steady. Soft and slow, the day is done.",
+   "help": {
+    "type": "tap",
+    "target": "fern",
+    "prompt": "Can you tap Fern to say good night?",
+    "after": "She smiles and drifts off to sleep."
+   },
+   "end": true
+  }
+ ]
+}

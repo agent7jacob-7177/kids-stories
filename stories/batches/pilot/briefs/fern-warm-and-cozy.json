@@ -1,0 +1,33 @@
+{
+ "id": "fern-warm-and-cozy",
+ "pack": "public",
+ "mode": "day",
+ "setting": "snowy-hill",
+ "season": "winter",
+ "theme_key": "warming-up",
+ "theme": "Friends keep each other warm.",
+ "hero": "fern",
+ "cast": [
+  "fern",
+  "bo",
+  "olive",
+  "hazel"
+ ],
+ "premise": "Fern has chilly paws, and friends help with warm things one at a time. It is winter. Friends: Fern the frog (she), Bo the bunny (he), Olive the owl (she), Hazel the hedgehog (she). Every page is at day.",
+ "help_types": [
+  "rub",
+  "tap",
+  "count",
+  "color",
+  "say"
+ ],
+ "choices": [
+  "First choice: who helps Fern first, Bo or Olive. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Fern at the end, Hazel or Bo. Each one brings a different ending."
+ ],
+ "props": [
+  "blanket",
+  "scarf"
+ ],
+ "ideas": "Use these help types besides the two choices: rub, tap, count, color, say. Things that fit: blanket, scarf. Write American English."
+}

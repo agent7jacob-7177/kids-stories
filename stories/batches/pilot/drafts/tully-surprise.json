@@ -1,0 +1,599 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "tully-surprise",
+ "title": "Tully's Surprise",
+ "pack": "public",
+ "mode": "day",
+ "setting": "forest",
+ "theme": "Making something kind for a friend feels good.",
+ "refrain": "A little gift, with a happy heart!",
+ "cast": [
+  "tully",
+  "olive",
+  "hazel",
+  "luna"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Tully wants to make a surprise. A little gift, with a happy heart!",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "red",
+     "blue",
+     "yellow"
+    ],
+    "prompt": "Can you pick a color for the blanket?",
+    "after": "A {color} blanket, nice and warm!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Tully needs a helper for the surprise.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will help Tully first?",
+    "options": [
+     {
+      "who": "olive",
+      "label": "Olive the owl",
+      "next": "p2a"
+     },
+     {
+      "who": "hazel",
+      "label": "Hazel the hedgehog",
+      "next": "p2b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive swoops down. 'Hoo-hoo! I will find Tully!'",
+   "help": {
+    "type": "find",
+    "target": "tully",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you find Tully in the leaf pile?",
+    "after": "There he is! Tully pops out!"
+   },
+   "next": "p3a"
+  },
+  {
+   "id": "p2b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Hazel rolls over. 'Snuffle-snuffle! I will find Tully!'",
+   "help": {
+    "type": "find",
+    "target": "tully",
+    "hide_in": "log",
+    "prompt": "Can you find Tully behind the log?",
+    "after": "There he is! Tully pops out!"
+   },
+   "next": "p3b"
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive helps Tully place the acorn on the blanket. A little gift, with a happy heart!",
+   "help": {
+    "type": "drag",
+    "item": "acorn",
+    "to": "blanket",
+    "prompt": "Can you drag the acorn to the blanket?",
+    "after": "The acorn sits on the blanket!"
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Hazel helps Tully place the flower on the blanket. A little gift, with a happy heart!",
+   "help": {
+    "type": "rub",
+    "target": "flower",
+    "prompt": "Can you rub the flower to make it shine?",
+    "after": "The flower shines bright and warm!"
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The surprise is ready! Tully waits for a friend. Who should join now?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who should join Tully now?",
+    "options": [
+     {
+      "who": "luna",
+      "label": "Luna the wolf pup",
+      "next": "p4a"
+     },
+     {
+      "who": "olive",
+      "label": "Olive the owl",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Luna trots over with a big smile. 'Awoo! I love surprises!'",
+   "help": {
+    "type": "say",
+    "target": "luna",
+    "line": "Awoo!",
+    "prompt": "Can you make Luna say her sound?",
+    "after": "Luna says 'Awoo!' with joy!"
+   },
+   "next": "p5a"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive lands softly. 'Hoo-hoo! I am here to help!'",
+   "help": {
+    "type": "say",
+    "target": "olive",
+    "line": "Hoo-hoo!",
+    "prompt": "Can you make Olive say her sound?",
+    "after": "Olive says 'Hoo-hoo!' with joy!"
+   },
+   "next": "p5b"
+  },
+  {
+   "id": "p5a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Luna gets the surprise. A little gift, with a happy heart!",
+   "help": {
+    "type": "rub",
+    "target": "blanket",
+    "prompt": "Can you rub the blanket to show the gift?",
+    "after": "The gift is ready for the friend!"
+   },
+   "end": true
+  },
+  {
+   "id": "p5b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive gets the surprise. A little gift, with a happy heart!",
+   "help": {
+    "type": "rub",
+    "target": "blanket",
+    "prompt": "Can you rub the blanket to show the gift?",
+    "after": "The gift is ready for the friend!"
+   },
+   "end": true
+  }
+ ]
+}

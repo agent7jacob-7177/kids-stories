@@ -1,0 +1,85 @@
+{
+ "brief": "tully-counting-walk.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 246,
+   "usage": {
+    "completion_tokens": 14777,
+    "prompt_tokens": 3214,
+    "total_tokens": 17991,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4b: drag item 'stone' must be a draggable prop on the page",
+    "page p5: prop scarf not available in pond",
+    "page p6: prop scarf not available in pond",
+    "page p7: pip and olive share spot 'right'",
+    "page p7: prop scarf not available in pond",
+    "page p8a: prop scarf not available in pond",
+    "page p8b: prop scarf not available in pond"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 231,
+   "usage": {
+    "completion_tokens": 16000,
+    "prompt_tokens": 6865,
+    "total_tokens": 22865,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "length",
+   "errors": [
+    "not valid JSON: Expecting value: line 1 column 1 (char 0)"
+   ]
+  },
+  {
+   "kind": "repair2",
+   "seconds": 486,
+   "usage": {
+    "completion_tokens": 9794,
+    "prompt_tokens": 6928,
+    "total_tokens": 16722,
+    "prompt_tokens_details": {
+     "cached_tokens": 6861
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p6: find target 'pip' must be a friend with spot 'hidden' on the page"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair3",
+   "seconds": 89,
+   "usage": {
+    "completion_tokens": 4214,
+    "prompt_tokens": 10476,
+    "total_tokens": 14690,
+    "prompt_tokens_details": {
+     "cached_tokens": 6924
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "carried": [
+  "p8a: fern",
+  "p8a: olive",
+  "p8b: olive",
+  "p8b: pip"
+ ],
+ "result": "ok",
+ "total_seconds": 1052
+}

@@ -1,0 +1,80 @@
+{
+ "brief": "fern-sleepy-time.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 483,
+   "usage": {
+    "completion_tokens": 12372,
+    "prompt_tokens": 3211,
+    "total_tokens": 15583,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p8a: help.prompt must be a question ending with '?'",
+    "page p8a: help.after missing",
+    "page p8a: help.type None not in ['choose', 'color', 'count', 'drag', 'find', 'rub', 'say', 'tap']",
+    "page p8b: help.prompt must be a question ending with '?'",
+    "page p8b: help.after missing",
+    "page p8b: help.type None not in ['choose', 'color', 'count', 'drag', 'find', 'rub', 'say', 'tap']"
+   ],
+   "warnings": [
+    "page p4: page text does not name the help target or its hiding place",
+    "page p5: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 115,
+   "usage": {
+    "completion_tokens": 8635,
+    "prompt_tokens": 6348,
+    "total_tokens": 14983,
+    "prompt_tokens_details": {
+     "cached_tokens": 3207
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p4: page text does not name the help target or its hiding place",
+    "page p5: page text does not name the help target or its hiding place",
+    "page p8a: page text does not name the help target or its hiding place",
+    "page p8b: page text does not name the help target or its hiding place",
+    "same help type 'tap' twice in a row (at p8a)",
+    "same help type 'tap' twice in a row (at p8b)",
+    "same help type 'tap' twice in a row (at p8a)",
+    "same help type 'tap' twice in a row (at p8b)"
+   ]
+  }
+ ],
+ "carried": [
+  "p3a: tully",
+  "p3a: bush",
+  "p3b: bush",
+  "p4: tully",
+  "p5: pip",
+  "p5: tully",
+  "p5: bush",
+  "p6: log",
+  "p6: bush",
+  "p7a: pip",
+  "p7a: log",
+  "p7a: bush",
+  "p7b: luna",
+  "p7b: log",
+  "p7b: bush",
+  "p8a: pip",
+  "p8a: log",
+  "p8a: bush",
+  "p8b: luna",
+  "p8b: log",
+  "p8b: bush"
+ ],
+ "result": "ok",
+ "total_seconds": 598
+}

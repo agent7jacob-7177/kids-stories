@@ -1,0 +1,17 @@
+{
+ "format": "kids-stories-plan/1",
+ "batch": "pilot",
+ "seed": 1,
+ "stories": [
+  "olive-picnic",
+  "fern-sleepy-time",
+  "tully-counting-walk",
+  "hazel-tidy-up",
+  "olive-star-count",
+  "fern-lost-and-found",
+  "tully-surprise",
+  "pip-cozy-bed",
+  "fern-warm-and-cozy",
+  "bo-a-helping-paw"
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "olive-picnic",
+ "pack": "public",
+ "mode": "day",
+ "setting": "snowy-hill",
+ "season": "winter",
+ "theme_key": "sharing-a-snack",
+ "theme": "Sharing makes a snack taste better.",
+ "hero": "olive",
+ "cast": [
+  "olive",
+  "luna",
+  "hazel",
+  "bo"
+ ],
+ "premise": "Olive has a few cookies and wants everyone to have one. It is winter. Friends: Olive the owl (she), Luna the wolf pup (she), Hazel the hedgehog (she), Bo the bunny (he). Every page is at day.",
+ "help_types": [
+  "say",
+  "count",
+  "color",
+  "drag",
+  "find"
+ ],
+ "choices": [
+  "First choice: who helps Olive first, Luna or Hazel. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Olive at the end, Bo or Luna. Each one brings a different ending."
+ ],
+ "props": [
+  "cookie"
+ ],
+ "ideas": "Use these help types besides the two choices: say, count, color, drag, find. Things that fit: cookie. Hiding places here: snow-pile. Write American English."
+}

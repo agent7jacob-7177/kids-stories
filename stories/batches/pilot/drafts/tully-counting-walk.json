@@ -1,0 +1,574 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "tully-counting-walk",
+ "title": "Tully's Counting Walk",
+ "pack": "public",
+ "mode": "day",
+ "setting": "pond",
+ "theme": "Noticing small things is fun.",
+ "refrain": "Slow and steady, Tully looks around.",
+ "cast": [
+  "tully",
+  "fern",
+  "olive",
+  "pip"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "lily-pad",
+      "count": 2
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Tully takes a slow walk. The pond is bright.",
+   "help": {
+    "type": "count",
+    "kind": "apple",
+    "n": 3,
+    "prompt": "How many red apples do you see?",
+    "after": "Tully counts three apples."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "lily-pad",
+      "count": 2
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Fern wants to play hide and seek. Slow and steady, Tully looks around.",
+   "help": {
+    "type": "find",
+    "target": "fern",
+    "hide_in": "bush",
+    "prompt": "Can you tap the bush to find Fern?",
+    "after": "Fern pops out and waves!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "lily-pad",
+      "count": 2
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Tully needs a friend to help. Who will he ask?",
+   "help": {
+    "type": "choose",
+    "prompt": "Which friend will he choose?",
+    "options": [
+     {
+      "who": "fern",
+      "label": "a green frog",
+      "next": "p4a"
+     },
+     {
+      "who": "olive",
+      "label": "a wise owl",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "lily-pad",
+      "count": 2
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Fern hops to a lily pad. She likes to sing.",
+   "help": {
+    "type": "say",
+    "target": "fern",
+    "line": "Ribbit!",
+    "prompt": "Can you tap Fern to hear her sound?",
+    "after": "Fern says Ribbit!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "lily-pad",
+      "count": 2
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive flies to an apple. She wants to move it.",
+   "help": {
+    "type": "drag",
+    "item": "apple",
+    "to": "olive",
+    "prompt": "Can you drag the apple to Olive?",
+    "after": "Olive moves the apple."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "lily-pad",
+      "count": 2
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Tully finds a soft blanket. Slow and steady, Tully looks around.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "Which color should Tully choose for the blanket?",
+    "after": "A {color} blanket, warm and cozy!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "lily-pad",
+      "count": 2
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Tully hears a rustle near the log. Who is hiding there?",
+   "help": {
+    "type": "find",
+    "target": "pip",
+    "hide_in": "log",
+    "prompt": "Can you tap the log to find Pip?",
+    "after": "Pip peeks out from the log!"
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "lily-pad",
+      "count": 2
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The sun begins to set. Tully wants company.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will join Tully for the walk home?",
+    "options": [
+     {
+      "who": "pip",
+      "label": "a little duckling",
+      "next": "p8a"
+     },
+     {
+      "who": "fern",
+      "label": "a hopping frog",
+      "next": "p8b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "lily-pad",
+      "count": 2
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pip waddles to Tully. Slow and steady, Tully looks around.",
+   "help": {
+    "type": "tap",
+    "target": "pip",
+    "prompt": "Can you tap Pip to say hello?",
+    "after": "Pip flaps her wings happily."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "lily-pad",
+      "count": 2
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Fern hops to Tully. Slow and steady, Tully looks around.",
+   "help": {
+    "type": "rub",
+    "target": "fern",
+    "prompt": "Can you rub Fern to say thank you?",
+    "after": "Fern smiles and rests her eyes."
+   },
+   "end": true
+  }
+ ]
+}

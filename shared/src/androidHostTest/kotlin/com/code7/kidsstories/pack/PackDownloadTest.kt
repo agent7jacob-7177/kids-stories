@@ -251,6 +251,8 @@ class PackDownloadTest {
         assertEquals(PackResult.Skipped(SkipReason.NEEDS_NEWER_APP), check())
         assertUntouched()
         assertEquals(1, server.seen.size, "only the index was asked for")
+        now += 2 * HOUR
+        assertEquals(PackResult.Skipped(SkipReason.NOT_DUE), check(), "it counts as the day's check")
     }
 
     @Test
@@ -539,6 +541,38 @@ class PackDownloadTest {
         now += DAY
         assertEquals(PackResult.NotModified(), check())
         assertEquals(requests + 1, server.seen.size, "only the index")
+    }
+
+    @Test
+    fun `a broken replacement never removes the working copy and is not fetched again`() {
+        assertIs<PackResult.Updated>(check())
+        val before = store.readStoryText(STONES)
+        val path = "stories/$STONES.json"
+        server.files[path] = "{}".encodeToByteArray()
+        server.publish(rehash = true) { it.with("pack_version", 2) }
+        now += DAY
+        assertIs<PackResult.Updated>(check())
+        assertEquals(before, store.readStoryText(STONES))
+        assertEquals(listOf(STONES), store.visibleIds(3))
+
+        server.seen.clear()
+        now += DAY
+        assertIs<PackResult.NotModified>(check())
+        assertTrue(server.seen.none { it.path.endsWith(path) }, "a refused file is not downloaded again")
+    }
+
+    @Test
+    fun `a connection lost in a look-ahead story still delivers today's`() {
+        server.overrides["stories/$SPLASH.json"] = { ex -> ex.close() }
+        val result = check()
+        assertIs<PackResult.Updated>(result)
+        assertEquals(listOf(STONES), result.installedIds)
+        assertEquals(1, store.appliedIndex()?.packVersion)
+        assertEquals(listOf(STONES), store.visibleIds(3))
+
+        server.overrides.clear()
+        now += DAY
+        assertEquals(listOf(SPLASH), assertIs<PackResult.Updated>(check()).installedIds)
     }
 
     @Test

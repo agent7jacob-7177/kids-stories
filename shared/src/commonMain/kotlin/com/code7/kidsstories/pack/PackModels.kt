@@ -63,7 +63,10 @@ data class PackNarration(
     val clips: Map<String, PackClip>,
 )
 
-/** A story that is fully on disk (`installed.json`). A skipped story failed the device checks and is not retried. */
+/**
+ * A story that is fully on disk (`installed.json`). A [skipped] story failed the device checks and is not retried.
+ * When a replacement of a working copy fails those checks, the copy stays and the `rejected` hashes stop a retry.
+ */
 @Serializable
 data class InstalledStory(
     val id: String,
@@ -71,7 +74,17 @@ data class InstalledStory(
     @SerialName("narration_sha256") val narrationSha256: String? = null,
     val dir: String = "",
     val skipped: Boolean = false,
-)
+    @SerialName("rejected_story_sha256") val rejectedStorySha256: String? = null,
+    @SerialName("rejected_narration_sha256") val rejectedNarrationSha256: String? = null,
+) {
+    /** True when exactly these files are installed here, or were already refused. */
+    fun handles(
+        story: String?,
+        narration: String?,
+    ): Boolean =
+        (storySha256 == story && narrationSha256 == narration) ||
+            (rejectedStorySha256 != null && rejectedStorySha256 == story && rejectedNarrationSha256 == narration)
+}
 
 /** `installed.json`: the applied pack version and every story that is fully downloaded and checked. */
 @Serializable

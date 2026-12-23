@@ -156,6 +156,12 @@ class PackUpdater(
             index = parseIndex(body.bytes) ?: throw PackDataException("index does not parse")
             indexBytes = body.bytes
             fresh = true
+            val counted = PackMeta(lastCheckMs = now, lastAttemptMs = now, etag = meta.etag)
+            if (index.format != INDEX_FORMAT || !appMeets(appVersion, index.minAppVersion) ||
+                index.packVersion < (applied?.packVersion ?: 0)
+            ) {
+                store.saveMeta(counted) // a 200 counts as the day's check even when this app cannot use the index
+            }
             when {
                 index.format != INDEX_FORMAT -> return PackResult.Skipped(SkipReason.UNKNOWN_FORMAT)
                 !appMeets(appVersion, index.minAppVersion) -> return PackResult.Skipped(SkipReason.NEEDS_NEWER_APP)
@@ -178,13 +184,20 @@ class PackUpdater(
                 !entry.bundled && !entry.withdrawn && entry.story != null &&
                     entry.minAppVersion.let { it == null || appMeets(appVersion, it) }
             val have = state.find(entry.id)
-            val same =
-                have != null && have.storySha256 == entry.story?.sha256 &&
-                    have.narrationSha256 == entry.narration?.sha256
+            val same = have != null && have.handles(entry.story?.sha256, entry.narration?.sha256)
             if (!wanted || same || (!today && capReached)) continue
             if (pending >= PackLimits.MAX_PER_CHECK) break
             pending++
-            when (val outcome = installOne(entry, kit, state)) {
+            val outcome =
+                try {
+                    installOne(entry, kit, state)
+                } catch (e: PackNetworkException) {
+                    // Only a story due today may hold the index back (section 6.1 step 5).
+                    if (today) throw e else break
+                } catch (e: IOException) {
+                    if (today) throw e else break
+                }
+            when (outcome) {
                 is Outcome.Installed -> {
                     state = outcome.state
                     installedNow += entry.id
@@ -320,15 +333,14 @@ class PackUpdater(
         state: InstalledState,
         @Suppress("UNUSED_PARAMETER") why: String,
     ): Outcome {
-        val old = state.find(entry.id)
-        val next =
-            state.copy(
-                stories =
-                    state.stories.filter { it.id != entry.id } +
-                        InstalledStory(entry.id, entry.story!!.sha256, entry.narration?.sha256, "", skipped = true),
-            )
+        val working = state.find(entry.id)?.takeIf { !it.skipped }
+        val storySha = entry.story!!.sha256
+        val narrationSha = entry.narration?.sha256
+        val record =
+            working?.copy(rejectedStorySha256 = storySha, rejectedNarrationSha256 = narrationSha)
+                ?: InstalledStory(entry.id, storySha, narrationSha, "", skipped = true)
+        val next = state.copy(stories = state.stories.filter { it.id != entry.id } + record)
         store.saveInstalled(next)
-        if (old != null && old.dir.isNotEmpty()) store.deleteDir(old.dir)
         return Outcome.Skipped(next)
     }
 }

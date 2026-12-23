@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giggle Hollow: art options for the decision (#1348)</title>
+<style>
+  :root{--ink:#3b2f2f;--soft:#6b5b57;--line:#e7d9c4;--bg:#fffaf0;--card:#fff;--ok:#2e7d32;--warn:#b26a00;--bad:#b3261e;--acc:#2a6fb0}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:28px;margin:0 0 4px}h2{font-size:22px;margin:36px 0 10px}h3{font-size:18px;margin:0 0 6px}
+  p{margin:8px 0}a{color:var(--acc)}
+  .sub{color:var(--soft);margin:0 0 16px}
+  .rec{background:#eaf6ea;border:2px solid #8cc98f;border-radius:14px;padding:14px 18px;margin:18px 0}
+  .rec h2{margin:0 0 6px;font-size:21px}
+  .rec ol,.rec ul{margin:6px 0 6px 20px;padding:0}
+  .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 10px;margin-right:4px;background:#eee;color:#444}
+  .tag.ok{background:#dff1e0;color:var(--ok)}.tag.warn{background:#fdecd0;color:var(--warn)}.tag.bad{background:#fbe0de;color:var(--bad)}.tag.pend{background:#e5e8f5;color:#3c4a99}
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+  figure img,.ph{width:100%;height:auto;display:block;border-radius:8px;background:#f1ece2}
+  figcaption{font-size:14px;color:var(--soft);padding:6px 4px 2px}
+  .ph{aspect-ratio:1180/820;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;border:2px dashed #9aa3d6;background:#f0f2fb;color:#3c4a99;font-weight:600}
+  .ph.sm{aspect-ratio:1180/330}
+  /* the comparison grid: 4 columns on a wide screen, one stacked card per option on a phone */
+  .cmp{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+  .row{display:grid;grid-template-columns:150px repeat(4,1fr);border-top:1px solid var(--line)}
+  .row:first-child{border-top:0}
+  .row>div{padding:10px 12px;font-size:15px;border-left:1px solid var(--line)}
+  .row>div:first-child{border-left:0;font-weight:700;background:#faf3e4}
+  .row.head>div{font-weight:700;background:#faf3e4;font-size:16px}
+  .row.head>div:first-child{background:#faf3e4}
+  @media (max-width:860px){
+    .row,.row.head{display:block}
+    .row.head{display:none}
+    .row>div{border-left:0;border-top:1px dashed var(--line)}
+    .row>div:first-child{border-top:0;font-size:16px}
+    .row>div[data-o]::before{content:attr(data-o) ": ";font-weight:700;color:var(--acc)}
+  }
+  .small{font-size:14px;color:var(--soft)}
+  table.plain{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+  table.plain th,table.plain td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+  table.plain th{background:#faf3e4}
+  .scroll{overflow-x:auto}
+  code{background:#f3ead8;border-radius:4px;padding:0 4px;font-size:.92em}
+  .note{background:#fff4d6;border:1px solid #ecd28a;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px}
+  footer{margin-top:40px;color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Art options for Giggle Hollow</h1>
+<p class="sub">One page, the pond (Pip and Fern), four ways to make the whole kit. Prepared for the decision on #1348 (task 1963). Checked 2026-12-22. Anything marked <b>UNVERIFIED</b> could not be confirmed on the live source. Nothing was bought, and no account was made.</p>
+
+<section class="rec">
+  <h2>Recommendation: keep and polish A now. Try B only for the new friends, and only if the 3-pose test passes.</h2>
+  <ol>
+    <li><b>Final art for the store release (3 settings, 21 props, 7 friends): A, polished.</b> It costs no money, it already animates in the app, and we hold all the files. Nothing we found in C fits, and D costs $17,800 to $86,000, which is not $0.</li>
+    <li><b>The 5 new settings and about 11 new friends (the daily-story kit, #1967): decide after the B render.</b> If B's three poses of Pip come out as one character, B can draw new friends fast on our own GPU at no cash cost. If they do not, we draw them in the same vector style as A, by hand and in code. B's licence is clear (Apache-2.0), but see the copyright limit below.</li>
+    <li><b>D (an illustrator) stays the upgrade path</b> if Jacob later wants art that is clearly human-made and fully protectable, and has a budget. Ask for a fixed quote against the numbers below before any money is spent.</li>
+    <li><b>C (a bought pack) is not recommended.</b> The three real candidates cover none of Pip, Fern, Tully or Olive as layered parts, and the licences are either unclear or forbid taking art out of the app (details below).</li>
+  </ol>
+  <p class="small"><b>One thing to check first, before relying on "we own it":</b> the current art was drawn in code in this project, by AI agents as far as we can tell from the repo (<code>prototype/src/art.js</code>). In the US, art with little human authorship may not be copyrightable (see the limits section). A is therefore not guaranteed to be better protected than B. Polishing by hand and keeping a record of human edits helps. This is not legal advice.</p>
+</section>
+
+<h2>A. The pond page, as it is and polished</h2>
+<p>All three are rendered here from the repo's own art (<code>prototype/src/art.js</code>), by <code>render_a.py</code> in this folder. Pip is at the left of the pond and Fern in it.</p>
+<div class="shots">
+  <figure><img src="a-today.png" alt="The pond page in the flat vector art the app draws today, with Pip the duckling and Fern the frog"><figcaption><b>Today (the app's flat vector art).</b> Clean, consistent, no texture.</figcaption></figure>
+  <figure><img src="a-paper.png" alt="The same page with the prototype's paper pop-up look"><figcaption><b>Prototype's paper pop-up look.</b> Same drawings, with a rough edge and a drop shadow.</figcaption></figure>
+  <figure><img src="a-polished.png" alt="The same page polished: white paper edges, shadows that grow with depth, grass tufts in front, warm light"><figcaption><b>Polished by us.</b> White paper edge on every piece, shadows that grow with depth, grass in front, a warm light from the sun. Only filters and two layers were added, so it is about a day of work, not a redraw.</figcaption></figure>
+</div>
+<p class="small">What polish cannot do: the shapes stay simple. The friends are still one pose each with the eyes swapped, so it will not look as rich as a hand-painted book.</p>
+
+<h2>B. AI-drawn, one style, then clean-up</h2>
+<p><span class="tag pend">render pending</span> This run had no GPU. The exact prompts are in <a href="b-prompts.md"><code>b-prompts.md</code></a>. agent07 renders them on gpu:agent07 afterwards, and these slots show the pictures as soon as the files are in this folder.</p>
+<div class="shots">
+  <figure><img src="b-pond-clean.png" alt="B: the pond scene, AI-drawn and cleaned up" onerror="this.outerHTML='<div class=&quot;ph&quot;>Render pending: b-pond-clean.png<br>The pond scene, cleaned up</div>'"><figcaption>The pond scene (b-pond-clean.png). The raw render goes in b-pond-raw.png.</figcaption></figure>
+  <figure><img src="b-page.png" alt="B: Pip and Fern on the pond page" onerror="this.outerHTML='<div class=&quot;ph&quot;>Render pending: b-page.png<br>Pip and Fern on the pond page</div>'"><figcaption>Pip and Fern on the page (b-page.png), built from separate pieces.</figcaption></figure>
+</div>
+<p><b>Consistency check: three poses of Pip.</b> This is the test that decides B. The poses must read as one duckling: same shape, same colours, same beak, only the eyes and brows change.</p>
+<div class="shots">
+  <figure><img src="b-pip-happy.png" alt="B: Pip happy" onerror="this.outerHTML='<div class=&quot;ph&quot;>Render pending: b-pip-happy.png</div>'"><figcaption>Pip, happy</figcaption></figure>
+  <figure><img src="b-pip-sleepy.png" alt="B: Pip sleepy" onerror="this.outerHTML='<div class=&quot;ph&quot;>Render pending: b-pip-sleepy.png</div>'"><figcaption>Pip, sleepy</figcaption></figure>
+  <figure><img src="b-pip-worried.png" alt="B: Pip worried" onerror="this.outerHTML='<div class=&quot;ph&quot;>Render pending: b-pip-worried.png</div>'"><figcaption>Pip, worried</figcaption></figure>
+</div>
+<p><b>For comparison, Pip's three poses in A today</b> (the same drawing, with the eyes and brows swapped):</p>
+<figure><img src="a-poses.png" alt="Pip in A: happy, sleepy, worried"><figcaption>A: Pip happy, sleepy, worried.</figcaption></figure>
+
+<h3 style="margin-top:20px">Which model, and why (checked on the model pages 2026-12-22)</h3>
+<p><b>Recommended: FLUX.2 [klein] 4B</b>, with a style LoRA we train ourselves on art we own. The licence is Apache-2.0, the model card says about 13 GB of VRAM, and it edits from reference images, which is how the sleepy and worried poses are derived from the approved happy one. Cut-outs on a transparent background come from a small Apache-2.0 add-on, with background removal as the fallback. The fallback model is Z-Image-Turbo (Apache-2.0, 6B, the card says it fits 16 GB).</p>
+<div class="scroll"><table class="plain">
+<tr><th>Model</th><th>Fits 16 GB</th><th>Licence (model and outputs)</th><th>Verdict</th></tr>
+<tr><td><a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4B">FLUX.2 [klein] 4B</a></td><td>Yes, about 13 GB per the card</td><td>Apache-2.0. Weights open for commercial use. The model page did not restate the output terms (UNVERIFIED on the page; Apache-2.0 puts no claim on outputs).</td><td><span class="tag ok">Use</span></td></tr>
+<tr><td><a href="https://huggingface.co/Tongyi-MAI/Z-Image-Turbo">Z-Image-Turbo</a></td><td>Yes, per the card</td><td><a href="https://huggingface.co/Tongyi-MAI/Z-Image">Apache-2.0</a>. Output terms UNVERIFIED.</td><td><span class="tag ok">Fallback</span></td></tr>
+<tr><td><a href="https://huggingface.co/Qwen/Qwen-Image">Qwen-Image</a> and <a href="https://huggingface.co/Qwen/Qwen-Image-Layered">Layered</a></td><td>20B: only with FP8 or GGUF and offload. Fit UNVERIFIED.</td><td>Apache-2.0</td><td><span class="tag warn">Later</span> The layered version could split parts, if it fits.</td></tr>
+<tr><td><a href="https://huggingface.co/black-forest-labs/FLUX.1-schnell">FLUX.1 [schnell]</a></td><td>12B, needs fp8 or offload</td><td>Apache-2.0</td><td><span class="tag warn">Possible</span></td></tr>
+<tr><td><a href="https://huggingface.co/black-forest-labs/FLUX.1-dev">FLUX.1 [dev]</a>, FLUX.2 klein 9B</td><td>Yes</td><td>Non-commercial licence</td><td><span class="tag bad">No</span></td></tr>
+<tr><td><a href="https://huggingface.co/stabilityai/stable-diffusion-3.5-medium/blob/main/LICENSE.md">SD 3.5</a></td><td>Yes</td><td>Stability Community Licence: free under 1 million dollars a year, a licence needed above that</td><td><span class="tag warn">Avoid</span> a threshold we do not need.</td></tr>
+<tr><td><a href="https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md">SDXL</a></td><td>Yes</td><td>OpenRAIL++-M. The card and the licence text disagreed on "research only", which we could not resolve.</td><td><span class="tag warn">Avoid</span></td></tr>
+<tr><td><a href="https://huggingface.co/Kwai-Kolors/Kolors">Kolors</a></td><td>n/a</td><td>Commercial use needs registration with the maker</td><td><span class="tag bad">No</span></td></tr>
+</table></div>
+<p class="small">Helpers: BiRefNet background removal is MIT on its card, but whether that covers its weights is UNVERIFIED. rembg's default model needs a paid agreement for commercial use, so do not use its default. We found no kids-illustration LoRA with a verified commercial licence, so we recommend none: train our own. HiDream needs a Llama licence on top. Save a dated copy of each LICENSE file when the render is run. The FLUX.2 licence page returned a 404 for us.</p>
+<div class="note"><b>Risks to test in the render:</b> consistency across poses is unproven for this model; the transparent-background add-on is a small third-party project; every image must be checked as child-safe; and heavy hand clean-up is the part that makes B protectable (see the copyright limits).</div>
+
+<h2>C. A bought art pack: three real candidates</h2>
+<p>We checked live store pages. We did not copy or download any pack, and we show no pack images here, so use the links. <b>None is a good fit.</b> No pack we found has a duckling, frog, turtle, owl, bunny, hedgehog and wolf pup as layered parts in one style. Craftpix returned an error for us, and Envato, Creative Market, GraphicRiver, Vecteezy, Freepik, GameDevMarket and Adobe Stock were not reached, so a better pack may exist (UNVERIFIED).</p>
+<div class="scroll"><table class="plain">
+<tr><th></th><th><a href="https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d">RGS_Dev, modular vector characters</a></th><th><a href="https://gamedeveloperstudio.itch.io/animated-rabbit">Game Developer Studio, Animated Rabbit</a> (seller has about 80 animal packs)</th><th><a href="https://sungraphica.itch.io/funny-character-pack">SunGraphica, Funny Character Pack</a></th></tr>
+<tr><th>Price today</th><td>Name your price, $0 allowed</td><td>$3.25 minimum. Other animals $3 to $7 each (seller page).</td><td>Name your price</td></tr>
+<tr><th>Licence</th><td>CC0 1.0. The page says: "you can use any way you want, even commercially. Credits is not needed."</td><td>No licence text on the page. UNVERIFIED for app use, children's apps and art extraction. Ask the seller in writing.</td><td>Custom: "Except for reselling or redistributing this asset, you have full freedom to use it for personal and commercial purposes." Credit required (SunGraphica). Whether art extractable from an app counts as "redistributing" is UNVERIFIED. Children's apps are not mentioned.</td></tr>
+<tr><th>What is in it</th><td>Separate parts (heads, eyes, mouths, horns, a body, hand, foot, wing). Monster-like characters, no animals named.</td><td>One rabbit with a rigged file and vector or PNG pieces. Hedgehog and wolves exist but are top-down sprites. No duck, frog, owl or turtle seen.</td><td>Cats, birds, dogs, ghosts, 2 humans. PNG, SVG, EPS, AI. Layered: UNVERIFIED. No frog.</td></tr>
+<tr><th>Pond page (Pip, Fern, 3 poses)</th><td>Poor: no duckling or frog, all share one body.</td><td>Rabbit only. No duckling or frog, so no pond page.</td><td>A bird could stand in for Pip (UNVERIFIED). No frog.</td></tr>
+<tr><th>Adding friends later</th><td>Write to the author. No other packs listed.</td><td>Best: many animals in one style, so new friends are likely to match. A commission is possible, to be asked.</td><td>No other packs listed, so a commission.</td></tr>
+</table></div>
+<p class="small">Also looked at: the Unity Asset Store's <a href="https://assetstore.unity.com/packages/2d/characters/cute-2d-animals-19608">Cute 2D Animals</a> ($5) and <a href="https://assetstore.unity.com/packages/2d/characters/forest-animals-2d-animated-characters-297947">Forest Animals 2D Animated Characters</a> ($49.99). Their contents are UNVERIFIED. The <a href="https://unity.com/legal/as-terms">Unity Asset Store terms</a> say an asset must not make up a substantial part of the product, bar use of the asset to train AI, and licence some assets per seat. That does not suit an app whose art is the product. <a href="https://rhosgfx.itch.io/vector-animals-pack">RhosGFX Vector Animals Pack</a> ($7.99) is flat icons and cannot be animated in parts. Kenney (CC0) has no layered animals that we found.</p>
+
+<h2>D. An illustrator: price range for the whole kit</h2>
+<p>Whole kit: 8 settings, about 20 friends with 3 poses (delivered as separate layered parts), about 40 props. <b>The rate data below comes from game-art studios' own price pages, not from an independent survey.</b> We could not verify the Graphic Artists Guild Handbook, SCBWI or Association of Illustrators figures, so those are UNVERIFIED.</p>
+<div class="scroll"><table class="plain">
+<tr><th>Unit</th><th>Low</th><th>Typical</th><th>High</th><th>Number</th><th>Source</th></tr>
+<tr><td>Scene (layered backdrop)</td><td>$600</td><td>$1,500</td><td>$2,500</td><td>8</td><td rowspan="3"><a href="https://pixune.com/blog/game-art-outsourcing-price/">Pixune</a> gives the low and high ends. The typical figures are our assumptions.</td></tr>
+<tr><td>Friend with 3 layered poses</td><td>$250</td><td>$800</td><td>$1,500</td><td>20</td></tr>
+<tr><td>Prop</td><td>$200</td><td>$400</td><td>$900</td><td>40</td></tr>
+<tr><th>Total for the kit</th><th>$17,800</th><th>$44,000</th><th>$86,000</th><td colspan="2">8 x 600 + 20 x 250 + 40 x 200 = 17,800. Typical: 12,000 + 16,000 + 16,000. High: 20,000 + 30,000 + 36,000.</td></tr>
+</table></div>
+<p class="small">Extra if the illustrator also rigs the friends: freelancers quote about $660 per character in an <a href="https://esotericsoftware.com/forum/d/22571-rates">Esoteric Software forum thread</a>, so about $13,200 for 20. We do not need this, because the app moves the parts itself. Pixune's character range does not say whether parts are delivered layered. Layered delivery of 20 friends is likely at the upper end. Prop prices below $200 for very simple props may exist (UNVERIFIED). A Fiverr guide says $45 to $130 an hour, but we saw it only in a search snippet.<br><b>Time: about 12 to 24 weeks for one freelancer, or 8 to 12 weeks for a small team. This is our estimate and has no source (UNVERIFIED).</b></p>
+<p><b>What the contract should say for a store app</b> (our checklist, not legal advice, and sourced only from <a href="https://www.creativeboom.com/insight/top-illustration-agencies-share-their-tips-on-negotiating-contracts/">Creative Boom</a> and general knowledge): an assignment of copyright, or an exclusive licence with no end date; the right to change the art; who owns later characters made from these; the credit line; the layered source files; a waiver of moral rights; and a clause that bars use of the work to train AI (the Authors Guild has <a href="https://authorsguild.org/advocacy/artificial-intelligence/ai-model-clauses/">model wording</a>).</p>
+
+<h2>Side by side</h2>
+<div class="cmp">
+  <div class="row head"><div></div><div>A. Our vector art, polished</div><div>B. AI-drawn, cleaned up</div><div>C. A bought pack</div><div>D. An illustrator</div></div>
+  <div class="row"><div>Cost</div>
+    <div data-o="A">$0 in cash.</div>
+    <div data-o="B">$0 in cash on our own GPU (power only). Model and add-ons are free.</div>
+    <div data-o="C">$0 to about $50 for the packs we saw. But they do not cover the kit, so the real cost is the missing art.</div>
+    <div data-o="D">$17,800 low, $44,000 typical, $86,000 high (above).</div></div>
+  <div class="row"><div>Time</div>
+    <div data-o="A">Polish pass: days. The full new kit: weeks. Our estimate, not measured.</div>
+    <div data-o="B">Not yet measured. The render will log the time per image. Clean-up by hand will be the slow part.</div>
+    <div data-o="C">Days to buy. Weeks to redraw what is missing.</div>
+    <div data-o="D">12 to 24 weeks for one freelancer. Our estimate (UNVERIFIED).</div></div>
+  <div class="row"><div>Rights in a store app</div>
+    <div data-o="A">We hold the files, with no third party. But see the copyright limit: it was drawn by AI agents in code.</div>
+    <div data-o="B">The model is Apache-2.0, and the licence puts no claim on our outputs. The raw images may not be protected by copyright in the US (below). The cleaned art is stronger.</div>
+    <div data-o="C">Unclear (Game Developer Studio), credit required with an unclear "redistribute" limit (SunGraphica), or CC0 (RGS_Dev, with no fitting animals). Art in a shipped app can be pulled out, which these terms may forbid.</div>
+    <div data-o="D">Strongest, if the contract assigns the copyright and the illustrator's work is human-made.</div></div>
+  <div class="row"><div>How it animates (the app moves eyes, limbs and poses separately)</div>
+    <div data-o="A">Today each friend is exported as one drawing per pose (<code>friend_&lt;id&gt;_&lt;pose&gt;</code>), and the app hops, bobs or wiggles the whole friend. Eyes, brows, head, wings and ears are separate groups in the source (<code>art.js</code>), so splitting them is a known job. The poses are the same body with the eyes and brows swapped.</div>
+    <div data-o="B">A picture comes out flat. Parts must be cut out by hand (head, eyes open and closed, beak, wing, feet) and the eyes redrawn as vector shapes. A layered model (Qwen-Image-Layered) may help later, but its 16 GB fit is UNVERIFIED. Expect the most manual work per friend.</div>
+    <div data-o="C">Only a rigged pack animates out of the box, and then in its own rig (Spriter in the rabbit pack). The animals we need are not in it. Mapping a pack's parts to our pose model is also work.</div>
+    <div data-o="D">Best: ask for separate layered parts and named pose parts in the brief, and the art arrives ready for the app.</div></div>
+  <div class="row"><div>Adding a new friend later</div>
+    <div data-o="A">Fast: copy the code pattern of a friend. The style is fixed, so friends match. It is manual drawing.</div>
+    <div data-o="B">Fast, after a LoRA for the style exists: about one prompt session plus clean-up per friend. Match drifts if the model or LoRA changes, so keep the files and seeds.</div>
+    <div data-o="C">Only if the seller has the animal. The seller of the rabbit has about 80 animals, so matching is likely, but the licence must be confirmed first.</div>
+    <div data-o="D">A per-friend price or a retainer (UNVERIFIED rates). Needs a style guide from the first kit.</div></div>
+  <div class="row"><div>US copyright of AI images</div>
+    <div data-o="A">Applies in part: the art was written in code by AI agents. Human edits and our selection and arrangement may be protected; a plain AI shape may not.</div>
+    <div data-o="B">Applies fully to the raw output. See the limits below.</div>
+    <div data-o="C">Not relevant to us (the seller's issue). Ask whether the seller used AI. One seller tags its pack "No generative AI was used".</div>
+    <div data-o="D">Not an issue if the contract says the work is human-made.</div></div>
+  <div class="row"><div>Fit to our look</div>
+    <div data-o="A">It is the look the family tested.</div>
+    <div data-o="B">To be seen in the render.</div>
+    <div data-o="C">Poor to partial.</div>
+    <div data-o="D">Best fit, set by a style guide we write (#1964).</div></div>
+</div>
+
+<h2>Copyright limits of AI images in the US</h2>
+<ul>
+  <li><b>Copyright Office report, Part 2 (copyrightability), 2025-01-29:</b> the Office says that "the mere provision of prompts" does not give copyright, and that a person's creative arrangement or modification of AI output can be protected, as can the human parts of a work. Using AI as a tool does not by itself bar copyright. (<a href="https://www.copyright.gov/ai/">copyright.gov/ai</a>, <a href="https://www.copyright.gov/newsnet/2025/1060.html">NewsNet 1060</a>. We could read only the news page, not the PDF itself.)</li>
+  <li><b>Thaler v. Perlmutter:</b> the appeals court upheld that a work needs a human author (2025), and the Supreme Court declined to hear it on 2026-03-02 (<a href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html">No. 25-449</a>, <a href="https://morganlewis.com/pubs/2026/03/us-supreme-court-declines-to-consider-whether-ai-alone-can-create-copyrighted-works">Morgan Lewis</a>). That case was about a work with no human input at all.</li>
+  <li><b>Allen v. Perlmutter</b> (a Midjourney picture with over 600 prompts) is still pending in a Colorado court. We found no ruling.</li>
+  <li>The Office's registration guidance on disclosing AI material and the <i>Zarya of the Dawn</i> decision could not be checked on the live pages. UNVERIFIED.</li>
+  <li><b>What this means for us:</b> the raw AI image is probably not protected, so anyone could copy it. The hand clean-up, the cut-out parts, and how we arrange them are the protectable part. Keep dated before-and-after files. Registration would need us to disclose the AI material. This is not legal advice.</li>
+  <li><b>Store rules:</b> Google Play's <a href="https://support.google.com/googleplay/android-developer/answer/13985936">AI-Generated Content policy</a> targets apps that generate content with AI while the app runs (chatbots, prompt-to-image). We found no rule about art made ahead of time. Apple's <a href="https://developer.apple.com/app-store/review/guidelines/">guidelines</a> mention AI content creation apps and sharing personal data with third-party AI. We found no rule on bundled AI art, but our read of the page was truncated, so the Kids Category rules (1.3, 5.1.4) need a full read in the store rules checklist (#1983).</li>
+</ul>
+
+<h2>What Jacob decides on #1348</h2>
+<ol>
+  <li>Keep and polish A for the store release (recommended), or spend money on D?</li>
+  <li>For the new friends and settings, try B only if agent07's three-pose test of Pip passes.</li>
+  <li>The budget, if any, for D. The first quote to ask for is one setting plus three friends.</li>
+</ol>
+
+<footer>
+<p>Files in this folder: <code>render_a.py</code> draws the A images from <code>prototype/src/art.js</code>. <code>b-prompts.md</code> has the B prompts and the list of files to render. This page needs no network. All links above go to the live sources checked on 2026-12-22.</p>
+</footer>
+</main>
+</body>
+</html>

@@ -90,10 +90,18 @@ class ClipNarrator(
     }
 
     /** A downloaded story's clip for [text] (`docs/PACK_FORMAT.md` section 3.2), or null. Bundled clips win. */
-    private fun packClip(text: String): ClipEntry? =
-        packs?.voiceLines()?.get(normalise(text))?.let {
+    private fun packClip(text: String): ClipEntry? {
+        val lines = packs?.voiceLines() ?: return null
+        // voiceLines() returns a new map after an install; normalise its keys the way the bundled ones are.
+        val normalised =
+            packLines?.takeIf { it.first === lines }?.second
+                ?: lines.mapKeys { normalise(it.key) }.also { packLines = lines to it }
+        return normalised[normalise(text)]?.let {
             ClipEntry(file = it.path, duration = 0.0, words = it.words, downloaded = true)
         }
+    }
+
+    private var packLines: Pair<Map<String, PackClipRef>, Map<String, PackClipRef>>? = null
 
     private suspend fun clipBytes(entry: ClipEntry): ByteArray =
         if (entry.downloaded) {

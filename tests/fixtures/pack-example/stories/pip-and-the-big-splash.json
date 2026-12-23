@@ -310,7 +310,7 @@
      "blue"
     ],
     "prompt": "What colour should the flower be?",
-    "after": "Beautiful! What a happy day by the pond."
+    "after": "A beautiful {color} flower for Pip. So pretty!"
    },
    "end": true
   }

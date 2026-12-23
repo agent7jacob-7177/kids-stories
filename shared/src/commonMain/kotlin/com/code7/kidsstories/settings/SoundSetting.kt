@@ -25,6 +25,12 @@ class SettingsNarrator(
     private val voice: Lazy<Narrator>,
     private val silent: Narrator = TimerNarrator(),
 ) : Narrator {
+    private var storyId: String? = null
+
+    override fun startStory(storyId: String?) {
+        this.storyId = storyId
+    }
+
     override suspend fun say(
         text: String,
         rate: Float,
@@ -32,6 +38,7 @@ class SettingsNarrator(
     ) {
         if (settings.soundOn) {
             silent.stop()
+            voice.value.startStory(storyId)
             voice.value.say(text, rate, onWord)
         } else {
             if (voice.isInitialized()) voice.value.stop()
@@ -46,6 +53,7 @@ class SettingsNarrator(
     ) {
         if (settings.soundOn) {
             silent.stop()
+            voice.value.startStory(storyId)
             voice.value.sayWord(text, wordIndex, rate)
         } else {
             super.sayWord(text, wordIndex, rate)

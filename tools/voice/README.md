@@ -118,10 +118,9 @@ python3 tools/build_pack.py --batch stories/batches/pilot/edited $HOME/.local/sh
 - **Spoken lines:** page text, help prompt and after line (one per colour). Choose labels, `help.line` bubbles and
   counted numbers are not spoken.
 - **Bundled lines** (same text as a clip in the app's manifest, case ignored) are left out of the pack: the app
-  always prefers its own clip. "Let's do it together!" is one of them.
+  plays its own clip (at the right speed for the story). "Let's do it together!" is one of them.
 - **Shared lines:** a line in two stories is rendered once per mode and copied into both stories' folders, because
   either story may be on a device without the other.
-- **Day/bedtime clash:** the app finds a clip by its text alone. If a line is in a day story and a bedtime story, one
-  of them can play the other's clip (wrong pace). The tool prints `WARN day/bedtime clash` and lists it in the
-  report and on the page. It checks the bundled stories and every `stories/batches/*/edited`, not family packs.
-  The fix is to edit the story text (which needs a new approval).
+- **Day/bedtime lines:** the app looks a clip up by text for the story that is playing: its own clips first, then
+  the bundled ones, then any other story's. A clip of the other pace plays at 0.85 speed in a bedtime story and
+  1/0.85 in a day story, so a line shared by a day and a bedtime story needs no warning and no edit (task 2235).

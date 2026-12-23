@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Draft one story with the local model, validate it, and send problems back until it passes.
 
-usage: python3 tools/draft_story.py BRIEF.json --out stories/samples/ID.json
+usage: python3 tools/draft_story.py BRIEF.json --out stories/batches/BATCH/drafts/ID.json
          [--endpoint http://localhost:8336/v1] [--model qwen3.6-35b-a3b] [--tries 4] [--polish]
-Writes OUT plus OUT with .log.json (attempts, errors, warnings, tokens, seconds). Stdlib only.
+Writes OUT (kids-stories/0.2) plus OUT with .log.json (attempts, errors, warnings, tokens, seconds). Stdlib only.
+The brief's id, pack, mode, setting and cast are copied into the story; the model cannot change them.
 """
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from validate_story import FORMAT, load_kit, validate  # noqa: E402
+from validate_story import FORMATS, load_kit, validate  # noqa: E402
 
 RULES = """You write interactive picture-book stories for children aged 4 to 6, for a tablet app.
 The app (or a grown-up) reads each page aloud; the child helps the story along by touching the screen.
@@ -47,23 +48,31 @@ HELP MOMENT TYPES (use at least 5 different types in a story; avoid the same typ
 WRITING RULES
 - Words a 5-year-old knows. Short sentences, mostly under 10 words. Playful and concrete: sounds (splish, splash),
   colours, counting, feelings named simply.
-- A refrain: one short, catchy line that comes back at least 3 times on every path. Put it in "refrain" too.
+- A refrain: one short, catchy line, written in the third person. Put it in "refrain" too, and copy it word for
+  word into the text of the pages that use it. Each path through the story shows it on 3 pages, never more than 4.
+  Do NOT put it on every page: put it on one page before the first choice, one page between the two choices, and
+  on each ending page.
 - A gentle problem and a warm, happy ending on every path. Both options of every choice are good; no wrong choices.
 - Nothing scary or dangerous, no villains, nobody gets hurt, no brands or TV characters. Avoid the words scared,
   scary, bad, hurt, fight, monster, dead.
 - text: 1-2 sentences, at most 30 words. prompt: one question to the child, at most 14 words, ending with "?".
   after: one sentence, at most 16 words, saying what happened.
-- Call friends by their kit names and use each friend's kit pronoun (Misha is "she", Matt is "he").
-  Friends help, share and say thank you.
-- The refrain comes back about 3 times on each path, not on every page, and only where it still makes sense.
+  EVERY prompt ends with "?", for every help type: "Can you drag the flower to Pip?", never "Drag the flower."
+- For find: the hidden friend's entry in scene.friends on THAT page has "spot": "hidden".
+- Call friends by their kit names and use each friend's kit "pronoun" (he or she), in every line. Check it in the
+  kit each time. Friends help, share and say thank you.
+- When the help moment is about a friend (tap, find, say, rub, color or drag involving a friend), the page TEXT
+  names that friend, or for find, the place they hide ("Someone rustles in the leaf pile.").
 - The text, the prompt and the after line describe the same action (if the child pats the snowman, the text is about
   patting the snowman). The scene time matches the text (no stars or moon on a day page).
 - In a color moment the child picks the colour, so the after line uses {color} where the picked colour goes
-  ("A {color} scarf, warm and cozy!"). Never name a colour there yourself.
+  ("A {color} scarf, warm and cozy!"). Never name a colour there yourself, and do not name that prop's colour on
+  later pages. {color} is allowed ONLY in the after line of a color page.
 - The two options of a choice must lead to pages that are really different (a different friend doing a different
   thing), not the same words with another name.
 - Bedtime stories: calm and slow, quieter page by page; every ending is at night, with the friend falling asleep
   and a "Good night"; the last help moment is a calm tap or rub.
+- American English spelling (color, cozy, favorite).
 - {child} is a placeholder for the child's name, allowed only in family-pack stories; use it 2-4 times
   (for example "Can you help, {child}?").
 
@@ -75,11 +84,16 @@ SCENE RULES
   water, "tree" only for friends whose "can" has tree. pose: happy, sleepy or worried. At most 4 friends.
 - props: [{"kind", "count"}]: only kit props allowed in the setting (and time). Each kind appears once per page
   (use count). Every prop or friend that a help moment names must be on that page (friends not hidden, except find).
+- Scenes are consistent from page to page: a thing that is in the story stays in the scene on the following pages
+  until the text says it is used up, eaten or left behind. A blanket that was brought is still there on the next
+  page; counted things do not change number without a reason.
+- The sky only moves forward: day, then sunset, then night. Never back.
+- The text describes only what the scene shows: do not name a thing or a friend that is not on the page.
 """
 
 SKELETON = """STORY FORMAT (structure only; write your own story):
 {
-  "format": "kids-stories/0.1", "id": "<brief id>", "title": "<title, max 40 chars>",
+  "format": "kids-stories/0.2", "id": "<brief id>", "title": "<title, max 40 chars>",
   "pack": "public|family", "mode": "day|bedtime", "setting": "<setting>", "theme": "<one line>",
   "refrain": "<the refrain>", "cast": ["<friend id>", ...], "start": "p1",
   "pages": [
@@ -128,6 +142,64 @@ def extract_json(text: str) -> dict:
     return json.loads(s)
 
 
+def hiding_prop_first(story: dict) -> None:
+    """The app draws a hidden friend behind the FIRST hiding prop of the scene, so put the page's hide_in there.
+    Only the order of the scene's props changes. A shape that is not a story is left for the checker."""
+    try:
+        for page in story["pages"]:
+            if page["help"]["type"] == "find":
+                page["scene"]["props"].sort(key=lambda pr: pr["kind"] != page["help"]["hide_in"])
+    except (KeyError, TypeError, AttributeError):
+        pass
+
+
+def carry_scenes(story: dict, kit: dict) -> list:
+    """Keep friends and things in the picture: whatever every page leading here shows, this page shows too. Each
+    addition is kept only when the checker has nothing new to say about it. A snack that was dragged to a friend is
+    eaten, so it does not come along. Returns what was added."""
+    pages = {p["id"]: p for p in story["pages"]}
+    before: dict = {pid: [] for pid in pages}
+    for p in story["pages"]:
+        nexts = [o["next"] for o in p["help"]["options"]] if p["help"]["type"] == "choose" else [p.get("next")]
+        for n in nexts:
+            if n in before:
+                before[n].append(p["id"])
+    order, todo = [], [story["start"]]
+    while todo:  # a page comes after every page that leads to it
+        pid = todo.pop(0)
+        order.append(pid)
+        todo += [n for n, prev in before.items() if n not in order + todo and prev and all(b in order for b in prev)]
+    base = tuple(len(x) for x in validate(story, kit))
+    added = []
+
+    def attempt(items: list, item: dict, note: str) -> bool:
+        items.append(item)
+        if tuple(len(x) for x in validate(story, kit)) == base:
+            added.append(note)
+            return True
+        items.pop()
+        return False
+
+    for pid in order[1:]:
+        scene, prev = pages[pid]["scene"], [pages[b] for b in before[pid]]
+        here = {f["who"] for f in scene["friends"]}
+        for f in prev[0]["scene"]["friends"]:
+            if f["who"] in here or not all(f["who"] in {g["who"] for g in b["scene"]["friends"]} for b in prev):
+                continue
+            used = {g["spot"] for g in scene["friends"]}
+            spots = [f["spot"]] + list(kit["settings"][scene["setting"]]["spots"])
+            for spot in dict.fromkeys(sp for sp in spots if sp != "hidden" and sp not in used):
+                if attempt(scene["friends"], {"who": f["who"], "spot": spot, "pose": "happy"}, f"{pid}: {f['who']}"):
+                    break
+        kinds = {pr["kind"] for pr in scene["props"]}
+        for pr in prev[0]["scene"]["props"]:
+            eaten = any(b["help"].get("item") == pr["kind"] == "cookie" for b in prev)
+            shared = all(pr["kind"] in {q["kind"] for q in b["scene"]["props"]} for b in prev)
+            if pr["kind"] not in kinds and shared and not eaten:
+                attempt(scene["props"], dict(pr), f"{pid}: {pr['kind']}")
+    return added
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("brief", type=Path)
@@ -143,11 +215,12 @@ def main(argv=None) -> int:
     brief = json.loads(a.brief.read_text())
     system = RULES + "\nKIT (the only settings, props and friends that exist):\n" + kit_summary(kit) + "\n\n" + SKELETON
     user = ("Write this story. Use the brief's id, pack, mode, setting and cast exactly.\nBRIEF:\n"
-            + json.dumps(brief, indent=1) + f'\nThe "format" field must be "{FORMAT}".')
+            + json.dumps(brief, indent=1) + f'\nThe "format" field must be "{FORMATS[1]}".')
     messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     attempts: list = []
-    log: dict = {"brief": str(a.brief), "model": a.model, "attempts": attempts}
+    log: dict = {"brief": a.brief.name, "model": a.model, "attempts": attempts}
     best = None
+    a.out.parent.mkdir(parents=True, exist_ok=True)  # also for the log of a failed draft
     t0 = time.time()
 
     def attempt(kind: str, temperature: float):
@@ -156,11 +229,17 @@ def main(argv=None) -> int:
         entry = {"kind": kind, "seconds": round(time.time() - t), "usage": usage, "finish": finish}
         try:
             story = extract_json(content)
-        except (ValueError, json.JSONDecodeError) as e:
+            story["format"] = FORMATS[1]
+            story.update({k: brief[k] for k in ("id", "pack", "mode", "setting", "cast") if k in brief})
+            hiding_prop_first(story)
+        except (ValueError, TypeError, AttributeError) as e:
             entry["errors"] = [f"not valid JSON: {e}"]
             attempts.append(entry)
             return content, None, entry["errors"], []
-        errs, warns = validate(story, kit)
+        try:
+            errs, warns = validate(story, kit)
+        except (KeyError, TypeError, AttributeError) as e:  # a shape the checker cannot walk
+            errs, warns = [f"the JSON does not have the story format's shape: {e!r}"], []
         entry["errors"], entry["warnings"] = errs, warns
         attempts.append(entry)
         print(f"[{kind}] {entry['seconds']}s, {len(errs)} errors, {len(warns)} warnings", flush=True)
@@ -179,6 +258,7 @@ def main(argv=None) -> int:
                          + "\n".join(f"- {e}" for e in errs)})
     if best is None:
         log["result"] = "failed"
+        log["total_seconds"] = round(time.time() - t0)
         a.out.with_suffix(".log.json").write_text(json.dumps(log, indent=1))
         print("FAILED after", a.tries, "tries")
         return 1
@@ -196,9 +276,9 @@ def main(argv=None) -> int:
         else:
             log["polish_discarded"] = errs[:10]
 
+    log["carried"] = carry_scenes(best, kit)
     log["result"] = "ok"
     log["total_seconds"] = round(time.time() - t0)
-    a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(best, indent=1, ensure_ascii=False) + "\n")
     a.out.with_suffix(".log.json").write_text(json.dumps(log, indent=1))
     print("OK", a.out, f"{log['total_seconds']}s")

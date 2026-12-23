@@ -1,0 +1,45 @@
+{
+ "brief": "luna-little-band.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 196,
+   "usage": {
+    "completion_tokens": 13291,
+    "prompt_tokens": 3137,
+    "total_tokens": 16428,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4a: help.prompt must be a question ending with '?'",
+    "page p4b: help.prompt must be a question ending with '?'",
+    "page p4b: find target 'tully' must be a friend with spot 'hidden' on the page",
+    "page p6: help.prompt must be a question ending with '?'",
+    "page p8a: help.prompt must be a question ending with '?'",
+    "page p8b: help.prompt must be a question ending with '?'"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 310,
+   "usage": {
+    "completion_tokens": 8445,
+    "prompt_tokens": 5857,
+    "total_tokens": 14302,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "result": "ok",
+ "total_seconds": 506
+}

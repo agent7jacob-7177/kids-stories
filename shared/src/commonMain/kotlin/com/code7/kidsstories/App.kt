@@ -223,6 +223,10 @@ private fun EndRoute(
     val story: Story = library.stories.firstOrNull { it.id == here.id } ?: return nav.home()
     // StoryScreen has already recorded this path, so the store includes it.
     val found by produceState(setOf(here.path), here) { value = container.progress.pathsFound(here.id) + here.path }
+    // The same friend as on Home, from the schedule; the card waits until it is known.
+    val tomorrow by produceState<String?>(null, library) {
+        value = planHome(container.schedule.view(), library.stories, emptySet())?.tomorrow
+    }
     EndScreen(
         story = story,
         path = here.path,
@@ -234,5 +238,6 @@ private fun EndRoute(
         childName = container.settings.childName,
         bedtime = story.mode == StoryMode.BEDTIME,
         kit = library.kit,
+        tomorrow = tomorrow,
     )
 }

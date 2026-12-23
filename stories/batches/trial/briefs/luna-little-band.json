@@ -1,0 +1,30 @@
+{
+ "id": "luna-little-band",
+ "pack": "public",
+ "mode": "day",
+ "setting": "pond",
+ "season": "spring",
+ "theme_key": "making-music",
+ "theme": "Every friend has a sound, and together they make a song.",
+ "hero": "luna",
+ "cast": [
+  "luna",
+  "pip",
+  "tully",
+  "bo"
+ ],
+ "premise": "Luna wants to make a song, and each friend adds their own sound. It is spring. Friends: Luna the wolf pup (she), Pip the duckling (she), Tully the turtle (he), Bo the bunny (he). It can start by day and end at sunset.",
+ "help_types": [
+  "say",
+  "count",
+  "drag",
+  "color",
+  "find"
+ ],
+ "choices": [
+  "First choice: who helps Luna first, Pip or Tully. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Luna at the end, Bo or Pip. Each one brings a different ending."
+ ],
+ "props": [],
+ "ideas": "Use these help types besides the two choices: say, count, drag, color, find. Hiding places here: bush, log. Write American English."
+}

@@ -41,6 +41,12 @@ Sizes, from 0529451 (before narration) to 171c3d5 (main when measured; the two l
 - **Android emulator (the debug APK of 171c3d5; the 0.1.48 release APK of f9889ed then passed `narration_check.py` and `highlight_check.py`):** all three stories ran from the gift to the end screen, with no crash: Pip 6 screens, the snowy story 7, the bedtime story 6. Review of the 43 screenshots found no app defects. Story-content nits (sky time, props carried from page to page) went to task 1544.
 - **iPad simulator (iPad Pro 13-inch (M5), iOS 27.2, main f9889ed):** with Maestro and `KS_DAY_SHIFT` 0, 1 and 2, all three stories ran from the gift to the end screen with no failed step. They took the same paths as on Android: Pip 5 pages, the snowy story 6, the bedtime story 5, each followed by its end screen. Review of the 20 screenshots found no app defects: the app is full screen, nothing is cut off, and every story page has its Next arrow. On the 4:3 screen the stage keeps its aspect ratio, on paper-coloured bands above and below; the Android tablet has the same bands at its sides.
 
+## Build 3 (2026-12-22, main aabb9d0, TestFlight 0.1.0 (3), APK 0.1.59)
+- **Walks:** all three stories ran from the gift to the end screen on the Android tablet emulator (the release APK) and on the iPad simulator (iPad Pro 13-inch (M5)), with no crash and no failed step. Review of the screenshots found no blank or cut-off page, and every story page has its Next arrow.
+- **Narration (Android, release APK):** `narration_check.py` 16 of 16. New in this build: with the name set to "aditya" in lowercase, the snowy story's first line plays Aditya's own clip (131072 frames against 130080) and no TTS track.
+- **Browser prototype:** `proto_check.py` 6 of 6.
+- **Picture nits, not blocking:** Pip's flower stays on the grass after "tucks the flower under her wing"; one of Bo's cookies lies far from him; the present is already at the house while Matt walks there; the "?" on tomorrow's silhouette sat above short friends (fixed with task 1959).
+
 ## Opening each bundled story (task 1959)
 Home no longer picks the story by `epochDay % count`. The app unlocks one story a day (`docs/PACK_FORMAT.md` section 5): on a fresh install the first launch shows story 1, and each later local day unlocks the next one. With no pack index applied the order is the bundled story ids: `goodnight-bo`, `pips-big-paddle`, `the-snowy-surprise`. The family story is outside any index, so once a pack index is applied it stays on the shelf and is not scheduled.
 

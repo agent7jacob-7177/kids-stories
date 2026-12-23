@@ -1,0 +1,7 @@
+{
+ "editor": "by hand in the task's own Claude Code session (claude-sonnet-5-6), following edit_prompt.md; not a nested `claude` run",
+ "ok": true,
+ "seconds": 33,
+ "cost_usd": null,
+ "note": "33 s is prepare to edits applied, for both stories, by a session that had already read the drafts. It is not a measurement of `edit_batch.py run`; its time and cost are UNVERIFIED until the first real run."
+}

@@ -303,7 +303,7 @@ private fun GateQuestionDialog(
                 .verticalScroll(rememberScrollState())
                 .widthIn(max = 420.dp)
                 .background(Color(0xFFFFF6E6), RoundedCornerShape(28.dp))
-                .padding(if (compact) 12.dp else 24.dp),
+                .padding(if (compact) 10.dp else 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 12.dp),
         ) {
@@ -330,7 +330,7 @@ private fun GateQuestionDialog(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 GateButton("Cancel", Color(0xFFE6D5B8), Ink, sounds, compact, onClose)
-                if (compact) AnswerField(answer, 100.dp, focus, { answer = it }, check)
+                if (compact) AnswerField(answer, 84.dp, focus, { answer = it }, check)
                 GateButton("Check", Orange, Color.White, sounds, compact, check)
             }
         }
@@ -390,7 +390,7 @@ private fun GateButton(
             .then(if (compact) Modifier.height(GateConst.COMPACT_BUTTON_DP.dp) else Modifier)
             .bounceTap(sounds, label, onClick = onClick)
             .background(fill, RoundedCornerShape(50))
-            .padding(horizontal = if (compact) 16.dp else 28.dp),
+            .padding(horizontal = if (compact) 12.dp else 28.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -399,6 +399,8 @@ private fun GateButton(
             fontWeight = FontWeight.Bold,
             fontSize = if (compact) 20.sp else 24.sp,
             color = textColor,
+            maxLines = 1,
+            softWrap = false,
         )
     }
 }

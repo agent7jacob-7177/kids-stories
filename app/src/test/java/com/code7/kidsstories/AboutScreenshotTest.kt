@@ -1,11 +1,15 @@
 package com.code7.kidsstories
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.center
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import com.code7.kidsstories.settings.AboutScreen
 import com.code7.kidsstories.settings.GrownUpGate
@@ -14,6 +18,7 @@ import com.code7.kidsstories.sound.NoSounds
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -69,6 +74,22 @@ class AboutScreenshotTest {
         val box = rule.onNodeWithTag("gate-question").fetchSemanticsNode().boundsInWindow
         assertTrue("the question is ${box.height} dp high", box.height <= 140f)
         listOf("gate-cancel", "gate-check").forEach { rule.onNodeWithTag(it).assertHeightIsAtLeast(48.dp) }
+        listOf("Cancel", "Check").forEach { label ->
+            val layouts = mutableListOf<TextLayoutResult>()
+            rule
+                .onNodeWithText(
+                    label,
+                    useUnmergedTree = true,
+                ).performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
+                    it(layouts)
+                }
+            assertEquals("$label on one line", 1, layouts.single().lineCount)
+            val l = layouts.single()
+            assertTrue(
+                "$label is cut off: ${l.getLineRight(0)} in ${l.size}",
+                l.getLineRight(0) - l.getLineLeft(0) <= l.size.width + 1f,
+            )
+        }
     }
 
     @Test

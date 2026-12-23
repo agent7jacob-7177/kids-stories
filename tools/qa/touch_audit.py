@@ -18,6 +18,15 @@ def adb(*a):
     return r.stdout + r.stderr
 
 
+def screencap():
+    """The screen as PNG bytes. On a device with more than one display (a foldable) adb prints a warning in front of
+    the picture, so cut everything before the PNG signature."""
+    raw = subprocess.run([ADB, "exec-out", "screencap", "-p"], capture_output=True, stdin=subprocess.DEVNULL,
+                         timeout=60).stdout
+    start = raw.find(b"\x89PNG")
+    return raw[start:] if start > 0 else raw
+
+
 def audit(label, quiet=False):
     """Prints the findings for the screen now showing; returns how many clickable nodes are under 48 dp."""
     density = int(re.search(r"(\d+)", adb("shell", "wm", "density").splitlines()[-1])[1]) / 160

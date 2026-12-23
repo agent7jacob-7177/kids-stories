@@ -11,7 +11,7 @@ import time
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from touch_audit import audit  # noqa: E402
+from touch_audit import audit, screencap  # noqa: E402
 
 SDK = os.path.expanduser("~/Android/Sdk")
 ADB, EMU = f"{SDK}/platform-tools/adb", f"{SDK}/emulator/emulator"
@@ -27,8 +27,7 @@ def adb(*a, timeout=120):
 
 
 def shot(out, name):
-    png = subprocess.run([ADB, "exec-out", "screencap", "-p"], capture_output=True, stdin=subprocess.DEVNULL,
-                         timeout=60).stdout
+    png = screencap()
     with open(f"{out}/{name}.png", "wb") as f:
         f.write(png)
     if os.environ.get("KS_AUDIT"):
@@ -84,8 +83,7 @@ def keyboard_top():
 def swipe_up():
     """Scrolls the page by dragging up the middle of the screen as it is now (landscape or not): the size is read from
     the screenshot's PNG header."""
-    png = subprocess.run([ADB, "exec-out", "screencap", "-p"], capture_output=True, stdin=subprocess.DEVNULL,
-                         timeout=60).stdout
+    png = screencap()
     w, h = int.from_bytes(png[16:20], "big"), int.from_bytes(png[20:24], "big")
     adb("shell", "input", "swipe", str(w // 2), str(h * 3 // 4), str(w // 2), str(h // 4), "400")
 

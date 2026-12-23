@@ -22,7 +22,7 @@ import xml.etree.ElementTree as ET
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from touch_audit import audit  # noqa: E402
+from touch_audit import audit, screencap  # noqa: E402
 
 SDK = os.path.expanduser("~/Android/Sdk")
 ADB, EMU = f"{SDK}/platform-tools/adb", f"{SDK}/emulator/emulator"
@@ -42,7 +42,7 @@ def adb(*a, timeout=120):
 
 
 def shot(name):
-    png = subprocess.run([ADB, "exec-out", "screencap", "-p"], capture_output=True, stdin=subprocess.DEVNULL, timeout=60).stdout
+    png = screencap()
     with open(f"{OUT}/{name}.png", "wb") as f:
         f.write(png)
     if os.environ.get("KS_AUDIT"):
@@ -79,7 +79,7 @@ def arrow_visible(xy):
     """The card's Next button is in the tree even while hidden, so look for its orange face (#FF9F43) instead."""
     if not xy:
         return False
-    png = subprocess.run([ADB, "exec-out", "screencap", "-p"], capture_output=True, stdin=subprocess.DEVNULL, timeout=60).stdout
+    png = screencap()
     try:
         im = Image.open(io.BytesIO(png)).convert("RGB")
     except Exception:

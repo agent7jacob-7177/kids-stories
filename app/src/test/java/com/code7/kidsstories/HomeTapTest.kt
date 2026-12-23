@@ -38,7 +38,7 @@ class HomeTapTest {
                 kit = kit,
                 today = stories.first { it.id == "pips-big-paddle" },
                 shelf = listOf(stories.first { it.id == "goodnight-bo" }),
-                childName = "Aditi",
+                childName = "Zoe",
                 sounds =
                     object : Sounds {
                         override fun play(sfx: Sfx) {

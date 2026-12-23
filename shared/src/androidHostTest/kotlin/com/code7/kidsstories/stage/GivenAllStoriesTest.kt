@@ -63,7 +63,7 @@ class GivenAllStoriesTest {
         var pages = 0
         var withGiven = 0
         val all = stories()
-        assertTrue(all.size >= 15, "found only ${all.size} stories")
+        assertTrue(all.size >= 14, "found only ${all.size} stories")
         for ((name, story) in all) {
             val byId = story.pages.associateBy { it.id }
             for (colorIndex in listOf(0, -1)) {

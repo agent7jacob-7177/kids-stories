@@ -73,8 +73,7 @@ def test_first_build(tmp_path, b1):
     out = first_pack(tmp_path, b1)
     idx = index(out)
     assert idx["pack_version"] == 1 and idx["min_app_version"] == "0.1.0" and idx["generated_at"] == T0
-    assert ids(out)[:2] == ["goodnight-bo", "pips-big-paddle"]  # bundled public first, family one not listed
-    assert "the-snowy-surprise" not in ids(out)
+    assert ids(out)[:2] == ["goodnight-bo", "pips-big-paddle"]  # the two bundled stories first
     assert sorted(ids(out)[2:]) == ["hazel-two", "luna-one"]
     assert check_pack(out, bundled_ids_from(ROOT / "stories/samples/edited"))[0] == []
     assert not [p for p in tmp_path.iterdir() if p.name.startswith(".build-")]

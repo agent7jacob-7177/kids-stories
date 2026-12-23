@@ -73,6 +73,7 @@ import com.code7.kidsstories.content.Page
 import com.code7.kidsstories.content.Pose
 import com.code7.kidsstories.content.Story
 import com.code7.kidsstories.content.StoryMode
+import com.code7.kidsstories.content.displayName
 import com.code7.kidsstories.engine.GivenRules
 import com.code7.kidsstories.engine.GivenState
 import com.code7.kidsstories.engine.StoryMemory
@@ -180,7 +181,7 @@ internal fun endTitle(
                 if (first == null) {
                     ""
                 } else {
-                    kit?.friends?.get(first)?.name ?: first.replaceFirstChar { it.uppercaseChar() }
+                    kit?.friends?.get(first)?.displayName(first) ?: first.replaceFirstChar { it.uppercaseChar() }
                 }
             if (name.isEmpty()) "Good night!" else "Good night, $name!"
         }

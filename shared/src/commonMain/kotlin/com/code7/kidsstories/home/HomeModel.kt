@@ -5,11 +5,34 @@ import com.code7.kidsstories.content.Story
 import com.code7.kidsstories.pack.ScheduleView
 import com.code7.kidsstories.progress.ProgressStore
 
-/** The kit and every bundled story, in index order. */
+/** The kit and every story on the device, in index order. */
 class Library(
     val kit: Kit,
     val stories: List<Story>,
-)
+) {
+    /**
+     * Only family stories may say the child's name (docs/PACK_FORMAT.md), so without one the app has no use for it
+     * and Settings does not ask (task 1984).
+     */
+    val usesChildName: Boolean get() = stories.any { it.pack == "family" }
+
+    companion object {
+        /**
+         * The library with the family-only friends (Matt and Misha, whose art stays in the app) left out of the kit
+         * unless one of the [stories] uses them (task 1984). The Animal Friends book, its silhouettes and every
+         * other list of friends read this kit, so they stay hidden until a family pack that uses them is installed,
+         * and hide again when it is removed. Pack checks use the full kit, not this one.
+         */
+        fun of(
+            kit: Kit,
+            stories: List<Story>,
+        ): Library {
+            val used = stories.flatMap { it.cast }.toSet()
+            val shown = kit.friends.filter { (id, friend) -> "public" in friend.packs || id in used }
+            return Library(kit.copy(friends = shown), stories)
+        }
+    }
+}
 
 /** Tells the app which day it is, as days since 1970-01-01, so tests and goldens can fix it. */
 fun interface DayClock {

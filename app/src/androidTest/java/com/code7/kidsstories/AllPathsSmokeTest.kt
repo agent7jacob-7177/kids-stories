@@ -255,7 +255,7 @@ class AllPathsSmokeTest {
 
     private companion object {
         const val TAG = "AllPathsSmokeTest"
-        const val CHILD_NAME = "Aditi"
+        const val CHILD_NAME = "Zoe"
         const val HINT_MS = 200L
         const val AUTO_MS = 600L
 

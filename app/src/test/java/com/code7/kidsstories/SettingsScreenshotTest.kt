@@ -88,7 +88,7 @@ class SettingsScreenshotTest {
                 kit = kit,
                 today = stories.first { it.id == "pips-big-paddle" },
                 shelf = emptyList(),
-                childName = "Aditi",
+                childName = "Zoe",
                 sounds = NoSounds,
                 onOpenStory = {},
                 onFriendsBook = {},
@@ -103,7 +103,7 @@ class SettingsScreenshotTest {
     }
 
     @Test
-    fun settingsScreenWithAditiAndSoundOn() {
+    fun settingsScreenWithZoeAndSoundOn() {
         rule.setContent { SettingsScreen(AppSettings(), onBack = {}, sounds = NoSounds) }
         rule.onRoot().captureRoboImage("src/test/screenshots/settings_screen.png")
     }

@@ -1,3 +1,5 @@
+> Task 1984: the family story reviewed below, `the-snowy-surprise`, is no longer in the repository's bundled stories or in the app; it stays in git history. The review is kept as written.
+
 # Sample stories: review notes (task 1301)
 
 Drafted on 2026-12-15 by local Qwen (`qwen3.6-35b-a3b` on agent07) with

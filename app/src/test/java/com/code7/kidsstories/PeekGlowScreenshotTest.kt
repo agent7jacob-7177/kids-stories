@@ -51,7 +51,7 @@ class PeekGlowScreenshotTest {
         storyId: String,
         pageId: String,
     ) {
-        val story = runBlocking { repository.story(storyId) }
+        val story = runBlocking { with(TestStories) { repository.storyOrFixture(storyId) } }
         val kit = runBlocking { repository.kit() }
         rule.mainClock.autoAdvance = false
         rule.setContent {
@@ -62,7 +62,7 @@ class PeekGlowScreenshotTest {
                     narrator = QuickNarrator,
                     sounds = NoSounds,
                     progress = InMemoryProgressStore(),
-                    childName = "Aditi",
+                    childName = "Zoe",
                     timings = HelpTimings(hintMs = 600_000, autoMs = 600_000),
                     onEnd = {},
                 )
@@ -98,7 +98,7 @@ class PeekGlowScreenshotTest {
 
     @Test
     fun snowPileHidesLuna() {
-        show("the-snowy-surprise", "p2")
+        show(TestStories.SNOW_ID, "p2")
         rule.onRoot().captureRoboImage("src/test/screenshots/peek_snowy_pile.png")
     }
 

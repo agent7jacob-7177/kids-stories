@@ -63,7 +63,7 @@ def stories():
 
 
 def test_no_help_moment_loses_what_it_needs():
-    assert len(stories()) >= 15
+    assert len(stories()) >= 14
     problems = [p for f in stories() for p in run(f)["problems"]]
     assert problems == []
 

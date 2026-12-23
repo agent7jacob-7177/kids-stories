@@ -66,7 +66,7 @@ class StoryScreenPageChangeTest {
                     narrator = QuickNarrator,
                     sounds = NoSounds,
                     progress = InMemoryProgressStore(),
-                    childName = "Aditi",
+                    childName = "Zoe",
                     timings = HelpTimings(hintMs = 600_000, autoMs = 1_000),
                     onEnd = {},
                 )

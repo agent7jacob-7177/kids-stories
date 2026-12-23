@@ -77,7 +77,7 @@ class ColorChooseScreenshotTest {
                     narrator = QuickNarrator,
                     sounds = sounds,
                     progress = InMemoryProgressStore(),
-                    childName = "Aditi",
+                    childName = "Zoe",
                     timings = HelpTimings(hintMs = 600_000, autoMs = 600_000),
                     onEnd = {},
                 )

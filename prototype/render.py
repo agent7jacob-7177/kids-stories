@@ -27,9 +27,6 @@ SHOTS = [
     ("06_bo_color", "story=goodnight-bo&page=p2", "Bedtime: pick the blanket's colour"),
     ("07_bo_lantern", "story=goodnight-bo&page=p5", "Bedtime at night: tap the lantern to turn it down"),
     ("08_bo_choose", "story=goodnight-bo&page=p7", "Who sings the lullaby?"),
-    ("09_snow_find", "story=the-snowy-surprise&page=p2", "Family pack: find Luna in the snow"),
-    ("10_snow_carrot", "story=the-snowy-surprise&page=p5", "Give the snow friend a carrot nose"),
-    ("11_snow_night", "story=the-snowy-surprise&page=p9a&nose=1&scarf=blue", "Night at the little house: pat Matt and he whispers \"Merry Christmas, Aditi!\""),
     ("12_end", "screen=end&story=pips-big-paddle", "The end: paths found, and who's coming tomorrow"),
     ("13_friends", "screen=friends", "Animal Friends: every friend she has met, to tap and pet"),
 ]
@@ -86,18 +83,18 @@ def main():
                     print(name, "ERRORS:", errs[:3])
             for look in LOOKS:
                 errs = shoot(b, "story=pips-big-paddle&page=p3&hint=0", OUT / f"look_{look}.png", look)
-                errs += shoot(b, "story=the-snowy-surprise&page=p9a&nose=1&scarf=blue&hint=0", OUT / f"look_{look}_night.png", look)
+                errs += shoot(b, "story=goodnight-bo&page=p5&hint=0", OUT / f"look_{look}_night.png", look)
                 if errs:
                     bad += 1
                     print("look", look, "ERRORS:", errs[:3])
         if MODE in ("board", "all"):
-            board([(OUT / f"{n}.png", c) for n, _, c in SHOTS[:12]], OUT / "board_pages.jpg")
+            board([(OUT / f"{n}.png", c) for n, _, c in SHOTS[:10]], OUT / "board_pages.jpg")
             board([(OUT / f"look_{lk}.png", f"{lbl}") for lk, lbl in zip(LOOKS, ["Paper pop-up", "Soft flat", "Watercolour"])] +
                   [(OUT / f"look_{lk}_night.png", f"{lbl} at night") for lk, lbl in zip(LOOKS, ["Paper pop-up", "Soft flat", "Watercolour"])],
                   OUT / "board_looks.jpg")
         if MODE in ("smoke", "all"):
             # play every path of every story on fast auto-help and check each one reaches the end screen without errors
-            paths = {sid: ["0,0", "0,1", "1,0", "1,1"] for sid in ("pips-big-paddle", "goodnight-bo", "the-snowy-surprise")}
+            paths = {sid: ["0,0", "0,1", "1,0", "1,1"] for sid in ("pips-big-paddle", "goodnight-bo")}
             for sid, combos in paths.items():
                 for ch in combos:
                     pg = b.new_page(viewport={"width": W, "height": H})
@@ -118,7 +115,7 @@ def main():
             vd = OUT / "vid"
             shutil.rmtree(vd, ignore_errors=True)
             for name, q, secs in [("demo_pip", "demo=pips-big-paddle&choices=1,0&look=paper&speed=1.25", 180),
-                                  ("demo_snow", "demo=the-snowy-surprise&choices=1,0&look=water&speed=1.25", 200)]:
+                                  ("demo_bo", "demo=goodnight-bo&choices=1,0&look=water&speed=1.25", 200)]:
                 ctx = b.new_context(viewport={"width": W, "height": H}, record_video_dir=str(vd / name),
                                     record_video_size={"width": W, "height": H})
                 pg = ctx.new_page()

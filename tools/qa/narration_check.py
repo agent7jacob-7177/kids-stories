@@ -9,13 +9,9 @@ from the TTS engine's pid instead. Screenshots taken while a line plays show whe
 
 Checks:
  1. Each story: page 1's line plays from its clip, the pill moves. The app gives one story a day (task 1959), so after a
-    fresh install the launches on Dec 16, 17, 18 show the three bundled stories in id order. Once all are out, a launch
-    on Dec 17 (a date not after the last one counted) still shows the last story, the snowy one.
+    fresh install the launches on Dec 16 and 17 show the two bundled stories in id order.
  2. Word tap: tapping the first word of the line plays a short span of the clip from the app, not the TTS engine.
  3. Bedtime pace: the shared "Let's do it together!" clip takes about 1/0.85 longer in the bedtime story.
- 4. Name fallback: with the child's name set to Zoe, the snowy story's first line (no clip) is spoken by the TTS
-    engine, and the pill still moves.
- 5. Second child: with the name set to aditya (typed without the capital), the same line plays Aditya's own clip.
 usage: python3 narration_check.py APK MANIFEST STORIES_DIR OUTDIR [AVD]
 """
 import datetime as dt
@@ -290,9 +286,8 @@ try:
     pace = {}
     first_word = None
 
-    for date, story in (("121612002026.00", "goodnight-bo"), ("121712002026.00", "pips-big-paddle"),
-                        ("121812002026.00", "the-snowy-surprise")):
-        line, mode = page1_line(story, "Aditi")
+    for date, story in (("121612002026.00", "goodnight-bo"), ("121712002026.00", "pips-big-paddle")):
+        line, mode = page1_line(story, "friend")
         want = frames_of(line)
         since, shots = open_story(date, f"{story}_p1")
         if since is None:
@@ -350,39 +345,6 @@ try:
     else:
         check("bedtime pace measured", False, f"walls {pace}")
 
-    # Name fallback: set the child's name to Zoe in the grown-up settings, then open the snowy story.
-    ok = set_name("Aditi", "Zoe")
-    check("settings open with the name field", ok)
-    if ok:
-        line, _ = page1_line("the-snowy-surprise", "Zoe")
-        since, shots = open_story("121712002026.00", "snowy_zoe_p1")
-        time.sleep(4)
-        app, tts = pid(PKG), pid(TTS)
-        ts = tracks(since)
-        print(f"\n== the-snowy-surprise with Zoe: {line!r}, clip in manifest: {frames_of(line)}")
-        for r in describe(ts, app, tts):
-            print("   ", r)
-        aditi = frames_of(page1_line("the-snowy-surprise", "Aditi")[0])
-        check("the Zoe line has no clip in the manifest", frames_of(line) is None)
-        check("the Aditi clip is not played for Zoe", clip_track(ts, app, aditi) is None)
-        check("the TTS engine speaks the Zoe line", any(x["pid"] == tts for x in ts.values()),
-              f"tts pid {tts}")
-        ok, seen = moved(shots)
-        print(f"    info: word pill seen at {seen[:6]} (moving: {ok}); timing is highlight_check.py's job")
-        shot = Image.open(io.BytesIO(png()))
-        shot.save(f"{OUT}/snowy_zoe_after.png")
-
-    ok = set_name("Zoe", "aditya")
-    check("settings show the saved name", ok)
-    if ok:
-        want = frames_of(page1_line("the-snowy-surprise", "Aditya")[0])
-        since, _ = open_story("121712002026.00", "snowy_aditya_p1")
-        app, tts = pid(PKG), pid(TTS)
-        t = wait_for(since, app, want, 20)
-        ts = tracks(since)
-        print("\n== the-snowy-surprise with aditya:", describe(ts, app, tts))
-        check("Aditya's clip plays from the app", t is not None, f"want {want} frames")
-        check("no TTS track for Aditya", not any(x["pid"] == tts for x in ts.values()))
     crash = adb("logcat", "-b", "crash", "-d").strip()
     check("no crash", not crash, crash[:1500])
     print(f"\n{sum(ok for _, ok in results)}/{len(results)} checks passed")

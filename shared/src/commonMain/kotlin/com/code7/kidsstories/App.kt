@@ -94,6 +94,7 @@ class AppContainer(
 }
 
 /** The whole app: navigation over [container]'s screens. */
+@Suppress("LongMethod")
 @Composable
 fun App(container: AppContainer = AppContainer.shared) {
     val nav = rememberAppNav()
@@ -110,7 +111,7 @@ fun App(container: AppContainer = AppContainer.shared) {
     val familyRevision by (container.family?.revision ?: MutableStateFlow(0)).collectAsState()
     val library by produceState<Library?>(null, container, packRevision, familyRevision, resumes) {
         val kit = container.repository.kit()
-        value = Library(kit, container.repository.storyIds().map { container.repository.story(it) })
+        value = Library.of(kit, container.repository.storyIds().map { container.repository.story(it) })
     }
     // The saved settings are read before anything shows, so Home never flashes the defaults.
     val settingsLoaded by produceState(false, container) {
@@ -148,6 +149,7 @@ fun App(container: AppContainer = AppContainer.shared) {
                 onAbout = nav::openAbout,
                 downloads = container.downloads,
                 family = container.family,
+                showName = loaded.usesChildName,
             )
         }
 

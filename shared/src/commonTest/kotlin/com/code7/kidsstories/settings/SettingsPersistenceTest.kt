@@ -1,6 +1,7 @@
 package com.code7.kidsstories.settings
 
 import com.code7.kidsstories.narration.Narrator
+import com.code7.kidsstories.pack.ScheduleState
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.sound.Sounds
 import kotlinx.coroutines.CoroutineExceptionHandler
@@ -26,14 +27,14 @@ class SettingsPersistenceTest {
             try {
                 val first = AppSettings(store = temp.open(), scope = temp.scope())
                 first.load()
-                assertEquals("Aditi", first.childName)
+                assertEquals("friend", first.childName)
                 first.childName = "  Mia-Rose "
                 first.soundOn = false
                 first.awaitSaved()
                 temp.closeApp()
 
                 val second = AppSettings(store = temp.open(), scope = temp.scope())
-                assertEquals("Aditi", second.childName, "defaults until load")
+                assertEquals("friend", second.childName, "defaults until load")
                 second.load()
                 assertEquals("Mia-Rose", second.childName)
                 assertFalse(second.soundOn)
@@ -171,7 +172,7 @@ class SettingsPersistenceTest {
                 val store = temp.open()
                 val settings = AppSettings(store = store, scope = temp.scope())
                 settings.load()
-                assertEquals("Aditi", settings.childName)
+                assertEquals("friend", settings.childName)
                 val progress = PersistentProgressStore(store)
                 assertEquals(emptySet(), progress.pathsFound("bo"))
                 progress.addPathFound("bo", "a")
@@ -214,8 +215,17 @@ class SettingsPersistenceTest {
         }
 
     @Test
+    fun aClearedNameMeansFriend() {
+        val settings = AppSettings()
+        settings.childName = "Mia"
+        settings.childName = ""
+        assertEquals("friend", settings.childName)
+    }
+
+    @Test
     fun nameRules() {
-        assertEquals("Aditi", cleanChildName("Aditi"))
+        assertEquals("Zoe", cleanChildName("Zoe"))
+        assertEquals("friend", cleanChildName("  "))
         assertEquals("Mary Ann", cleanChildName("  Mary Ann  "))
         assertEquals("Jean-Luc O'Neil", cleanChildName("Jean-Luc O'Neil"))
         assertEquals("Zoe", cleanChildName("Z0o!<>e"))

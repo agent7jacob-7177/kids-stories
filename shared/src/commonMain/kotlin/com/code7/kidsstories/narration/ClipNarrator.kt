@@ -145,7 +145,7 @@ class ClipNarrator(
 
     /**
      * Normalise [text] the same way the manifest keys are built: trim leading/trailing whitespace, then collapse
-     * every run of internal whitespace to a single space. Case is ignored on both sides, so a name typed as "aditya"
+     * every run of internal whitespace to a single space. Case is ignored on both sides, so a name typed in lower case
      * still finds its clip.
      */
     private fun normalise(text: String): String = text.trim().replace(WHITESPACE_RUN, " ").lowercase()

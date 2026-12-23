@@ -63,7 +63,7 @@ class HintsScreenshotTest {
                     narrator = QuickNarrator,
                     sounds = NoSounds,
                     progress = InMemoryProgressStore(),
-                    childName = "Aditi",
+                    childName = "Zoe",
                     timings = timings,
                     onEnd = {},
                 )

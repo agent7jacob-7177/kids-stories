@@ -46,6 +46,9 @@ ipa="$EXPORT_PATH/$(basename "$app" .app).ipa"
 (cd "$work" && zip -qry "$ipa" Payload)
 echo "ipa: $(du -h "$ipa" | cut -f1)"
 
+# Task 1984: nothing is uploaded when the package holds a family name (the report never prints the name).
+/usr/bin/python3 -I "$(cd "$(dirname "$0")/../.." && pwd)/tools/check_private_names.py" "$ipa"
+
 # altool reads the key from API_PRIVATE_KEYS_DIR/AuthKey_<id>.p8
 API_PRIVATE_KEYS_DIR="$(dirname "$ASC_KEY_PATH")" \
   xcrun altool --upload-app -f "$ipa" -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" \

@@ -37,7 +37,7 @@ class LanternDimTest : PlatformTestBase() {
     @Test
     fun tapHelpOnLanternDimsItAndPersistsOnNextPage() =
         runTest {
-            val engine = advanceTo(StoryEngine(story("goodnight-bo"), "Aditi"), "p5")
+            val engine = advanceTo(StoryEngine(story("goodnight-bo"), "Zoe"), "p5")
             val help = engine.state.value.page.help as HelpSpec.Tap
             assertEquals("lantern", help.target)
             assertFalse(engine.state.value.memory.lanternDim)
@@ -67,14 +67,14 @@ class LanternDimTest : PlatformTestBase() {
     @Test
     fun tapHelpOnNonLanternTargetDoesNotSetLanternDim() =
         runTest {
-            val pip = StoryEngine(story("pips-big-paddle"), "Aditi")
+            val pip = StoryEngine(story("pips-big-paddle"), "Zoe")
             advanceTo(pip, "p2")
             val pipHelp = pip.state.value.page.help as HelpSpec.Tap
             assertEquals("pip", pipHelp.target)
             pip.helpDone()
             assertFalse(pip.state.value.memory.lanternDim)
 
-            val bo = StoryEngine(story("goodnight-bo").copy(start = "p8a"), "Aditi")
+            val bo = StoryEngine(story("goodnight-bo").copy(start = "p8a"), "Zoe")
             val boHelp = bo.state.value.page.help as HelpSpec.Tap
             assertEquals("bo", boHelp.target)
             bo.helpDone()

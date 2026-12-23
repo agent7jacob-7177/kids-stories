@@ -64,7 +64,7 @@ class HomeShelfTest {
                 kit = kit,
                 today = base,
                 shelf = books(count),
-                childName = "Aditi",
+                childName = "Zoe",
                 sounds = NoSounds,
                 onOpenStory = { opened += it },
                 onFriendsBook = {},

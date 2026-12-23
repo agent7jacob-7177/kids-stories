@@ -12,6 +12,7 @@ on:
       - 'config/**'
       - 'kit/**'
       - 'stories/samples/edited/**'
+      - 'tools/check_private_names.py'
       - '.github/workflows/ci.yml'
   push:
     branches: [main]
@@ -25,6 +26,7 @@ on:
       - 'config/**'
       - 'kit/**'
       - 'stories/samples/edited/**'
+      - 'tools/check_private_names.py'
       - '.github/workflows/ci.yml'
   workflow_dispatch:
 
@@ -73,6 +75,10 @@ jobs:
 
       - name: Build, lint and test
         run: ./gradlew assembleDebug lintDebug ktlintCheck detekt testDebugUnitTest :shared:testAndroidHostTest verifyRoborazziDebug --stacktrace
+
+      - name: No private names in the APK
+        # Task 1984. The release bundle and the iOS build run the same check just before their upload.
+        run: python3 -I tools/check_private_names.py app/build/outputs/apk/debug/*.apk
 
       - name: Upload debug APK
         if: always()

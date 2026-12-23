@@ -48,10 +48,10 @@ def get(url, path):
         return r.status, r.read().decode()
 
 
-def test_all_three_stories_listed(server):
+def test_both_stories_listed(server):
     url, _ = server
     stories = json.loads(get(url, "/api/batch")[1])["stories"]
-    assert [s["id"] for s in stories] == ["goodnight-bo", "pips-big-paddle", "the-snowy-surprise"]
+    assert [s["id"] for s in stories] == ["goodnight-bo", "pips-big-paddle"]
     assert all(s["status"] == "unreviewed" and s["errors"] == [] for s in stories)
 
 
@@ -67,7 +67,7 @@ def test_approve_flag_and_restart(server, story_dir, tmp_path):
     # a new Batch object (a restart) sees the same decisions
     again = review_server.Batch(story_dir, "t", tmp_path / "dec").snapshot()
     assert {s["id"]: s["status"] for s in again["stories"]} == {
-        "goodnight-bo": "approved", "pips-big-paddle": "flagged", "the-snowy-surprise": "unreviewed"}
+        "goodnight-bo": "approved", "pips-big-paddle": "flagged"}
     doc = json.loads((tmp_path / "dec" / "t.json").read_text())
     assert doc["format"] == rs.FORMAT and set(doc["decisions"]) == {"goodnight-bo", "pips-big-paddle"}
 

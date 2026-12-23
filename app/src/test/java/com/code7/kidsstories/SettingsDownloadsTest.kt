@@ -107,7 +107,7 @@ class SettingsDownloadsTest {
         rule.onNodeWithTag("remove-no").performClick()
         rule.onNodeWithTag("remove-confirm").assertDoesNotExist()
         assertEquals(0, fake.removals)
-        assertEquals("Aditi", settings.childName)
+        assertEquals("friend", settings.childName)
     }
 
     @Test
@@ -121,7 +121,7 @@ class SettingsDownloadsTest {
         rule.onNodeWithTag("storage-used").assertTextContains("0 KB", substring = true)
         rule.onNodeWithTag("download-message").assertTextContains("removed", substring = true)
         // Only the downloads: the name and the switches stay.
-        assertEquals("Aditi", settings.childName)
+        assertEquals("friend", settings.childName)
         assertTrue(settings.downloadsOn)
     }
 

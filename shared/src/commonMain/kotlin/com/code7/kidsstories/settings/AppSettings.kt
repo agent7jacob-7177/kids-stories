@@ -44,7 +44,7 @@ fun cleanChildName(raw: String): String =
  * to read what was saved. Without a store (tests, previews) it only lives in memory.
  */
 class AppSettings(
-    childName: String = DEFAULT_CHILD_NAME,
+    childName: String = ChildNameRules.FALLBACK,
     soundOn: Boolean = true,
     downloadsOn: Boolean = true,
     wifiOnly: Boolean = true,
@@ -129,7 +129,6 @@ class AppSettings(
     }
 
     companion object {
-        const val DEFAULT_CHILD_NAME = "Aditi"
         private val NAME_KEY = stringPreferencesKey("child_name")
         private val SOUND_KEY = booleanPreferencesKey("sound_on")
         private val DOWNLOADS_KEY = booleanPreferencesKey("downloads_on")

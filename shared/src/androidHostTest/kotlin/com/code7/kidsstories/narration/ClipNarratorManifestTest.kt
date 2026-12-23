@@ -40,21 +40,26 @@ class ClipNarratorManifestTest {
             assertEquals(4, played.single().size)
         }
 
-    /** Task 1558: with the name setting at "Aditya", every bundled `{child}` line plays its own clip. */
+    /**
+     * Task 1984: a new install has no name, so the stories say "friend". Every line of every bundled story, with
+     * `{child}` as "friend" and each colour a `{color}` can take, plays its own clip and never falls back to the
+     * platform voice. A story line added later with a `{child}` and no "friend" clip fails here.
+     */
     @Test
-    fun everyChildLineHasAClipForTheNameAditya() = assertEveryChildLineHasAClip("Aditya")
+    fun everyBundledLineHasAClipForTheNameFriend() = assertEveryLineHasAClip("friend")
 
+    /** A cleared or blank name is "friend" as well, so it finds the same clips. */
     @Test
-    fun aNameTypedWithoutItsCapitalStillFindsItsClips() = assertEveryChildLineHasAClip("aditya")
+    fun aBlankNameFindsTheSameClips() = assertEveryLineHasAClip("   ")
 
-    private fun assertEveryChildLineHasAClip(name: String) =
+    private fun assertEveryLineHasAClip(name: String) =
         runTest {
             val settings = AppSettings().apply { childName = name }
             val lines =
-                childLineTemplates().flatMap { (template, colors) ->
+                spokenLineTemplates().flatMap { (template, colors) ->
                     colors.map { fillIns(template, settings.childName, it) }
                 }
-            assertTrue(lines.isNotEmpty(), "no {child} lines found in the bundled stories")
+            assertTrue(lines.isNotEmpty(), "no lines found in the bundled stories")
 
             val said = mutableListOf<String>()
             val read = mutableListOf<String>()
@@ -73,8 +78,8 @@ class ClipNarratorManifestTest {
             assertEquals(lines.distinct().size, read.distinct().size)
         }
 
-    /** Every `{child}` line the player speaks, with the colours its `{color}` can take (one null when it has none). */
-    private fun childLineTemplates(): List<Pair<String, List<String?>>> =
+    /** Every line the player speaks, with the colours its `{color}` can take (one null when it has none). */
+    private fun spokenLineTemplates(): List<Pair<String, List<String?>>> =
         File("../stories/samples/edited")
             .listFiles { file -> file.extension == "json" }
             .orEmpty()
@@ -89,7 +94,6 @@ class ClipNarratorManifestTest {
                 val colors = help["options"]?.jsonArray.orEmpty().mapNotNull { (it as? JsonPrimitive)?.content }
                 listOfNotNull(page.jsonObject["text"], help["prompt"], help["after"])
                     .mapNotNull { (it as? JsonPrimitive)?.contentOrNull }
-                    .filter { "{child}" in it }
                     .map { line -> line to if ("{color}" in line) colors else listOf(null) }
             }
 

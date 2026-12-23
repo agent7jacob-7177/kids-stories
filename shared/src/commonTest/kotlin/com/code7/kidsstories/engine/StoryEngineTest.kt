@@ -1,6 +1,7 @@
 package com.code7.kidsstories.engine
 
 import com.code7.kidsstories.PlatformTestBase
+import com.code7.kidsstories.SnowFixture
 import com.code7.kidsstories.content.ContentRepository
 import com.code7.kidsstories.content.HelpSpec
 import com.code7.kidsstories.content.Story
@@ -13,7 +14,7 @@ import kotlin.test.assertTrue
 class StoryEngineTest : PlatformTestBase() {
     private val repository = ContentRepository()
 
-    private suspend fun story(id: String): Story = repository.story(id)
+    private suspend fun story(id: String): Story = if (id == SnowFixture.ID) SnowFixture.story else repository.story(id)
 
     /** Plays [sig] page by page and returns the page ids seen, ending on the end page after its help. */
     private fun walk(
@@ -74,7 +75,7 @@ class StoryEngineTest : PlatformTestBase() {
                     "10" to "p1 p2 p3 p4b p5 p6 p7a p8a",
                     "11" to "p1 p2 p3 p4b p5 p6 p7b p8b",
                 ),
-            "the-snowy-surprise" to
+            SnowFixture.ID to
                 mapOf(
                     "00" to "p1 p2 p3 p4a p5 p6 p6b p7 p8a p9a",
                     "01" to "p1 p2 p3 p4a p5 p6 p6b p7 p8b p9b",
@@ -96,7 +97,7 @@ class StoryEngineTest : PlatformTestBase() {
         runTest {
             for ((id, byPath) in expected) {
                 for ((sig, pages) in byPath) {
-                    val engine = StoryEngine(story(id), "Aditi")
+                    val engine = StoryEngine(story(id), "Zoe")
                     assertEquals(pages.split(" "), walk(engine, sig), "$id $sig")
                     assertEquals(sig, engine.state.value.path, "$id $sig path")
                     assertEquals(pages.split(" ").size, engine.state.value.pageNumber, "$id $sig number")
@@ -108,7 +109,7 @@ class StoryEngineTest : PlatformTestBase() {
     @Test
     fun startsOnPageOneWithNothingDone() =
         runTest {
-            val s = StoryEngine(story("the-snowy-surprise"), "Aditi").state.value
+            val s = StoryEngine(story(SnowFixture.ID), "Zoe").state.value
             assertEquals("p1", s.page.id)
             assertEquals(1, s.pageNumber)
             assertEquals("", s.path)
@@ -121,7 +122,7 @@ class StoryEngineTest : PlatformTestBase() {
     @Test
     fun nextIsRefusedBeforeHelpDone() =
         runTest {
-            val engine = StoryEngine(story("the-snowy-surprise"), "Aditi")
+            val engine = StoryEngine(story(SnowFixture.ID), "Zoe")
             engine.next()
             assertEquals("p1", engine.state.value.page.id)
             assertFalse(engine.state.value.nextAvailable)
@@ -138,7 +139,7 @@ class StoryEngineTest : PlatformTestBase() {
     @Test
     fun chooseIsIgnoredOnANonChoosePage() =
         runTest {
-            val engine = StoryEngine(story("the-snowy-surprise"), "Aditi")
+            val engine = StoryEngine(story(SnowFixture.ID), "Zoe")
             engine.helpDone()
             engine.choose(0)
             assertEquals("p1", engine.state.value.page.id)
@@ -148,7 +149,7 @@ class StoryEngineTest : PlatformTestBase() {
     @Test
     fun chooseIgnoresAnIndexOutOfRangeAndGoesToTheOption() =
         runTest {
-            val engine = StoryEngine(story("the-snowy-surprise"), "Aditi")
+            val engine = StoryEngine(story(SnowFixture.ID), "Zoe")
             repeat(2) {
                 engine.helpDone()
                 engine.next()
@@ -167,7 +168,7 @@ class StoryEngineTest : PlatformTestBase() {
     @Test
     fun endedOnlyAfterTheEndPagesHelp() =
         runTest {
-            val engine = StoryEngine(story("goodnight-bo"), "Aditi")
+            val engine = StoryEngine(story("goodnight-bo"), "Zoe")
             val seen = mutableListOf<Boolean>()
             while (!engine.state.value.page.end) {
                 seen += engine.state.value.ended
@@ -194,15 +195,15 @@ class StoryEngineTest : PlatformTestBase() {
     @Test
     fun fillInsUseTheChildNameOrFriend() =
         runTest {
-            val s = story("the-snowy-surprise")
-            val text = "Matt and Misha are building a snow friend for %s. A special surprise, just for you!"
-            assertEquals(text.replace("%s", "Aditi"), StoryEngine(s, "Aditi").state.value.text)
+            val s = story(SnowFixture.ID)
+            val text = "Bo and Hazel are building a snow friend for %s. A little surprise, just for you!"
+            assertEquals(text.replace("%s", "Zoe"), StoryEngine(s, "Zoe").state.value.text)
             for (name in listOf(null, "", "   ")) {
                 assertEquals(text.replace("%s", "friend"), StoryEngine(s, name).state.value.text, "name=$name")
             }
             assertEquals(
-                "Now the scarf. Which color would Aditi like?",
-                advanceTo(StoryEngine(s, "Aditi"), "p6").state.value.text,
+                "Now the scarf. Which color would Zoe like?",
+                advanceTo(StoryEngine(s, "Zoe"), "p6").state.value.text,
             )
             assertEquals(
                 "Now the scarf. Which color would friend like?",
@@ -222,7 +223,7 @@ class StoryEngineTest : PlatformTestBase() {
     @Test
     fun aColourPickShowsInAfterAndInMemoryOnLaterPages() =
         runTest {
-            val engine = advanceTo(StoryEngine(story("the-snowy-surprise"), "Aditi"), "p6")
+            val engine = advanceTo(StoryEngine(story(SnowFixture.ID), "Zoe"), "p6")
             val colorHelp = engine.state.value.page.help as HelpSpec.Color
             assertEquals("scarf", colorHelp.target)
             assertEquals("A  scarf, warm and cozy!", engine.state.value.after)
@@ -241,7 +242,7 @@ class StoryEngineTest : PlatformTestBase() {
     @Test
     fun aColourOutsideTheOptionsIsNotRemembered() =
         runTest {
-            val engine = advanceTo(StoryEngine(story("the-snowy-surprise"), "Aditi"), "p6")
+            val engine = advanceTo(StoryEngine(story(SnowFixture.ID), "Zoe"), "p6")
             engine.helpDone(HelpResult.ColorPicked("not-a-colour"))
             assertEquals(emptyMap(), engine.state.value.memory.colors)
         }
@@ -249,7 +250,7 @@ class StoryEngineTest : PlatformTestBase() {
     @Test
     fun aDragAttachmentCarriesToLaterPages() =
         runTest {
-            val engine = advanceTo(StoryEngine(story("the-snowy-surprise"), "Aditi"), "p5")
+            val engine = advanceTo(StoryEngine(story(SnowFixture.ID), "Zoe"), "p5")
             assertEquals(emptyMap(), engine.state.value.memory.attached)
             engine.helpDone()
             engine.helpDone()
@@ -268,7 +269,7 @@ class StoryEngineTest : PlatformTestBase() {
     @Test
     fun restartClearsEverything() =
         runTest {
-            val engine = StoryEngine(story("the-snowy-surprise"), "Aditi")
+            val engine = StoryEngine(story(SnowFixture.ID), "Zoe")
             walk(engine, "10")
             assertTrue(engine.state.value.ended)
             engine.restart()

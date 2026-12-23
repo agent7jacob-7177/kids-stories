@@ -117,7 +117,7 @@ State on the device (two numbers and a date): `unlocked` (how many stories, coun
 
 Positions come from the **applied index** only (section 6). Today's story must be installed to be shown. If it is not (still downloading, offline), Home shows the newest unlocked story that **is** installed. There is no error and no spinner in front of the child. Played/unplayed flags belong to the progress store, not to the schedule.
 
-Bundled stories the index does not list (today the family story `the-snowy-surprise`, which leaves the public build in task 1974) are not scheduled by the pack. Their place is decided by tasks 1959 and 1974. With no index applied (a new install that never reached the network), the schedule is the bundled stories sorted by id, with the same rules.
+Bundled stories the index does not list are not scheduled by the pack. (The family story that used to be one left the app in task 1984; the app bundles two stories, `goodnight-bo` and `pips-big-paddle`.) With no index applied (a new install that never reached the network), the schedule is the bundled stories sorted by id, with the same rules: day 1 Goodnight, Bo; day 2 Pip and the Big Pond; from day 3 the two repeat, one a day, until a pack index adds more (`FirstDaysTest`).
 
 ## 6. Offline and failure behaviour
 **The shelf is `installed state`:** a small file (`installed.json`) listing the applied `pack_version` and, for every story that is fully on disk, its id and the `sha256` of its story and narration files. The shelf, the schedule and the player read only this plus the bundled stories. Nothing reads a half-downloaded file.

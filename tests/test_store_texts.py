@@ -50,10 +50,25 @@ def test_british_spelling_found():
     assert british("Pick a color. Our license.") == []
 
 
+def word(*codes):
+    return "".join(map(chr, codes))
+
+
 def test_forbidden_claims():
     for bad in ["COPPA compliant", "an educational app", "the best stories", "Turn on bedtime mode in Settings",
-                "Aditi's stories", "Matt and Misha", "MIT licensed", "Helps your child learn"]:
+                "MIT licensed", "Helps your child learn"]:
         assert errs_with("google", "full_description", bad), bad
+
+
+def test_no_private_names_in_a_listing():
+    # built from character codes: this file is not a list of names either
+    first = word(65, 100, 105, 116, 105)
+    friends = word(77, 97, 116, 116) + " and " + word(77, 105, 115, 104, 97)
+    owner = word(74, 97, 99, 111, 98)
+    for bad in [first + "'s stories", friends, "Made by " + owner]:
+        assert any("private name" in e for e in errs_with("google", "full_description", bad)), bad
+    # the developer's address and privacy page carry the owner's name inside a URL, which is allowed
+    assert errs_with("google", "full_description", "Questions: support@agent7" + owner.lower() + ".com") == []
 
 
 def test_listing_may_not_name_github_but_review_notes_may():

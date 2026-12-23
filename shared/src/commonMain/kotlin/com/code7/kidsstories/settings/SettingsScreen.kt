@@ -73,6 +73,8 @@ fun SettingsScreen(
     onAbout: () -> Unit = {},
     downloads: StoryDownloads? = null,
     family: FamilyPacks? = null,
+    /** False hides the child's name: the app passes false until a family story, which may say it, is installed. */
+    showName: Boolean = true,
     /** The system file picker; a test passes a stand-in. */
     rememberPicker: @Composable (String, (String?) -> Unit) -> () -> Unit = { target, done ->
         rememberPackFilePicker(target, done)
@@ -86,7 +88,7 @@ fun SettingsScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text("Grown-ups", fontFamily = fredoka, fontWeight = FontWeight.Bold, fontSize = 52.sp, color = Orange)
-            NameField(settings, sounds)
+            if (showName) NameField(settings, sounds)
             SoundSwitch(settings, sounds)
             if (downloads != null) DownloadsSection(settings, downloads, sounds)
             if (family != null) FamilySection(family, sounds, rememberPicker)
@@ -131,7 +133,7 @@ private fun NameField(
 ) {
     val fredoka = fredokaFontFamily()
     // What is typed, which may end in a space; what is saved is the cleaned name.
-    var typed by remember { mutableStateOf(settings.childName) }
+    var typed by remember { mutableStateOf(settings.childName.takeUnless { it == ChildNameRules.FALLBACK }.orEmpty()) }
     val bounce = remember { Animatable(1f) }
     var focused by remember { mutableStateOf(false) }
     LaunchedEffect(focused) {
@@ -155,6 +157,16 @@ private fun NameField(
                 .padding(horizontal = 28.dp),
             contentAlignment = Alignment.CenterStart,
         ) {
+            if (typed.isEmpty()) {
+                // An empty name means "friend" (task 1984): show it as a hint, not as typed text.
+                Text(
+                    ChildNameRules.FALLBACK,
+                    fontFamily = fredoka,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 36.sp,
+                    color = Color(0xFFB8A99A),
+                )
+            }
             BasicTextField(
                 value = typed,
                 onValueChange = {

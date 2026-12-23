@@ -19,8 +19,6 @@ import com.code7.kidsstories.end.FriendsBook
 import com.code7.kidsstories.engine.allPaths
 import com.code7.kidsstories.help.HelpTimings
 import com.code7.kidsstories.home.HomeScreen
-import com.code7.kidsstories.home.shelf
-import com.code7.kidsstories.home.todayStory
 import com.code7.kidsstories.narration.Narrator
 import com.code7.kidsstories.player.LocalAnimateScene
 import com.code7.kidsstories.player.StoryScreen
@@ -84,8 +82,8 @@ class NoLinksForChildrenTest {
         rule.setContent {
             HomeScreen(
                 kit = kit,
-                today = checkNotNull(todayStory(stories, 20_002)),
-                shelf = shelf(stories, emptySet()),
+                today = stories.first(),
+                shelf = stories.drop(1),
                 childName = "Aditi",
                 sounds = NoSounds,
                 onOpenStory = {},

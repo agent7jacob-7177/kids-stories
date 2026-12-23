@@ -42,7 +42,6 @@ fun LicenceScreen(
         value = runCatching { Res.readBytes("files/licenses/$file.txt").decodeToString() }.getOrDefault("")
     }
     Box(Modifier.fillMaxSize().background(Color(0xFFFFF6E6)).testTag("licence-screen")) {
-        BackButton(sounds, onBack, Modifier.padding(12.dp))
         Column(
             Modifier
                 .align(Alignment.TopCenter)
@@ -74,5 +73,7 @@ fun LicenceScreen(
                         .testTag("licence-text"),
             )
         }
+        // Last, so it stays above the scrolling column when a narrow window makes them overlap.
+        BackButton(sounds, onBack, Modifier.padding(12.dp))
     }
 }

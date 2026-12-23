@@ -72,7 +72,6 @@ fun SettingsScreen(
 ) {
     val fredoka = fredokaFontFamily()
     Box(Modifier.fillMaxSize().background(Color(0xFFFFF6E6))) {
-        BackButton(sounds, onBack, Modifier.padding(12.dp))
         Column(
             Modifier.align(Alignment.Center).width(640.dp).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(24.dp),
@@ -111,6 +110,8 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
             )
         }
+        // Last, so it stays above the scrolling column when a narrow window makes them overlap.
+        BackButton(sounds, onBack, Modifier.padding(12.dp))
     }
 }
 

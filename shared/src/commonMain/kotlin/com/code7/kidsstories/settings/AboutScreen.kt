@@ -90,7 +90,6 @@ fun AboutScreen(
     val fredoka = fredokaFontFamily()
     val uri = LocalUriHandler.current
     Box(Modifier.fillMaxSize().background(Color(0xFFFFF6E6)).testTag("about-screen")) {
-        BackButton(sounds, onBack, Modifier.padding(12.dp))
         Column(
             Modifier
                 .align(Alignment.TopCenter)
@@ -132,6 +131,8 @@ fun AboutScreen(
                 }
             }
         }
+        // Last, so it stays above the scrolling column when a narrow window makes them overlap.
+        BackButton(sounds, onBack, Modifier.padding(12.dp))
     }
 }
 

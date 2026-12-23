@@ -202,6 +202,7 @@ private fun GateLock(
     Canvas(Modifier.size(GateConst.RING_DP.dp).scale(if (holding) GateConst.PRESS_SCALE else 1f)) {
         val ringWidth = 7.dp.toPx()
         val inset = ringWidth / 2
+        // The track shows only while held, so the idle lock looks as it always did.
         if (holding || progress > 0f) {
             drawArc(
                 Color(0x33000000),

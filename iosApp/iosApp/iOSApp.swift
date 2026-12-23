@@ -37,6 +37,6 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     private func hold(_ url: URL) {
         guard url.isFileURL else { return }
-        FamilyPackOpenKt.receiveOpenedFamilyPack(url: url as NSURL)
+        FamilyPackOpenKt.receiveOpenedFamilyPack(url: url)
     }
 }

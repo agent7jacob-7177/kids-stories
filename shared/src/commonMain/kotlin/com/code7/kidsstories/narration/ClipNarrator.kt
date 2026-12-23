@@ -8,6 +8,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
+private typealias LineMap = Map<String, PackClipRef>
+
 /**
  * Pre-rendered narration with word timings. The manifest is a JSON blob in compose resources keyed by the exact
  * spoken text (normalised: trim, collapse whitespace runs). [inner] is the platform narrator for any text
@@ -23,6 +25,8 @@ class ClipNarrator(
     private val loadManifest: suspend () -> String = { Res.readBytes("files/voice/manifest.json").decodeToString() },
     private val readClip: suspend (String) -> ByteArray = { path -> Res.readBytes(path) },
     private val packs: PackStore? = null,
+    /** The family pack's store (task 1974): its clips are used like downloaded ones, after them. */
+    private val family: PackStore? = null,
 ) : Narrator {
     /** Loaded once, cached. */
     private var index: Map<String, ClipEntry>? = null
@@ -91,21 +95,25 @@ class ClipNarrator(
 
     /** A downloaded story's clip for [text] (`docs/PACK_FORMAT.md` section 3.2), or null. Bundled clips win. */
     private fun packClip(text: String): ClipEntry? {
-        val lines = packs?.voiceLines() ?: return null
+        val own = packs?.voiceLines()
+        val extra = family?.voiceLines()
+        if (own == null && extra == null) return null
         // voiceLines() returns a new map after an install; normalise its keys the way the bundled ones are.
         val normalised =
-            packLines?.takeIf { it.first === lines }?.second
-                ?: lines.mapKeys { normalise(it.key) }.also { packLines = lines to it }
+            packLines?.takeIf { it.first === own && it.second === extra }?.third
+                ?: ((extra.orEmpty() + own.orEmpty()).mapKeys { normalise(it.key) }).also {
+                    packLines = Triple(own, extra, it)
+                }
         return normalised[normalise(text)]?.let {
             ClipEntry(file = it.path, duration = 0.0, words = it.words, downloaded = true)
         }
     }
 
-    private var packLines: Pair<Map<String, PackClipRef>, Map<String, PackClipRef>>? = null
+    private var packLines: Triple<LineMap?, LineMap?, LineMap>? = null
 
     private suspend fun clipBytes(entry: ClipEntry): ByteArray =
         if (entry.downloaded) {
-            packs!!.readClip(
+            (packs ?: family)!!.readClip(
                 PackClipRef(entry.file, entry.words),
             )
         } else {

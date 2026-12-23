@@ -44,6 +44,7 @@ import com.code7.kidsstories.progress.InMemoryProgressStore
 import com.code7.kidsstories.progress.ProgressStore
 import com.code7.kidsstories.settings.AboutScreen
 import com.code7.kidsstories.settings.AppSettings
+import com.code7.kidsstories.settings.FamilyPacks
 import com.code7.kidsstories.settings.LicenceScreen
 import com.code7.kidsstories.settings.PackDownloads
 import com.code7.kidsstories.settings.SettingsNarrator
@@ -74,6 +75,8 @@ class AppContainer(
     val packUpdater: PackUpdater? = null,
     /** What the settings screen shows and does about downloads; null when there are none (tests, previews). */
     val downloads: StoryDownloads? = packs?.let { s -> packUpdater?.let { PackDownloads(s, it) } },
+    /** The family pack added from a file (task 1974); null in tests and previews. */
+    val family: FamilyPacks? = null,
     /** The daily schedule (task 1959); the real app shares it with [packUpdater] and [repository]. */
     val schedule: DailySchedule = DailySchedule(MemoryScheduleStorage(), clock, { repository.scheduleIds() }),
     narratorFactory: () -> Narrator = ::platformNarrator,
@@ -103,7 +106,8 @@ fun App(container: AppContainer = AppContainer.shared) {
         container.packUpdater?.launchCheck()
     }
     val packRevision by (container.packs?.revision ?: MutableStateFlow(0)).collectAsState()
-    val library by produceState<Library?>(null, container, packRevision, resumes) {
+    val familyRevision by (container.family?.revision ?: MutableStateFlow(0)).collectAsState()
+    val library by produceState<Library?>(null, container, packRevision, familyRevision, resumes) {
         val kit = container.repository.kit()
         value = Library(kit, container.repository.storyIds().map { container.repository.story(it) })
     }
@@ -142,6 +146,7 @@ fun App(container: AppContainer = AppContainer.shared) {
                 sounds = container.sounds,
                 onAbout = nav::openAbout,
                 downloads = container.downloads,
+                family = container.family,
             )
         }
 

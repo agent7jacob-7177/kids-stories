@@ -9,6 +9,7 @@ import androidx.compose.ui.test.performScrollTo
 import com.code7.kidsstories.settings.AboutScreen
 import com.code7.kidsstories.settings.AppSettings
 import com.code7.kidsstories.settings.CheckOutcome
+import com.code7.kidsstories.settings.FamilyPackInfo
 import com.code7.kidsstories.settings.LicenceScreen
 import com.code7.kidsstories.settings.SettingsScreen
 import com.code7.kidsstories.settings.StoryDownloads
@@ -49,6 +50,19 @@ class GrownUpBackTest {
         rule.setContent { SettingsScreen(AppSettings(), onBack = { backs++ }, downloads = NoDownloads) }
         rule.onNodeWithTag("remove-downloads").performScrollTo().performClick()
         rule.onNodeWithTag("remove-confirm").assertExists()
+        rule.onNodeWithContentDescription("Back").performClick()
+        assertEquals(1, backs)
+    }
+
+    @Test
+    fun settingsWithTheFamilyPackAndItsRemoveQuestionOpen() {
+        var backs = 0
+        val family = FakeFamily(FamilyPackInfo("Family Test Pack", 1, 5_000))
+        rule.setContent {
+            SettingsScreen(AppSettings(), onBack = { backs++ }, family = family, rememberPicker = { _, _ -> {} })
+        }
+        rule.onNodeWithTag("family-remove").performScrollTo().performClick()
+        rule.onNodeWithTag("family-remove-confirm").assertExists()
         rule.onNodeWithContentDescription("Back").performClick()
         assertEquals(1, backs)
     }

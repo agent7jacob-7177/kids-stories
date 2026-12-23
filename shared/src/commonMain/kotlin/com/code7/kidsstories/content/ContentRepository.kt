@@ -14,6 +14,8 @@ class ContentRepository(
     private val read: suspend (path: String) -> ByteArray = { Res.readBytes(it) },
     private val packs: PackStore? = null,
     private val schedule: PackSchedule = PackSchedule.Interim,
+    /** The family pack's own store (task 1974); its stories have no schedule position. */
+    private val family: PackStore? = null,
 ) {
     /** Decodes `files/kit.json`. */
     suspend fun kit(): Kit = ContentJson.decodeFromString(Kit.serializer(), read("files/kit.json").decodeToString())
@@ -38,11 +40,39 @@ class ContentRepository(
             .orEmpty()
 
     /** The bundled ids, then the visible downloaded ids in schedule order. */
-    suspend fun storyIds(): List<String> = bundledIds() + packs?.visibleIds(schedule.unlocked()).orEmpty()
+    suspend fun storyIds(): List<String> {
+        val own = bundledIds() + packs?.visibleIds(schedule.unlocked()).orEmpty()
+        return own + familyIds(own.toSet())
+    }
+
+    /**
+     * The family pack's stories. An id that a bundled or public story also has is hidden: the public one wins
+     * (`docs/PACK_FORMAT.md` section 12.2).
+     */
+    private suspend fun familyIds(shown: Set<String>): List<String> {
+        val reserved = shown + reservedIds()
+        return family?.installedIds().orEmpty().filter { it !in reserved }
+    }
+
+    /** Every id a family story may not use: bundled, in the applied public index, or an installed public story. */
+    suspend fun reservedIds(): Set<String> =
+        bundledIds().toSet() +
+            packs
+                ?.appliedIndex()
+                ?.stories
+                ?.map { it.id }
+                .orEmpty() +
+            packs
+                ?.installed()
+                ?.stories
+                ?.map { it.id }
+                .orEmpty()
 
     /** Decodes the story with the given [id]: bundled first, else an installed one. */
     suspend fun story(id: String): Story {
-        val text = packs?.takeIf { id !in bundledIds() }?.readStoryText(id)
+        val text =
+            packs?.takeIf { id !in bundledIds() }?.readStoryText(id)
+                ?: family?.takeIf { id !in reservedIds() }?.readStoryText(id)
         return if (text != null) {
             ContentJson.decodeFromString(Story.serializer(), text)
         } else {

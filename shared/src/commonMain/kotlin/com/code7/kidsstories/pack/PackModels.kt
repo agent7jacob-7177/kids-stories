@@ -92,6 +92,9 @@ data class InstalledState(
     val format: String = INSTALLED_FORMAT,
     @SerialName("pack_version") val packVersion: Int = 0,
     val stories: List<InstalledStory> = emptyList(),
+    /** Only the family store (`docs/PACK_FORMAT.md` section 12) sets these: the one installed family pack. */
+    @SerialName("family_id") val familyId: String? = null,
+    @SerialName("family_name") val familyName: String? = null,
 ) {
     fun find(id: String): InstalledStory? = stories.firstOrNull { it.id == id }
 }

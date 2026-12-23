@@ -12,6 +12,8 @@ import com.code7.kidsstories.content.ContentRepository
 import com.code7.kidsstories.home.DayClock
 import com.code7.kidsstories.narration.ClipNarrator
 import com.code7.kidsstories.pack.DailySchedule
+import com.code7.kidsstories.pack.FamilyImporter
+import com.code7.kidsstories.pack.FamilyPackManager
 import com.code7.kidsstories.pack.PackStore
 import com.code7.kidsstories.pack.PackUpdater
 import com.code7.kidsstories.pack.onUnmeteredNetwork
@@ -66,6 +68,10 @@ internal fun persistentContainer(): AppContainer {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1))
     val store = createPreferencesDataStore(settingsFilePath(), scope)
     val packs = PackStore(packsRootPath())
+    // The family pack lives apart from the public downloads, so their update and "Remove downloaded stories" never
+    // touch it (task 1974).
+    val familyRoot = packsRootPath().toPath().parent!! / "family"
+    val familyStore = PackStore(familyRoot.toString())
     val settings = AppSettings(store = store, scope = scope)
     // One schedule feeds the updater, the repository and Home (task 1959); it reads the repository's ids.
     lateinit var repository: ContentRepository
@@ -76,7 +82,19 @@ internal fun persistentContainer(): AppContainer {
             sequence = { repository.scheduleIds() },
             teasers = { repository.scheduleTeasers() },
         )
-    repository = ContentRepository(packs = packs, schedule = schedule)
+    repository = ContentRepository(packs = packs, schedule = schedule, family = familyStore)
+    val family =
+        FamilyPackManager(
+            store = familyStore,
+            importer =
+                FamilyImporter(
+                    familyStore,
+                    reservedIds = { repository.reservedIds() },
+                    loadKit = { repository.kit() },
+                ),
+            incoming = familyRoot / "incoming" / "pack.ghpack",
+        )
+    family.cleanIncoming()
     val updater =
         PackUpdater(
             store = packs,
@@ -94,9 +112,10 @@ internal fun persistentContainer(): AppContainer {
         repository = repository,
         packs = packs,
         packUpdater = updater,
+        family = family,
         schedule = schedule,
         settings = settings,
         progress = PersistentProgressStore(store),
-        narratorFactory = { ClipNarrator(packs = packs) },
+        narratorFactory = { ClipNarrator(packs = packs, family = familyStore) },
     )
 }

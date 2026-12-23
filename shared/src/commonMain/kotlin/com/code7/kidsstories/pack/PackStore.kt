@@ -161,6 +161,13 @@ class PackStore(
         cleanTmp()
     }
 
+    /** Forgets every story (list first), then deletes the files. Used by the family store's own Remove. */
+    internal fun clearStories() {
+        saveInstalled(InstalledState())
+        quietly { fs.deleteRecursively(storiesDir) }
+        cleanTmp()
+    }
+
     /** Bytes of every installed story. */
     fun usedBytes(): Long =
         if (!fs.exists(storiesDir)) {
@@ -182,6 +189,20 @@ class PackStore(
             .filter { !it.bundled && !it.withdrawn }
             .filter { state.find(it.id)?.let { s -> !s.skipped } == true }
             .map { it.id }
+    }
+
+    /** Ids of every installed, not skipped story, in the order of `installed.json` (the family store has no index). */
+    fun installedIds(): List<String> = installed().stories.filter { !it.skipped }.map { it.id }
+
+    /** Deletes story folders no entry of `installed.json` points to (leftovers of a stopped install). */
+    internal fun pruneOrphans() {
+        if (!fs.exists(storiesDir)) return
+        val keep = installed().stories.map { it.dir }.toSet()
+        quietly {
+            for (child in fs.list(storiesDir)) {
+                if (child.name !in keep) fs.deleteRecursively(child)
+            }
+        }
     }
 
     /** The text of an installed story file, or null when it is not installed. */

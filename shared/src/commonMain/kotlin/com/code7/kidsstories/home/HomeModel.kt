@@ -74,6 +74,8 @@ fun planHome(
                 .take(unlocked)
                 .asReversed()
                 .firstNotNullOfOrNull { byId[it] }
+            // A family story is never the gift in place of a scheduled one (task 1974).
+            ?: stories.firstOrNull { it.pack != "family" }
             ?: stories.first()
     val position = view.ids.withIndex().associate { it.value to it.index }
     val shelf =

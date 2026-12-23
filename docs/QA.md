@@ -68,3 +68,17 @@ Settings now has the story-download controls between the sound switch and About 
 
 ## Family story pack check (task 1974)
 `tools/qa/family_check.py APK GOOD BAD NEWER OUT` on the tablet emulator uses the real system file picker: a pack for a newer app is refused, a good one is added and its story is on the shelf after a restart, a pack opened from another app waits for the grown-up's yes and does not start the app twice, a newer version replaces the old one, and Remove asks first. 2026-12-22: 14/14. The packs are built from `tests/fixtures/family-example-src` (see the script's header). iPad: the document picker, AirDrop and the backup exclusion were only compiled; check them in task 2100.
+
+## Final art in the app, against Build 3 (task 1966, 2026-12-23)
+Tablet emulator `tu_tablet35` (2560x1600, software GL), `tools/qa/perf_compare.py`, release APKs signed with a throwaway key, one run per build: 22 s of the first page after three taps on the first friend. "base" is main before this task (7114e02), so it shows what the art change alone does; Build 3 (aabb9d0, 0.1.59) also differs in its stories and code. Every frame is "janky" on the emulator, so only the comparison means anything. An emulator is not a real tablet: UNVERIFIED on hardware. One run per cell, so differences under about 30% are noise (the same build on its 2nd and 3rd day gave p50 350 and 350 ms, and frames 164 and 171).
+
+| Scene | Build | Frames in 22 s | p50 / p90 / p99 ms | PSS MB | Native heap MB |
+|---|---|---|---|---|---|
+| Forest sunset (Bo p1) | Build 3 | 144 | 450 / 600 / 800 | 67 | 49 |
+| | base | 164, 171 | 350 / 450 / 600 | 75 | 50 |
+| | **this task** | 111 | 600 / 850 / 1000 | 106 | 80 |
+| Pond day (Pip p1) | Build 3 | 182 | 350 / 450 / 550 | 72 | 47 |
+| | base | 125 | 500 / 750 / 900 | 73 | 47 |
+| | **this task** | 100 | 600 / 850 / 1050 | 94 | 75 |
+
+Release APK size: Build 3 6,899,601 bytes (three stories); base 5,699,702; this task 5,879,245 (+180 KB, +3% over base). Result: size is fine; on the emulator the new scene draws slower (median frame about 1.5x) and holds about 25-30 MB more memory (native heap +30 MB). The likely cause is the grass (two stage-sized layers, each drawn with its five shadow copies) and the light overlay; not yet tried: fewer shadow copies for the grass, or one pre-rendered grass bitmap. Check on a real tablet before the store build.

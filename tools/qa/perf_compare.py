@@ -2,7 +2,7 @@
 """Frame times and memory of one or more release APKs on the tablet emulator, same scenes, same steps (task 1966).
 
 usage: python3 perf_compare.py OUT.json LABEL=APK [LABEL=APK ...]      (hold the emulator lease first: desk-lease)
-For each APK: install fresh, launch on day 0 and day 1 (the app unlocks one bundled story a day, see docs/QA.md), and on
+For each APK: install fresh, launch on days 0 to 2 (the app unlocks one bundled story a day, see docs/QA.md), and on
 each day open the gift and measure the story's first page: wait 3 s, `dumpsys gfxinfo` reset, tap the first friend
 three times and then leave the scene alone for 22 s (the idle moves and the auto help run), read `dumpsys gfxinfo`
 (frames, janky frames, 50th/90th/95th/99th percentile frame time) and `dumpsys meminfo` (PSS, graphics, native, java).
@@ -108,7 +108,7 @@ try:
         adb("uninstall", PKG)
         print(label, "install:", adb("install", "-r", apk, timeout=300).strip().splitlines()[-1])
         base = dt.date.today()
-        for day in range(2):
+        for day in range(3):  # Build 3 has a third (family) story first; only Bo's and Pip's pages are measured
             d = base + dt.timedelta(days=day)
             adb("shell", "date", d.strftime("%m%d") + "1200" + d.strftime("%Y") + ".00")
             adb("shell", "am", "force-stop", PKG)
@@ -119,9 +119,14 @@ try:
                 print(label, f"day {day}: no gift")
                 continue
             tap(*gift)
-            time.sleep(6)
+            time.sleep(4)
+            if any(t == "Today's story" for t, _ in nodes()):  # still on Home: tap the present itself
+                tap(gift[0], gift[1] - 260)
+                time.sleep(5)
             card = next((t for t, _ in nodes() if len(t) > 25), "")
             scene = "forest sunset (Bo p1)" if "Bo" in card else "pond day (Pip p1)" if "Pip" in card else card[:30]
+            if "Bo" not in card and "Pip" not in card:
+                continue
             adb("shell", "dumpsys", "gfxinfo", PKG, "reset")
             fx, fy = stage_point(*(600, 580) if "Bo" in card else (330, 570))  # the friend on `middle` / `left`
             for _ in range(3):

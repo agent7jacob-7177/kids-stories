@@ -1,0 +1,15 @@
+# Review page on the home network (docs/REVIEW_FORMAT.md). Template: replace LAN_ADDRESS with the machine's own
+# home-network address and REPO_DIR with the checkout path. Do not use 0.0.0.0; the server refuses it.
+# Install: copy this file (without .template) to ~/.config/systemd/user/ && systemctl --user daemon-reload
+#          && systemctl --user enable --now giggle-hollow-review.service
+[Unit]
+Description=Giggle Hollow story review page (home network only)
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 REPO_DIR/tools/review_server.py --bind LAN_ADDRESS --port 8791
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

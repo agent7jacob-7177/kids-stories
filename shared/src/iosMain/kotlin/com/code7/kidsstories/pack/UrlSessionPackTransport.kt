@@ -31,7 +31,8 @@ import kotlin.coroutines.resumeWithException
 
 /**
  * [PackTransport] on `NSURLSession`. An ephemeral session with no cookie storage and no cache; redirects are not
- * followed (the 3xx answer is handed back); the only header added is `If-None-Match`. The 30 s timeout is the
+ * followed (the 3xx answer is handed back);
+ * the headers added are [PLAIN_HEADERS] and `If-None-Match`. The 30 s timeout is the
  * "no data" interval; a separate 10 s connect timeout is not available here (UNVERIFIED on a device).
  */
 @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
@@ -54,6 +55,7 @@ class UrlSessionPackTransport : PackTransport {
                 return@suspendCancellableCoroutine
             }
             val request = NSMutableURLRequest.requestWithURL(target)
+            PLAIN_HEADERS.forEach { (name, value) -> request.setValue(value, forHTTPHeaderField = name) }
             if (ifNoneMatch != null) request.setValue(ifNoneMatch, forHTTPHeaderField = "If-None-Match")
             val delegate =
                 Delegate(openBody) { result -> if (cont.isActive) result.fold(cont::resume, cont::resumeWithException) }

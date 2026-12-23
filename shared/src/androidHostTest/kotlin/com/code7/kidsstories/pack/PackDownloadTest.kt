@@ -576,6 +576,22 @@ class PackDownloadTest {
     }
 
     @Test
+    fun `every request looks the same whatever the device is`() {
+        System.setProperty("http.agent", "Dalvik/2.1.0 (Linux; U; Android 15; Pixel Tablet Build/X)")
+        assertIs<PackResult.Updated>(check())
+        val allowed =
+            setOf("host", "connection", "accept", "accept-encoding", "accept-language", "user-agent") +
+                setOf("cache-control", "pragma") // Java's "no-cache", because caching is off
+        server.seen.forEach { r ->
+            val sent = r.headers.mapKeys { it.key.lowercase() }
+            assertEquals("GiggleHollow", sent["user-agent"])
+            assertEquals("en", sent["accept-language"])
+            assertEquals(emptySet(), sent.keys - allowed, "unexpected header on ${r.path}")
+            assertEquals(null, r.query)
+        }
+    }
+
+    @Test
     fun `past the storage cap look-ahead stories are not fetched but today's is`() {
         File(dir, "packs/stories/old").apply { mkdirs() }.resolve("blob").writeBytes(ByteArray(100))
         unlocked = 3

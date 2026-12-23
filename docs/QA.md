@@ -81,4 +81,17 @@ Tablet emulator `tu_tablet35` (2560x1600, software GL), `tools/qa/perf_compare.p
 | | base | 125 | 500 / 750 / 900 | 73 | 47 |
 | | **this task** | 100 | 600 / 850 / 1050 | 94 | 75 |
 
-Release APK size: Build 3 6,899,601 bytes (three stories); base 5,699,702; this task 5,879,245 (+180 KB, +3% over base). Result: size is fine; on the emulator the new scene draws slower (median frame about 1.5x) and holds about 25-30 MB more memory (native heap +30 MB). The likely cause is the grass (two stage-sized layers, each drawn with its five shadow copies) and the light overlay; not yet tried: fewer shadow copies for the grass, or one pre-rendered grass bitmap. Check on a real tablet before the store build.
+Release APK size: Build 3 6,899,601 bytes (three stories); base 5,699,702; this task 5,879,245 (+180 KB, +3% over base).
+
+**After the fix (agent07 review, same day).** The grass was two stage-sized vectors, about 16 MB of bitmap each on a tablet; it is now the 70-unit strip it fills, and the light is one small picture drawn once. Second run, same emulator and steps, two or more runs per cell:
+
+| Scene | Build | Frames in 22 s | p50 / p90 / p99 ms | PSS MB | Native heap MB |
+|---|---|---|---|---|---|
+| Forest sunset | base | 169-172 | 300-350 / 450 / 500-600 | 74-76 | 49 |
+| | first version | 113, 119 | 550 / 750 / 900-950 | 103, 104 | 77-78 |
+| | **merged version** | 161-170 | 350 / 400-450 / 500-600 | 78-80 | 52 |
+| Pond day | base | 181, 182 | 300 / 400 / 450 | 72-73 | 47 |
+| | first version | 119 | 500 / 700 / 750 | 101 | 75 |
+| | **merged version** | 169, 172 | 350 / 450 / 550-600 | 76-77 | 49 |
+
+The merged version costs about 4 MB and up to about 7% of the frames against base; its release APK is 5,903,318 bytes. Still to check on a real tablet before the store build (#1994).

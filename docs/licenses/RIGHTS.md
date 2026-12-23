@@ -13,6 +13,7 @@ What the app ships, where it comes from, and what each licence asks of us (task 
 | Narration clips (voice D) | Made offline with [Qwen3-TTS VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) and [Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) | Models: Apache-2.0 (model cards) | The app ships audio only, not the models. The voice was designed from a text description; no real person was recorded or cloned |
 | Sound effects | Synthesised from maths by `tools/sfx/render_sfx.py` | Our own work | Nothing; no samples or libraries used |
 | Art, stories, `kit/kit.json` | Made for this project with AI help, then reviewed and edited | Our own work, see below | Nothing third-party |
+| Kit 1.0 art: 7 friends, 21 props, 3 settings (#1348 decision A, #1965) | Our own vector code in `prototype/src/art.js`; no AI pictures, no third-party art | Our own work; record per item in [ART-KIT-1.0.md](ART-KIT-1.0.md) | Nothing; keep the git history as the edit record |
 | Kotlin, kotlinx, AndroidX, Compose Multiplatform, Okio, JSpecify | Maven POM of every library in `releaseRuntimeClasspath` | Apache-2.0 | Include the licence text and any notices |
 | `datastore-preferences-external-protobuf` | Google protobuf, inside DataStore | BSD-3-Clause | Include the copyright notice and licence text |
 | `com.google.guava:listenablefuture:1.0` | Google Guava, through AndroidX | POM names none; [Guava](https://github.com/google/guava) is Apache-2.0 | Same as Apache-2.0 |
@@ -30,7 +31,7 @@ The library rows cover the Android release classpath. The iOS list was not resol
 
 ## AI-made content
 
-US copyright covers human authorship. Purely AI-generated parts may not be protected, so others might be able to copy them; that doesn't stop us shipping them. Our edits, selection and arrangement are the stronger claim. Keep the edit history, and ask a lawyer before relying on copyright or registering it. The final art source (#1348) needs its own row here.
+US copyright covers human authorship. Purely AI-generated parts may not be protected, so others might be able to copy them; that doesn't stop us shipping them. Our edits, selection and arrangement are the stronger claim. Keep the edit history, and ask a lawyer before relying on copyright or registering it. The final art source (#1348) has its own row above and a record in [ART-KIT-1.0.md](ART-KIT-1.0.md).
 
 ## Redo this check
 

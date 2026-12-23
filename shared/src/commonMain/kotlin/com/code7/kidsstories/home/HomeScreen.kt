@@ -406,7 +406,7 @@ private fun Units.Tomorrow(
         )
         Text(
             "?",
-            Modifier.align(Alignment.TopCenter).offset(y = dp(176f * 0.44f - 38f)),
+            Modifier.align(Alignment.TopCenter).offset(y = dp(176f * 0.64f - 38f)),
             style =
                 TextStyle(
                     fontFamily = font,

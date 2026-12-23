@@ -96,13 +96,14 @@ LAYOUTS = {
         face=dict(x=765, y=262, w=225),
         text=[dict(cls="ttl", html="Giggle<br>Hollow", css="--fs:112px;left:62px;top:70px"),
               dict(cls="tag", html=LINE, css="--fs:25px;left:62px;top:372px")]),
-    # B: Fern's big laugh on the left; the name on the right; Pip and Bo small along the bottom.
+    # B: Fern's big laugh on the left; the name and the line on the right; Pip and Bo under them.
     "b": dict(
-        tx=-156, ty=-320, s=1.0, sun=(990, 26), sunScale=.4, clouds=[(430, 60), (700, 58)],
-        props=[["flower", 640, 664, "pink"], ["lily-pad", 700, 490], ["stone", 560, 502]],
-        friends=[["pip", "happy", 905, 712, {"mirror": True}], ["bo", "happy", 1080, 716, {}]],
-        face=dict(x=215, y=128, w=390),
-        text=[dict(cls="ttl", html="Giggle<br>Hollow", css="--fs:94px;left:584px;top:60px")]),
+        tx=-156, ty=-320, s=1.0, sun=(960, 48), sunScale=.42, clouds=[(430, 60), (700, 30)],
+        props=[],
+        friends=[["pip", "happy", 800, 772, {"mirror": True}], ["bo", "happy", 1030, 776, {}]],
+        face=dict(x=225, y=122, w=400),
+        text=[dict(cls="ttl", html="Giggle<br>Hollow", css="--fs:92px;left:560px;top:30px"),
+              dict(cls="tag", html=LINE, css="--fs:27px;left:546px;top:222px")]),
     # C: the name across the top; Fern's laugh and the friends along the bottom, the middle left open.
     "c": dict(
         tx=-38, ty=-238, s=.9, sun=(930, 170), sunScale=.45, clouds=[(120, 250), (700, 175)],

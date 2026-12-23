@@ -12,7 +12,8 @@ import kotlin.coroutines.coroutineContext
 
 /**
  * [PackTransport] on `HttpURLConnection` (only the INTERNET permission is needed). No redirects are followed, no
- * cookie handler is used and the only header added is `If-None-Match`. The timeouts are the contract's.
+ * cookie handler is used
+ * and the headers added are [PLAIN_HEADERS] and `If-None-Match`. The timeouts are the contract's.
  */
 class HttpUrlPackTransport(
     private val connectTimeoutMs: Int = PackLimits.CONNECT_TIMEOUT_MS,
@@ -32,6 +33,7 @@ class HttpUrlPackTransport(
                 conn.connectTimeout = connectTimeoutMs
                 conn.readTimeout = readTimeoutMs
                 conn.requestMethod = "GET"
+                PLAIN_HEADERS.forEach { (name, value) -> conn.setRequestProperty(name, value) }
                 if (ifNoneMatch != null) conn.setRequestProperty("If-None-Match", ifNoneMatch)
                 val response =
                     try {

@@ -128,4 +128,5 @@ def main():
         if errs:
             raise SystemExit("page errors: " + "; ".join(errs))
 
-main()
+if __name__ == "__main__":
+    main()

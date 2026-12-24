@@ -77,9 +77,21 @@ If the answer ever becomes yes, `PrivacyInfo.xcprivacy` and the privacy page cha
 | Mixed audience / age screen | Not applicable, no age screen |
 | Families policy | The app is child-only: no ads, no advertising ID, no location, no accounts |
 
+Answered in Play Console on 2026-12-23: ages 5 and under and 6-8; the owner gave the certification on children's laws himself; Teacher Approved program: not included (can be changed later).
+
+**AI asset declaration (store listing, Review step):** "Label assets as created or edited using AI", all 17 pictures. The art is our own vector code made with AI help (`docs/licenses/RIGHTS.md`), so the label is the honest answer.
+
 ### 2.2 Content rating
 
-The questionnaire's questions are not on the help page, so they are **UNVERIFIED**. Answer by topic, all **No**: violence, sexual content, language, controlled substances, gambling, user interaction and sharing, shares location, digital purchases, unrestricted internet access. Choose the category the form offers for "all other app types" (UNVERIFIED label). Expect the lowest rating ("Rated for 3+" or the local equivalent).
+Entered in Play Console on 2026-12-23 (task 1992), category "All Other App Types", contact support@agent7jacob.com. Result: ESRB Everyone, PEGI 3, USK all ages, ClassInd all ages, 3+ elsewhere.
+
+| Question (short) | Answer |
+|---|---|
+| Ratings-relevant content (sex, violence, language) in the app package | No |
+| Users can interact or exchange content | No |
+| Features content that is not part of the first download | **Yes**: the daily stories are downloaded. The summary then says "App features or promotes online content" |
+| That content can be violent, sexual, offensive, or show drugs (4 questions) | No (`tools/validate_story.py` and the human review) |
+| Promotes or sells age-restricted items; shares location; sells digital goods; cash rewards; browser or search engine; news or educational product (6 questions) | No |
 
 ### 2.3 Data safety
 
@@ -91,7 +103,7 @@ The questionnaire's questions are not on the help page, so they are **UNVERIFIED
 | Independent security review | No |
 | Families commitment | Yes, the app follows the Families policy (UNVERIFIED label wording) |
 
-Other App content declarations (advertising ID, government apps, financial features, health, news, COVID-19): **UNVERIFIED**, not read. Expected answers: no advertising ID use (no `AD_ID` permission; manifest has only `INTERNET` and `ACCESS_NETWORK_STATE`), and no to the rest.
+Other App content declarations, entered on 2026-12-23: privacy policy URL; ads No; sign in details "No part is restricted"; advertising ID No (no `AD_ID` in the merged manifest of 0.2.0); government No; financial features none; health features none. The target-audience form also asks the owner to certify that the app complies with all laws on children (COPPA and GDPR are named); only the owner can give that answer.
 
 ## 3. Do the store answers agree with the privacy page?
 

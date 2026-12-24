@@ -26,7 +26,7 @@ INK = (47, 93, 39)  # the deep green of the feature graphic
 # The five scenes, in store order (06-grownup is still captured but not used: plain, with a row cut off). Captions: 2 to 5 words, American spelling, consistent with docs/store/texts.json
 # and CLAIMS.md (every caption restates a claim that CLAIMS.md proves). tests/test_store_screens.py checks them.
 # The third field says how a raw screenshot is cut: "stage" = to the fixed 1180 x 820 stage (story pages, which are
-# letterboxed with plain bars), "full" = the whole screen (iPad: minus the status bar and the home indicator) (Home, the friends book and Settings
+# letterboxed with plain bars), "full" = the whole screen (iPad: status bar painted out, home indicator cut) (Home, the friends book and Settings
 # fill the screen, and the lock sits beyond the stage on Home).
 SCENES = [
     ("01-pond-help", "Find the hiding friend", "stage"),
@@ -35,7 +35,8 @@ SCENES = [
     ("04-gift", "Open a story each day", "full"),
     ("05-friends", "Meet the animal friends", "full"),
 ]
-IOS_CUT = (64, 48)  # status bar and home indicator of the iPad simulator, px at 2x. UNVERIFIED: no Mac to check
+IOS_BAR = (16, 54)  # rows of the iPad simulator's status bar text, px at 2x (measured: 24 to 46; the lock starts at 65)
+IOS_CUT = (0, 48)  # the home indicator, px at 2x; the status bar is painted out, since a cut would touch the lock
 # Store sizes (px) and the layout. Apple: 13-inch iPad landscape 2752 x 2064. Google: any side 320..3840, 16:9 landscape
 # for large screens. See docs/store/SOURCES.md.
 SETS = {
@@ -93,10 +94,17 @@ def clean_gesture_bar(im):
 
 def screen(path, meta, mode):
     im = Image.open(path).convert("RGB")
+    if im.height > im.width:  # simctl saves a landscape iPad in portrait pixels
+        im = im.rotate(90, expand=True)
     im = clean_gesture_bar(im)
     if mode == "stage":
         return im.crop(stage_box(*im.size))
-    top, bot = (0, 0) if meta else IOS_CUT  # Android: bars are off and the handle painted out; iPad: cut both
+    if not meta:  # iPad: blend the plain row above the status bar text into the plain row below it
+        y0, y1 = IOS_BAR
+        above, below = im.crop((0, y0 - 1, im.width, y0)), im.crop((0, y1, im.width, y1 + 1))
+        for y in range(y0, y1):
+            im.paste(Image.blend(above, below, (y - y0 + 0.5) / (y1 - y0)), (0, y))
+    top, bot = (0, 0) if meta else IOS_CUT  # Android: bars are off and the handle painted out
     return im.crop((0, top, im.width, im.height - bot))
 
 

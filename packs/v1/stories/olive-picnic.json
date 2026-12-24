@@ -1,0 +1,423 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "olive-picnic",
+ "title": "Olive's Cookie Picnic",
+ "pack": "public",
+ "mode": "day",
+ "setting": "snowy-hill",
+ "theme": "Sharing makes a snack taste better.",
+ "refrain": "Sharing makes a snack taste better!",
+ "cast": [
+  "olive",
+  "luna",
+  "hazel",
+  "bo"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Olive sits in the snow with a plan for a picnic. She has some yummy cookies.",
+   "help": {
+    "type": "count",
+    "kind": "cookie",
+    "n": 4,
+    "prompt": "Can you count Olive's cookies?",
+    "after": "One, two, three, four yummy cookies for the picnic."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "A picnic is no fun all alone, so Olive hoots to call her friends. Sharing makes a snack taste better!",
+   "help": {
+    "type": "say",
+    "target": "olive",
+    "line": "Hoo-hoo!",
+    "prompt": "Can you hoot \"Hoo-hoo!\" with Olive?",
+    "after": "\"Hoo-hoo, come and share!\" Olive calls across the snow."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Here come Luna, Hazel, and Bo! Luna and Hazel both want to help Olive set up the picnic.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who should help Olive first, Luna or Hazel?",
+    "options": [
+     {
+      "who": "luna",
+      "label": "Luna the wolf pup",
+      "next": "p4a"
+     },
+     {
+      "who": "hazel",
+      "label": "Hazel the hedgehog",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Luna wants to carry a cookie for Olive. She promises to be very careful.",
+   "help": {
+    "type": "drag",
+    "item": "cookie",
+    "to": "luna",
+    "prompt": "Can you drag a cookie to Luna?",
+    "after": "Luna holds the cookie and does not take even one nibble."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile"
+     },
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Hazel digs into the snow pile to make a picnic seat. She digs so far that she is hidden!",
+   "help": {
+    "type": "find",
+    "target": "hazel",
+    "hide_in": "snow-pile",
+    "prompt": "Can you tap the snow pile to find Hazel?",
+    "after": "Out pops Hazel, with snow on her little nose."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 4
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive gets out a scarf so she can stay snug at the picnic. Sharing makes a snack taste better!",
+   "help": {
+    "type": "color",
+    "target": "scarf",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "What color should Olive's scarf be?",
+    "after": "Olive looks snug in her {color} scarf."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 4
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "It is time to eat! Bo wants to thump for joy, and Luna wants to cuddle.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who sits by Olive, thumpy Bo or cuddly Luna?",
+    "options": [
+     {
+      "who": "bo",
+      "label": "Thump with Bo",
+      "next": "p7a"
+     },
+     {
+      "who": "luna",
+      "label": "Cuddle with Luna",
+      "next": "p8a"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Bo sits by Olive to share the cookies, and his feet are ready to thump. Sharing makes a snack taste better!",
+   "help": {
+    "type": "say",
+    "target": "bo",
+    "line": "Thump-thump!",
+    "prompt": "Can you go \"Thump-thump!\" like Bo?",
+    "after": "\"Thump-thump, yum!\" says Bo, and Olive beams at her friends."
+   },
+   "end": true
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Luna shares the cookies with Olive and leans in close for a cuddle. Sharing makes a snack taste better!",
+   "help": {
+    "type": "rub",
+    "target": "luna",
+    "prompt": "Can you rub Luna's ears?",
+    "after": "Luna snuggles up to Olive, happy and full of cookie."
+   },
+   "end": true
+  }
+ ]
+}

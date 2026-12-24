@@ -1,0 +1,194 @@
+{
+ "format": "kids-stories-pack/1",
+ "pack_version": 1,
+ "generated_at": "2026-12-24T06:39:04Z",
+ "min_app_version": "0.1.0",
+ "stories": [
+  {
+   "id": "goodnight-bo",
+   "title": "Goodnight, Bo",
+   "mode": "bedtime",
+   "setting": "forest",
+   "teaser_friend": "bo",
+   "bundled": true
+  },
+  {
+   "id": "pips-big-paddle",
+   "title": "Pip and the Big Pond",
+   "mode": "day",
+   "setting": "pond",
+   "teaser_friend": "pip",
+   "bundled": true
+  },
+  {
+   "id": "bo-a-helping-paw",
+   "title": "Bo Builds a Big Snowman",
+   "mode": "day",
+   "setting": "snowy-hill",
+   "teaser_friend": "bo",
+   "story": {
+    "path": "stories/bo-a-helping-paw.json",
+    "sha256": "9ffc65a76cdd041f8d51f32999b5d45df86c91e6fd9e156ea7cbccad2fad16ee",
+    "bytes": 9918
+   },
+   "narration": {
+    "path": "voice/bo-a-helping-paw/narration.json",
+    "sha256": "ae3fcc5e4f3f2c9bffaebfa8268ea9fb067d4d7789b4be94ee4ebb0d87ae8cf0",
+    "bytes": 15006
+   }
+  },
+  {
+   "id": "fern-sleepy-time",
+   "title": "Fern's Quiet Night",
+   "mode": "bedtime",
+   "setting": "forest",
+   "teaser_friend": "fern",
+   "story": {
+    "path": "stories/fern-sleepy-time.json",
+    "sha256": "796130ae7b059ce69de585463a152c49ce688b29156b2d2c1464ada108b4c7a3",
+    "bytes": 10356
+   },
+   "narration": {
+    "path": "voice/fern-sleepy-time/narration.json",
+    "sha256": "c9fba6f4e04080b1e86f41998175aca00fe289fa3d2b3290123bebc4a9687291",
+    "bytes": 14313
+   }
+  },
+  {
+   "id": "hazel-tidy-up",
+   "title": "Hazel's Tidy Game",
+   "mode": "day",
+   "setting": "pond",
+   "teaser_friend": "hazel",
+   "story": {
+    "path": "stories/hazel-tidy-up.json",
+    "sha256": "d69d2eedbc8226d757bec7bcb3695272e2f73c3635444887070cd140da1a2e75",
+    "bytes": 7904
+   },
+   "narration": {
+    "path": "voice/hazel-tidy-up/narration.json",
+    "sha256": "b2e03ff9165fd0693543c8f3430194c902245a1091862740a95129b7376dfb9d",
+    "bytes": 12807
+   }
+  },
+  {
+   "id": "olive-star-count",
+   "title": "Olive Counts the Stars",
+   "mode": "bedtime",
+   "setting": "forest",
+   "teaser_friend": "olive",
+   "story": {
+    "path": "stories/olive-star-count.json",
+    "sha256": "b0558b528d1294c637ea18cb915191a2a3ee8a5f8612fbf41a8323ff9806b2aa",
+    "bytes": 10680
+   },
+   "narration": {
+    "path": "voice/olive-star-count/narration.json",
+    "sha256": "878623ee3e06813b684ce5c9dc316dac1dba32578ec90890bfff0f6415556ead",
+    "bytes": 13583
+   }
+  },
+  {
+   "id": "fern-warm-and-cozy",
+   "title": "Fern Gets Warm",
+   "mode": "day",
+   "setting": "snowy-hill",
+   "teaser_friend": "fern",
+   "story": {
+    "path": "stories/fern-warm-and-cozy.json",
+    "sha256": "e6faebdd6f50b6cb844a06fe0c54c81a84c2dd4861fd82c8c159c38507b19885",
+    "bytes": 8619
+   },
+   "narration": {
+    "path": "voice/fern-warm-and-cozy/narration.json",
+    "sha256": "56c6d3703302d753e08b77336b4a2cdb06b1e1d5751463c55f480deda11a30f6",
+    "bytes": 12721
+   }
+  },
+  {
+   "id": "pip-cozy-bed",
+   "title": "Pip's Cozy Forest Bed",
+   "mode": "bedtime",
+   "setting": "forest",
+   "teaser_friend": "pip",
+   "story": {
+    "path": "stories/pip-cozy-bed.json",
+    "sha256": "8e2c6b3b4e7782fb32901e72924e5693bc5d0fc83e639112b103de9035134538",
+    "bytes": 7987
+   },
+   "narration": {
+    "path": "voice/pip-cozy-bed/narration.json",
+    "sha256": "fec1536ba060a9c11e348dd5d05cf0995bef894256ed5afff83a1ded3168b6be",
+    "bytes": 12172
+   }
+  },
+  {
+   "id": "tully-counting-walk",
+   "title": "Tully's Counting Walk",
+   "mode": "day",
+   "setting": "pond",
+   "teaser_friend": "tully",
+   "story": {
+    "path": "stories/tully-counting-walk.json",
+    "sha256": "d4443fc4f58ba935afe088dde0c6f71289b5a26e4b329a5506febd7776a4988b",
+    "bytes": 9896
+   },
+   "narration": {
+    "path": "voice/tully-counting-walk/narration.json",
+    "sha256": "4e1f7f717b899160ff9f98cf840292180e1d8f6189310ee4c9c3b642371341c4",
+    "bytes": 13559
+   }
+  },
+  {
+   "id": "olive-picnic",
+   "title": "Olive's Cookie Picnic",
+   "mode": "day",
+   "setting": "snowy-hill",
+   "teaser_friend": "olive",
+   "story": {
+    "path": "stories/olive-picnic.json",
+    "sha256": "2209d1a00e3e5088b9bc6d2d3f233db177b27b4f28e2251551ffeb3ef1cfe605",
+    "bytes": 7856
+   },
+   "narration": {
+    "path": "voice/olive-picnic/narration.json",
+    "sha256": "85917afaa022bfcfeed9e1e0a29ca40461102d20af6224c82340ba57b9bdc013",
+    "bytes": 12530
+   }
+  },
+  {
+   "id": "fern-lost-and-found",
+   "title": "Fern's Lost Flower",
+   "mode": "day",
+   "setting": "pond",
+   "teaser_friend": "fern",
+   "story": {
+    "path": "stories/fern-lost-and-found.json",
+    "sha256": "459867d0e7d2f608202f5fc75ae83cfee421f70906e003e6082d50e49b53a166",
+    "bytes": 9327
+   },
+   "narration": {
+    "path": "voice/fern-lost-and-found/narration.json",
+    "sha256": "7e7c3824cfbc8f669c19c6c5cf509d830e4fb61e414164c74f947f4e4e9ea4c0",
+    "bytes": 13888
+   }
+  },
+  {
+   "id": "tully-surprise",
+   "title": "Tully's Surprise",
+   "mode": "day",
+   "setting": "forest",
+   "teaser_friend": "tully",
+   "story": {
+    "path": "stories/tully-surprise.json",
+    "sha256": "1d0f2ffef42280eedbe5adb2d1d8a606eb85d7cc59bb5ee2cb319954c5e2c953",
+    "bytes": 10706
+   },
+   "narration": {
+    "path": "voice/tully-surprise/narration.json",
+    "sha256": "5430c03b47c116e920f6f4f83f939f3993097708a3bea8ede2d5f390846c7c15",
+    "bytes": 15635
+   }
+  }
+ ]
+}

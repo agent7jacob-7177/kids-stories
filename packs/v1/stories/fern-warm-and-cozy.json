@@ -1,0 +1,483 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "fern-warm-and-cozy",
+ "title": "Fern Gets Warm",
+ "pack": "public",
+ "mode": "day",
+ "setting": "snowy-hill",
+ "theme": "Friends keep each other warm.",
+ "refrain": "Friends keep each other warm.",
+ "cast": [
+  "fern",
+  "bo",
+  "olive",
+  "hazel"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "worried"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Fern is chilly out in the snow by the snowman. Then she hears little bells.",
+   "help": {
+    "type": "count",
+    "kind": "bell",
+    "n": 3,
+    "prompt": "Can you count the bells that Fern hears?",
+    "after": "Three bells ring, as if to call her friends."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Olive comes to Fern with a big folded blanket. Friends keep each other warm.",
+   "help": {
+    "type": "tap",
+    "target": "blanket",
+    "prompt": "Can you tap the blanket to open it up?",
+    "after": "The blanket is soft, but Fern's neck is still chilly."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "There is a scarf, too, but it is cold from the snow. Bo and Olive both want to warm it up.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who should warm the scarf, Bo or Olive?",
+    "options": [
+     {
+      "who": "bo",
+      "label": "Bo the bunny",
+      "next": "p4a"
+     },
+     {
+      "who": "olive",
+      "label": "Olive the owl",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Bo takes the cold scarf in his paws. It needs a good, quick rub.",
+   "help": {
+    "type": "rub",
+    "target": "scarf",
+    "prompt": "Can you rub the scarf to help Bo?",
+    "after": "Rub by rub, the scarf in Bo's paws gets nice and toasty."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive fluffs up her feathers around the cold scarf. She likes to sing while she warms it.",
+   "help": {
+    "type": "say",
+    "target": "olive",
+    "line": "Hoo-hoo!",
+    "prompt": "Can you sing \"Hoo-hoo!\" with Olive?",
+    "after": "\"Hoo-hoo!\" sings Olive, and soon the scarf is toasty."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The warm scarf is for Fern, and it can be any color she likes. Friends keep each other warm.",
+   "help": {
+    "type": "color",
+    "target": "scarf",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "What color should Fern's scarf be?",
+    "after": "Fern snuggles into her soft {color} scarf."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Fern is warm now, and she wants to share the cozy feeling. Hazel is up on the hilltop, and Bo is close by.",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Fern wave to Hazel, or warm up Bo?",
+    "options": [
+     {
+      "who": "hazel",
+      "label": "Wave to Hazel",
+      "next": "p7a"
+     },
+     {
+      "who": "bo",
+      "label": "Warm up Bo",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Fern waves to Hazel up on the hilltop, and Hazel wants to say hello. Friends keep each other warm.",
+   "help": {
+    "type": "say",
+    "target": "hazel",
+    "line": "Snuffle-snuffle!",
+    "prompt": "Can you say \"Snuffle-snuffle!\" with Hazel?",
+    "after": "\"Snuffle-snuffle!\" calls Hazel, and Fern feels warm from top to toe."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Bo's long ears are chilly, so Fern wants to help him too. Friends keep each other warm.",
+   "help": {
+    "type": "rub",
+    "target": "bo",
+    "prompt": "Can you rub Bo to warm him up?",
+    "after": "Bo's ears are toasty, and Fern feels warm from top to toe."
+   },
+   "end": true
+  }
+ ]
+}

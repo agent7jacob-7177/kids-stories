@@ -1,0 +1,615 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "olive-star-count",
+ "title": "Olive Counts the Stars",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "forest",
+ "theme": "Saying good night to the sky.",
+ "refrain": "Olive counts the stars to say good night.",
+ "cast": [
+  "olive",
+  "fern",
+  "hazel",
+  "bo"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "star",
+      "count": 5
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The day says goodbye, and little stars peek out. Olive counts the stars to say good night.",
+   "help": {
+    "type": "count",
+    "kind": "star",
+    "n": 5,
+    "prompt": "Can you count the stars with Olive?",
+    "after": "Five little stars twinkle back at her."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Before bed, Olive wants some company. Fern likes a hiding game, and Hazel likes a back rub.",
+   "help": {
+    "type": "choose",
+    "prompt": "Will Fern play, or will Hazel get cozy?",
+    "options": [
+     {
+      "who": "fern",
+      "label": "Play with Fern",
+      "next": "p3a"
+     },
+     {
+      "who": "hazel",
+      "label": "Get cozy with Hazel",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Fern slips into the leaf pile for one last game. Only a tiny rustle tells where she is.",
+   "help": {
+    "type": "find",
+    "target": "fern",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you tap the leaf pile to find Fern?",
+    "after": "Out comes Fern with a quiet little hop."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Hazel rests near the old log. The evening is cool, and her back would like a gentle rub.",
+   "help": {
+    "type": "rub",
+    "target": "hazel",
+    "prompt": "Can you rub Hazel's prickly back?",
+    "after": "Hazel snuffles softly, warm and snug."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "sleepy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "star",
+      "count": 5
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Night is here, and sleepy Olive has a soft hoot for the sky. Olive counts the stars to say good night.",
+   "help": {
+    "type": "say",
+    "target": "olive",
+    "line": "Hoo-hoo!",
+    "prompt": "Can you softly hoot \"Hoo-hoo!\" with Olive?",
+    "after": "\"Hoo-hoo,\" she calls, soft and low."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "sleepy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 5
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "It is time to rest, and a soft blanket is waiting. Bo is yawning, and Fern wants to sit by Olive.",
+   "help": {
+    "type": "choose",
+    "prompt": "Will Bo get tucked in, or Fern sit close?",
+    "options": [
+     {
+      "who": "bo",
+      "label": "Tuck in Bo",
+      "next": "p6a"
+     },
+     {
+      "who": "fern",
+      "label": "Sit with Fern",
+      "next": "p6b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p6a",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 5
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Bo gives a big, slow yawn and pulls the soft blanket close.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "purple",
+     "blue",
+     "green"
+    ],
+    "prompt": "What color should Bo's blanket be?",
+    "after": "Bo snuggles down with his {color} blanket."
+   },
+   "next": "p7a"
+  },
+  {
+   "id": "p6b",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "sleepy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 5
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Fern sits quietly near the tree. Up there, Olive's sleepy wing would like a gentle rub.",
+   "help": {
+    "type": "rub",
+    "target": "olive",
+    "prompt": "Can you gently rub Olive's wing?",
+    "after": "Olive fluffs her feathers and gives a tiny nod."
+   },
+   "next": "p8a"
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 5
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Bo's long ears droop, and he is almost asleep. Olive counts the stars to say good night.",
+   "help": {
+    "type": "rub",
+    "target": "bo",
+    "prompt": "Can you gently pat Bo's ears?",
+    "after": "\"Good night, Bo,\" whispers Olive, as he dreams of carrots."
+   },
+   "end": true
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "sleepy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 5
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Fern is very still, and her eyes are almost closed. Olive counts the stars to say good night.",
+   "help": {
+    "type": "tap",
+    "target": "fern",
+    "prompt": "Can you gently tap Fern's nose?",
+    "after": "\"Good night, Fern,\" says Olive, and all is still."
+   },
+   "end": true
+  }
+ ]
+}

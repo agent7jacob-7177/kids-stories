@@ -297,7 +297,7 @@
     L.far.innerHTML = `<svg class="bg" viewBox="0 0 1180 820" width="1180" height="820">${set.far}</svg>`;
     L.mid.innerHTML = `<svg class="bg" viewBox="0 0 1180 820" width="1180" height="820">${set.mid}</svg>`;
     if (set.windowGlow) $$('.window', L.mid).forEach(w => w.setAttribute('fill', time === 'night' ? '#FFE27A' : '#FFD56B'));
-    L.tint.className = 'layer tint t-' + time;
+    L.tint.className = 'layer tint t-' + (set.indoors ? 'indoors' : time); // indoors (the burrow): the art is already lamp-lit
 
     const refs = { friends: {}, props: {} };
     const taken = new Set();
@@ -398,7 +398,7 @@
     if (name === 'waddle' || name === 'wiggle') return w.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-9deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(-7deg)' }, { transform: 'rotate(5deg)' }, { transform: 'rotate(0)' }], { duration: 700 });
     if (name === 'roll') return w.animate([{ transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(-40px) rotate(-180deg)', offset: 0.5 }, { transform: 'translateY(0) rotate(-360deg)' }], { duration: 800, easing: 'ease-in-out' });
     if (name === 'headspin') { const hd = $('.head', el); hd && hd.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 900, easing: 'ease-in-out' }); return animMove(el, 'flap'); }
-    if (name === 'flap') { ['.wing-l', '.wing-r'].forEach((s, i) => { const wg = $(s, el); wg && wg.animate([{ transform: 'rotate(0)' }, { transform: `rotate(${i ? -40 : 40}deg)` }, { transform: 'rotate(0)' }], { duration: 230, iterations: 3 }); }); return animMove(el, 'hop'); }
+    if (name === 'flap') { ['.wing-l, .flipper-l', '.wing-r, .flipper-r'].forEach((s, i) => { const wg = $(s, el); wg && wg.animate([{ transform: 'rotate(0)' }, { transform: `rotate(${i ? -40 : 40}deg)` }, { transform: 'rotate(0)' }], { duration: 230, iterations: 3 }); }); return animMove(el, 'hop'); }
     if (name === 'howl') { const hd = $('.head', el); hd && hd.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-16deg) translateY(-6px)', offset: 0.25 }, { transform: 'rotate(-16deg) translateY(-6px)', offset: 0.8 }, { transform: 'rotate(0)' }], { duration: 1100 }); return animMove(el, 'wag'); }
     if (name === 'wag') { const t = $('.tail', el); t && t.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(18deg)' }, { transform: 'rotate(-10deg)' }, { transform: 'rotate(0)' }], { duration: 300, iterations: 4 }); return w.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-10px)' }, { transform: 'translateY(0)' }], { duration: 500 }); }
     return animMove(el, 'hop');
@@ -584,7 +584,7 @@
   function reveal(el, who) {
     const set = ART.SETTINGS[S.page.scene.setting];
     const taken = new Set((S.page.scene.friends || []).filter(f => f.spot !== 'hidden').map(f => f.spot));
-    const free = Object.keys(set.spots).filter(k => !taken.has(k) && !['water', 'tree', 'hilltop'].includes(k));
+    const free = Object.keys(set.spots).filter(k => !taken.has(k) && !['water', 'tree', 'hilltop', 'rock', 'bed'].includes(k));
     const x0 = +el.dataset.x, y0 = +el.dataset.y;
     let [x, y] = [x0 + 90, y0 + 16];
     if (free.length) { free.sort((a, b) => Math.abs(set.spots[a][0] - x0) - Math.abs(set.spots[b][0] - x0)); [x, y] = set.spots[free[0]]; }

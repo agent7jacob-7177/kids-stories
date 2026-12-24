@@ -18,6 +18,12 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, 'prototype/src/art.js'), 'utf8')
 const ART = sandbox.window.ART;
 const KIT = JSON.parse(fs.readFileSync(path.join(ROOT, 'kit/kit.json'), 'utf8'));
 
+// Drawings in art.js that are not in the kit yet (task 2403, row #1968) are not exported: the app art holds the kit only.
+const inKit = (table, part) => Object.fromEntries(Object.entries(table).filter(([k]) => KIT[part][k]));
+const FRIENDS = inKit(ART.FRIENDS, 'friends');
+const PROPS = inKit(ART.PROPS, 'props');
+const SETTINGS = inKit(ART.SETTINGS, 'settings');
+
 const XMLNS = 'xmlns="http://www.w3.org/2000/svg"';
 const id = (s) => s.replace(/-/g, '_');
 
@@ -142,13 +148,13 @@ function dimLanternGlass(svg, defsSource) {
 const items = {};
 const add = (name, svg, defsSource = ART.DEFS) => { items[name] = finish(svg, defsSource); };
 
-for (const f of Object.keys(ART.FRIENDS)) {
+for (const f of Object.keys(FRIENDS)) {
   for (const pose of KIT.poses) add(`friend_${id(f)}_${pose}`, poseSvg(ART.friendSVG(f), pose));
   for (const pose of ['happy', 'worried']) add(`friend_${id(f)}_${pose}_blink`, blinkSvg(poseSvg(ART.friendSVG(f), pose)));
   add(`friend_${id(f)}_bliss`, blissSvg(ART.friendSVG(f)));
   if (ART.FRIENDS[f].pv) add(`friend_${id(f)}_portrait`, poseSvg(ART.friendSVG(f, true), 'happy'));
 }
-for (const k of Object.keys(ART.PROPS)) {
+for (const k of Object.keys(PROPS)) {
   const strip = (s) => removeShadow(s);
   if (k === 'snowman') {
     // player.css hides the nose and scarf until the story gives them; they are separate overlays here, same view box.
@@ -180,7 +186,7 @@ for (const k of Object.keys(ART.PROPS)) {
   }
 }
 const layerTimes = {};
-for (const [sid, set] of Object.entries(ART.SETTINGS)) {
+for (const [sid, set] of Object.entries(SETTINGS)) {
   for (const time of KIT.settings[sid].times) {
     for (const layer of ['far', 'mid']) {
       let body = set[layer];
@@ -192,7 +198,7 @@ for (const [sid, set] of Object.entries(ART.SETTINGS)) {
 // The front grass (task 1966): two rows per setting, each its own item so SCENE can shadow and tint them.
 // Only the strip the grass fills (stage y 750 to 820): a stage-sized vector costs about 16 MB of bitmap on a tablet.
 const GRASS_TOP = 750;
-for (const [sid, rows] of Object.entries(ART.GRASS)) {
+for (const [sid, rows] of Object.entries(inKit(ART.GRASS, 'settings'))) {
   for (const row of ['back', 'front']) add(`grass_${id(sid)}_${row}`, `<svg viewBox="0 0 1180 ${820 - GRASS_TOP}" width="1180" height="${820 - GRASS_TOP}"><g transform="translate(0 ${-GRASS_TOP})">${rows[row]}</g></svg>`);
 }
 add('sun', removeGroup(ART.SUN, 'eh'));
@@ -270,22 +276,22 @@ for (const [k, v] of Object.entries(ART.PAINT)) w(`        ${str(k)} to ${argb(v
 w('    )');
 w();
 w('    val ZONE_OF: Map<String, String> = mapOf(');
-for (const [k, v] of Object.entries(ART.ZONE_OF)) w(`        ${str(k)} to ${str(v)},`);
+for (const [k, v] of Object.entries(ART.ZONE_OF).filter(([k]) => PROPS[k])) w(`        ${str(k)} to ${str(v)},`);
 w('    )');
 w();
 w('    val PROPS: Map<String, PropGeo> = mapOf(');
-for (const [k, p] of Object.entries(ART.PROPS)) w(`        ${str(k)} to PropGeo(${num(p.w)}, ${num(p.h)}, ${str(ART.ZONE_OF[k])}, ${!!(KIT.props[k] && KIT.props[k].colorable)}),`);
+for (const [k, p] of Object.entries(PROPS)) w(`        ${str(k)} to PropGeo(${num(p.w)}, ${num(p.h)}, ${str(ART.ZONE_OF[k])}, ${!!(KIT.props[k] && KIT.props[k].colorable)}),`);
 w('    )');
 w();
 w('    val FRIENDS: Map<String, FriendGeo> = mapOf(');
-for (const [k, f] of Object.entries(ART.FRIENDS)) {
+for (const [k, f] of Object.entries(FRIENDS)) {
   const pv = f.pv ? `listOf(${f.pv.split(/\s+/).map(num).join(', ')})` : 'null';
   w(`        ${str(k)} to FriendGeo(${num(f.scale)}, ${f.faces ? str(f.faces) : 'null'}, listOf(${f.moves.map(str).join(', ')}), ${pv}),`);
 }
 w('    )');
 w();
 w('    val SETTINGS: Map<String, SettingGeo> = mapOf(');
-for (const [sid, s] of Object.entries(ART.SETTINGS)) {
+for (const [sid, s] of Object.entries(SETTINGS)) {
   w(`        ${str(sid)} to SettingGeo(`);
   w(`            spots = mapOf(${Object.entries(s.spots).map(([k, v]) => `${str(k)} to ${pt(v)}`).join(', ')}),`);
   w('            zones = mapOf(');

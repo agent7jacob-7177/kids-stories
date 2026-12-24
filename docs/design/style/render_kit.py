@@ -103,10 +103,11 @@ function stageHTML(spec) {
   }
   const g = A.GRASS[spec.setting];
   st.append(D('layer grass-b', SVG(g.back)), D('layer grass-f', SVG(g.front)));
-  st.append(D('layer tint t-' + time));
+  st.append(D('layer tint t-' + (set.indoors ? 'indoors' : time)));
   const hz = (x, y, r) => { const h = D('halo'); h.style.setProperty('--r', r + 'px'); place(h, x, y); st.append(h); };
   if (time === 'night' && kind === 'moon') hz(cx, cy, 300);
   if (time === 'night') for (const [k, x, y] of spec.props || []) if (k === 'lantern') hz(x, y - 50, 170);
+  if (time === 'night') for (const [k, x, y] of spec.props || []) if (k === 'lamp') hz(x, y - 80, 260);
   if (time === 'night' && set.windowGlow) hz(set.windowGlow[0], set.windowGlow[1], 260);
   st.append(D('layer light'), D('layer grain'));
   return st;

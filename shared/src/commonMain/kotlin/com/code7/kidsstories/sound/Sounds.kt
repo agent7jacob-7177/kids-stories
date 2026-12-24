@@ -1,9 +1,17 @@
 package com.code7.kidsstories.sound
 
+import kotlin.experimental.ExperimentalObjCRefinement
+import kotlin.native.HiddenFromObjC
+
 /**
  * The short effects from the prototype (`player.js` SFX).
  * Clips live in `composeResources/files/sfx/<fileName>.wav` (task 1336).
+ *
+ * Hidden from Objective-C: the export would turn the entries into camel-case names (`VOICE_...` to `voice...`), which
+ * Swift never uses and which `tools/check_private_names.py` stops as a person's name in the iPad app.
  */
+@OptIn(ExperimentalObjCRefinement::class)
+@HiddenFromObjC
 enum class Sfx(
     val fileName: String,
 ) {

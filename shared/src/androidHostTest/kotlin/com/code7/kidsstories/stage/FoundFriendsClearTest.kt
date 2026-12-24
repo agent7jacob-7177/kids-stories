@@ -2,8 +2,10 @@ package com.code7.kidsstories.stage
 
 import com.code7.kidsstories.content.ContentJson
 import com.code7.kidsstories.content.HelpSpec
+import com.code7.kidsstories.content.Page
 import com.code7.kidsstories.content.Story
 import java.io.File
+import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertTrue
 import kotlin.test.fail
@@ -23,49 +25,39 @@ class FoundFriendsClearTest {
                 .map { f -> f.name to ContentJson.decodeFromString(Story.serializer(), f.readText()) }
         }
 
+    /** What is wrong on [page] once its hidden friend has been found (empty: nothing). */
+    private fun problemsOn(page: Page): List<String> = (page.help as? HelpSpec.Find)?.let { check(page, it) }.orEmpty()
+
+    private fun check(
+        page: Page,
+        help: HelpSpec.Find,
+    ): List<String> {
+        val layout = layoutScene(page.scene, revealed = setOf(help.target))
+        val found = layout.friends.firstOrNull { it.id == help.target }
+        if (found == null) return listOf("${help.target} is missing")
+        val out = ArrayList<String>()
+        val own = FriendBox.of(found)
+        for (other in layout.friends.filter { it !== found }) {
+            val covered = own.overlap(FriendBox.of(other))
+            if (covered > MAX_COVER) out += "${found.id} and ${other.id} overlap ${(covered * 100).toInt()}%"
+        }
+        val from = found.arcFrom
+        if (from == null || abs(found.x - from.x) > MAX_DISTANCE) {
+            out += "${found.id} comes out at x=${found.x}, far from where it hid (${from?.x})"
+        }
+        return out
+    }
+
     @Test
     fun aFoundFriendNeverCoversAnotherAndStaysNearItsHidingProp() {
         val all = stories()
         assertTrue(all.size == 12, "expected the 10 pilot and 2 sample stories, found ${all.size}")
-        var findPages = 0
-        val problems = ArrayList<String>()
-        for ((name, story) in all) {
-            for (page in story.pages) {
-                val help = page.help as? HelpSpec.Find ?: continue
-                findPages++
-                val layout = layoutScene(page.scene, revealed = setOf(help.target))
-                val found = layout.friends.firstOrNull { it.id == help.target }
-                if (found == null) {
-                    problems += "$name ${page.id}: ${help.target} is not on the stage once found"
-                    continue
-                }
-                val boxes = layout.friends.map { it to FriendBox.of(it) }
-                for ((a, boxA) in boxes) {
-                    for ((b, boxB) in boxes) {
-                        if (a === b || a.id > b.id) continue
-                        val covered = boxA.overlap(boxB)
-                        if (covered >
-                            MAX_COVER
-                        ) {
-                            problems +=
-                                "$name ${page.id}: ${a.id} and ${b.id} overlap ${(covered * 100).toInt()}%"
-                        }
-                    }
-                }
-                val from = found.arcFrom
-                if (from == null || kotlin.math.abs(found.x - from.x) > MAX_DISTANCE) {
-                    problems +=
-                        "$name ${page.id}: ${found.id} comes out at x=${found.x}, far from where it hid (${from?.x})"
-                }
-                val others = layout.friends.filter { it !== found }
-                val own = FriendBox.of(found)
-                if (others.any { FriendBox.of(it).overlap(own) > MAX_COVER }) {
-                    problems +=
-                        "$name ${page.id}: ${found.id} covers a friend"
-                }
-            }
-        }
+        val findPages = all.sumOf { (_, story) -> story.pages.count { it.help is HelpSpec.Find } }
         assertTrue(findPages >= 10, "walked only $findPages find pages")
+        val problems =
+            all.flatMap { (name, story) ->
+                story.pages.flatMap { page -> problemsOn(page).map { "$name ${page.id}: $it" } }
+            }
         if (problems.isNotEmpty()) fail(problems.joinToString("\n"))
     }
 

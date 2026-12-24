@@ -100,11 +100,9 @@ object GivenRules {
         // A finished scarf colour moment gives the scarf to the friend named in the prompt on this same page
         // (task 2328); until then, or with no such friend, the scarf stays where the moment needs it.
         val help = current.help
-        if (help is HelpSpec.Color && help.target == "scarf" && currentColor in help.options &&
-            scarfRecipient(current, help) != null
-        ) {
+        if (help is HelpSpec.Color && scarfGivenNow(current, help, currentColor)) {
             walk.pick(current, help, currentColor)
-            needed = needed - "scarf"
+            needed -= "scarf"
         }
         return GivenState(
             things = walk.things.filter { it.kind !in needed },
@@ -191,6 +189,12 @@ object GivenRules {
             }
         return GivenThing(help.item, help.to, look)
     }
+
+    private fun scarfGivenNow(
+        page: Page,
+        help: HelpSpec.Color,
+        color: String?,
+    ): Boolean = help.target == "scarf" && color in help.options && scarfRecipient(page, help) != null
 
     /** The friend on the page named in the prompt as "<Name>'s scarf", e.g. "What color should Fern's scarf be?". */
     private fun scarfRecipient(

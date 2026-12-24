@@ -33,6 +33,8 @@ Source: Jacob's decisions on #1348 (2026-12-22) and #1964 (2026-12-23). **All ar
 | Water | `#4FAEDD`, `#7ACBF0` |
 | Bark | `#8B5A2B` |
 | Friend colours (main / light / dark) | Pip `#FFD54A` / `#FFE58A` / `#F7C232`, beak and feet `#FF9F43`. Fern `#66BB4A` / `#B8E58E` / `#4E9F35`, mouth `#2F4A22`. Tully shell greens `#3E9F6B` `#2F7F55`, skin `#9CCF7E` `#62BF88`. Olive `#9B6B4C` / `#EBD4B0` / `#7F543A`, beak and feet `#F2A541`. Bo `#F7F3EC` / `#F9B8C6` / `#DDD2C4`. Hazel `#C99B74` / `#F3D9B1` / `#8B5E3C`. Luna `#EEF2F6` / `#F4B9C6` / `#8FA3B8`. |
+| New friend colours (main / light / dark) | Otto `#A8653F` / `#F6E3C5` / `#7E4A2C`. Skip `#F2894E` / `#FFC79A` / `#D8683A`. Finn `#6F9DBE` / `#D6E8F2` / `#517F9F`. Pebble `#A8978A` / `#EDE2D6` / `#857466`, pinks `#F4B9C6` `#D99AA0`. |
+| Cove and burrow | Sand `#F3DCA6` to `#DDBD7E`; earth floor `#C69063` to `#9A6640`; burrow wall `#9C6644` `#B98058`; lamp glow `#FFF6C9` `#FFD27A`. Skies: cove as the pond, burrow window as the forest night. |
 
 New friends take a main colour that is not within a close shade of an existing one (yellow, three greens, brown-purple, white, tan and grey are taken).
 
@@ -52,7 +54,10 @@ New friends take a main colour that is not within a close shade of an existing o
 | forest | left (250,630), middle (560,642), right (840,630), tree (1038,418) | same zone kinds |
 | snowy-hill | left (404,634), middle (650,642), right (880,630), hilltop (1062,462) | same zone kinds |
 
-Plus `hidden` (a friend peeking behind a prop, find moments only).
+| cove (task 2403) | left (386,636), middle (596,648), right (1000,632), water (716,562), rock (180,500) | tree (empty), water, front, ground, sky, air |
+| burrow (task 2403) | left (320,634), middle (590,648), right (930,634), bed (200,550) | tree and water (empty), front, ground, sky, air |
+
+Plus `hidden` (a friend peeking behind a prop, find moments only). The burrow is indoors (`indoors: true` in art.js): no night wash is laid over it and the moon shows through its round window. The prototype does this; the app must too (#1968). The burrow's two front rows are nest straw, the cove's dune grass.
 
 ### Safe areas
 
@@ -78,6 +83,8 @@ The code animates these groups (names are the exact `class` names in `art.js`). 
 | `wing-l`, `wing-r` | Olive's wings | 85% / 12% and 15% / 12% | Olive |
 | `ear-l`, `ear-r` | Bo's ears | 60% / 95% and 40% / 95% | Bo |
 | `tail` | Luna's tail | 0% / 90% | Luna |
+| `claw-l`, `claw-r` | Skip's claws | 85% / 90% and 15% / 90% | Skip |
+| `flipper-l`, `flipper-r` | Finn's flippers (the `flap` move swings them like wings) | 85% / 12% and 15% / 12% | Finn |
 | `arm-l`, `arm-r` | the two family elves (not listed, out of scope) | 85% / 8% and 15% / 8% | |
 | Face sets inside `head` | `eo` eyes open, `eh` happy eyes (closed arcs), `es` sleepy eyes, `brow` worried brows | shown or hidden by pose | all |
 
@@ -115,6 +122,10 @@ A new friend needs at least two moves from this list (or a new one added in #196
 | Bo | 0, -56 | 66 | 0 | 14, -46 |
 | Hazel | -28, -48 | 42 | 85 | -34, -34 |
 | Luna | 0, -76 | 70 | 0 | 16, -68 |
+| Otto | -2, -80 | 76 | 0 | 16, -72 |
+| Skip | 0, -45 | 92 | 0 | 22, -40 |
+| Finn | 0, -80 | 76 | 0 | 20, -72 |
+| Pebble | 0, -69 | 60 | 0 | 14, -62 |
 
   Every new friend needs one such row: a clear neck line under the head, where a 16-unit band can sit.
 - **Held gift (and any held prop: flower, lantern).** In front of the friend, drawn at **0.72** of the prop's size, anchored at the bottom centre. Keep the front of the body, between the feet and the chin, free of detail so the thing reads. A friend with no hands holds it against its belly.
@@ -124,7 +135,7 @@ A new friend needs at least two moves from this list (or a new one added in #196
 
 ## 4. Kit list
 
-Marks: **exists** = in `kit/kit.json` and `art.js` today (checked in this task). **proposed** = a name or idea for Jacob to approve; nothing is drawn yet. Sounds, pronouns and names of proposed entries are suggestions only.
+Marks: **exists** = in `kit/kit.json` and `art.js` today (checked in this task). **drawn** = approved by Jacob (2026-12-24, names as listed) and drawn in `art.js`, not yet in `kit/kit.json` (row #1968); previews are `docs/design/style/new-friends.png`, `scene-cove-*.jpg` and `scene-burrow-night.jpg`, made by `render_new.py`. **proposed** = a name or idea for Jacob to approve; nothing is drawn yet. Sounds, pronouns and names of proposed entries are suggestions only.
 
 ### 4.1 Settings (8)
 
@@ -133,8 +144,8 @@ Marks: **exists** = in `kit/kit.json` and `art.js` today (checked in this task).
 | 1 | `pond` Sunny pond | exists | day, sunset | left, middle, right, water, tree | Meadow, big apple tree left, round pond, reeds |
 | 2 | `forest` Quiet forest | exists | sunset, night | left, middle, right, tree | Tall trees, old oak with a hole, moss, log |
 | 3 | `snowy-hill` Snowy hill | exists | day, night | left, middle, right, hilltop | Pines, little house with a lit window, sledding hill |
-| 4 | `cove` Sandy cove | proposed | day, sunset | left, middle, right, water, rock | Beach, rock pool, driftwood, calm sea |
-| 5 | `burrow` Cosy burrow | proposed | night (bedtime) | left, middle, right, bed | Indoors: round earth room, a lit lamp, quilt, shelf |
+| 4 | `cove` Sandy cove | drawn (task 2403) | day, sunset | left, middle, right, water, rock | Beach, rock pool, driftwood, calm sea |
+| 5 | `burrow` Cosy burrow | drawn (task 2403) | night (bedtime) | left, middle, right, bed | Indoors: round earth room, a lit lamp, quilt, shelf |
 | 6 | `orchard` Berry orchard | proposed | day, sunset | left, middle, right, tree | Berry bushes, a ladder, a basket, autumn leaves |
 | 7 | `meadow` Windy meadow | proposed | day | left, middle, right, hilltop | Tall grass, dandelions, a gentle breeze, a kite hill |
 | 8 | `puddles` Rainy puddle lane | proposed | day (rain), sunset | left, middle, right, water | Soft rain, puddles to splash, a mossy wall, a rainbow at the end |
@@ -155,21 +166,21 @@ All friends are `packs: public`. Pronouns: she, he (the kit has no other value t
 | 6 | Hazel | hedgehog | exists | Snuffle-snuffle! | she | | head / roll | no blue spikes, no sneakers, no apron |
 | 7 | Luna | wolf pup | exists | Awoo! | she | | head, tail / howl, wag | no red hood, no big bad wolf look |
 | 8 | Dot | ladybird | proposed | Bzz-zz! | she | | head, 2 wing covers / flap, hop | red with black spots is common: give her a round face and a pink belly; no striped hero costume |
-| 9 | Pebble | mouse | proposed | Squeak-squeak! | she | | head, tail / hop, wiggle | no dress, no bow, no cheese-hole house; plain warm grey-brown |
-| 10 | Otto | otter | proposed | Chirrup! | he | water | head, tail / wiggle, roll | no waistcoat, no river-bank picnic set; cream face, brown body |
+| 9 | Pebble | mouse | drawn (task 2403) | Squeak-squeak! | she | | head, tail / hop, wiggle | no dress, no bow, no cheese-hole house; plain warm grey-brown |
+| 10 | Otto | otter | drawn (task 2403) | Chirrup! | he | water | head, tail / wiggle, roll | no waistcoat, no river-bank picnic set; cream face, brown body |
 | 11 | Ember | fox kit | proposed | Yip-yip! | she | | head, tail / wag, hop | no green hat or tunic, no sly smile, no white-tipped tail pair; soft orange, cream tail tip |
 | 12 | Nell | robin | proposed | Tweet-tweedle! | she | tree | head, wing-l, wing-r / flap | no angry brows, no slingshot look; round, orange-red chest, cream belly |
 | 13 | Clover | lamb | proposed | Baa-baa! | she | | head, ear-l, ear-r / hop2, wiggle | no clay-style wool, no big ears; pink nose, cream wool in cloud puffs |
 | 14 | Bramble | bear cub | proposed | Grumble-rumble! | he | | head, ear-l, ear-r / roll, wiggle | no red shirt, hat or coat, no honey pot, no marmalade; berry-stained paws instead |
-| 15 | Skip | crab | proposed | Click-clack! | he | water | head, claw-l, claw-r / wiggle, hop | no red grump, no singing; round, small, soft orange |
+| 15 | Skip | crab | drawn (task 2403) | Click-clack! | he | water | head, claw-l, claw-r / wiggle, hop | no red grump, no singing; round, small, soft orange |
 | 16 | Gus | snail | proposed | Sloosh-sloosh! | he | | head, feelers / bob | no racer shell, no blue-grey slime look; spiral shell in warm purple |
-| 17 | Finn | seal pup | proposed | Arf-arf! | he | water | head, flipper-l, flipper-r / roll, flap | no white-coat spots on a fluffy white pup like famous seal pups; plain grey-blue |
+| 17 | Finn | seal pup | drawn (task 2403) | Arf-arf! | he | water | head, flipper-l, flipper-r / roll, flap | no white-coat spots on a fluffy white pup like famous seal pups; plain grey-blue |
 | 18 | Maple | squirrel | proposed | Chitter-chit! | she | tree | head, tail / wag, hop | no acorn-hat or ice-age mannerisms; red-brown, big curly tail |
 | 19 | Willow | fawn | proposed | Snort-snort! | she | | head, ear-l, ear-r, tail / hop, wag | no white-spotted baby-deer look; plain tan with a cream belly |
 
 Notes:
 - The two family-only elves in the kit are not part of this list; they stay as they are.
-- New parts (`claw-l`, `claw-r`, `flipper-l`, `flipper-r`, `feelers`, `wing covers`) need `player.css` origins in #1968. Mark them "proposed" until then.
+- `claw-l`, `claw-r`, `flipper-l` and `flipper-r` have their `player.css` origins (task 2403). `feelers` and `wing covers` are still proposed and need theirs when drawn.
 - New sounds and the `can` list must be added to `kit/kit.json` and to the narration clips (task 1956's batch tool) in #1968.
 - Pronoun mix: 11 she and 8 he; even out when names are final.
 - Checking "clear of known characters" is a design check by eye, not a legal one (UNVERIFIED: no trademark search was done). Re-check each friend when its first picture exists.
@@ -202,7 +213,7 @@ Settings column uses the kit's current 3 settings. "New" is where it could also 
 | cookie | exists | snowy-hill, forest, pond | all | 5, draggable, food |
 | bell | exists | snowy-hill | burrow | 5 |
 
-Proposed new props (kind, settings): `shell` (cove, 5), `bucket` (cove, draggable), `driftwood-pile` (cove, hiding place), `kite` (meadow, colourable, draggable), `dandelion` (meadow, 5), `umbrella` (puddles, colourable, draggable), `puddle` (puddles, 4), `boots` (puddles, hiding place), `berry` (orchard, burrow, 5, food, draggable), `basket` (orchard, draggable), `lamp` (burrow, draggable), `quilt-bed` (burrow, hiding place). All **proposed**; each needs a `kit.json` entry with `settings`, `count_max` and flags, and a zone in each setting.
+Proposed new props (kind, settings): `shell` (cove, 5), `bucket` (cove, draggable), `driftwood-pile` (cove, hiding place), `kite` (meadow, colourable, draggable), `dandelion` (meadow, 5), `umbrella` (puddles, colourable, draggable), `puddle` (puddles, 4), `boots` (puddles, hiding place), `berry` (orchard, burrow, 5, food, draggable), `basket` (orchard, draggable), `lamp` (burrow, draggable), `quilt-bed` (burrow, hiding place). `shell` (62 x 52), `bucket` (84 x 92), `driftwood-pile` (188 x 92), `lamp` (84 x 112) and `quilt-bed` (232 x 116) are **drawn (task 2403)**, the rest **proposed**; each needs a `kit.json` entry with `settings`, `count_max` and flags, and a zone in each setting.
 
 ### 4.4 Sounds
 

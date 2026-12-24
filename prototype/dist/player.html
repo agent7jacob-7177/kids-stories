@@ -66,10 +66,11 @@ body.noframe #stage{border-radius:0;box-shadow:none}
 .friend.pose-sleepy .eo{display:none}.friend.pose-sleepy .es{display:inline}
 .friend.pose-worried .brow,.friend.pose-worried .wmouth{display:inline}.friend.pose-worried .smile{display:none}
 .friend.bliss .eo,.friend.bliss .es,.friend.bliss .brow,.friend.bliss .wmouth{display:none}.friend.bliss .eh{display:inline}
-.friend .head,.friend .wing-l,.friend .wing-r,.friend .tail,.friend .arm-l,.friend .arm-r,.friend .ear-l,.friend .ear-r{transform-box:fill-box}
+.friend .head,.friend .wing-l,.friend .wing-r,.friend .tail,.friend .arm-l,.friend .arm-r,.friend .ear-l,.friend .ear-r,.friend .claw-l,.friend .claw-r,.friend .flipper-l,.friend .flipper-r{transform-box:fill-box}
 .friend .head{transform-origin:50% 75%}.friend .wing-l{transform-origin:85% 12%}.friend .wing-r{transform-origin:15% 12%}
 .friend .tail{transform-origin:0% 90%}.friend .arm-l{transform-origin:85% 8%}.friend .arm-r{transform-origin:15% 8%}
 .friend .ear-l{transform-origin:60% 95%}.friend .ear-r{transform-origin:40% 95%}
+.friend .claw-l{transform-origin:85% 90%}.friend .claw-r{transform-origin:15% 90%}.friend .flipper-l{transform-origin:85% 12%}.friend .flipper-r{transform-origin:15% 12%}
 .friend.in-water .fpop{clip-path:inset(-80% -50% 15% -50%)}
 .friend.in-water::after{content:'';position:absolute;left:8%;right:8%;bottom:8%;height:22px;border-radius:50%;border:5px solid rgba(255,255,255,.75);animation:ripple 2.6s ease-in-out infinite;pointer-events:none}
 .friend.hiding .fpop{transform:translateY(34px)}
@@ -476,6 +477,79 @@ window.ART = (function () {
         `<path d="M-28 -136 Q-31 -118 -27 -104 L-20 -106 Q-23 -120 -19 -136Z M28 -136 Q31 -118 27 -104 L20 -106 Q23 -120 19 -136Z M-20 -137 Q-10 -129 0 -135 Q10 -129 20 -137Z" fill="#7A4B2A"/>
          <ellipse cx="-31" cy="-102" rx="6" ry="13" fill="#7A4B2A"/><ellipse cx="31" cy="-102" rx="6" ry="13" fill="#7A4B2A"/>
          <circle cx="-31" cy="-90" r="4" fill="#D7263D"/><circle cx="31" cy="-90" r="4" fill="#D7263D"/>`, true) },
+    // Task 2403: the friends for the new settings. Not in kit/kit.json yet (row #1968).
+    otto: { scale: 0.82, moves: ['wiggle', 'roll'], draw: () => `
+      <g class="fbody">
+        <g class="tail"><path d="M18 -36 C42 -26 60 -18 76 -30 C90 -40 102 -26 92 -14 C76 4 40 2 14 -6Z" fill="#7E4A2C"/></g>
+        <path d="M-42 -54 C-42 -108 42 -108 42 -54 C44 -20 28 -8 0 -8 C-28 -8 -44 -20 -42 -54Z" fill="#A8653F"/>
+        <ellipse cx="-2" cy="-46" rx="27" ry="33" fill="#F6E3C5"/>
+        <ellipse cx="-24" cy="-8" rx="22" ry="10" fill="#7E4A2C"/><ellipse cx="22" cy="-8" rx="22" ry="10" fill="#7E4A2C"/>
+        <path d="M-37 -76 C-52 -62 -46 -42 -26 -44 C-16 -46 -16 -58 -26 -60 C-32 -62 -32 -70 -28 -78Z" fill="#7E4A2C"/>
+        <path d="M37 -76 C52 -62 46 -42 26 -44 C16 -46 16 -58 26 -60 C32 -62 32 -70 28 -78Z" fill="#7E4A2C"/>
+        <g class="head">
+          <circle cx="-42" cy="-152" r="14" fill="#A8653F"/><circle cx="38" cy="-152" r="14" fill="#A8653F"/>
+          <circle cx="-42" cy="-153" r="7" fill="#7E4A2C"/><circle cx="38" cy="-153" r="7" fill="#7E4A2C"/>
+          <path d="M-56 -124 C-56 -160 -30 -174 -2 -174 C26 -174 52 -160 52 -124 C52 -96 26 -82 -2 -82 C-30 -82 -56 -96 -56 -124Z" fill="#A8653F"/>
+          <path d="M-44 -108 C-44 -126 -20 -130 -2 -120 C16 -130 40 -126 40 -108 C40 -92 20 -85 -2 -85 C-24 -85 -44 -92 -44 -108Z" fill="#F6E3C5"/>
+          ${eyes([[-24, -136], [20, -136]], 10)}${worried([[-24, -152, 1], [20, -152, -1]])}
+          <ellipse cx="-2" cy="-118" rx="10" ry="7" fill="${INK}"/><circle cx="1" cy="-121" r="2.2" fill="#fff" opacity=".8"/>
+          <g class="smile"><path d="M-18 -103 Q-10 -95 -2 -104 Q6 -95 14 -103" stroke="${INK}" stroke-width="3.8" fill="none" stroke-linecap="round"/></g><g class="wmouth"><path d="M-12 -96 Q-2 -107 8 -96" stroke="${INK}" stroke-width="3.8" fill="none" stroke-linecap="round"/></g>
+          ${cheek(-42, -116)}${cheek(38, -116)}
+        </g>
+      </g>` },
+    skip: { scale: 0.8, pv: '-100 -156 200 168', moves: ['wiggle', 'hop'], draw: () => `
+      <g class="fbody">
+        <path d="M-48 -30 Q-72 -28 -76 -8 M-38 -20 Q-54 -18 -56 -5 M48 -30 Q72 -28 76 -8 M38 -20 Q54 -18 56 -5" stroke="#D8683A" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <ellipse cx="0" cy="-42" rx="58" ry="34" fill="#F2894E"/>
+        <ellipse cx="0" cy="-26" rx="36" ry="16" fill="#FFC79A"/>
+        <g class="claw-l"><path d="M-46 -50 Q-66 -56 -70 -78" stroke="#D8683A" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M-72 -70 C-94 -72 -100 -98 -88 -114 C-84 -119 -78 -118 -77 -112 L-74 -100 L-64 -112 C-59 -117 -53 -114 -52 -108 C-48 -88 -54 -72 -72 -70Z" fill="#F2894E"/><ellipse cx="-72" cy="-84" rx="10" ry="8" fill="#FFC79A"/></g>
+        <g class="claw-r"><path d="M46 -50 Q66 -56 70 -78" stroke="#D8683A" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M72 -70 C94 -72 100 -98 88 -114 C84 -119 78 -118 77 -112 L74 -100 L64 -112 C59 -117 53 -114 52 -108 C48 -88 54 -72 72 -70Z" fill="#F2894E"/><ellipse cx="72" cy="-84" rx="10" ry="8" fill="#FFC79A"/></g>
+        <g class="head">
+          <rect x="-30" y="-122" width="18" height="44" rx="9" fill="#F2894E"/><rect x="12" y="-122" width="18" height="44" rx="9" fill="#F2894E"/>
+          <path d="M-46 -68 C-46 -98 -24 -104 0 -104 C24 -104 46 -98 46 -68 C46 -50 26 -44 0 -44 C-26 -44 -46 -50 -46 -68Z" fill="#F2894E"/>
+          <circle cx="-22" cy="-122" r="19" fill="#F2894E"/><circle cx="22" cy="-122" r="19" fill="#F2894E"/>
+          <circle cx="-21" cy="-122" r="14" fill="#fff"/><circle cx="21" cy="-122" r="14" fill="#fff"/>
+          ${eyes([[-20, -121], [22, -121]], 9)}${worried([[-22, -146, 1], [22, -146, -1]])}
+          <g class="smile"><path d="M-17 -74 Q0 -59 17 -74" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/></g><g class="wmouth"><path d="M-11 -64 Q0 -74 11 -64" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+          ${cheek(-30, -72)}${cheek(30, -72)}
+        </g>
+      </g>` },
+    finn: { scale: 0.82, moves: ['roll', 'flap'], draw: () => `
+      <g class="fbody">
+        <path d="M30 -20 C46 -22 60 -34 72 -32 C84 -28 80 -18 72 -16 C86 -14 88 -2 74 -1 C56 2 40 0 26 -6Z" fill="#517F9F"/>
+        <path d="M-52 -34 C-52 -76 -38 -112 0 -112 C38 -112 52 -76 52 -34 C54 -10 32 -2 0 -2 C-32 -2 -54 -10 -52 -34Z" fill="#6F9DBE"/>
+        <ellipse cx="0" cy="-40" rx="31" ry="34" fill="#D6E8F2"/>
+        <g class="flipper-l"><path d="M-36 -72 C-56 -66 -74 -42 -80 -18 C-82 -6 -68 -2 -60 -10 C-46 -24 -34 -44 -28 -62 C-26 -70 -30 -74 -36 -72Z" fill="#517F9F"/></g>
+        <g class="flipper-r"><path d="M36 -72 C56 -66 74 -42 80 -18 C82 -6 68 -2 60 -10 C46 -24 34 -44 28 -62 C26 -70 30 -74 36 -72Z" fill="#517F9F"/></g>
+        <g class="head">
+          <ellipse cx="0" cy="-124" rx="52" ry="46" fill="#6F9DBE"/>
+          <ellipse cx="-14" cy="-105" rx="21" ry="16" fill="#D6E8F2"/><ellipse cx="14" cy="-105" rx="21" ry="16" fill="#D6E8F2"/>
+          ${eyes([[-22, -133], [22, -133]], 10.5)}${worried([[-22, -151, 1], [22, -151, -1]])}
+          <ellipse cx="0" cy="-116" rx="9" ry="6.5" fill="${INK}"/><circle cx="3" cy="-118.5" r="2" fill="#fff" opacity=".8"/>
+          <g class="smile"><path d="M0 -110 Q-6 -100 -13 -104 M0 -110 Q6 -100 13 -104" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/></g><g class="wmouth"><path d="M0 -110 L0 -106 M-9 -97 Q0 -107 9 -97" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+          <path d="M-25 -108 L-46 -112 M-25 -101 L-45 -98 M25 -108 L46 -112 M25 -101 L45 -98" stroke="#517F9F" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          ${cheek(-37, -117)}${cheek(37, -117)}
+        </g>
+      </g>` },
+    pebble: { scale: 0.78, moves: ['hop', 'wiggle'], draw: () => `
+      <g class="fbody">
+        <g class="tail"><path d="M20 -16 C50 -4 80 -12 80 -40 C80 -58 62 -62 64 -78" stroke="#D99AA0" stroke-width="9" fill="none" stroke-linecap="round"/></g>
+        <ellipse cx="-22" cy="-6" rx="17" ry="7" fill="#F4B9C6"/><ellipse cx="22" cy="-6" rx="17" ry="7" fill="#F4B9C6"/>
+        <path d="M-38 -34 C-38 -72 -24 -90 0 -90 C24 -90 38 -72 38 -34 C40 -12 22 -6 0 -6 C-22 -6 -40 -12 -38 -34Z" fill="#A8978A"/>
+        <ellipse cx="0" cy="-36" rx="24" ry="27" fill="#EDE2D6"/>
+        <ellipse cx="-27" cy="-58" rx="8" ry="12" fill="#857466" transform="rotate(30 -27 -58)"/><ellipse cx="27" cy="-58" rx="8" ry="12" fill="#857466" transform="rotate(-30 27 -58)"/>
+        <g class="head">
+          <circle cx="-42" cy="-137" r="29" fill="#A8978A"/><circle cx="42" cy="-137" r="29" fill="#A8978A"/>
+          <circle cx="-43" cy="-139" r="18" fill="#F4B9C6"/><circle cx="43" cy="-139" r="18" fill="#F4B9C6"/>
+          <path d="M-46 -104 C-46 -136 -24 -148 0 -148 C24 -148 46 -136 46 -104 C46 -84 22 -70 0 -70 C-22 -70 -46 -84 -46 -104Z" fill="#A8978A"/>
+          <ellipse cx="0" cy="-90" rx="23" ry="17" fill="#EDE2D6"/>
+          ${eyes([[-19, -112], [19, -112]], 9.5)}${worried([[-19, -129, 1], [19, -129, -1]])}
+          <ellipse cx="0" cy="-99" rx="7" ry="5" fill="#E0788C"/>
+          <g class="smile"><path d="M0 -94 Q-5 -84 -11 -88 M0 -94 Q5 -84 11 -88" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/></g><g class="wmouth"><path d="M-8 -81 Q0 -90 8 -81" stroke="${INK}" stroke-width="2.8" fill="none" stroke-linecap="round"/></g>
+          <path d="M-20 -94 L-44 -99 M-20 -88 L-43 -85 M20 -94 L44 -99 M20 -88 L43 -85" stroke="#857466" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          ${cheek(-31, -96, 8, 5.5)}${cheek(31, -96, 8, 5.5)}
+        </g>
+      </g>` },
   };
 
   function elf(bodyParts, hair, curlLeft) {
@@ -540,6 +614,12 @@ window.ART = (function () {
     'snow-pile': P(184, 84, () => `<path d="M-90 0 C-86 -56 -36 -84 4 -80 C48 -76 86 -50 90 0Z" fill="#FDFEFF"/><path d="M-30 -74 C-60 -60 -84 -40 -90 0 L-50 0 C-60 -30 -52 -56 -30 -74Z" fill="#DCE8F3"/>`),
     cookie: P(50, 50, () => `<circle cx="0" cy="-23" r="22" fill="#C08447"/><circle cx="1" cy="-24" r="19.5" fill="#D9A066"/><ellipse cx="9" cy="-34" rx="6" ry="2.8" fill="#fff" opacity=".3" transform="rotate(-35 9 -34)"/><circle cx="-8" cy="-30" r="3.5" fill="#6B4226"/><circle cx="7" cy="-26" r="3.5" fill="#6B4226"/><circle cx="-2" cy="-14" r="3.5" fill="#6B4226"/><circle cx="10" cy="-36" r="2.5" fill="#6B4226"/>`),
     bell: P(46, 54, () => `<path d="M-6 -50 A6 6 0 1 1 6 -50" stroke="#C99A2E" stroke-width="3" fill="none"/><circle cx="0" cy="-24" r="20" fill="#F2C14E"/><path d="M-14 -24 H14" stroke="#B8860B" stroke-width="3" stroke-linecap="round"/><circle cx="0" cy="-12" r="4" fill="#8B6508"/><circle cx="7" cy="-32" r="5" fill="#fff" opacity=".5"/><path d="M0 -46 C-14 -58 -20 -44 -8 -42Z M0 -46 C14 -58 20 -44 8 -42Z" fill="#D7263D"/>`),
+    // Task 2403: props of the cove and the burrow.
+    shell: P(62, 52, () => `<path d="M-10 -2 C-28 -10 -32 -28 -27 -38 C-22 -46 -16 -40 -14 -44 C-10 -52 -4 -48 0 -50 C4 -48 10 -52 14 -44 C16 -40 22 -46 27 -38 C32 -28 28 -10 10 -2Z" fill="#F7A6A0"/><path d="M-3 -8 L-20 -34 M-1 -9 L-7 -42 M1 -9 L7 -42 M3 -8 L20 -34" stroke="#FFD9C9" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="-15" y="-10" width="30" height="10" rx="5" fill="#E8847F"/><ellipse cx="13" cy="-37" rx="5" ry="3" fill="#fff" opacity=".6" transform="rotate(40 13 -37)"/>`),
+    bucket: P(84, 92, () => `<path d="M-32 -58 C-32 -100 32 -100 32 -58" stroke="#8A8F99" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-36 -60 L36 -60 L28 -6 Q27 0 20 0 L-20 0 Q-27 0 -28 -6Z" fill="#2BA7A0"/><rect x="-40" y="-68" width="80" height="13" rx="6.5" fill="#45C4BB"/><path d="M-30 -36 Q-15 -28 0 -36 Q15 -44 30 -36" stroke="#FFF6D8" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="17" y="-52" width="6" height="38" rx="3" fill="#fff" opacity=".3" transform="rotate(7 20 -33)"/>`),
+    'driftwood-pile': P(188, 92, () => `<path d="M-86 -22 C-60 -40 -30 -24 0 -34 C34 -46 60 -34 84 -42 C94 -44 96 -26 86 -20 C90 -6 80 0 64 0 L-72 0 C-90 0 -96 -14 -86 -22Z" fill="#B39B80"/><path d="M-70 -30 C-46 -56 -12 -50 14 -66 C30 -76 44 -84 52 -82 C62 -78 54 -68 44 -62 C34 -54 36 -48 52 -46 C62 -44 60 -34 48 -34 C10 -34 -30 -22 -66 -16Z" fill="#C9B397"/><path d="M-38 -46 C-44 -66 -58 -70 -56 -80 C-52 -90 -40 -84 -36 -72 C-32 -64 -24 -58 -20 -48Z" fill="#B39B80"/><path d="M-64 -12 C-30 -18 20 -10 66 -18 M-40 -36 C-20 -42 0 -42 20 -52" stroke="#9A8369" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="84" cy="-31" rx="7" ry="11" fill="#D9C7AC"/><path d="M-60 -26 C-42 -38 -22 -38 -6 -44" stroke="#E3D4BC" stroke-width="4" fill="none" stroke-linecap="round"/>`),
+    lamp: P(84, 112, () => `<circle class="glow" cx="0" cy="-78" r="52" fill="url(#ks-lampglow)"/><ellipse cx="0" cy="-7" rx="27" ry="7" fill="#9A5B3A"/><path d="M-9 -10 C-24 -20 -20 -40 -7 -46 L-6 -58 L6 -58 L7 -46 C20 -40 24 -20 9 -10Z" fill="#C97B4A"/><path class="lglass" d="M-20 -108 L20 -108 L38 -56 L-38 -56Z" fill="url(#ks-lanternglow)"/><rect x="-40" y="-60" width="80" height="9" rx="4.5" fill="#E0913F"/><rect x="-23" y="-112" width="46" height="9" rx="4.5" fill="#E0913F"/><ellipse cx="-9" cy="-30" rx="3.5" ry="9" fill="#fff" opacity=".35"/>`),
+    'quilt-bed': P(232, 116, () => `<g transform="scale(1.18)"><rect x="-96" y="-94" width="22" height="90" rx="10" fill="#8B5A2B"/><rect x="76" y="-62" width="20" height="58" rx="9" fill="#8B5A2B"/><rect x="-86" y="-34" width="174" height="24" rx="8" fill="#A8703A"/><rect x="-80" y="-12" width="14" height="12" rx="4" fill="#7A4E2D"/><rect x="66" y="-12" width="14" height="12" rx="4" fill="#7A4E2D"/><ellipse cx="-52" cy="-58" rx="30" ry="18" fill="#FFF6E4"/><path d="M-30 -56 C-18 -72 14 -68 36 -64 C58 -62 82 -58 82 -44 L82 -28 Q82 -22 74 -22 L-28 -22 Q-36 -22 -36 -30Z" fill="#D9685F"/><path d="M-24 -52 h24 v15 h-24z M26 -56 h24 v17 h-24z M2 -37 h24 v15 h-24z M52 -38 h24 v16 h-24z" fill="#F2C14E"/><path d="M2 -60 h22 v21 h-22z M52 -56 h22 v17 h-22z M-24 -35 h24 v13 h-24z" fill="#8DB7C9"/><path d="M-32 -26 h108" stroke="#FFF6E4" stroke-width="3" stroke-dasharray="6 6" opacity=".85"/></g>`),
   };
   function propSVG(kind, color) {
     const p = PROPS[kind];
@@ -550,7 +630,8 @@ window.ART = (function () {
   }
   const ZONE_OF = { apple: 'tree', stone: 'water', 'lily-pad': 'water', flower: 'front', bush: 'ground', log: 'ground', 'leaf-pile': 'ground',
     mushroom: 'front', acorn: 'front', firefly: 'air', star: 'sky', lantern: 'ground', blanket: 'ground', snowman: 'ground', carrot: 'front',
-    scarf: 'front', gift: 'ground', sled: 'ground', 'snow-pile': 'ground', cookie: 'front', bell: 'front' };
+    scarf: 'front', gift: 'ground', sled: 'ground', 'snow-pile': 'ground', cookie: 'front', bell: 'front',
+    shell: 'front', bucket: 'ground', 'driftwood-pile': 'ground', lamp: 'ground', 'quilt-bed': 'ground' };
 
   // ---------- front grass: two rows of tufts along the bottom edge, drawn over the friends (task 1965).
   // A back row (smaller, lighter) and a front row (taller, darker, under 70 units), each with its own paper edge.
@@ -567,6 +648,8 @@ window.ART = (function () {
     pond: grassRows(['#6DBB57', '#74C25E'], ['#3F8F3A', '#4C9A3F']),
     forest: grassRows(['#5C9A5C', '#67A664'], ['#2F6E45', '#3A7B4C']),
     'snowy-hill': grassRows(['#E8F1FA', '#F4F9FF'], ['#B89E6A', '#A8905C']),
+    cove: grassRows(['#A9BE72', '#B7C97E'], ['#7E9A52', '#8CA85C']), // dune grass
+    burrow: grassRows(['#C79A55', '#D4AA62'], ['#A97B3C', '#B8894A']), // nest straw
   };
 
   // ---------- settings
@@ -657,6 +740,72 @@ window.ART = (function () {
       windowGlow: [220, 481],
       prefer: { blanket: [[760, 618]], snowman: [[528, 614]], gift: [[226, 604], [300, 606]], lantern: [[770, 620]], sled: [[1128, 600]] },
     },
+    // Task 2403. cove: calm sea and headland, sand, a rock pool (the 'water' spot), a flat rock on the left.
+    cove: {
+      sky: { day: ['#9ED8FF', '#E6F6FF'], sunset: ['#FFB27A', '#FBE3C0'] },
+      celestial: { day: ['sun', 990, 196], sunset: ['sun', 930, 300] },
+      clouds: true,
+      far: `<path d="M0 408 L1180 408 L1180 600 L0 600Z" fill="#4FAEDD"/>
+        <path d="M0 412 C10 330 70 300 130 318 C180 296 250 330 280 370 C310 384 340 396 372 412Z" fill="#8FB89A"/>
+        <path d="M30 412 C60 380 130 372 190 388 C250 392 300 402 340 412Z" fill="#E8D3A2"/>
+        <path d="M430 438 q34 -9 68 0 M690 426 q30 -8 60 0 M900 448 q34 -9 68 0 M1060 424 q26 -7 52 0 M580 458 q30 -8 60 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+        <path d="M640 408 L676 408 L668 418 L646 418Z" fill="#B5473A"/><path d="M658 364 L658 406 L684 406Z M654 376 L654 406 L636 406Z" fill="#FFF6E4"/>`,
+      mid: `<path d="M0 478 C180 458 360 490 560 476 C780 460 980 486 1180 470 L1180 820 L0 820Z" fill="url(#ks-sand)"/>
+        <path d="M0 478 C180 458 360 490 560 476 C780 460 980 486 1180 470" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".75"/>
+        <ellipse cx="716" cy="552" rx="180" ry="48" fill="#C9AC74"/><ellipse cx="716" cy="552" rx="158" ry="36" fill="#4FAEDD"/><ellipse cx="716" cy="548" rx="138" ry="26" fill="#7ACBF0"/>
+        <path d="M624 548 q24 -6 48 0 M760 558 q22 -5 44 0" stroke="#fff" stroke-width="4" opacity=".6" fill="none" stroke-linecap="round"/>
+        <ellipse cx="538" cy="560" rx="30" ry="18" fill="#9AA0A8"/><ellipse cx="894" cy="556" rx="36" ry="22" fill="#A8AEB6"/><ellipse cx="872" cy="574" rx="20" ry="11" fill="#8E949C"/>
+        <ellipse cx="178" cy="604" rx="128" ry="14" fill="#2B1E10" opacity=".16"/>
+        <path d="M58 604 C54 560 76 500 112 488 C140 470 230 470 262 490 C292 510 306 566 298 604 C250 618 100 618 58 604Z" fill="#8F959E"/>
+        <path d="M96 500 C130 476 232 474 262 492 C250 508 130 514 96 500Z" fill="#B9BFC7"/>
+        <path d="M262 490 C292 510 306 566 298 604 C280 610 262 612 250 612 C268 576 264 530 236 506Z" fill="#7D838C"/>
+        <circle cx="96" cy="568" r="7" fill="#F4F1E8"/><circle cx="116" cy="582" r="5" fill="#F4F1E8"/>
+        <g fill="#C9AC74"><circle cx="420" cy="590" r="5"/><circle cx="446" cy="680" r="4"/><circle cx="760" cy="690" r="5"/><circle cx="1090" cy="560" r="5"/><circle cx="330" cy="668" r="4"/></g>
+        <path d="M1096 512 l8 -17 l8 17 l18 3 l-13 13 l3 18 l-16 -9 l-16 9 l3 -18 l-13 -13Z" fill="#F4845F" stroke="#F4845F" stroke-width="7" stroke-linejoin="round"/>`,
+      spots: { left: [386, 636], middle: [596, 648], right: [1000, 632], water: [716, 562], rock: [180, 500] },
+      zones: {
+        tree: [],
+        water: [[620, 544], [820, 546], [668, 570], [780, 530]],
+        front: [[490, 656], [720, 660], [120, 652], [850, 658], [290, 660]],
+        ground: [[500, 610], [800, 620], [100, 640], [330, 596], [290, 626]],
+        sky: [[200, 200], [380, 290], [560, 320], [720, 250], [820, 160]],
+        air: [[420, 420], [560, 370], [700, 420], [860, 380], [500, 450]],
+      },
+      prefer: { 'driftwood-pile': [[500, 606]], bucket: [[830, 640]] },
+    },
+    // Task 2403. burrow: a round earth room at night. The moon shows through the round window; indoors, so no night wash.
+    burrow: {
+      sky: { night: ['#1A2350', '#3B3F7A'] },
+      celestial: { night: ['moon', 850, 262] },
+      clouds: false,
+      indoors: true,
+      far: `<path fill-rule="evenodd" d="M0 0 H1180 V820 H0Z M760 262 a90 90 0 1 0 180 0 a90 90 0 1 0 -180 0Z" fill="#9C6644"/>
+        <path d="M120 520 C90 260 300 90 590 90 C880 90 1090 260 1060 520Z M760 262 a90 90 0 1 0 180 0 a90 90 0 1 0 -180 0Z" fill-rule="evenodd" fill="#B98058"/>
+        <circle cx="850" cy="262" r="96" fill="none" stroke="#7A4E2D" stroke-width="16"/>
+        <rect x="784" y="354" width="132" height="14" rx="7" fill="#8B5A2B"/>
+        <g fill="#A8704C"><circle cx="70" cy="150" r="12"/><circle cx="180" cy="90" r="8"/><circle cx="1120" cy="330" r="11"/><circle cx="1080" cy="90" r="9"/><circle cx="60" cy="360" r="7"/></g>
+        <path d="M250 0 C262 50 236 80 258 132 M262 56 C286 68 292 86 290 104 M690 0 C676 30 700 50 690 84 M1040 0 C1046 30 1024 56 1034 90" stroke="#6B4528" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+      mid: `<path d="M0 506 C220 486 420 496 620 494 C840 492 1000 486 1180 504 L1180 820 L0 820Z" fill="url(#ks-earth)"/>
+        <ellipse cx="590" cy="628" rx="270" ry="56" fill="#B5564E"/><ellipse cx="590" cy="628" rx="220" ry="42" fill="#D98566"/><ellipse cx="590" cy="628" rx="150" ry="27" fill="#E9B872"/>
+        <path d="M0 0 H150 C90 80 62 200 66 330 C68 420 60 500 92 560 L0 600Z" fill="#7A4E2D"/>
+        <path d="M1180 0 H1070 C1112 80 1134 200 1128 330 C1124 420 1136 490 1100 548 L1180 590Z" fill="#7A4E2D"/>
+        <rect x="190" y="288" width="240" height="18" rx="8" fill="#8B5A2B"/><path d="M214 306 L214 336 L240 306Z M406 306 L406 336 L380 306Z" fill="#7A4E2D"/>
+        <rect x="208" y="238" width="26" height="50" rx="4" fill="#4E9A7A"/><rect x="236" y="246" width="22" height="42" rx="4" fill="#D9685F"/><rect x="260" y="232" width="24" height="56" rx="4" fill="#F2C14E"/>
+        <rect x="308" y="250" width="44" height="38" rx="12" fill="#E3B48C"/><rect x="304" y="242" width="52" height="12" rx="6" fill="#C97B4A"/>
+        <circle cx="392" cy="270" r="18" fill="#E9854D"/><path d="M392 254 q6 -14 16 -12 q-4 12 -16 12Z" fill="#6DA35A"/>
+        <path d="M470 196 C520 170 660 170 710 196" stroke="#7A4E2D" stroke-width="4" fill="none"/>
+        <g fill="#8DB25E"><ellipse cx="506" cy="202" rx="11" ry="22"/><ellipse cx="668" cy="202" rx="11" ry="22"/></g><g fill="#E0A04F"><ellipse cx="560" cy="196" rx="11" ry="22"/><ellipse cx="618" cy="196" rx="11" ry="22"/></g>`,
+      spots: { left: [320, 634], middle: [590, 648], right: [930, 634], bed: [200, 550] },
+      zones: {
+        tree: [],
+        water: [],
+        front: [[460, 660], [720, 660], [130, 660], [1110, 662], [390, 664]],
+        ground: [[180, 604], [455, 600], [735, 604], [1100, 620], [600, 566]],
+        sky: [[380, 130], [590, 120], [780, 110], [160, 180], [500, 330]],
+        air: [[460, 420], [590, 370], [730, 410], [860, 430], [330, 420]],
+      },
+      prefer: { 'quilt-bed': [[190, 608]], lamp: [[735, 606]] },
+    },
   };
 
   const SUN = `<svg viewBox="-90 -90 180 180" width="150" height="150" overflow="visible"><g class="rays">${Array.from({ length: 12 }, (_, i) => `<rect x="-5" y="-86" width="10" height="22" rx="5" fill="#FFC93C" transform="rotate(${i * 30})"/>`).join('')}</g><circle r="56" fill="#FFD84D"/><circle r="56" fill="none" stroke="#FFC93C" stroke-width="5"/>
@@ -672,6 +821,9 @@ window.ART = (function () {
     <linearGradient id="ks-moss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FAA62"/><stop offset="1" stop-color="#4C8A4A"/></linearGradient>
     <linearGradient id="ks-snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFDFF"/><stop offset="1" stop-color="#DDE9F6"/></linearGradient>
     <radialGradient id="ks-lanternglow"><stop offset="0" stop-color="#FFF6C9"/><stop offset=".6" stop-color="#FFD27A"/><stop offset="1" stop-color="#FF9F1C"/></radialGradient>
+    <linearGradient id="ks-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3DCA6"/><stop offset="1" stop-color="#DDBD7E"/></linearGradient>
+    <linearGradient id="ks-earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C69063"/><stop offset="1" stop-color="#9A6640"/></linearGradient>
+    <radialGradient id="ks-lampglow"><stop offset="0" stop-color="#FFF6C9" stop-opacity=".8"/><stop offset=".55" stop-color="#FFD27A" stop-opacity=".3"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
     <radialGradient id="ks-ffglow"><stop offset="0" stop-color="#FFF9B0" stop-opacity=".95"/><stop offset=".45" stop-color="#FFE873" stop-opacity=".5"/><stop offset="1" stop-color="#FFE873" stop-opacity="0"/></radialGradient>
     <radialGradient id="ks-halo"><stop offset="0" stop-color="#FFE6A0" stop-opacity=".85"/><stop offset=".5" stop-color="#FFC861" stop-opacity=".35"/><stop offset="1" stop-color="#FFC861" stop-opacity="0"/></radialGradient>
     <filter id="f-paper" x="-15%" y="-15%" width="130%" height="140%">
@@ -755,7 +907,8 @@ const GIVEN = (() => {
   const NECKS = {
     bo: [0, -56, 66, 16, 0, 14, -46], pip: [-14, -62, 76, 16, 0, 14, -52], fern: [0, -44, 104, 16, 0, 30, -38],
     tully: [60, -52, 38, 16, 30, 56, -38], olive: [0, -66, 100, 16, 0, 22, -58], hazel: [-28, -48, 42, 16, 85, -34, -34],
-    luna: [0, -76, 70, 16, 0, 16, -68], matt: [0, -92, 66, 16, 0, 16, -82], misha: [0, -92, 62, 16, 0, 16, -82],
+    luna: [0, -76, 70, 16, 0, 16, -68], otto: [-2, -80, 76, 16, 0, 16, -72], skip: [0, -45, 92, 16, 0, 22, -40],
+    finn: [0, -80, 76, 16, 0, 20, -72], pebble: [0, -69, 60, 16, 0, 14, -62], matt: [0, -92, 66, 16, 0, 16, -82], misha: [0, -92, 62, 16, 0, 16, -82],
   };
   function darker(hex) { const n = parseInt(String(hex).slice(1), 16); const f = c => Math.round(c * 0.72); return `rgb(${f(n >> 16 & 255)},${f(n >> 8 & 255)},${f(n & 255)})`; }
   function scarfSVG(id, hex) {
@@ -1079,7 +1232,7 @@ const GIVEN = (() => {
     L.far.innerHTML = `<svg class="bg" viewBox="0 0 1180 820" width="1180" height="820">${set.far}</svg>`;
     L.mid.innerHTML = `<svg class="bg" viewBox="0 0 1180 820" width="1180" height="820">${set.mid}</svg>`;
     if (set.windowGlow) $$('.window', L.mid).forEach(w => w.setAttribute('fill', time === 'night' ? '#FFE27A' : '#FFD56B'));
-    L.tint.className = 'layer tint t-' + time;
+    L.tint.className = 'layer tint t-' + (set.indoors ? 'indoors' : time); // indoors (the burrow): the art is already lamp-lit
 
     const refs = { friends: {}, props: {} };
     const taken = new Set();
@@ -1180,7 +1333,7 @@ const GIVEN = (() => {
     if (name === 'waddle' || name === 'wiggle') return w.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-9deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(-7deg)' }, { transform: 'rotate(5deg)' }, { transform: 'rotate(0)' }], { duration: 700 });
     if (name === 'roll') return w.animate([{ transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(-40px) rotate(-180deg)', offset: 0.5 }, { transform: 'translateY(0) rotate(-360deg)' }], { duration: 800, easing: 'ease-in-out' });
     if (name === 'headspin') { const hd = $('.head', el); hd && hd.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 900, easing: 'ease-in-out' }); return animMove(el, 'flap'); }
-    if (name === 'flap') { ['.wing-l', '.wing-r'].forEach((s, i) => { const wg = $(s, el); wg && wg.animate([{ transform: 'rotate(0)' }, { transform: `rotate(${i ? -40 : 40}deg)` }, { transform: 'rotate(0)' }], { duration: 230, iterations: 3 }); }); return animMove(el, 'hop'); }
+    if (name === 'flap') { ['.wing-l, .flipper-l', '.wing-r, .flipper-r'].forEach((s, i) => { const wg = $(s, el); wg && wg.animate([{ transform: 'rotate(0)' }, { transform: `rotate(${i ? -40 : 40}deg)` }, { transform: 'rotate(0)' }], { duration: 230, iterations: 3 }); }); return animMove(el, 'hop'); }
     if (name === 'howl') { const hd = $('.head', el); hd && hd.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-16deg) translateY(-6px)', offset: 0.25 }, { transform: 'rotate(-16deg) translateY(-6px)', offset: 0.8 }, { transform: 'rotate(0)' }], { duration: 1100 }); return animMove(el, 'wag'); }
     if (name === 'wag') { const t = $('.tail', el); t && t.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(18deg)' }, { transform: 'rotate(-10deg)' }, { transform: 'rotate(0)' }], { duration: 300, iterations: 4 }); return w.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-10px)' }, { transform: 'translateY(0)' }], { duration: 500 }); }
     return animMove(el, 'hop');
@@ -1366,7 +1519,7 @@ const GIVEN = (() => {
   function reveal(el, who) {
     const set = ART.SETTINGS[S.page.scene.setting];
     const taken = new Set((S.page.scene.friends || []).filter(f => f.spot !== 'hidden').map(f => f.spot));
-    const free = Object.keys(set.spots).filter(k => !taken.has(k) && !['water', 'tree', 'hilltop'].includes(k));
+    const free = Object.keys(set.spots).filter(k => !taken.has(k) && !['water', 'tree', 'hilltop', 'rock', 'bed'].includes(k));
     const x0 = +el.dataset.x, y0 = +el.dataset.y;
     let [x, y] = [x0 + 90, y0 + 16];
     if (free.length) { free.sort((a, b) => Math.abs(set.spots[a][0] - x0) - Math.abs(set.spots[b][0] - x0)); [x, y] = set.spots[free[0]]; }

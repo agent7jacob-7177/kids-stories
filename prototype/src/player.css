@@ -60,10 +60,11 @@ body.noframe #stage{border-radius:0;box-shadow:none}
 .friend.pose-sleepy .eo{display:none}.friend.pose-sleepy .es{display:inline}
 .friend.pose-worried .brow,.friend.pose-worried .wmouth{display:inline}.friend.pose-worried .smile{display:none}
 .friend.bliss .eo,.friend.bliss .es,.friend.bliss .brow,.friend.bliss .wmouth{display:none}.friend.bliss .eh{display:inline}
-.friend .head,.friend .wing-l,.friend .wing-r,.friend .tail,.friend .arm-l,.friend .arm-r,.friend .ear-l,.friend .ear-r{transform-box:fill-box}
+.friend .head,.friend .wing-l,.friend .wing-r,.friend .tail,.friend .arm-l,.friend .arm-r,.friend .ear-l,.friend .ear-r,.friend .claw-l,.friend .claw-r,.friend .flipper-l,.friend .flipper-r{transform-box:fill-box}
 .friend .head{transform-origin:50% 75%}.friend .wing-l{transform-origin:85% 12%}.friend .wing-r{transform-origin:15% 12%}
 .friend .tail{transform-origin:0% 90%}.friend .arm-l{transform-origin:85% 8%}.friend .arm-r{transform-origin:15% 8%}
 .friend .ear-l{transform-origin:60% 95%}.friend .ear-r{transform-origin:40% 95%}
+.friend .claw-l{transform-origin:85% 90%}.friend .claw-r{transform-origin:15% 90%}.friend .flipper-l{transform-origin:85% 12%}.friend .flipper-r{transform-origin:15% 12%}
 .friend.in-water .fpop{clip-path:inset(-80% -50% 15% -50%)}
 .friend.in-water::after{content:'';position:absolute;left:8%;right:8%;bottom:8%;height:22px;border-radius:50%;border:5px solid rgba(255,255,255,.75);animation:ripple 2.6s ease-in-out infinite;pointer-events:none}
 .friend.hiding .fpop{transform:translateY(34px)}

@@ -224,7 +224,7 @@ window.ART = (function () {
           <path d="M-46 -68 C-46 -98 -24 -104 0 -104 C24 -104 46 -98 46 -68 C46 -50 26 -44 0 -44 C-26 -44 -46 -50 -46 -68Z" fill="#F2894E"/>
           <circle cx="-22" cy="-122" r="19" fill="#F2894E"/><circle cx="22" cy="-122" r="19" fill="#F2894E"/>
           <circle cx="-21" cy="-122" r="14" fill="#fff"/><circle cx="21" cy="-122" r="14" fill="#fff"/>
-          ${eyes([[-20, -121], [22, -121]], 9)}${worried([[-22, -146, 1], [22, -146, -1]])}
+          ${eyes([[-20, -121], [22, -121]], 9)}${worried([[-22, -134, 1], [22, -134, -1]])}
           <g class="smile"><path d="M-17 -74 Q0 -59 17 -74" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/></g><g class="wmouth"><path d="M-11 -64 Q0 -74 11 -64" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/></g>
           ${cheek(-30, -72)}${cheek(30, -72)}
         </g>
@@ -287,7 +287,7 @@ window.ART = (function () {
       </g>` },
     nell: { scale: 0.76, moves: ['flap', 'hop'], draw: () => `
       <g class="fbody">
-        <path d="M30 -40 C54 -44 70 -66 86 -62 C96 -48 72 -22 36 -18Z" fill="#6F4E3D"/>
+        <path d="M24 -50 C44 -66 58 -96 76 -102 C86 -106 96 -96 92 -86 C80 -68 66 -44 34 -30Z" fill="#5A3D30"/>
         <path d="M-16 -18 V-8 M16 -18 V-8" stroke="#C9773A" stroke-width="7" fill="none" stroke-linecap="round"/>
         <ellipse cx="-19" cy="-6" rx="15" ry="6.5" fill="#C9773A"/><ellipse cx="19" cy="-6" rx="15" ry="6.5" fill="#C9773A"/>
         <path d="M-48 -52 C-48 -98 48 -98 48 -52 C50 -24 30 -12 0 -12 C-30 -12 -50 -24 -48 -52Z" fill="#8C6650"/>
@@ -336,6 +336,83 @@ window.ART = (function () {
           <path d="M-8 -98 Q0 -102 8 -98 Q5 -90 0 -89 Q-5 -90 -8 -98Z" fill="#E8708E"/>
           <g class="smile"><path d="M0 -89 Q-5 -80 -11 -84 M0 -89 Q5 -80 11 -84" stroke="${INK}" stroke-width="2.8" fill="none" stroke-linecap="round"/></g><g class="wmouth"><path d="M-8 -78 Q0 -87 8 -78" stroke="${INK}" stroke-width="2.8" fill="none" stroke-linecap="round"/></g>
           ${cheek(-28, -97, 8, 5.5)}${cheek(28, -97, 8, 5.5)}
+        </g>
+      </g>` },
+    // Task 2405: the friends of the last part. Not in kit/kit.json yet (row #1968).
+    // Ember is told apart from Maple by the wide triangle ears, pointed cream muzzle and low straight brush tail.
+    ember: { scale: 0.8, moves: ['wag', 'hop'], draw: () => `
+      <g class="fbody">
+        <g class="tail"><path d="M20 -36 C44 -46 72 -44 90 -30 C100 -20 96 -8 82 -5 C60 0 38 0 20 -6Z" fill="#F8A23A"/><path d="M74 -39 C81 -36 86 -33 90 -30 C100 -20 96 -8 82 -5 L74 -4 L80 -12 L71 -17 L79 -25 L70 -30Z" fill="#FFF0D6"/></g>
+        <path d="M-36 -36 C-36 -70 -24 -92 0 -92 C24 -92 36 -70 36 -36 C38 -14 22 -6 0 -6 C-22 -6 -38 -14 -36 -36Z" fill="#F8A23A"/>
+        <path d="M-20 -80 C-30 -52 -22 -28 0 -18 C22 -28 30 -52 20 -80Z" fill="#FFF0D6"/>
+        <ellipse cx="-19" cy="-7" rx="16" ry="8" fill="#B85A2A"/><ellipse cx="19" cy="-7" rx="16" ry="8" fill="#B85A2A"/>
+        <g class="head">
+          <path d="M-57 -132 L-62 -184 Q-62 -190 -56 -187 L-10 -158Z M57 -132 L62 -184 Q62 -190 56 -187 L10 -158Z" fill="#F8A23A" stroke="#F8A23A" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M-49 -146 L-53 -173 L-27 -157Z M49 -146 L53 -173 L27 -157Z" fill="#FFF0D6" stroke="#FFF0D6" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M-60 -122 C-58 -150 -32 -164 0 -164 C32 -164 58 -150 60 -122 C50 -100 26 -86 10 -80 Q0 -76 -10 -80 C-26 -86 -50 -100 -60 -122Z" fill="#F8A23A"/>
+          <path d="M-58 -118 C-38 -120 -18 -116 0 -126 C18 -116 38 -120 58 -118 C46 -100 26 -87 10 -80 Q0 -76 -10 -80 C-26 -87 -46 -100 -58 -118Z" fill="#FFF0D6"/>
+          ${eyes([[-22, -135], [22, -135]], 9.5)}${worried([[-22, -152, 1], [22, -152, -1]])}
+          <ellipse cx="0" cy="-106" rx="8" ry="6" fill="${INK}"/>
+          <g class="smile"><path d="M0 -101 Q-5 -92 -12 -96 M0 -101 Q5 -92 12 -96" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/></g><g class="wmouth"><path d="M-8 -88 Q0 -97 8 -88" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+          ${cheek(-37, -110, 8, 5.5)}${cheek(37, -110, 8, 5.5)}
+        </g>
+      </g>` },
+    // Gus looks to the right: the foot lies along the ground, the spiral shell rides behind the head.
+    gus: { scale: 0.8, faces: 'right', pv: '-100 -168 200 180', moves: ['bob', 'wiggle'], draw: () => `
+      <g class="fbody">
+        <path d="M-88 -6 C-78 -22 -50 -30 -10 -32 C20 -38 16 -62 32 -68 L66 -60 C68 -36 80 -20 80 -10 C80 -2 72 0 60 0 L-78 0 C-90 0 -92 -2 -88 -6Z" fill="#F4CDA0"/>
+        <path d="M-70 -6 H62" stroke="#DDA876" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="-27" cy="-70" r="55" fill="#9457B0"/>
+        <path d="M-27 -70 C-17 -72 -14 -58 -26 -55 C-44 -52 -52 -74 -40 -87 C-24 -104 8 -94 9 -68 C10 -40 -20 -26 -46 -34 C-72 -44 -80 -78 -62 -102" stroke="#C794DC" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <g class="head">
+          <path d="M24 -52 C22 -70 30 -86 46 -86 C62 -86 70 -70 70 -50 C70 -38 62 -34 48 -34 C34 -34 24 -40 24 -52Z" fill="#F4CDA0"/>
+          <g class="feelers"><path d="M32 -110 Q26 -134 12 -144 M62 -110 Q68 -134 82 -144" stroke="#F4CDA0" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="12" cy="-145" r="10" fill="#9457B0"/><circle cx="82" cy="-145" r="10" fill="#9457B0"/></g>
+          <ellipse cx="47" cy="-90" rx="39" ry="35" fill="#F4CDA0"/>
+          ${eyes([[33, -96], [63, -96]], 8.5)}${worried([[33, -111, 1], [63, -111, -1]])}
+          <g class="smile"><path d="M38 -76 Q48 -66 58 -76" stroke="${INK}" stroke-width="3.4" fill="none" stroke-linecap="round"/></g><g class="wmouth"><path d="M40 -69 Q48 -78 56 -69" stroke="${INK}" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>
+          ${cheek(21, -80, 8, 5.5)}${cheek(74, -80, 7, 5.5)}
+        </g>
+      </g>` },
+    // Bramble differs from Otto by the dark cocoa fur, big round ears, wide square body and no tail.
+    bramble: { scale: 0.84, moves: ['roll', 'wiggle'], draw: () => `
+      <g class="fbody">
+        <path d="M-54 -44 C-54 -82 -34 -96 0 -96 C34 -96 54 -82 54 -44 C56 -16 36 -6 0 -6 C-36 -6 -56 -16 -54 -44Z" fill="#7B4F43"/>
+        <ellipse cx="0" cy="-42" rx="32" ry="31" fill="#E8C49A"/>
+        <ellipse cx="-30" cy="-11" rx="23" ry="13" fill="#5A362F"/><ellipse cx="30" cy="-11" rx="23" ry="13" fill="#5A362F"/>
+        <ellipse cx="-30" cy="-9" rx="11" ry="7" fill="#B5306B"/><ellipse cx="30" cy="-9" rx="11" ry="7" fill="#B5306B"/>
+        <g transform="rotate(24 -46 -58)"><ellipse cx="-46" cy="-58" rx="13" ry="25" fill="#5A362F"/><ellipse cx="-46" cy="-43" rx="8" ry="8" fill="#B5306B"/></g>
+        <g transform="rotate(-24 46 -58)"><ellipse cx="46" cy="-58" rx="13" ry="25" fill="#5A362F"/><ellipse cx="46" cy="-43" rx="8" ry="8" fill="#B5306B"/></g>
+        <g class="head">
+          <g class="ear-l"><circle cx="-44" cy="-160" r="23" fill="#7B4F43"/><circle cx="-44" cy="-161" r="12" fill="#E8C49A"/></g>
+          <g class="ear-r"><circle cx="44" cy="-160" r="23" fill="#7B4F43"/><circle cx="44" cy="-161" r="12" fill="#E8C49A"/></g>
+          <path d="M-62 -124 C-62 -158 -36 -172 0 -172 C36 -172 62 -158 62 -124 C62 -94 36 -80 0 -80 C-36 -80 -62 -94 -62 -124Z" fill="#7B4F43"/>
+          <circle cx="-25" cy="-132" r="15" fill="#F6DFC0"/><circle cx="25" cy="-132" r="15" fill="#F6DFC0"/>
+          <ellipse cx="0" cy="-104" rx="30" ry="22" fill="#E8C49A"/>
+          ${eyes([[-24, -132], [24, -132]], 9)}${worried([[-25, -154, 1], [25, -154, -1]]).replaceAll(INK, '#F6DFC0')}
+          <ellipse cx="0" cy="-114" rx="11" ry="8" fill="${INK}"/><circle cx="3" cy="-117" r="2.4" fill="#fff" opacity=".8"/>
+          <g class="smile"><path d="M0 -106 Q-6 -95 -13 -99 M0 -106 Q6 -95 13 -99" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/></g><g class="wmouth"><path d="M-9 -90 Q0 -100 9 -90" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>
+          ${cheek(-45, -108)}${cheek(45, -108)}
+        </g>
+      </g>` },
+    // Willow: plain tan, no spots.
+    willow: { scale: 0.82, moves: ['hop', 'wag'], draw: () => `
+      <g class="fbody">
+        <g class="tail"><path d="M20 -54 C28 -74 44 -82 52 -76 C56 -66 46 -52 28 -42Z" fill="#CF9A62"/><path d="M30 -46 C40 -52 48 -62 51 -74 C57 -64 46 -50 30 -42Z" fill="#FBEBCB"/></g>
+        <rect x="-24" y="-46" width="12" height="42" rx="6" fill="#CF9A62"/><rect x="12" y="-46" width="12" height="42" rx="6" fill="#CF9A62"/>
+        <path d="M-25 -16 H-11 L-7 -3 Q-7 0 -10 0 H-17 L-18 -7 L-19 0 H-26 Q-29 0 -29 -3Z M11 -16 H25 L29 -3 Q29 0 26 0 H19 L18 -7 L17 0 H10 Q7 0 7 -3Z" fill="#6E4A32"/>
+        <path d="M-32 -52 C-32 -70 -15 -72 -13 -100 L13 -100 C15 -72 32 -70 32 -52 C34 -36 20 -30 0 -30 C-20 -30 -34 -36 -32 -52Z" fill="#CF9A62"/>
+        <ellipse cx="0" cy="-52" rx="19" ry="20" fill="#FBEBCB"/>
+        <g class="head">
+          <g class="ear-l"><path d="M-28 -148 C-42 -166 -66 -168 -82 -156 C-74 -138 -52 -128 -32 -132Z" fill="#CF9A62"/><path d="M-38 -146 C-48 -156 -62 -158 -71 -153 C-65 -143 -52 -138 -38 -139Z" fill="#FBEBCB"/></g>
+          <g class="ear-r"><path d="M28 -148 C42 -166 66 -168 82 -156 C74 -138 52 -128 32 -132Z" fill="#CF9A62"/><path d="M38 -146 C48 -156 62 -158 71 -153 C65 -143 52 -138 38 -139Z" fill="#FBEBCB"/></g>
+          <path d="M-8 -158 C-14 -174 -4 -182 2 -170 C6 -184 20 -180 12 -158Z" fill="#A9713F"/>
+          <path d="M-40 -132 C-40 -154 -24 -164 0 -164 C24 -164 40 -154 40 -132 C40 -116 26 -108 22 -96 C22 -80 12 -73 0 -73 C-12 -73 -22 -80 -22 -96 C-26 -108 -40 -116 -40 -132Z" fill="#CF9A62"/>
+          <path d="M-7 -163 C-8 -140 -6 -118 0 -108 C6 -118 8 -140 7 -163Z" fill="#B57F4C"/>
+          <ellipse cx="0" cy="-92" rx="20" ry="19" fill="#FBEBCB"/>
+          ${eyes([[-20, -128], [20, -128]], 10.5)}${worried([[-20, -147, 1], [20, -147, -1]])}
+          <ellipse cx="0" cy="-101" rx="12" ry="8" fill="${INK}"/><circle cx="4" cy="-104" r="2.4" fill="#fff" opacity=".8"/>
+          <g class="smile"><path d="M0 -95 Q-5 -86 -11 -90 M0 -95 Q5 -86 11 -90" stroke="${INK}" stroke-width="2.8" fill="none" stroke-linecap="round"/></g><g class="wmouth"><path d="M-8 -82 Q0 -91 8 -82" stroke="${INK}" stroke-width="2.8" fill="none" stroke-linecap="round"/></g>
+          ${cheek(-27, -114, 6, 4.5)}${cheek(27, -114, 6, 4.5)}
         </g>
       </g>` },
   };
@@ -413,11 +490,15 @@ window.ART = (function () {
     basket: P(108, 92, () => `<path d="M-34 -48 C-34 -100 34 -100 34 -48" stroke="#A8703A" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-48 -50 L48 -50 L38 -8 Q36 0 28 0 L-28 0 Q-36 0 -38 -8Z" fill="#C98B4E"/><rect x="-53" y="-58" width="106" height="14" rx="7" fill="#DDA466"/><path d="M-41 -30 H41 M-37 -15 H37 M-22 -43 L-18 -4 M0 -43 V-4 M22 -43 L18 -4" stroke="#A8703A" stroke-width="4" fill="none" stroke-linecap="round"/>`),
     kite: P(112, 138, (c = PAINT.red) => `<path d="M2 -24 C-20 -14 -26 -2 -46 -4" stroke="#7A6A5A" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M2 -24 C20 -6 34 -14 50 -5" stroke="#7A6A5A" stroke-width="3" fill="none" stroke-linecap="round"/><path class="paint" d="M14 -134 L52 -92 L2 -24 L-36 -96Z" fill="${c}" stroke="${c}" stroke-width="6" stroke-linejoin="round"/><path d="M14 -134 L2 -24 M-36 -96 L52 -92" stroke="#FFF6E4" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M14 -134 L52 -92 L8 -94Z" fill="#fff" opacity=".28"/><g fill="#FFD54A"><path d="M24 -14 l-9 -7 v15z M24 -14 l9 -6 -1 14z"/><path d="M45 -7 l-8 -8 -1 14z M45 -7 l9 -5 -2 13z"/></g><rect x="-57" y="-11" width="20" height="11" rx="5" fill="#A8703A"/>`, { paintable: true }),
     dandelion: P(60, 96, () => `<path d="M0 -2 C4 -22 -4 -42 2 -64" stroke="#4E9A45" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0 0 C-10 -4 -18 -18 -28 -16 C-22 -10 -26 -4 -16 -4 C-12 0 -6 0 0 0Z M0 0 C10 -4 18 -20 28 -18 C22 -12 26 -6 16 -4 C12 0 6 0 0 0Z" fill="#5DAE52"/><g fill="#F6F3E6">${Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5; return `<circle cx="${(2 + 16 * Math.cos(a)).toFixed(1)}" cy="${(-70 + 16 * Math.sin(a)).toFixed(1)}" r="9"/>`; }).join('')}<circle cx="2" cy="-70" r="18"/></g>${Array.from({ length: 14 }, (_, i) => { const a = i * Math.PI / 7, r = i % 2 ? 13 : 20, x = (2 + r * Math.cos(a)).toFixed(1), y = (-70 + r * Math.sin(a)).toFixed(1); return `<path d="M2 -70 L${x} ${y}" stroke="#D3CCB0" stroke-width="1.4" fill="none"/><circle cx="${x}" cy="${y}" r="2.6" fill="#C9BE92" opacity=".9"/>`; }).join('')}<circle cx="2" cy="-70" r="5" fill="#B9A46A"/>`),
+    // Task 2405: props of the puddle lane. The umbrella rests on its rim and handle; the puddle lies flat, so it has no contact shadow.
+    umbrella: P(132, 104, (c = PAINT.red) => `<g transform="translate(-4 -47) rotate(-40)"><path d="M0 -14 V50 C0 66 24 66 24 50" stroke="#8B5A2B" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="-4" y="-60" width="8" height="12" rx="4" fill="#8B5A2B"/><path class="paint" d="M-66 0 C-64 -34 -36 -54 0 -54 C36 -54 64 -34 66 0 Q50 -12 33 0 Q16 -12 0 0 Q-16 -12 -33 0 Q-50 -12 -66 0Z" fill="${c}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><path d="M0 -50 C-22 -38 -32 -22 -33 -4 M0 -50 C22 -38 32 -22 33 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/><ellipse cx="-30" cy="-32" rx="13" ry="6" fill="#fff" opacity=".35" transform="rotate(-36 -30 -32)"/></g>`, { paintable: true }),
+    puddle: P(156, 48, () => `<path d="M-72 -16 C-78 -34 -44 -42 -20 -38 C0 -48 40 -46 52 -36 C76 -36 82 -18 66 -10 C58 0 20 -2 6 -4 C-14 4 -44 0 -52 -6 C-66 -6 -70 -10 -72 -16Z" fill="#4FAEDD"/><ellipse cx="0" cy="-22" rx="56" ry="13" fill="#7ACBF0"/><ellipse cx="6" cy="-22" rx="30" ry="7" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M-44 -24 q10 -7 24 -7" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>`, { flat: true }),
+    boots: P(148, 132, () => { const boot = (c) => `<path d="M-30 -122 L26 -122 L26 -52 C50 -48 68 -36 68 -20 L68 -8 L-32 -8Z" fill="${c}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/><rect x="-35" y="-130" width="66" height="17" rx="8" fill="#F0A81E"/><rect x="-35" y="-13" width="106" height="13" rx="6" fill="#C9841A"/><rect x="-20" y="-106" width="9" height="66" rx="4.5" fill="#fff" opacity=".45"/>`; return `<g transform="translate(22 -4) scale(.92)">${boot('#E9A91C')}</g><g transform="translate(-36 0)">${boot('#FFC93C')}</g>`; }),
   };
   function propSVG(kind, color) {
     const p = PROPS[kind];
     const pad = 40;
-    const grounded = ['ground', 'front'].includes(ZONE_OF[kind]);
+    const grounded = !p.flat && ['ground', 'front'].includes(ZONE_OF[kind]);
     const shadow = grounded ? `<ellipse cx="0" cy="-1" rx="${p.w * 0.42}" ry="${Math.max(4, p.w * 0.06)}" fill="#2B1E10" opacity=".15"/>` : '';
     return `<svg class="psvg" viewBox="${-p.w / 2 - pad} ${-p.h - pad} ${p.w + pad * 2} ${p.h + pad * 2}" width="${p.w + pad * 2}" height="${p.h + pad * 2}" overflow="visible">${shadow}<g class="ink">${edgeOf(p.edgeSrc ? p.edgeSrc(color) : p.draw(color), EDGE_W.prop)}${p.draw(color)}</g></svg>`;
   }
@@ -425,7 +506,8 @@ window.ART = (function () {
     mushroom: 'front', acorn: 'front', firefly: 'air', star: 'sky', lantern: 'ground', blanket: 'ground', snowman: 'ground', carrot: 'front',
     scarf: 'front', gift: 'ground', sled: 'ground', 'snow-pile': 'ground', cookie: 'front', bell: 'front',
     shell: 'front', bucket: 'ground', 'driftwood-pile': 'ground', lamp: 'ground', 'quilt-bed': 'ground',
-    berry: 'front', basket: 'ground', kite: 'ground', dandelion: 'front' };
+    berry: 'front', basket: 'ground', kite: 'ground', dandelion: 'front',
+    umbrella: 'ground', puddle: 'front', boots: 'ground' };
 
   // ---------- front grass: two rows of tufts along the bottom edge, drawn over the friends (task 1965).
   // A back row (smaller, lighter) and a front row (taller, darker, under 70 units), each with its own paper edge.
@@ -446,9 +528,12 @@ window.ART = (function () {
     burrow: grassRows(['#C79A55', '#D4AA62'], ['#A97B3C', '#B8894A']), // nest straw
     orchard: grassRows(['#7DBA52', '#8AC45C'], ['#4F8F36', '#5E9E40']),
     meadow: grassRows(['#9CCB58', '#ABD566'], ['#5F9E3A', '#6DAB45']),
+    puddles: grassRows(['#72B862', '#7FC06C'], ['#478C45', '#559A50']),
   };
 
   // ---------- settings
+  // n short slanted strokes of rain scattered over the stage from y0 down h units (a fixed scatter, the same every time).
+  const rain = (n, y0, h) => Array.from({ length: n }, (_, i) => { const r = k => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); }; return `M${Math.round((i + r(1)) * 1180 / n)} ${Math.round(y0 + r(2) * h)} l-7 22`; }).join('');
   const cloud = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-40" cy="0" r="30" fill="#fff"/><circle cx="0" cy="-16" r="40" fill="#fff"/><circle cx="42" cy="0" r="30" fill="#fff"/><rect x="-70" y="0" width="140" height="28" rx="14" fill="#fff"/></g>`;
   const pine = (x, y, s, snow) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-9" y="-30" width="18" height="30" fill="#6B4226"/><path d="M-70 -30 L0 -110 L70 -30Z M-56 -84 L0 -160 L56 -84Z M-42 -136 L0 -206 L42 -136Z" fill="#2F7D5B"/>${snow ? '<path d="M-24 -110 Q0 -100 24 -110 L0 -160Z M-18 -168 Q0 -160 18 -168 L0 -206Z M-40 -54 Q-20 -44 0 -52 Q20 -44 40 -54 L28 -66 Q0 -58 -28 -66Z" fill="#fff"/>' : ''}</g>`;
   const roundTree = (x, y, s, c1, c2) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="-50" width="16" height="50" fill="#7A4E2D"/><circle cx="0" cy="-90" r="52" fill="${c1}"/><circle cx="-16" cy="-104" r="22" fill="${c2}"/></g>`;
@@ -661,7 +746,53 @@ window.ART = (function () {
       },
       prefer: { kite: [[776, 622]] },
     },
+    // Task 2405. puddles: a cobbled lane beside a mossy stone wall, a big puddle (the 'water' spot). Rain by day, a
+    // rainbow at sunset: what only one time of day has is in byTime, drawn on top of that layer.
+    puddles: {
+      sky: { day: ['#9DBBE6', '#E3EDF8'], sunset: ['#F9B98F', '#FBE3C0'] },
+      celestial: { day: ['sun', 990, 196], sunset: ['sun', 1050, 300] },
+      clouds: false,
+      far: `<path d="M0 422 C150 374 320 372 470 402 C640 436 780 372 940 374 C1060 376 1120 394 1180 402 L1180 560 L0 560Z" fill="#B9D9B2"/>
+        ${[[520, 424, 0.9, '#E8927C'], [612, 432, 0.7, '#F2C879'], [1012, 402, 0.8, '#E8927C'], [1132, 408, 0.7, '#F2C879']].map(([x, y, s, c]) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-30" y="-36" width="60" height="44" fill="#F6E3C5"/><path d="M-42 -32 L0 -70 L42 -32Z" fill="${c}" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><rect x="-10" y="-22" width="20" height="20" rx="5" fill="#8DB7C9"/></g>`).join('')}
+        <path d="M0 462 C200 438 360 452 520 456 C700 462 820 432 960 436 C1060 438 1130 452 1180 456 L1180 600 L0 600Z" fill="#9CCB8E"/>`,
+      mid: `<path d="M0 486 C220 470 440 478 640 480 C860 482 1020 470 1180 476 L1180 820 L0 820Z" fill="url(#ks-meadow)"/>
+        <path d="M760 480 C744 530 640 560 420 586 C220 612 80 660 40 820 L1080 820 C1100 700 1060 610 900 570 C820 548 784 516 796 480Z" fill="url(#ks-lane)"/>
+        <g fill="#D9CCBB">${[[760, 510, 20], [700, 560, 24], [520, 596, 30], [330, 640, 34], [180, 704, 40], [430, 700, 36], [640, 690, 40], [870, 660, 36], [980, 730, 42], [300, 770, 40], [760, 762, 44], [860, 596, 24]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.36}"/>`).join('')}</g>
+        <ellipse cx="200" cy="520" rx="220" ry="11" fill="#2B1E10" opacity=".16"/>
+        <path d="M-20 430 L390 430 Q404 430 404 444 L404 520 L-20 520Z" fill="#A99689"/>
+        ${[[0, 436, 74], [80, 436, 92], [178, 436, 70], [254, 436, 88], [348, 436, 50], [-16, 464, 56], [46, 464, 86], [138, 464, 78], [222, 464, 96], [324, 464, 74], [0, 492, 90], [96, 492, 68], [170, 492, 84], [260, 492, 72], [338, 492, 60]].map(([x, y, w], i) => `<rect x="${x}" y="${y}" width="${w}" height="24" rx="9" fill="${['#C4B3A4', '#D2C3B4', '#B9A697'][i % 3]}"/>`).join('')}
+        <path d="M-20 436 L-20 420 C40 408 90 414 130 420 C180 408 250 410 290 422 C330 414 380 416 408 428 Q410 440 398 440 C380 436 372 450 360 444 C340 436 320 438 300 440 C286 462 268 460 262 440 C220 434 180 438 140 440 C130 452 112 456 104 440 C70 434 30 440 -20 436Z" fill="#6FAA62"/>
+        <g fill="#8CC474"><circle cx="54" cy="420" r="8"/><circle cx="196" cy="419" r="10"/><circle cx="346" cy="423" r="7"/></g>
+        <g fill="#4E9A45">${[[430, 522], [456, 524], [1010, 500], [1150, 520], [58, 528]].map(([x, y]) => `<path d="M${x - 16} ${y} q2 -22 -8 -32 q18 6 20 20 q0 -24 10 -34 q8 18 0 34 q8 -16 22 -18 q-14 14 -14 30Z"/>`).join('')}</g>
+        <path d="M588 560 C584 532 646 522 690 528 C730 514 828 520 848 538 C896 540 900 574 858 584 C836 600 764 598 730 592 C686 606 624 598 612 586 C592 582 590 572 588 560Z" fill="#4FAEDD"/>
+        <ellipse cx="736" cy="558" rx="120" ry="25" fill="#7ACBF0"/>
+        <path d="M632 556 q24 -8 50 -5 M796 572 q22 -2 40 -9" stroke="#fff" stroke-width="4" opacity=".65" fill="none" stroke-linecap="round"/>`,
+      byTime: {
+        day: {
+          far: `<g fill="#DCE4F3">${[[190, 150, 1.2], [520, 112, 1], [790, 214, 0.8]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-52" cy="0" r="34"/><circle cx="-6" cy="-20" r="48"/><circle cx="46" cy="-2" r="36"/><rect x="-86" y="0" width="166" height="34" rx="17"/></g>`).join('')}</g>
+            <path d="${rain(56, 60, 360)}" stroke="#6F93C9" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55"/>`,
+          mid: `<path d="${rain(20, 450, 270)}" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".6"/><g fill="none" stroke="#fff" stroke-width="3" opacity=".7">${[[676, 566, 16], [774, 546, 20], [818, 570, 12], [236, 690, 18], [560, 740, 22], [900, 700, 15]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.34}"/>`).join('')}</g>`,
+        },
+        sunset: {
+          far: `<g fill="none" stroke-width="17" opacity=".75">${['#E63946', '#F4A261', '#FFD54A', '#6BCB77', '#4D96FF', '#9B5DE5'].map((c, i) => { const r = 372 - i * 16; return `<path d="M${590 - r} 470 A${r} ${r} 0 0 1 ${590 + r} 470" stroke="${c}"/>`; }).join('')}</g>
+            <path d="M0 462 C200 438 360 452 520 456 C700 462 820 432 960 436 C1060 438 1130 452 1180 456 L1180 600 L0 600Z" fill="#9CCB8E"/>`,
+        },
+      },
+      spots: { left: [340, 636], middle: [560, 646], right: [950, 636], water: [722, 566] },
+      zones: {
+        tree: [],
+        water: [[640, 556], [806, 560], [690, 578], [784, 540]],
+        front: [[470, 664], [760, 666], [150, 662], [1134, 662], [250, 650]],
+        ground: [[468, 610], [790, 624], [130, 614], [1130, 616]],
+        sky: [[200, 180], [380, 290], [560, 320], [720, 250], [860, 170]],
+        air: [[430, 420], [580, 370], [710, 420], [860, 390], [520, 470]],
+      },
+      prefer: { boots: [[130, 620]] },
+    },
   };
+
+  // A setting's backdrop layer ('far' or 'mid') at a time of day: the layer, then what only that time has.
+  const backdrop = (set, layer, time) => set[layer] + (set.byTime?.[time]?.[layer] || '');
 
   const SUN = `<svg viewBox="-90 -90 180 180" width="150" height="150" overflow="visible"><g class="rays">${Array.from({ length: 12 }, (_, i) => `<rect x="-5" y="-86" width="10" height="22" rx="5" fill="#FFC93C" transform="rotate(${i * 30})"/>`).join('')}</g><circle r="56" fill="#FFD84D"/><circle r="56" fill="none" stroke="#FFC93C" stroke-width="5"/>
     <g class="eo"><circle cx="-18" cy="-8" r="6" fill="${INK}"/><circle cx="18" cy="-8" r="6" fill="${INK}"/></g><g class="eh"><path d="M-25 -6 Q-18 -16 -11 -6 M11 -6 Q18 -16 25 -6" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/></g>
@@ -678,6 +809,7 @@ window.ART = (function () {
     <radialGradient id="ks-lanternglow"><stop offset="0" stop-color="#FFF6C9"/><stop offset=".6" stop-color="#FFD27A"/><stop offset="1" stop-color="#FF9F1C"/></radialGradient>
     <linearGradient id="ks-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3DCA6"/><stop offset="1" stop-color="#DDBD7E"/></linearGradient>
     <linearGradient id="ks-earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C69063"/><stop offset="1" stop-color="#9A6640"/></linearGradient>
+    <linearGradient id="ks-lane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D2C1AC"/><stop offset="1" stop-color="#B39E8B"/></linearGradient>
     <radialGradient id="ks-lampglow"><stop offset="0" stop-color="#FFF6C9" stop-opacity=".8"/><stop offset=".55" stop-color="#FFD27A" stop-opacity=".3"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
     <radialGradient id="ks-ffglow"><stop offset="0" stop-color="#FFF9B0" stop-opacity=".95"/><stop offset=".45" stop-color="#FFE873" stop-opacity=".5"/><stop offset="1" stop-color="#FFE873" stop-opacity="0"/></radialGradient>
     <radialGradient id="ks-halo"><stop offset="0" stop-color="#FFE6A0" stop-opacity=".85"/><stop offset=".5" stop-color="#FFC861" stop-opacity=".35"/><stop offset="1" stop-color="#FFC861" stop-opacity="0"/></radialGradient>
@@ -700,5 +832,5 @@ window.ART = (function () {
 
   const HAND = `<svg viewBox="0 0 64 80" width="64" height="80"><path d="M22 6 C22 0 32 0 32 6 L32 34 L36 30 C38 26 46 27 46 33 L46 36 C48 32 56 33 56 39 L56 41 C58 38 64 40 64 46 L62 62 C60 72 52 78 42 78 L34 78 C26 78 20 74 16 68 L4 50 C0 44 6 38 12 42 L22 50Z" fill="#fff" stroke="#3b2f2f" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
 
-  return { PAINT, FRIENDS, friendSVG, PROPS, propSVG, ZONE_OF, SETTINGS, SUN, MOON, DEFS, HAND, cloud, GRASS, EDGE };
+  return { PAINT, FRIENDS, friendSVG, PROPS, propSVG, ZONE_OF, SETTINGS, backdrop, SUN, MOON, DEFS, HAND, cloud, GRASS, EDGE };
 })();

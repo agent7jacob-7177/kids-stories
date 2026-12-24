@@ -59,7 +59,8 @@ const GIVEN = (() => {
     tully: [60, -52, 38, 16, 30, 56, -38], olive: [0, -66, 100, 16, 0, 22, -58], hazel: [-28, -48, 42, 16, 85, -34, -34],
     luna: [0, -76, 70, 16, 0, 16, -68], otto: [-2, -80, 76, 16, 0, 16, -72], skip: [0, -45, 92, 16, 0, 22, -40],
     finn: [0, -80, 76, 16, 0, 20, -72], pebble: [0, -69, 60, 16, 0, 14, -62],
-    dot: [0, -71, 70, 16, 0, 16, -63], nell: [0, -72, 70, 16, 0, 18, -64], maple: [-8, -76, 62, 16, 0, 8, -68], clover: [0, -73, 68, 16, 0, 16, -65], matt: [0, -92, 66, 16, 0, 16, -82], misha: [0, -92, 62, 16, 0, 16, -82],
+    dot: [0, -71, 70, 16, 0, 16, -63], nell: [0, -72, 70, 16, 0, 18, -64], maple: [-8, -76, 62, 16, 0, 8, -68], clover: [0, -73, 68, 16, 0, 16, -65],
+    ember: [0, -78, 62, 16, 0, 16, -70], gus: [47, -48, 48, 16, 0, 60, -42], bramble: [0, -80, 84, 16, 0, 22, -72], willow: [0, -76, 44, 16, 0, 10, -68], matt: [0, -92, 66, 16, 0, 16, -82], misha: [0, -92, 62, 16, 0, 16, -82],
   };
   function darker(hex) { const n = parseInt(String(hex).slice(1), 16); const f = c => Math.round(c * 0.72); return `rgb(${f(n >> 16 & 255)},${f(n >> 8 & 255)},${f(n & 255)})`; }
   function scarfSVG(id, hex) {
@@ -72,10 +73,11 @@ const GIVEN = (() => {
       `<path d="M${ex - 4} ${ey + 6} l8 2 M${ex - 4} ${ey + 16} l8 2" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/></g>`;
   }
   // Puts the scarf on a friend drawing (the svg string): before the head group, so the head covers its top edge; the
-  // turtle's head is drawn before its shell, so its scarf goes on last.
+  // turtle's head is drawn before its shell, and the snail's
+  // neck is part of its head group, so their scarves go on last.
   function dress(svg, id, hex) {
     const s = scarfSVG(id, hex); if (!s) return svg;
-    if (id === 'tully') return svg.replace(/<\/g>\s*<\/svg>\s*$/, s + '</g></svg>');
+    if (id === 'tully' || id === 'gus') return svg.replace(/<\/g>\s*<\/svg>\s*$/, s + '</g></svg>');
     return svg.replace('<g class="head">', s + '<g class="head">');
   }
 

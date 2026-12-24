@@ -69,13 +69,16 @@ data class TrailStep(
  *   page); with no such friend the scarf stays where it is. Other colour picks only recolour the thing in place.
  * - A given thing takes the colour picked before it was given, or else the first pick after.
  * - The page that is shown now never has a given thing of a kind its own help moment is about: that thing stays where
- *   the moment needs it (on the ground), so the child can still tap, rub, colour, count or drag it.
+ *   the moment needs it (on the ground), so the child can still tap, rub, colour, count or drag it. The one exception
+ *   (task 2328): a scarf colour moment that is finished ([stateFor]'s `currentColor`) with a friend named in the
+ *   prompt: the friend wears the scarf on that page and the ground copy is gone.
  */
 object GivenRules {
     fun stateFor(
         story: Story,
         trail: List<TrailStep>,
         current: Page,
+        currentColor: String? = null,
     ): GivenState {
         val byId = story.pages.associateBy { it.id }
         val walk = Walk()
@@ -93,7 +96,14 @@ object GivenRules {
                 else -> {}
             }
         }
-        val needed = needsOnGround(current.help)
+        var needed = needsOnGround(current.help)
+        // A finished scarf colour moment gives the scarf to the friend named in the prompt on this same page
+        // (task 2328); until then, or with no such friend, the scarf stays where the moment needs it.
+        val help = current.help
+        if (help is HelpSpec.Color && scarfGivenNow(current, help, currentColor)) {
+            walk.pick(current, help, currentColor)
+            needed -= "scarf"
+        }
         return GivenState(
             things = walk.things.filter { it.kind !in needed },
             limits = walk.limits.filterKeys { it !in needed },
@@ -179,6 +189,12 @@ object GivenRules {
             }
         return GivenThing(help.item, help.to, look)
     }
+
+    private fun scarfGivenNow(
+        page: Page,
+        help: HelpSpec.Color,
+        color: String?,
+    ): Boolean = help.target == "scarf" && color in help.options && scarfRecipient(page, help) != null
 
     /** The friend on the page named in the prompt as "<Name>'s scarf", e.g. "What color should Fern's scarf be?". */
     private fun scarfRecipient(

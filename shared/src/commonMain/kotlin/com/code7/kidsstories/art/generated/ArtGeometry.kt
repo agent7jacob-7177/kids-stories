@@ -117,7 +117,7 @@ object ArtGeometry {
                 "water" to listOf(Pt(505.0f, 516.0f), Pt(618.0f, 490.0f), Pt(842.0f, 504.0f), Pt(925.0f, 532.0f), Pt(478.0f, 552.0f)),
                 "front" to listOf(Pt(470.0f, 650.0f), Pt(770.0f, 652.0f), Pt(58.0f, 668.0f), Pt(1130.0f, 640.0f), Pt(880.0f, 650.0f)),
                 "ground" to listOf(Pt(800.0f, 606.0f), Pt(112.0f, 612.0f), Pt(1126.0f, 600.0f), Pt(466.0f, 602.0f)),
-                "sky" to listOf(Pt(180.0f, 210.0f), Pt(360.0f, 170.0f), Pt(520.0f, 230.0f), Pt(700.0f, 170.0f), Pt(860.0f, 230.0f)),
+                "sky" to listOf(Pt(180.0f, 210.0f), Pt(400.0f, 300.0f), Pt(560.0f, 330.0f), Pt(720.0f, 300.0f), Pt(860.0f, 320.0f)),
                 "air" to listOf(Pt(420.0f, 420.0f), Pt(560.0f, 380.0f), Pt(860.0f, 400.0f), Pt(960.0f, 340.0f), Pt(620.0f, 430.0f)),
             ),
             prefer = mapOf(
@@ -142,7 +142,7 @@ object ArtGeometry {
                 "water" to emptyList(),
                 "front" to listOf(Pt(420.0f, 652.0f), Pt(700.0f, 654.0f), Pt(120.0f, 648.0f), Pt(960.0f, 652.0f), Pt(330.0f, 656.0f)),
                 "ground" to listOf(Pt(400.0f, 606.0f), Pt(700.0f, 610.0f), Pt(100.0f, 604.0f), Pt(1130.0f, 640.0f)),
-                "sky" to listOf(Pt(300.0f, 170.0f), Pt(445.0f, 250.0f), Pt(575.0f, 160.0f), Pt(505.0f, 345.0f), Pt(385.0f, 330.0f)),
+                "sky" to listOf(Pt(200.0f, 200.0f), Pt(380.0f, 310.0f), Pt(540.0f, 335.0f), Pt(120.0f, 320.0f), Pt(850.0f, 340.0f)),
                 "air" to listOf(Pt(380.0f, 440.0f), Pt(500.0f, 380.0f), Pt(660.0f, 450.0f), Pt(760.0f, 390.0f), Pt(300.0f, 360.0f)),
             ),
             prefer = mapOf(
@@ -167,7 +167,7 @@ object ArtGeometry {
                 "water" to emptyList(),
                 "front" to listOf(Pt(510.0f, 654.0f), Pt(760.0f, 656.0f), Pt(960.0f, 652.0f), Pt(1110.0f, 648.0f), Pt(300.0f, 656.0f)),
                 "ground" to listOf(Pt(505.0f, 614.0f), Pt(760.0f, 618.0f), Pt(226.0f, 600.0f), Pt(1128.0f, 600.0f)),
-                "sky" to listOf(Pt(470.0f, 190.0f), Pt(610.0f, 250.0f), Pt(750.0f, 180.0f), Pt(880.0f, 240.0f), Pt(330.0f, 250.0f)),
+                "sky" to listOf(Pt(200.0f, 220.0f), Pt(380.0f, 300.0f), Pt(560.0f, 330.0f), Pt(740.0f, 310.0f), Pt(960.0f, 230.0f)),
                 "air" to listOf(Pt(500.0f, 400.0f), Pt(640.0f, 360.0f), Pt(760.0f, 420.0f), Pt(880.0f, 380.0f), Pt(560.0f, 450.0f)),
             ),
             prefer = mapOf(

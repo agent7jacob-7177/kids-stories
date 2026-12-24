@@ -298,4 +298,51 @@ class GivenRulesTest {
         assertEquals(listOf(thing("scarf", "bo", GivenLook.WORN, "blue")), end.things)
         assertEquals(engine.state.value.given, end)
     }
+
+    /** Task 2328: the scarf moment, once finished, puts the scarf on the named friend on that same page. */
+    @Test
+    fun finishedScarfMomentDressesTheFriendOnThatPageAndClearsTheGround() {
+        val s =
+            story(
+                page("a", color("scarf", "What color should Luna's scarf be?"), props = mapOf("scarf" to 1)),
+                page("b", tap("bo")),
+            )
+        val now = s.pages.first()
+        val done = GivenRules.stateFor(s, emptyList(), now, "blue")
+        assertEquals(listOf(thing("scarf", "luna", GivenLook.WORN, "blue")), done.things)
+        assertEquals(mapOf("scarf" to 0), done.limits)
+        // While the child still has to pick, nothing changes: the scarf stays on the ground.
+        assertEquals(GivenState.None, GivenRules.stateFor(s, emptyList(), now, null))
+        // A colour that is not one of the options is not a pick.
+        assertEquals(GivenState.None, GivenRules.stateFor(s, emptyList(), now, "pink"))
+    }
+
+    @Test
+    fun finishedScarfMomentWithNoFriendNamedLeavesTheScarfWhereItIs() {
+        val s = story(page("a", color("scarf", "Which color should the scarf be?"), props = mapOf("scarf" to 1)))
+        assertEquals(GivenState.None, GivenRules.stateFor(s, emptyList(), s.pages.first(), "red"))
+    }
+
+    @Test
+    fun finishedColourMomentOnAnotherThingStillKeepsItOnTheGround() {
+        val s = story(page("a", color("blanket", "What color should Bo's blanket be?"), props = mapOf("blanket" to 1)))
+        assertEquals(GivenState.None, GivenRules.stateFor(s, emptyList(), s.pages.first(), "red"))
+    }
+
+    @Test
+    fun engineDressesTheFriendOnTheScarfPageWhenTheColourIsPicked() {
+        val a =
+            page(
+                "a",
+                color("scarf", "What color should Bo's scarf be?"),
+                props = mapOf("scarf" to 1),
+            ).copy(next = "b")
+        val b = page("b", tap("bo"), props = mapOf("scarf" to 1))
+        val engine = StoryEngine(story(a, b), "Zoe")
+        assertEquals(GivenState.None, engine.state.value.given)
+        engine.helpDone(HelpResult.ColorPicked("green"))
+        assertEquals(listOf(thing("scarf", "bo", GivenLook.WORN, "green")), engine.state.value.given.things)
+        engine.next()
+        assertEquals(listOf(thing("scarf", "bo", GivenLook.WORN, "green")), engine.state.value.given.things)
+    }
 }

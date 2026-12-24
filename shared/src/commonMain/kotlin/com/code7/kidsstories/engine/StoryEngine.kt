@@ -153,6 +153,6 @@ class StoryEngine(
             ended = ended,
             memory = memory,
             path = path,
-            given = GivenRules.stateFor(story, trail, page),
+            given = GivenRules.stateFor(story, trail, page, pickedHere),
         )
 }

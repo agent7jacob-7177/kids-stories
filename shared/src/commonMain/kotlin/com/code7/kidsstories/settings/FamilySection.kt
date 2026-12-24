@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,7 +52,10 @@ internal fun FamilySection(
     var message by remember { mutableStateOf<String?>(null) }
     var confirming by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
+    val messageView = remember { BringIntoViewRequester() }
     LaunchedEffect(family, revision) { info = family.info() }
+    // The result sits low on the page: scroll it into view whenever it changes (task 2285).
+    LaunchedEffect(message, info) { if (message != null) messageView.bringIntoView() }
 
     fun add(path: String) {
         busy = true
@@ -126,7 +131,12 @@ internal fun FamilySection(
                 fontFamily = fredoka,
                 fontSize = 24.sp,
                 color = Ink,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).testTag("family-message"),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp)
+                        .bringIntoViewRequester(messageView)
+                        .testTag("family-message"),
             )
         }
         if (confirming && info != null) {

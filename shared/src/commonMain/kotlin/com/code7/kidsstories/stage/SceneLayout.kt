@@ -131,15 +131,78 @@ fun snowmanStartItems(story: Story): Set<String> {
 /** Props a friend can hide behind (`kit.json` `hide: true`). */
 private val HIDE_KINDS = setOf("bush", "log", "leaf-pile", "snow-pile")
 
-/** player.js `reveal`: a revealed friend steps to the free spot nearest its hiding place (not water, tree, hilltop). */
+/** A friend's body box in stage units: [ArtGeometry.FRIEND_BOX_W] by [ArtGeometry.FRIEND_BOX_H] times its scale, feet at the bottom-centre. */
+internal data class FriendBox(
+    val left: Float,
+    val top: Float,
+    val right: Float,
+    val bottom: Float,
+) {
+    val area: Float get() = (right - left) * (bottom - top)
+
+    /** The most of one box that the other covers: 0 for clear, 1 for one fully under the other. */
+    fun overlap(other: FriendBox): Float {
+        val w = minOf(right, other.right) - maxOf(left, other.left)
+        val h = minOf(bottom, other.bottom) - maxOf(top, other.top)
+        if (w <= 0f || h <= 0f) return 0f
+        return maxOf(w * h / area, w * h / other.area)
+    }
+
+    companion object {
+        fun of(f: PlacedFriend): FriendBox = at(f.x, f.y, f.scale)
+
+        fun at(
+            x: Float,
+            y: Float,
+            scale: Float,
+        ): FriendBox {
+            val halfW = ArtGeometry.FRIEND_BOX_W * scale / 2f
+            return FriendBox(x - halfW, y - ArtGeometry.FRIEND_BOX_H * scale, x + halfW, y)
+        }
+    }
+}
+
+/** How much of another friend a found friend may cover (task 2328); the test allows up to about 25%. */
+private const val FOUND_MAX_OVERLAP = 0.1f
+
+/** The farthest a found friend may land from where it hid, in stage units (task 2328). */
+private const val FOUND_MAX_REACH = 400f
+
+/** How far apart the candidate places on the feet line are, in stage units. */
+private const val FOUND_STEP = 10f
+
+/**
+ * player.js `reveal`: a revealed friend steps to the free spot nearest its hiding place (not water, tree, hilltop).
+ * Task 2328: when every such spot is taken, too far off, or would cover a friend already on the page, it lands on the feet line
+ * at the nearest x that is clear of them, so it still comes out close to its hiding prop.
+ * Returns the spot name (or "ground") and its place.
+ */
 private fun revealedSpot(
     geo: SettingGeo,
     hideX: Float,
     taken: Set<String>,
-): String =
-    geo.spots.keys
-        .filter { it !in taken && it !in setOf("water", "tree", "hilltop") }
-        .minByOrNull { kotlin.math.abs(geo.spots.getValue(it).x - hideX) } ?: "middle"
+    others: List<FriendBox>,
+    scale: Float,
+): Pair<String, Pt> {
+    fun worst(at: Pt) = others.maxOfOrNull { FriendBox.at(at.x, at.y, scale).overlap(it) } ?: 0f
+    val named =
+        geo.spots.keys
+            .filter { it !in taken && it !in setOf("water", "tree", "hilltop") }
+            .filter { kotlin.math.abs(geo.spots.getValue(it).x - hideX) <= FOUND_MAX_REACH }
+            .sortedBy { kotlin.math.abs(geo.spots.getValue(it).x - hideX) }
+            .firstOrNull { worst(geo.spots.getValue(it)) <= FOUND_MAX_OVERLAP }
+    if (named != null) return named to geo.spots.getValue(named)
+    val line = geo.spots.getValue("middle").y
+    val margin = ArtGeometry.FRIEND_BOX_W * scale / 2f
+    val xs =
+        generateSequence(margin) { it + FOUND_STEP }
+            .takeWhile { it <= ArtGeometry.STAGE_W - margin }
+            .map { Pt(it, line) }
+            .sortedBy { kotlin.math.abs(it.x - hideX) }
+            .toList()
+    val clear = xs.firstOrNull { worst(it) <= FOUND_MAX_OVERLAP } ?: xs.minBy { worst(it) }
+    return "ground" to clear
+}
 
 /** Standing friends, revealed ones (with their arc) and the ones still hiding behind the first hide prop. */
 private fun placeFriends(
@@ -155,6 +218,20 @@ private fun placeFriends(
     val hideAt = Pt(hideBase.x + SceneConstants.HIDDEN_DX, hideBase.y - 2f)
     val peeking = ArrayList<PeekingFriend>()
     val friends = ArrayList<PlacedFriend>()
+    // Boxes of the friends that stand on named spots (they were put there by the story), then of those found so far.
+    val boxes =
+        scene.friends
+            .filter { it.spot != "hidden" }
+            .mapNotNullTo(ArrayList()) { f ->
+                geo.spots[f.spot]?.let { at ->
+                    FriendBox.at(
+                        at.x,
+                        at.y,
+                        ArtGeometry.FRIENDS.getValue(f.who).scale *
+                            if (f.spot == "tree") ArtGeometry.IN_TREE_SCALE else 1f,
+                    )
+                }
+            }
     for (f in scene.friends) {
         val faces = requireNotNull(ArtGeometry.FRIENDS[f.who]) { "Unknown friend: ${f.who}" }.faces
 
@@ -166,8 +243,15 @@ private fun placeFriends(
             peeking += PeekingFriend(hiding, hideProp)
         } else {
             val revealedNow = f.spot == "hidden"
-            val spot = if (revealedNow) revealedSpot(geo, hideAt.x, friendSpots) else f.spot
-            val at = geo.spots[spot] ?: geo.spots.getValue("middle")
+            val (spot, at) =
+                if (revealedNow) {
+                    val scale = ArtGeometry.FRIENDS.getValue(f.who).scale
+                    revealedSpot(geo, hideAt.x, friendSpots, boxes, scale).also { (_, pt) ->
+                        boxes += FriendBox.at(pt.x, pt.y, scale)
+                    }
+                } else {
+                    f.spot to (geo.spots[f.spot] ?: geo.spots.getValue("middle"))
+                }
             friends += PlacedFriend(f.who, f.pose, spot, at.x, at.y, mirrorAt(at.x), if (revealedNow) hideAt else null)
         }
     }

@@ -1,9 +1,10 @@
-"""Preview sheets for the new friends and settings (task 2403, row #1967), drawn but not in kit/kit.json yet.
+"""Preview sheets for the new friends and settings (tasks 2403 and 2404, row #1967), drawn but not in kit/kit.json yet.
 
 usage: python3 docs/design/style/render_new.py [--check DIR]     (needs playwright + chromium + pillow)
 Writes next to this script:
   new-friends.png          Pip and Fern beside the new friends, happy, sleepy and worried
-  scene-cove-day.jpg  scene-cove-sunset.jpg  scene-burrow-night.jpg   (1770 x 1230), each with its props and two friends
+  scene-cove-day.jpg  scene-cove-sunset.jpg  scene-burrow-night.jpg
+  scene-orchard-day.jpg  scene-orchard-sunset.jpg  scene-meadow-day.jpg   (1770 x 1230), each with its props and two friends
 --check DIR also writes, for looking at only: every picture at phone size (0.45 of the stage) and turns.png, every
 moving part of the new friends turned 15 degrees each way about its player.css point.
 Uses the scene code of render_kit.py and prototype/src/art.js as they are.
@@ -19,8 +20,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("render_kit", HERE / "render_kit.py")
 rk = importlib.util.module_from_spec(spec); spec.loader.exec_module(rk)
 
-FRIENDS = ["pip", "fern", "otto", "skip", "finn", "pebble"]
-PARTS = ["head", "tail", "claw-l", "claw-r", "flipper-l", "flipper-r"]
+FRIENDS = ["pip", "fern", "otto", "skip", "finn", "pebble", "dot", "nell", "maple", "clover"]
+PARTS = ["head", "tail", "claw-l", "claw-r", "flipper-l", "flipper-r", "wing-l", "wing-r", "ear-l", "ear-r"]
 
 SCENES = {
     "cove-day": dict(setting="cove", time="day",
@@ -32,6 +33,15 @@ SCENES = {
     "burrow-night": dict(setting="burrow", time="night",
         props=[["quilt-bed", 190, 608], ["lamp", 735, 606]],
         friends=[["pebble", "sleepy", 200, 550, {}], ["otto", "happy", 560, 648, {}]]),
+    "orchard-day": dict(setting="orchard", time="day",
+        props=[["apple", 90, 236], ["apple", 178, 176], ["apple", 278, 212], ["basket", 796, 624], ["berry", 530, 664], ["berry", 1134, 660]],
+        friends=[["maple", "happy", 298, 368, {"tree": True}], ["clover", "happy", 652, 646, {}]]),
+    "orchard-sunset": dict(setting="orchard", time="sunset",
+        props=[["apple", 144, 292], ["apple", 232, 140], ["basket", 526, 620], ["berry", 790, 662], ["berry", 1134, 660]],
+        friends=[["nell", "sleepy", 298, 368, {"tree": True}], ["maple", "happy", 652, 646, {}]]),
+    "meadow-day": dict(setting="meadow", time="day",
+        props=[["kite", 776, 622], ["dandelion", 482, 640], ["dandelion", 150, 660], ["dandelion", 1134, 662]],
+        friends=[["nell", "happy", 180, 446, {"tree": True}], ["dot", "happy", 340, 636, {}], ["clover", "worried", 620, 646, {}]]),
 }
 # The quilt-bed is drawn under the friend on the 'bed' spot. Finn in the rock pool is cut at the water line, as in the app.
 EXTRA_CSS = """
@@ -48,7 +58,7 @@ mount = (spec) => {
 };
 function newSheet(ids) {
   const root = document.getElementById('root'); root.innerHTML = '';
-  const sh = D('', ''); sh.id = 'sheet'; sh.style.width = '700px'; root.append(sh);
+  const sh = D('', ''); sh.id = 'sheet'; sh.style.width = '1340px'; root.append(sh);
   sh.append(D('', '<h1>New friends</h1><p class="note">Beside Pip and Fern: happy, sleepy, worried.</p>'));
   const g = D('grid'); for (const id of ids) for (const p of ['happy', 'sleepy', 'worried']) g.append(cellFriend(id, p)); sh.append(g);
 }
@@ -57,7 +67,7 @@ function turns(ids, parts) {
   const sh = D('', ''); sh.id = 'sheet'; root.append(sh);
   const g = D('grid'); sh.append(g);
   for (const id of ids) for (const part of parts) for (const deg of [-15, 15]) {
-    const c = cellFriend(id, 'happy'), el = c.querySelector('.fbody > .' + part);
+    const c = cellFriend(id, 'happy'), el = c.querySelector('.fbody .' + part);
     if (!el) continue;
     el.style.transformBox = 'fill-box'; el.style.transform = `rotate(${deg}deg)`;
     el.style.transformOrigin = ORIGINS[part];
@@ -91,12 +101,12 @@ def main():
             tmp.unlink()
             pg.close()
 
-        shot("ids => newSheet(ids)", FRIENDS, "#sheet", HERE / "new-friends.png", w=700, h=900)
+        shot("ids => newSheet(ids)", FRIENDS, "#sheet", HERE / "new-friends.png", w=1340, h=900)
         for name, sc in SCENES.items():
             shot("s => mount(s)", sc, "#stage", HERE / f"scene-{name}.jpg", scale=1.5)
         if check:
             check.mkdir(parents=True, exist_ok=True)
-            shot("ids => newSheet(ids)", FRIENDS, "#sheet", check / "friends-phone.png", scale=0.45, w=700, h=900)
+            shot("ids => newSheet(ids)", FRIENDS, "#sheet", check / "friends-phone.png", scale=0.45, w=1340, h=900)
             for name, sc in SCENES.items():
                 shot("s => mount(s)", sc, "#stage", check / f"{name}-phone.png", scale=0.45)
             shot("a => turns(a[0], a[1])", [FRIENDS[2:], PARTS], "#sheet", check / "turns.png", w=1960, h=1000)

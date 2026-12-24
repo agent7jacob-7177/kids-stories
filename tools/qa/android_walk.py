@@ -11,7 +11,10 @@ KS_USER_ROTATION (0-3) turns the screen: a tablet is held upright with 1 (Androi
 KS_PAGE_S (default 150) is how long a page may take before the walk calls it stuck: a bedtime page at bedtime pace
 with its auto help (the breathing page of goodnight-bo) can take more than 60 s on the emulator.
 Story pack walk (task 1962): KS_ONLINE_S=120 leaves the app open that long on day 0, so it downloads the published pack;
-KS_OFFLINE_FROM=1 turns airplane mode on before that day; KS_PCAP=1 records the traffic in OUTDIR/traffic.pcap."""
+KS_OFFLINE_FROM=1 turns airplane mode on before that day; KS_PCAP=1 records the traffic in OUTDIR/traffic.pcap.
+Update walk (task 1994): KS_UPDATE_APK=new.apk KS_UPDATE_DAY=2 installs that build over the first one before day 2.
+Long play (task 1994): KS_SOAK=1 keeps the same app process for every day (Home button, next date, back to the app) and
+prints the memory after each story; the walk fails when the process changed."""
 import datetime as dt
 import os
 import re
@@ -36,6 +39,7 @@ FIRST = int(sys.argv[5]) if len(sys.argv) > 5 else 0
 PAGE_S = int(os.environ.get("KS_PAGE_S", "150"))
 ONLINE_S = int(os.environ.get("KS_ONLINE_S", "0"))
 OFFLINE_FROM = int(os.environ.get("KS_OFFLINE_FROM", "-1"))
+SOAK = bool(os.environ.get("KS_SOAK"))
 PCAP = ["-tcpdump", f"{OUT}/traffic.pcap"] if os.environ.get("KS_PCAP") else []
 os.makedirs(OUT, exist_ok=True)
 problems = ["the walk did not finish"]  # cleared once every day has been walked
@@ -131,11 +135,23 @@ try:
     print("install:", adb("install", "-r", APK, timeout=300).strip().splitlines()[-1])
     adb("logcat", "-b", "crash", "-c")
     base = dt.date.today()
+    first_pid = None
     for day in range(DAYS):
         d = base + dt.timedelta(days=day)
         adb("shell", "date", d.strftime("%m%d") + "1200" + d.strftime("%Y") + ".00")
         print(f"\n== day {day}: device date", adb("shell", "date").strip())
-        adb("shell", "am", "force-stop", PKG)
+        if SOAK and day:
+            home = find("Home")
+            if home:
+                tap(home)
+                time.sleep(3)
+            adb("shell", "input", "keyevent", "3")
+            time.sleep(2)
+        else:
+            adb("shell", "am", "force-stop", PKG)
+        if os.environ.get("KS_UPDATE_APK") and day == int(os.environ.get("KS_UPDATE_DAY", "1")):
+            print("update:", adb("install", "-r", os.environ["KS_UPDATE_APK"], timeout=300).strip().splitlines()[-1],
+                  adb("shell", "dumpsys", "package", PKG, "|", "grep", "versionName").strip())
         if day == OFFLINE_FROM:
             adb("shell", "cmd", "connectivity", "airplane-mode", "enable")
             time.sleep(3)
@@ -183,6 +199,14 @@ try:
                 break
             tap(nxt)
             time.sleep(2)
+        if SOAK:
+            pid = adb("shell", "pidof", PKG).strip()
+            mem = adb("shell", "dumpsys", "meminfo", PKG)
+            row = {k: int(v) // 1024 for k, v in re.findall(r"^\s*(Java Heap|Native Heap|Graphics|TOTAL PSS):\s+(\d+)", mem, re.M)}
+            print(f"memory after day {day}: pid {pid} MB {row}", flush=True)
+            first_pid = first_pid or pid
+            if pid != first_pid:
+                problems.append(f"day {day}: the app process changed ({first_pid} -> {pid or 'none'})")
     problems.remove("the walk did not finish")
     crash = adb("logcat", "-b", "crash", "-d").strip()
     print("\ncrash buffer:", crash[:3000] or "empty")

@@ -192,6 +192,10 @@ finally:
     adb("shell", "wm", "size", "reset")
     adb("shell", "wm", "density", "reset")
     adb("shell", "settings", "put", "global", "auto_time", "1")
+    if OFFLINE_FROM >= 0:  # the AVD keeps this setting after a power-off: the next user of the emulator would be offline
+        adb("shell", "cmd", "connectivity", "airplane-mode", "disable")
+        time.sleep(3)
+        print("airplane mode after the walk:", adb("shell", "cmd", "connectivity", "airplane-mode").strip())
     adb("emu", "kill")
     try:
         emu.wait(timeout=60)

@@ -27,7 +27,7 @@ SCENES = {
         props=[["driftwood-pile", 500, 606], ["bucket", 830, 640], ["shell", 490, 656], ["shell", 290, 660]],
         friends=[["skip", "happy", 180, 500, {}], ["finn", "happy", 660, 650, {}]]),
     "cove-sunset": dict(setting="cove", time="sunset",
-        props=[["bucket", 100, 640], ["driftwood-pile", 500, 606], ["shell", 720, 660], ["shell", 850, 658], ["star", 380, 290], ["lantern", 830, 622]],
+        props=[["bucket", 100, 640], ["driftwood-pile", 500, 606], ["shell", 720, 660], ["shell", 960, 660], ["star", 380, 290], ["lantern", 830, 622]],
         friends=[["otto", "happy", 290, 640, {}], ["finn", "sleepy", 716, 562, {"water": True}]]),
     "burrow-night": dict(setting="burrow", time="night",
         props=[["quilt-bed", 190, 608], ["lamp", 735, 606]],

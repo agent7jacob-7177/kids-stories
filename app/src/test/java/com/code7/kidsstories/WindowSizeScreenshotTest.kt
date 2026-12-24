@@ -294,6 +294,32 @@ class WindowSizeScreenshotTest {
         rule.onRoot().captureRoboImage("src/test/screenshots/window_story_wide.png")
     }
 
+    /** Task 2289: every pond place is clear of the card, so the left cookie of p7a is whole (tablet, phone). */
+    private fun assertCookiesAboveCard() {
+        val cardTop = ArtGeometry.STAGE_H - 14f - 128f
+        val geo = ArtGeometry.SETTINGS.getValue("pond")
+        for ((zone, places) in geo.zones) {
+            if (zone == "sky" || zone == "air") continue
+            for (pt in places) assertTrue("$zone place at ${pt.y} reaches the card at $cardTop", pt.y <= cardTop)
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
+    fun storyCookiesTablet() {
+        renderStory("pips-big-paddle", "p7a")
+        assertCookiesAboveCard()
+        rule.onRoot().captureRoboImage("src/test/screenshots/window_story_cookies_tablet.png")
+    }
+
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-land-mdpi")
+    fun storyCookiesPhone() {
+        renderStory("pips-big-paddle", "p7a")
+        assertCookiesAboveCard()
+        rule.onRoot().captureRoboImage("src/test/screenshots/window_story_cookies_phone.png")
+    }
+
     private companion object {
         val EPSILON_DP = 0.5.dp
     }

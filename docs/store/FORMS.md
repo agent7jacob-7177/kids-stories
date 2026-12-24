@@ -9,11 +9,12 @@ Status words: **Answer** (fill in as written), **DECIDED** (the owner decided on
 | Field | Answer |
 |---|---|
 | Name, subtitle, promotional text, keywords, description, What's New, support URL, privacy URL | `texts.json`, `apple` |
-| Support URL | The privacy page, because it holds the contact address. **OPEN for Jacob**: a dedicated support page would be better, none exists |
+| Support URL | <https://agent7jacob.com/support/> (live since 2026-12-23) |
 | Marketing URL | leave empty |
 | Copyright | 2026 and the owner's name, the same as on our other apps' listings (**DECIDED** 2026-12-23) |
 | Price | Free. Availability: United States first (#1350) |
-| Primary category | **UNVERIFIED**: Apple's category list was not read. Pick the nearest of Books or Entertainment; avoid Education (we make no learning claim) |
+| Categories | Primary Books, secondary Entertainment. Not Education (we make no learning claim) |
+| Content rights | No third-party content (own art, stories, sounds and offline-made narration; `docs/licenses/RIGHTS.md`) |
 | Kids Category | Yes ("Made for Kids"), age band **5 and under**. Apple's help says the choice cannot be changed once App Review approves the app (summary). A one-way door, decided in `STORE_COMPLIANCE.md` section 1 |
 | Devices | iPad only (`iosApp/project.yml`) |
 | Export compliance | No non-exempt encryption (`ITSAppUsesNonExemptEncryption` is false in `iosApp/iosApp/Info.plist`) |

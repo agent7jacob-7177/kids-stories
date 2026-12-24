@@ -1,15 +1,14 @@
 #!/bin/bash
-# Store screenshots, step 1 for the App Store (task 1991): the same six scenes as capture_android.py, on the iPad
-# simulator. WRITTEN ON LINUX WITHOUT A MAC: NOT RUN. agent07 runs it on a build Mac (like tools/qa/ios_walk.sh),
+# Store screenshots, step 1 for the App Store (task 1991): the same five scenes as capture_android.py, on the iPad
+# simulator. agent07 runs it on a build Mac (like tools/qa/ios_walk.sh),
 # then frames the raw files:  python3 tools/store_art/make_screens.py OUT/raw apple-ipad13
 # usage: capture_ipad.sh SRC OUT [UDID]   (SRC: a kids-stories checkout; UDID: default a booted iPad Pro 13-inch)
 # Needs a booted iPad Pro 13-inch (M4 or M5) simulator, in landscape: its screenshot is 2752 x 2064, the App Store size.
-# Writes OUT/raw/01-pond-help.png ... 06-grownup.png (same names as the Android set) and prints which scenes are missing.
-# Things not checked (UNVERIFIED): that Maestro's longPressOn lasts the 3 s the lock needs (if not, the grown-up scene
-# is missing: take it by hand), that the iOS accessibility label of the lock and of the Back arrow match the Android ones,
-# and the exact frame of the pick-a-friend page (the script waits 9 s into the page, as the Android capture does).
+# Writes OUT/raw/01-pond-help.png ... 05-friends.png (same names as the Android set) and prints which scenes are missing.
+# Run on a build Mac on 2026-12-23 (iPad Pro 13-inch M5, iOS 27.2). The raw files come out in portrait pixels
+# (2064 x 2752, the picture turned); make_screens.py turns them upright.
 # Scenes: 03-bedtime = story 1 (Goodnight, Bo), 5th screen; 01-pond-help and 02-pick-friend = story 2 (Pip), the find
-# help done, and the pick-a-friend page 9 s after it opens; 04-gift = Home on day 1; 05-friends and 06-grownup after.
+# help done, and the pick-a-friend page (chosen by eye from OUT/burst); 04-gift = Home on day 1; 05-friends after.
 set -u
 [ -d "${1:-}/iosApp" ] || { echo "usage: capture_ipad.sh SRC OUT [UDID] (SRC: a kids-stories checkout)"; exit 2; }
 SRC=$(cd "$1" && pwd) OUT=$(mkdir -p "$2" && cd "$2" && pwd) U=${3:-} B=com.code7.kidsstories
@@ -52,22 +51,19 @@ Y
 flowhead() { printf 'appId: %s\n---\n- setOrientation: LANDSCAPE_LEFT\n' "$B"; }
 open_gift() { printf -- '- tapOn:\n    text: "Today.s story"\n    index: 0\n    waitToSettleTimeoutMs: 500\n    retryTapIfNoChange: false\n'; }
 
-# Story 1 (shift 0): Goodnight, Bo. Home first (the gift), then screens 1 to 5.
-{ flowhead; echo '- takeScreenshot: "04-gift"'; open_gift; for i in 1 2 3 4 5; do page "bo$i"; done; } > "$OUT/f_bo.yaml"
-# Story 2 (shift 1): Pip. Screens 1 and 2, then the pick-a-friend page (no Next arrow: wait for its prompt, then 9 s), then screen 3.
-{ flowhead; open_gift; page pip1; page pip2
-  cat <<'Y'
-- extendedWaitUntil:
-    visible: "Fern the frog"
-    timeout: 60000
-- extendedWaitUntil:
-    visible: "no such text, waits 9 s"
-    timeout: 9000
-    optional: true
-- takeScreenshot: "02-pick-friend"
-Y
-  page pip3; } > "$OUT/f_pip.yaml"
-# Friends book and the grown-up lock (shift 1 Home).
+# Story 1 (shift 0): Goodnight, Bo. Home first (the gift), then to the end (a finished story puts its friends in the book).
+{ flowhead; echo '- takeScreenshot: "04-gift"'; open_gift; for i in 1 2 3 4 5 6; do page "bo$i"; done; } > "$OUT/f_bo.yaml"
+# Story 2 (shift 1): Pip, to the end. The pick-a-friend page comes after screen 2, has no Next arrow and moves on by itself
+# after about 16 s, too fast for Maestro: burst() takes pictures of it from outside.
+{ flowhead; open_gift; for i in 1 2 3 4 5 6 7; do page "pip$i"; done; } > "$OUT/f_pip.yaml"
+burst() { # from the moment screen 2 is saved: a picture every second for 45 s, in OUT/burst (choose 02-pick-friend by eye)
+  rm -rf "$OUT/burst"; mkdir -p "$OUT/burst"; touch "$OUT/burst/start"
+  for _ in $(seq 900); do
+    [ -n "$(find "$HOME/.maestro/tests" -name pip2.png -newer "$OUT/burst/start" 2>/dev/null)" ] && break; sleep 1
+  done
+  for n in $(seq -w 45); do xcrun simctl io "$U" screenshot "$OUT/burst/c$n.png" >/dev/null 2>&1; sleep 1; done
+}
+# Friends book (shift 1 Home).
 cat > "$OUT/f_home.yaml" <<Y
 appId: $B
 ---
@@ -77,22 +73,6 @@ appId: $B
     visible: "Animal Friends"
     timeout: 5000
 - takeScreenshot: "05-friends"
-- tapOn:
-    id: "Back"
-    optional: true
-- longPressOn: "Grown-ups: hold for 3 seconds"
-- extendedWaitUntil:
-    visible: ".*what is.*"
-    timeout: 8000
-- copyTextFrom:
-    text: ".*what is.*"
-- evalScript: \${output.ans = (function () { var m = maestro.copiedText.match(/(\\d+)\\s*\\S\\s*(\\d+)/); return m ? m[1] * m[2] : 0 })()}
-- inputText: \${output.ans}
-- tapOn: "Check"
-- extendedWaitUntil:
-    visible: "Grown-ups"
-    timeout: 8000
-- takeScreenshot: "06-grownup"
 Y
 
 run() { # SHIFT FLOW: fresh launch on that day, run the flow, copy its screenshots
@@ -104,14 +84,14 @@ run() { # SHIFT FLOW: fresh launch on that day, run the flow, copy its screensho
 }
 xcrun simctl terminate "$U" $B 2>/dev/null; xcrun simctl uninstall "$U" $B 2>/dev/null; xcrun simctl install "$U" "$APP"
 run 0 f_bo.yaml
-run 1 f_pip.yaml
+burst & run 1 f_pip.yaml; wait
 run 1 f_home.yaml
 cp "$RAW/bo5.png" "$RAW/03-bedtime.png" 2>/dev/null     # Bo's 5th screen (Hazel's sleepy smile)
 cp "$RAW/pip3.png" "$RAW/01-pond-help.png" 2>/dev/null  # Pip's 3rd screen: Fern hops out
 xcrun simctl status_bar "$U" clear 2>/dev/null
 miss=0
-for n in 01-pond-help 02-pick-friend 03-bedtime 04-gift 05-friends 06-grownup; do
+for n in 01-pond-help 03-bedtime 04-gift 05-friends; do
   [ -f "$RAW/$n.png" ] || { echo "MISSING scene: $n"; miss=$((miss + 1)); }
 done
-echo "raw files in $RAW; next: python3 tools/store_art/make_screens.py $RAW apple-ipad13"
+echo "choose raw/02-pick-friend.png from $OUT/burst; raw files in $RAW; next: python3 tools/store_art/make_screens.py $RAW apple-ipad13"
 [ "$miss" -eq 0 ]

@@ -23,7 +23,7 @@ The Settings page was captured too but is not used (agent07 review, 2026-12-23):
 | `play-phone/` | 1920 x 1080 | done (emulator, 915 x 411 dp phone) |
 | `play-tablet7/` | 1920 x 1080 | done (the tablet emulator, same raw captures as the 10-inch set) |
 | `play-tablet10/` | 2560 x 1440 | done (Pixel Tablet-class emulator, 1280 x 800 dp) |
-| `apple-ipad13/` | 2752 x 2064 | **waiting for raw captures**: no Mac here. Run `tools/store_art/capture_ipad.sh` on a build Mac (not run, UNVERIFIED), then `python3 tools/store_art/make_screens.py OUT/raw apple-ipad13` |
+| `apple-ipad13/` | 2752 x 2064 | done 2026-12-23 (iPad Pro 13-inch M5 simulator, `tools/store_art/capture_ipad.sh`; the pick-a-friend picture is chosen by eye from the burst) |
 
 `screens-sheet.png`: all 18 Play pictures at thumbnail size (rows: phone, 7-inch, 10-inch).
 

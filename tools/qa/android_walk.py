@@ -9,7 +9,9 @@ KS_WM_SIZE ("WxH" in pixels) and KS_WM_DENSITY (dpi) make the emulator a differe
 (phone, foldable and tablet walks of task 1987); both are reset at the end.
 KS_USER_ROTATION (0-3) turns the screen: a tablet is held upright with 1 (Android 16+ does not keep the app sideways there).
 KS_PAGE_S (default 150) is how long a page may take before the walk calls it stuck: a bedtime page at bedtime pace
-with its auto help (the breathing page of goodnight-bo) can take more than 60 s on the emulator."""
+with its auto help (the breathing page of goodnight-bo) can take more than 60 s on the emulator.
+Story pack walk (task 1962): KS_ONLINE_S=120 leaves the app open that long on day 0, so it downloads the published pack;
+KS_OFFLINE_FROM=1 turns airplane mode on before that day; KS_PCAP=1 records the traffic in OUTDIR/traffic.pcap."""
 import datetime as dt
 import os
 import re
@@ -32,6 +34,9 @@ AVD = sys.argv[3] if len(sys.argv) > 3 else "tu_tablet35"
 DAYS = int(sys.argv[4]) if len(sys.argv) > 4 else 3
 FIRST = int(sys.argv[5]) if len(sys.argv) > 5 else 0
 PAGE_S = int(os.environ.get("KS_PAGE_S", "150"))
+ONLINE_S = int(os.environ.get("KS_ONLINE_S", "0"))
+OFFLINE_FROM = int(os.environ.get("KS_OFFLINE_FROM", "-1"))
+PCAP = ["-tcpdump", f"{OUT}/traffic.pcap"] if os.environ.get("KS_PCAP") else []
 os.makedirs(OUT, exist_ok=True)
 problems = ["the walk did not finish"]  # cleared once every day has been walked
 
@@ -100,7 +105,7 @@ def texts():
     return [t for t, _, _ in nodes() if t]
 
 
-emu = subprocess.Popen([EMU, "-avd", AVD, "-no-window", "-no-audio", "-no-snapshot", "-no-boot-anim"],
+emu = subprocess.Popen([EMU, "-avd", AVD, "-no-window", "-no-audio", "-no-snapshot", "-no-boot-anim", *PCAP],
                        stdin=subprocess.DEVNULL, stdout=open(f"{OUT}/emulator.log", "w"), stderr=subprocess.STDOUT)
 try:
     adb("wait-for-device", timeout=180)
@@ -131,8 +136,16 @@ try:
         adb("shell", "date", d.strftime("%m%d") + "1200" + d.strftime("%Y") + ".00")
         print(f"\n== day {day}: device date", adb("shell", "date").strip())
         adb("shell", "am", "force-stop", PKG)
+        if day == OFFLINE_FROM:
+            adb("shell", "cmd", "connectivity", "airplane-mode", "enable")
+            time.sleep(3)
+            print("airplane mode:", adb("shell", "cmd", "connectivity", "airplane-mode").strip(),
+                  "| ping:", adb("shell", "ping", "-c", "1", "-W", "3", "8.8.8.8").strip().splitlines()[-1][:80])
         adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
         time.sleep(7)
+        if day == 0 and ONLINE_S:
+            time.sleep(ONLINE_S)
+            print("installed:", adb("shell", "find", f"/data/data/{PKG}/files", "-name", "*.json").strip())
         if day < FIRST:
             continue
         shot(f"d{day}_00_home")

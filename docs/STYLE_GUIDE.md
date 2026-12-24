@@ -149,7 +149,7 @@ A new friend needs at least two moves from this list (or a new one added in #196
 
 ## 4. Kit list
 
-Marks: **exists** = in `kit/kit.json` and `art.js` today (checked in this task). **drawn** = approved by Jacob (2026-12-24, names as listed) and drawn in `art.js`, not yet in `kit/kit.json` (row #1968); previews are `docs/design/style/new-friends.png`, `scene-cove-*.jpg`, `scene-burrow-night.jpg`, `scene-orchard-*.jpg`, `scene-meadow-day.jpg` and `scene-puddles-*.jpg`, made by `render_new.py`; `family.png` shows all 19 friends and 8 settings together. **proposed** = a name or idea for Jacob to approve; nothing is drawn yet. Sounds, pronouns and names of proposed entries are suggestions only.
+Marks: **exists** = in `kit/kit.json` and `art.js` today (checked in this task). **drawn** = approved by Jacob (2026-12-24, names as listed) and drawn in `art.js`, not yet in `kit/kit.json` (row #1968); previews are `docs/design/style/new-friends.png`, `scene-cove-*.jpg`, `scene-burrow-night.jpg`, `scene-orchard-*.jpg`, `scene-meadow-day.jpg` and `scene-puddles-*.jpg`, made by `render_new.py`; `family.jpg` shows all 19 friends and 8 settings together. **proposed** = a name or idea for Jacob to approve; nothing is drawn yet. Sounds, pronouns and names of proposed entries are suggestions only.
 
 ### 4.1 Settings (8)
 

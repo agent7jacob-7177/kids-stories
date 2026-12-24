@@ -6,7 +6,7 @@ Writes next to this script:
   scene-cove-day.jpg  scene-cove-sunset.jpg  scene-burrow-night.jpg
   scene-orchard-day.jpg  scene-orchard-sunset.jpg  scene-meadow-day.jpg
   scene-puddles-day.jpg  scene-puddles-sunset.jpg   (1770 x 1230), each with its props and two friends
-  family.png               all 19 public friends and all 8 settings on one sheet
+  family.jpg               all 19 public friends and all 8 settings on one sheet
 --check DIR also writes, for looking at only: every picture at phone size (0.45 of the stage) and turns.png, every
 moving part of the new friends turned 15 degrees each way about its player.css point.
 Uses the scene code of render_kit.py and prototype/src/art.js as they are.
@@ -130,7 +130,7 @@ def main():
         family = {**rk.SCENES, **SCENES}
         family = [family[n] for n in ("pond-day", "forest-night", "snowy-hill-day", "cove-day", "burrow-night",
                                       "orchard-day", "meadow-day", "puddles-day")]
-        shot("a => family(a[0], a[1])", [ALL_FRIENDS, family], "#sheet", HERE / "family.png", w=1960, h=1000)
+        shot("a => family(a[0], a[1])", [ALL_FRIENDS, family], "#sheet", HERE / "family.jpg", w=1960, h=1000)
         if check:
             check.mkdir(parents=True, exist_ok=True)
             shot("ids => newSheet(ids)", FRIENDS, "#sheet", check / "friends-phone.png", scale=0.45, w=1340, h=900)

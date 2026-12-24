@@ -398,13 +398,13 @@ window.ART = (function () {
     willow: { scale: 0.82, moves: ['hop', 'wag'], draw: () => `
       <g class="fbody">
         <g class="tail"><path d="M20 -54 C28 -74 44 -82 52 -76 C56 -66 46 -52 28 -42Z" fill="#CF9A62"/><path d="M30 -46 C40 -52 48 -62 51 -74 C57 -64 46 -50 30 -42Z" fill="#FBEBCB"/></g>
-        <rect x="-25" y="-44" width="14" height="40" rx="7" fill="#CF9A62"/><rect x="11" y="-44" width="14" height="40" rx="7" fill="#CF9A62"/>
-        <ellipse cx="-18" cy="-6" rx="11" ry="7" fill="#6E4A32"/><ellipse cx="18" cy="-6" rx="11" ry="7" fill="#6E4A32"/>
+        <rect x="-24" y="-46" width="12" height="42" rx="6" fill="#CF9A62"/><rect x="12" y="-46" width="12" height="42" rx="6" fill="#CF9A62"/>
+        <path d="M-25 -16 H-11 L-7 -3 Q-7 0 -10 0 H-17 L-18 -7 L-19 0 H-26 Q-29 0 -29 -3Z M11 -16 H25 L29 -3 Q29 0 26 0 H19 L18 -7 L17 0 H10 Q7 0 7 -3Z" fill="#6E4A32"/>
         <path d="M-32 -52 C-32 -70 -15 -72 -13 -100 L13 -100 C15 -72 32 -70 32 -52 C34 -36 20 -30 0 -30 C-20 -30 -34 -36 -32 -52Z" fill="#CF9A62"/>
         <ellipse cx="0" cy="-52" rx="19" ry="20" fill="#FBEBCB"/>
         <g class="head">
-          <g class="ear-l"><path d="M-22 -148 C-30 -172 -52 -188 -68 -184 C-72 -164 -56 -142 -34 -132Z" fill="#CF9A62"/><path d="M-32 -150 C-40 -164 -51 -174 -60 -175 C-59 -162 -51 -150 -37 -141Z" fill="#F4B9C6"/></g>
-          <g class="ear-r"><path d="M22 -148 C30 -172 52 -188 68 -184 C72 -164 56 -142 34 -132Z" fill="#CF9A62"/><path d="M32 -150 C40 -164 51 -174 60 -175 C59 -162 51 -150 37 -141Z" fill="#F4B9C6"/></g>
+          <g class="ear-l"><path d="M-28 -148 C-42 -166 -66 -168 -82 -156 C-74 -138 -52 -128 -32 -132Z" fill="#CF9A62"/><path d="M-38 -146 C-48 -156 -62 -158 -71 -153 C-65 -143 -52 -138 -38 -139Z" fill="#FBEBCB"/></g>
+          <g class="ear-r"><path d="M28 -148 C42 -166 66 -168 82 -156 C74 -138 52 -128 32 -132Z" fill="#CF9A62"/><path d="M38 -146 C48 -156 62 -158 71 -153 C65 -143 52 -138 38 -139Z" fill="#FBEBCB"/></g>
           <path d="M-8 -158 C-14 -174 -4 -182 2 -170 C6 -184 20 -180 12 -158Z" fill="#A9713F"/>
           <path d="M-40 -132 C-40 -154 -24 -164 0 -164 C24 -164 40 -154 40 -132 C40 -116 26 -108 22 -96 C22 -80 12 -73 0 -73 C-12 -73 -22 -80 -22 -96 C-26 -108 -40 -116 -40 -132Z" fill="#CF9A62"/>
           <path d="M-7 -163 C-8 -140 -6 -118 0 -108 C6 -118 8 -140 7 -163Z" fill="#B57F4C"/>
@@ -412,7 +412,7 @@ window.ART = (function () {
           ${eyes([[-20, -128], [20, -128]], 10.5)}${worried([[-20, -147, 1], [20, -147, -1]])}
           <ellipse cx="0" cy="-101" rx="12" ry="8" fill="${INK}"/><circle cx="4" cy="-104" r="2.4" fill="#fff" opacity=".8"/>
           <g class="smile"><path d="M0 -95 Q-5 -86 -11 -90 M0 -95 Q5 -86 11 -90" stroke="${INK}" stroke-width="2.8" fill="none" stroke-linecap="round"/></g><g class="wmouth"><path d="M-8 -82 Q0 -91 8 -82" stroke="${INK}" stroke-width="2.8" fill="none" stroke-linecap="round"/></g>
-          ${cheek(-32, -110, 8, 5.5)}${cheek(32, -110, 8, 5.5)}
+          ${cheek(-27, -114, 6, 4.5)}${cheek(27, -114, 6, 4.5)}
         </g>
       </g>` },
   };

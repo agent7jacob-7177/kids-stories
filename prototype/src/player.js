@@ -294,8 +294,8 @@
     if (time === 'night') for (let i = 0; i < 28; i++) { const t = div('twinkle'); place(t, (i * 137 + 40) % 1180, 16 + (i * 71) % 300); t.style.animationDelay = (i % 7) * 0.4 + 's'; L.sky.append(t); }
     const rnd = (i, k) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
     if (set.snow) for (let i = 0; i < 34; i++) { const f = div('flake'); f.style.left = (rnd(i, 1) * 1180).toFixed(0) + 'px'; f.style.animationDuration = (7 + rnd(i, 2) * 5).toFixed(1) + 's'; f.style.animationDelay = -(rnd(i, 3) * 12).toFixed(1) + 's'; f.style.width = f.style.height = (5 + rnd(i, 4) * 6).toFixed(0) + 'px'; L.emit.prepend(f); }
-    L.far.innerHTML = `<svg class="bg" viewBox="0 0 1180 820" width="1180" height="820">${set.far}</svg>`;
-    L.mid.innerHTML = `<svg class="bg" viewBox="0 0 1180 820" width="1180" height="820">${set.mid}</svg>`;
+    L.far.innerHTML = `<svg class="bg" viewBox="0 0 1180 820" width="1180" height="820">${ART.backdrop(set, 'far', time)}</svg>`;
+    L.mid.innerHTML = `<svg class="bg" viewBox="0 0 1180 820" width="1180" height="820">${ART.backdrop(set, 'mid', time)}</svg>`;
     if (set.windowGlow) $$('.window', L.mid).forEach(w => w.setAttribute('fill', time === 'night' ? '#FFE27A' : '#FFD56B'));
     L.tint.className = 'layer tint t-' + (set.indoors ? 'indoors' : time); // indoors (the burrow): the art is already lamp-lit
 

@@ -89,9 +89,9 @@ function stageHTML(spec) {
   if (time === 'night') for (const [x, y] of (spec.stars || [[120,90],[300,60],[470,130],[640,50],[880,90],[1100,70],[200,200],[1120,230],[560,230]])) { const t = D('twinkle'); place(t, x, y); sky.append(t); }
   const [kind, cx, cy] = set.celestial[time];
   const cel = D('celestial bliss', kind === 'sun' ? A.SUN : A.MOON); place(cel, cx, cy); sky.append(cel);
-  let mid = set.mid;
+  let mid = A.backdrop(set, 'mid', time);
   if (set.windowGlow) mid = mid.replace(/(class="window"[^>]*?)fill="[^"]*"/, `$1fill="${time === 'night' ? '#FFE27A' : '#FFD56B'}"`);
-  st.append(D('layer far', SVG(set.far)), D('layer mid', SVG(mid)));
+  st.append(D('layer far', SVG(A.backdrop(set, 'far', time))), D('layer mid', SVG(mid)));
   const props = D('layer props'); st.append(props);
   for (const [k, x, y, c] of spec.props || []) {
     const e = D('prop p-' + k + ' has-nose has-scarf', `<div class="pp">${A.propSVG(k, c ? A.PAINT[c] : undefined)}</div>`); place(e, x, y); props.append(e);

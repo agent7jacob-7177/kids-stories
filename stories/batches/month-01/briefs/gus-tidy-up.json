@@ -1,0 +1,33 @@
+{
+ "id": "gus-tidy-up",
+ "pack": "public",
+ "mode": "day",
+ "setting": "orchard",
+ "season": "summer",
+ "theme_key": "tidy-up",
+ "theme": "Putting things back together is a game.",
+ "hero": "gus",
+ "cast": [
+  "gus",
+  "otto",
+  "ember",
+  "bramble"
+ ],
+ "premise": "The wind blew Gus's things about, and friends help put each one back. It is summer. Friends: Gus the snail (he), Otto the otter (he), Ember the fox kit (she), Bramble the bear cub (he). It can start by day and end at sunset.",
+ "help_types": [
+  "rub",
+  "find",
+  "drag",
+  "tap",
+  "say"
+ ],
+ "choices": [
+  "First choice: who helps Gus first, Otto or Ember. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Gus at the end, Bramble or Otto. Each one brings a different ending."
+ ],
+ "props": [
+  "apple",
+  "basket"
+ ],
+ "ideas": "Use these help types besides the two choices: rub, find, drag, tap, say. Things that fit: apple, basket. Hiding places here: bush, leaf-pile. Write American English."
+}

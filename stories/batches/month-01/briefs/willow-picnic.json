@@ -1,0 +1,32 @@
+{
+ "id": "willow-picnic",
+ "pack": "public",
+ "mode": "day",
+ "setting": "puddles",
+ "season": "spring",
+ "theme_key": "sharing-a-snack",
+ "theme": "Sharing makes a snack taste better.",
+ "hero": "willow",
+ "cast": [
+  "willow",
+  "skip",
+  "dot",
+  "finn"
+ ],
+ "premise": "Willow has a few cookies and wants everyone to have one. It is spring. Friends: Willow the fawn (she), Skip the crab (he), Dot the ladybug (she), Finn the seal pup (he). It can start by day and end at sunset.",
+ "help_types": [
+  "rub",
+  "drag",
+  "tap",
+  "color",
+  "count"
+ ],
+ "choices": [
+  "First choice: who helps Willow first, Skip or Dot. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Willow at the end, Finn or Skip. Each one brings a different ending."
+ ],
+ "props": [
+  "cookie"
+ ],
+ "ideas": "Use these help types besides the two choices: rub, drag, tap, color, count. Things that fit: cookie. Write American English."
+}

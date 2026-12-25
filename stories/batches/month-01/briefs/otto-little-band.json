@@ -1,0 +1,30 @@
+{
+ "id": "otto-little-band",
+ "pack": "public",
+ "mode": "day",
+ "setting": "puddles",
+ "season": "autumn",
+ "theme_key": "making-music",
+ "theme": "Every friend has a sound, and together they make a song.",
+ "hero": "otto",
+ "cast": [
+  "otto",
+  "finn",
+  "nell",
+  "skip"
+ ],
+ "premise": "Otto wants to make a song, and each friend adds their own sound. It is autumn. Friends: Otto the otter (he), Finn the seal pup (he), Nell the robin (she), Skip the crab (he). It can start by day and end at sunset.",
+ "help_types": [
+  "find",
+  "drag",
+  "rub",
+  "color",
+  "say"
+ ],
+ "choices": [
+  "First choice: who helps Otto first, Finn or Nell. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Otto at the end, Skip or Finn. Each one brings a different ending."
+ ],
+ "props": [],
+ "ideas": "Use these help types besides the two choices: find, drag, rub, color, say. Hiding places here: boots, leaf-pile. Write American English."
+}

@@ -1,0 +1,33 @@
+{
+ "id": "clover-cozy-bed",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "season": "winter",
+ "theme_key": "a-cozy-bed",
+ "theme": "A bed feels best when friends help make it.",
+ "hero": "clover",
+ "cast": [
+  "clover",
+  "willow",
+  "pebble",
+  "gus"
+ ],
+ "premise": "Clover is making a soft, snug bed for the night. It is winter. Friends: Clover the lamb (she), Willow the fawn (she), Pebble the mouse (she), Gus the snail (he). It is night on every page.",
+ "help_types": [
+  "drag",
+  "find",
+  "count",
+  "tap",
+  "rub"
+ ],
+ "choices": [
+  "First choice: who helps Clover first, Willow or Pebble. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Clover at the end, Gus or Willow. Each one brings a different ending."
+ ],
+ "props": [
+  "blanket",
+  "quilt-bed"
+ ],
+ "ideas": "Use these help types besides the two choices: drag, find, count, tap, rub. Things that fit: blanket, quilt-bed. Hiding places here: log, quilt-bed. Write American English."
+}

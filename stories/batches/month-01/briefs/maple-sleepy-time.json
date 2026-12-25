@@ -1,0 +1,33 @@
+{
+ "id": "maple-sleepy-time",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "snowy-hill",
+ "season": "winter",
+ "theme_key": "cannot-sleep",
+ "theme": "Winding down for sleep, one calm step at a time.",
+ "hero": "maple",
+ "cast": [
+  "maple",
+  "gus",
+  "pebble",
+  "dot"
+ ],
+ "premise": "Maple is wide awake at bedtime, and friends help Maple get sleepy. It is winter. Friends: Maple the squirrel (she), Gus the snail (he), Pebble the mouse (she), Dot the ladybug (she). It is night on every page.",
+ "help_types": [
+  "drag",
+  "color",
+  "say",
+  "count",
+  "tap"
+ ],
+ "choices": [
+  "First choice: who helps Maple first, Gus or Pebble. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Maple at the end, Dot or Gus. Each one brings a different ending."
+ ],
+ "props": [
+  "blanket",
+  "lantern"
+ ],
+ "ideas": "Use these help types besides the two choices: drag, color, say, count, tap. Things that fit: blanket, lantern. Write American English."
+}

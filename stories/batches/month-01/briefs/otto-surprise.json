@@ -1,0 +1,33 @@
+{
+ "id": "otto-surprise",
+ "pack": "public",
+ "mode": "day",
+ "setting": "orchard",
+ "season": "autumn",
+ "theme_key": "a-surprise-present",
+ "theme": "Making something kind for a friend feels good.",
+ "hero": "otto",
+ "cast": [
+  "otto",
+  "nell",
+  "gus",
+  "maple"
+ ],
+ "premise": "Otto gets a little surprise ready for a friend, without the friend peeking. It is autumn. Friends: Otto the otter (he), Nell the robin (she), Gus the snail (he), Maple the squirrel (she). It can start by day and end at sunset.",
+ "help_types": [
+  "tap",
+  "count",
+  "say",
+  "color",
+  "find"
+ ],
+ "choices": [
+  "First choice: who helps Otto first, Nell or Gus. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Otto at the end, Maple or Nell. Each one brings a different ending."
+ ],
+ "props": [
+  "basket",
+  "berry"
+ ],
+ "ideas": "Use these help types besides the two choices: tap, count, say, color, find. Things that fit: basket, berry. Hiding places here: bush, leaf-pile. Write American English."
+}

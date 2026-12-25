@@ -1,0 +1,30 @@
+{
+ "id": "skip-a-helping-paw",
+ "pack": "public",
+ "mode": "day",
+ "setting": "cove",
+ "season": "summer",
+ "theme_key": "asking-for-help",
+ "theme": "It is brave to ask for help, and friends like helping.",
+ "hero": "skip",
+ "cast": [
+  "skip",
+  "otto",
+  "dot",
+  "ember"
+ ],
+ "premise": "Skip wants to do one thing that feels too big to do alone. It is summer. Friends: Skip the crab (he), Otto the otter (he), Dot the ladybug (she), Ember the fox kit (she). It can start by day and end at sunset.",
+ "help_types": [
+  "say",
+  "color",
+  "drag",
+  "find",
+  "rub"
+ ],
+ "choices": [
+  "First choice: who helps Skip first, Otto or Dot. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Skip at the end, Ember or Otto. Each one brings a different ending."
+ ],
+ "props": [],
+ "ideas": "Use these help types besides the two choices: say, color, drag, find, rub. Hiding places here: driftwood-pile, log. Write American English."
+}

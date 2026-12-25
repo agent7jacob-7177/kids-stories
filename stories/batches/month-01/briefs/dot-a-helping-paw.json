@@ -1,0 +1,30 @@
+{
+ "id": "dot-a-helping-paw",
+ "pack": "public",
+ "mode": "day",
+ "setting": "orchard",
+ "season": "autumn",
+ "theme_key": "asking-for-help",
+ "theme": "It is brave to ask for help, and friends like helping.",
+ "hero": "dot",
+ "cast": [
+  "dot",
+  "gus",
+  "maple",
+  "pip"
+ ],
+ "premise": "Dot wants to do one thing that feels too big to do alone. It is autumn. Friends: Dot the ladybug (she), Gus the snail (he), Maple the squirrel (she), Pip the duckling (she). It can start by day and end at sunset.",
+ "help_types": [
+  "count",
+  "drag",
+  "find",
+  "rub",
+  "tap"
+ ],
+ "choices": [
+  "First choice: who helps Dot first, Gus or Maple. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Dot at the end, Pip or Gus. Each one brings a different ending."
+ ],
+ "props": [],
+ "ideas": "Use these help types besides the two choices: count, drag, find, rub, tap. Hiding places here: bush, leaf-pile. Write American English."
+}

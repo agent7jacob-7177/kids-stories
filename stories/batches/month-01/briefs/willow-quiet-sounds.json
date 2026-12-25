@@ -1,0 +1,33 @@
+{
+ "id": "willow-quiet-sounds",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "snowy-hill",
+ "season": "winter",
+ "theme_key": "night-noises",
+ "theme": "The little sounds at night are friends saying good night.",
+ "hero": "willow",
+ "cast": [
+  "willow",
+  "bramble",
+  "pebble",
+  "ember"
+ ],
+ "premise": "Willow hears a soft little sound at bedtime and finds out which friend made it. It is winter. Friends: Willow the fawn (she), Bramble the bear cub (he), Pebble the mouse (she), Ember the fox kit (she). It is night on every page.",
+ "help_types": [
+  "rub",
+  "drag",
+  "count",
+  "say",
+  "color"
+ ],
+ "choices": [
+  "First choice: who helps Willow first, Bramble or Pebble. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Willow at the end, Ember or Bramble. Each one brings a different ending."
+ ],
+ "props": [
+  "bell",
+  "snow-pile"
+ ],
+ "ideas": "Use these help types besides the two choices: rub, drag, count, say, color. Things that fit: bell, snow-pile. Write American English."
+}

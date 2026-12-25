@@ -1,0 +1,33 @@
+{
+ "id": "pebble-sleepy-time",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "season": "autumn",
+ "theme_key": "cannot-sleep",
+ "theme": "Winding down for sleep, one calm step at a time.",
+ "hero": "pebble",
+ "cast": [
+  "pebble",
+  "dot",
+  "willow",
+  "maple"
+ ],
+ "premise": "Pebble is wide awake at bedtime, and friends help Pebble get sleepy. It is autumn. Friends: Pebble the mouse (she), Dot the ladybug (she), Willow the fawn (she), Maple the squirrel (she). It is night on every page.",
+ "help_types": [
+  "rub",
+  "say",
+  "find",
+  "color",
+  "count"
+ ],
+ "choices": [
+  "First choice: who helps Pebble first, Dot or Willow. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Pebble at the end, Maple or Dot. Each one brings a different ending."
+ ],
+ "props": [
+  "blanket",
+  "lamp"
+ ],
+ "ideas": "Use these help types besides the two choices: rub, say, find, color, count. Things that fit: blanket, lamp. Hiding places here: log, quilt-bed. Write American English."
+}

@@ -1,0 +1,32 @@
+{
+ "id": "nell-picnic",
+ "pack": "public",
+ "mode": "day",
+ "setting": "orchard",
+ "season": "autumn",
+ "theme_key": "sharing-a-snack",
+ "theme": "Sharing makes a snack taste better.",
+ "hero": "nell",
+ "cast": [
+  "nell",
+  "willow",
+  "otto",
+  "maple"
+ ],
+ "premise": "Nell has a few cookies and wants everyone to have one. It is autumn. Friends: Nell the robin (she), Willow the fawn (she), Otto the otter (he), Maple the squirrel (she). It can start by day and end at sunset.",
+ "help_types": [
+  "say",
+  "drag",
+  "find",
+  "tap",
+  "color"
+ ],
+ "choices": [
+  "First choice: who helps Nell first, Willow or Otto. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Nell at the end, Maple or Willow. Each one brings a different ending."
+ ],
+ "props": [
+  "cookie"
+ ],
+ "ideas": "Use these help types besides the two choices: say, drag, find, tap, color. Things that fit: cookie. Hiding places here: bush, leaf-pile. Write American English."
+}

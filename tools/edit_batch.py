@@ -2,7 +2,7 @@
 """The text edit of a drafted batch, and the proof that only text changed (docs/STORY_BATCHES.md). Stdlib only.
 
 usage: python3 tools/edit_batch.py prepare BATCH_DIR          # drafts -> edited/, plus one edit_prompt.md
-       python3 tools/edit_batch.py run     BATCH_DIR          # one Claude Code Sonnet run over that prompt
+       python3 tools/edit_batch.py run     BATCH_DIR          # one Claude Code Sonnet run per 10 stories
        python3 tools/edit_batch.py verify  BATCH_DIR          # FAIL on any change outside the text fields
        python3 tools/edit_batch.py report  BATCH_DIR          # time, tokens and cost per story
 
@@ -188,26 +188,51 @@ def prepare(batch: Path, force: bool) -> int:
     return 0
 
 
-def run(batch: Path, claude: str, timeout: int) -> int:
+def run(batch: Path, claude: str, timeout: int, chunk: int = 10) -> int:
+    """One Sonnet run per `chunk` stories (thirty at once do not fit one context). Every run is logged, and running
+    this again edits only the stories whose run did not succeed."""
     prompt = (batch / PROMPT).read_text()
+    names = sorted(json.loads((batch / MANIFEST).read_text())["drafts"])
+    log = json.loads((batch / LOG).read_text()) if (batch / LOG).exists() else {}
+    runs = log.get("runs", [])
+    edited = {n for r in runs if r["ok"] for n in r["files"]}
+    names = [n for n in names if n not in edited]
+    ok = True
+    for i in range(0, len(names), chunk):
+        part = names[i:i + chunk]
+        others = {f"- edited/{n}" for n in names + sorted(edited) if n not in part}
+        text = "\n".join(line for line in prompt.split("\n") if line not in others)
+        entry = run_once(batch, claude, timeout, text)
+        runs.append({"files": part, **entry})
+        ok = ok and entry["ok"]
+        costs = [r["cost_usd"] for r in runs if r["cost_usd"] is not None]
+        log = {"editor": "claude --model sonnet", "ok": ok, "seconds": sum(r["seconds"] for r in runs),
+               "cost_usd": round(sum(costs), 6) if costs else None,
+               "result": "\n\n".join(r["result"] or "" for r in runs if r["ok"]), "runs": runs}
+        (batch / LOG).write_text(json.dumps(log, indent=1) + "\n")
+    return 0 if ok else 1
+
+
+def run_once(batch: Path, claude: str, timeout: int, prompt: str) -> dict:
     # The tools can only read and edit, and edits are accepted only inside the working directory (the batch).
     cmd = [claude, "-p", "--model", "sonnet", "--output-format", "json", "--strict-mcp-config",
            "--tools", "Read,Edit", "--permission-mode", "acceptEdits"]
     t0 = time.time()
-    r = subprocess.run(cmd, input=prompt, cwd=batch, capture_output=True, text=True, timeout=timeout)
+    try:
+        r = subprocess.run(cmd, input=prompt, cwd=batch, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        r = subprocess.CompletedProcess(cmd, 124, "", f"timed out after {timeout}s")
     seconds = round(time.time() - t0)
     try:
         env = json.loads(r.stdout)
     except json.JSONDecodeError:
         env = {}
     ok = r.returncode == 0 and bool(env) and not env.get("is_error")
-    log = {"editor": "claude --model sonnet", "ok": ok, "seconds": seconds,
-           "cost_usd": env.get("total_cost_usd"),  # the CLI's list-price figure; a subscription is not billed it
-           "turns": env.get("num_turns"), "usage": env.get("usage"), "result": env.get("result")}
-    (batch / LOG).write_text(json.dumps(log, indent=1) + "\n")
     print(env.get("result") or r.stdout[-2000:] or r.stderr[-2000:])
     print(("OK" if ok else "FAILED"), f"after {seconds}s")
-    return 0 if ok else 1
+    return {"ok": ok, "seconds": seconds,
+            "cost_usd": env.get("total_cost_usd"),  # the CLI's list-price figure; a subscription is not billed it
+            "turns": env.get("num_turns"), "usage": env.get("usage"), "result": env.get("result")}
 
 
 def verify(batch: Path) -> int:
@@ -264,12 +289,13 @@ def main(argv=None) -> int:
     ap.add_argument("batch", type=Path)
     ap.add_argument("--force", action="store_true", help="prepare: throw away existing edits")
     ap.add_argument("--claude", default="claude", help="run: the CLI to call")
-    ap.add_argument("--timeout", type=int, default=3600, help="run: seconds")
+    ap.add_argument("--timeout", type=int, default=3600, help="run: seconds per Sonnet run")
+    ap.add_argument("--chunk", type=int, default=10, help="run: stories per Sonnet run")
     a = ap.parse_args(argv)
     if a.step == "prepare":
         return prepare(a.batch, a.force)
     if a.step == "run":
-        return run(a.batch, a.claude, a.timeout)
+        return run(a.batch, a.claude, a.timeout, max(1, a.chunk))
     return verify(a.batch) if a.step == "verify" else report(a.batch)
 
 

@@ -1,0 +1,32 @@
+{
+ "id": "maple-picnic",
+ "pack": "public",
+ "mode": "day",
+ "setting": "meadow",
+ "season": "summer",
+ "theme_key": "sharing-a-snack",
+ "theme": "Sharing makes a snack taste better.",
+ "hero": "maple",
+ "cast": [
+  "maple",
+  "fern",
+  "tully",
+  "bramble"
+ ],
+ "premise": "Maple has a few cookies and wants everyone to have one. It is summer. Friends: Maple the squirrel (she), Fern the frog (she), Tully the turtle (he), Bramble the bear cub (he). Every page is at day.",
+ "help_types": [
+  "tap",
+  "color",
+  "rub",
+  "drag",
+  "count"
+ ],
+ "choices": [
+  "First choice: who helps Maple first, Fern or Tully. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Maple at the end, Bramble or Fern. Each one brings a different ending."
+ ],
+ "props": [
+  "cookie"
+ ],
+ "ideas": "Use these help types besides the two choices: tap, color, rub, drag, count. Things that fit: cookie. Write American English."
+}

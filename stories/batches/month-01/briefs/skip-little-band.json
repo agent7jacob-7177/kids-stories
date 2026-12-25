@@ -1,0 +1,30 @@
+{
+ "id": "skip-little-band",
+ "pack": "public",
+ "mode": "day",
+ "setting": "cove",
+ "season": "summer",
+ "theme_key": "making-music",
+ "theme": "Every friend has a sound, and together they make a song.",
+ "hero": "skip",
+ "cast": [
+  "skip",
+  "finn",
+  "fern",
+  "tully"
+ ],
+ "premise": "Skip wants to make a song, and each friend adds their own sound. It is summer. Friends: Skip the crab (he), Finn the seal pup (he), Fern the frog (she), Tully the turtle (he). It can start by day and end at sunset.",
+ "help_types": [
+  "count",
+  "tap",
+  "rub",
+  "color",
+  "drag"
+ ],
+ "choices": [
+  "First choice: who helps Skip first, Finn or Fern. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Skip at the end, Tully or Finn. Each one brings a different ending."
+ ],
+ "props": [],
+ "ideas": "Use these help types besides the two choices: count, tap, rub, color, drag. Write American English."
+}

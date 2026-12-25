@@ -1,0 +1,33 @@
+{
+ "id": "skip-lost-and-found",
+ "pack": "public",
+ "mode": "day",
+ "setting": "cove",
+ "season": "summer",
+ "theme_key": "something-lost",
+ "theme": "Looking carefully, together, finds things.",
+ "hero": "skip",
+ "cast": [
+  "skip",
+  "finn",
+  "ember",
+  "willow"
+ ],
+ "premise": "Skip cannot find a favorite thing, and friends help look in one place after another. It is summer. Friends: Skip the crab (he), Finn the seal pup (he), Ember the fox kit (she), Willow the fawn (she). It can start by day and end at sunset.",
+ "help_types": [
+  "say",
+  "tap",
+  "rub",
+  "find",
+  "count"
+ ],
+ "choices": [
+  "First choice: who helps Skip first, Finn or Ember. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Skip at the end, Willow or Finn. Each one brings a different ending."
+ ],
+ "props": [
+  "driftwood-pile",
+  "shell"
+ ],
+ "ideas": "Use these help types besides the two choices: say, tap, rub, find, count. Things that fit: driftwood-pile, shell. Hiding places here: driftwood-pile, log. Write American English."
+}

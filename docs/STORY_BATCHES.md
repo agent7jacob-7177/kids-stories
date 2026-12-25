@@ -24,7 +24,7 @@ python3 tools/plan_batch.py --batch <batch> --count 10 --seed 1
 # 2. Draft, one story at a time (free, local model on port 8336)
 for f in $B/briefs/*.json; do python3 tools/draft_story.py $f --out $B/drafts/$(basename $f); done
 
-# 3. Edit the text: one prompt and one Sonnet run for the whole batch, then the proof
+# 3. Edit the text: one prompt, one Sonnet run per 10 stories, then the proof. `run` again repeats only failed runs
 python3 tools/edit_batch.py prepare $B
 python3 tools/edit_batch.py run $B
 python3 tools/edit_batch.py verify $B
@@ -64,7 +64,7 @@ sends nothing: a note is the only way in. Whoever handles the note does this:
 **Plan.** The same seed, count and stories on disk give the same briefs. The planner reads every story and brief
 under `stories/` except the batch itself, and prefers the theme, setting, hero and cast least like them. A batch is
 half day and half bedtime, unless `--bedtime N` says otherwise. Bedtime stories are set in the forest or on the snowy hill (the pond has no night). A
-duckling, frog or turtle on the snowy hill is picked last. There are 13 themes, so large batches repeat them with
+duckling, frog or turtle on the snowy hill is picked last, and so are the seal pup and the crab where there is no water. There are 13 themes, so large batches repeat them with
 other settings and friends; add to `THEMES` in `tools/plan_batch.py` as the kit grows. It will not re-plan a batch
 that already has drafts.
 

@@ -1,0 +1,33 @@
+{
+ "id": "maple-warm-and-cozy",
+ "pack": "public",
+ "mode": "day",
+ "setting": "puddles",
+ "season": "spring",
+ "theme_key": "warming-up",
+ "theme": "Friends keep each other warm.",
+ "hero": "maple",
+ "cast": [
+  "maple",
+  "finn",
+  "skip",
+  "clover"
+ ],
+ "premise": "Maple has chilly paws, and friends help with warm things one at a time. It is spring. Friends: Maple the squirrel (she), Finn the seal pup (he), Skip the crab (he), Clover the lamb (she). It can start by day and end at sunset.",
+ "help_types": [
+  "rub",
+  "say",
+  "count",
+  "tap",
+  "find"
+ ],
+ "choices": [
+  "First choice: who helps Maple first, Finn or Skip. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Maple at the end, Clover or Finn. Each one brings a different ending."
+ ],
+ "props": [
+  "scarf",
+  "umbrella"
+ ],
+ "ideas": "Use these help types besides the two choices: rub, say, count, tap, find. Things that fit: scarf, umbrella. Hiding places here: boots, leaf-pile. Write American English."
+}

@@ -258,7 +258,7 @@
      }
     ]
    },
-   "text": "Pip has been watching from the water, and she has an idea. Friends look high, and friends look low.",
+   "text": "Pip watches from the water, and she has an idea. Friends look high, and friends look low.",
    "help": {
     "type": "say",
     "target": "pip",
@@ -441,7 +441,7 @@
      }
     ]
    },
-   "text": "The sun sets, and Pip paddles close to share a story by the blanket. Friends look high, and friends look low.",
+   "text": "At sunset, Pip shares a story by the blanket. Friends look high, and friends look low.",
    "help": {
     "type": "rub",
     "target": "blanket",
@@ -500,7 +500,7 @@
      }
     ]
    },
-   "text": "The sun sets, and Luna pats the blanket to make a snug spot. Friends look high, and friends look low.",
+   "text": "Luna pats the blanket to make a snug spot at sunset. Friends look high, and friends look low.",
    "help": {
     "type": "rub",
     "target": "blanket",

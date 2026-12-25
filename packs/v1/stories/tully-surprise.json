@@ -42,7 +42,7 @@
      }
     ]
    },
-   "text": "Tully wants to make a surprise for a friend, starting with a blanket. A little gift, with a happy heart!",
+   "text": "Tully starts a surprise for a friend with a blanket. A little gift, with a happy heart!",
    "help": {
     "type": "color",
     "target": "blanket",
@@ -375,7 +375,7 @@
      }
     ]
    },
-   "text": "The blanket, the flower, and the acorn make a lovely surprise. Now Tully gets to pick who it is for.",
+   "text": "The blanket, flower, and acorn make a lovely surprise. Now Tully gets to pick who it is for.",
    "help": {
     "type": "choose",
     "prompt": "Who should get the surprise, Luna or Olive?",

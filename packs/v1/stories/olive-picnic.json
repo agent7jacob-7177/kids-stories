@@ -63,7 +63,7 @@
      }
     ]
    },
-   "text": "A picnic is no fun all alone, so Olive hoots to call her friends. Sharing makes a snack taste better!",
+   "text": "Picnics are no fun alone, so Olive hoots for her friends. Sharing makes a snack taste better!",
    "help": {
     "type": "say",
     "target": "olive",
@@ -362,7 +362,7 @@
      }
     ]
    },
-   "text": "Bo sits by Olive to share the cookies, and his feet are ready to thump. Sharing makes a snack taste better!",
+   "text": "Bo sits to share the cookies, and his feet want to thump. Sharing makes a snack taste better!",
    "help": {
     "type": "say",
     "target": "bo",
@@ -410,7 +410,7 @@
      }
     ]
    },
-   "text": "Luna shares the cookies with Olive and leans in close for a cuddle. Sharing makes a snack taste better!",
+   "text": "Luna shares cookies with Olive and leans in for a cuddle. Sharing makes a snack taste better!",
    "help": {
     "type": "rub",
     "target": "luna",

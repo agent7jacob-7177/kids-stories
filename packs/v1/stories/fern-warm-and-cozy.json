@@ -350,7 +350,7 @@
      }
     ]
    },
-   "text": "Fern is warm now, and she wants to share the cozy feeling. Hazel is up on the hilltop, and Bo is close by.",
+   "text": "Fern is warm now and wants to share the cozy feeling. Hazel is on the hill, and Bo is close by.",
    "help": {
     "type": "choose",
     "prompt": "Should Fern wave to Hazel, or warm up Bo?",
@@ -414,7 +414,7 @@
      }
     ]
    },
-   "text": "Fern waves to Hazel up on the hilltop, and Hazel wants to say hello. Friends keep each other warm.",
+   "text": "Fern waves to Hazel on the hilltop, and Hazel wants to say hello. Friends keep each other warm.",
    "help": {
     "type": "say",
     "target": "hazel",

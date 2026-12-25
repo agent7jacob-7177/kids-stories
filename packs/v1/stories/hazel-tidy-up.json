@@ -48,7 +48,7 @@
      }
     ]
    },
-   "text": "Hazel wants her pond to look its best, and the apples are ready to come down. Tidy, tidy, what a happy game!",
+   "text": "Hazel wants a tidy pond, and the apples are ready to come down. Tidy, tidy, what a happy game!",
    "help": {
     "type": "count",
     "kind": "apple",
@@ -91,7 +91,7 @@
      }
     ]
    },
-   "text": "Hazel would love some help with her tidy game. Luna is good at searching, and Pip is good at pushing.",
+   "text": "Hazel would love help with her tidy game. Luna is good at searching, and Pip is good at pushing.",
    "help": {
     "type": "choose",
     "prompt": "Should Luna search, or should Pip push?",
@@ -420,7 +420,7 @@
      }
     ]
    },
-   "text": "Luna curls up to rest by Hazel, and she would love to hold the flower. Tidy, tidy, what a happy game!",
+   "text": "Luna curls up by Hazel, and she would love to hold the flower. Tidy, tidy, what a happy game!",
    "help": {
     "type": "drag",
     "item": "flower",

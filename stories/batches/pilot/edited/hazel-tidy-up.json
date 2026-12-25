@@ -1,434 +1,434 @@
 {
-  "format": "kids-stories/0.2",
-  "id": "hazel-tidy-up",
-  "title": "Hazel's Tidy Game",
-  "pack": "public",
-  "mode": "day",
-  "setting": "pond",
-  "theme": "Putting things back together is a game.",
-  "refrain": "Tidy, tidy, what a happy game!",
-  "cast": [
-    "hazel",
-    "luna",
-    "pip",
-    "bo"
-  ],
-  "start": "p1",
-  "pages": [
-    {
-      "id": "p1",
-      "scene": {
-        "setting": "pond",
-        "time": "day",
-        "friends": [
-          {
-            "who": "hazel",
-            "spot": "middle",
-            "pose": "worried"
-          },
-          {
-            "who": "pip",
-            "spot": "left",
-            "pose": "happy"
-          },
-          {
-            "who": "luna",
-            "spot": "right",
-            "pose": "happy"
-          }
-        ],
-        "props": [
-          {
-            "kind": "apple",
-            "count": 4
-          },
-          {
-            "kind": "flower",
-            "count": 1
-          }
-        ]
-      },
-      "text": "Hazel wants a tidy pond, and the apples are ready to come down. Tidy, tidy, what a happy game!",
-      "help": {
-        "type": "count",
-        "kind": "apple",
-        "n": 4,
-        "prompt": "Can you count Hazel's apples?",
-        "after": "One, two, three, four apples up in the tree."
-      },
-      "next": "p2"
-    },
-    {
-      "id": "p2",
-      "scene": {
-        "setting": "pond",
-        "time": "day",
-        "friends": [
-          {
-            "who": "hazel",
-            "spot": "middle",
-            "pose": "happy"
-          },
-          {
-            "who": "pip",
-            "spot": "left",
-            "pose": "happy"
-          },
-          {
-            "who": "luna",
-            "spot": "right",
-            "pose": "happy"
-          }
-        ],
-        "props": [
-          {
-            "kind": "apple",
-            "count": 4
-          },
-          {
-            "kind": "flower",
-            "count": 1
-          }
-        ]
-      },
-      "text": "Hazel would love help with her tidy game. Luna is good at searching, and Pip is good at pushing.",
-      "help": {
-        "type": "choose",
-        "prompt": "Should Luna search, or should Pip push?",
-        "options": [
-          {
-            "who": "luna",
-            "label": "Luna the wolf pup",
-            "next": "p3a"
-          },
-          {
-            "who": "pip",
-            "label": "Pip the duckling",
-            "next": "p3b"
-          }
-        ]
-      }
-    },
-    {
-      "id": "p3a",
-      "scene": {
-        "setting": "pond",
-        "time": "day",
-        "friends": [
-          {
-            "who": "hazel",
-            "spot": "middle",
-            "pose": "happy"
-          },
-          {
-            "who": "luna",
-            "spot": "hidden",
-            "pose": "happy"
-          },
-          {
-            "who": "pip",
-            "spot": "right",
-            "pose": "happy"
-          }
-        ],
-        "props": [
-          {
-            "kind": "bush"
-          },
-          {
-            "kind": "apple",
-            "count": 4
-          },
-          {
-            "kind": "flower",
-            "count": 1
-          }
-        ]
-      },
-      "text": "Luna dives into the green bush to search for fallen apples. Now all Hazel can hear is a rustle.",
-      "help": {
-        "type": "find",
-        "target": "luna",
-        "hide_in": "bush",
-        "prompt": "Can you tap the bush to find Luna?",
-        "after": "Out hops Luna, ready to help tidy up."
-      },
-      "next": "p4"
-    },
-    {
-      "id": "p3b",
-      "scene": {
-        "setting": "pond",
-        "time": "day",
-        "friends": [
-          {
-            "who": "hazel",
-            "spot": "middle",
-            "pose": "happy"
-          },
-          {
-            "who": "pip",
-            "spot": "left",
-            "pose": "happy"
-          },
-          {
-            "who": "luna",
-            "spot": "right",
-            "pose": "happy"
-          }
-        ],
-        "props": [
-          {
-            "kind": "apple",
-            "count": 4
-          },
-          {
-            "kind": "flower",
-            "count": 1
-          }
-        ]
-      },
-      "text": "Pip stretches up to push an apple down for Hazel. It is a big job for a little duckling!",
-      "help": {
-        "type": "drag",
-        "item": "apple",
-        "to": "hazel",
-        "prompt": "Can you drag the apple to Hazel?",
-        "after": "Bump, bump, the apple rolls all the way to Hazel."
-      },
-      "next": "p4"
-    },
-    {
-      "id": "p4",
-      "scene": {
-        "setting": "pond",
-        "time": "day",
-        "friends": [
-          {
-            "who": "hazel",
-            "spot": "middle",
-            "pose": "happy"
-          },
-          {
-            "who": "luna",
-            "spot": "left",
-            "pose": "happy"
-          },
-          {
-            "who": "pip",
-            "spot": "right",
-            "pose": "happy"
-          }
-        ],
-        "props": [
-          {
-            "kind": "apple",
-            "count": 4
-          },
-          {
-            "kind": "flower",
-            "count": 1
-          }
-        ]
-      },
-      "text": "Now the little flower wants a turn in the game. Tidy, tidy, what a happy game!",
-      "help": {
-        "type": "color",
-        "target": "flower",
-        "options": [
-          "red",
-          "blue",
-          "yellow"
-        ],
-        "prompt": "What color should Hazel's flower be?",
-        "after": "A {color} flower makes the tidy spot look lovely."
-      },
-      "next": "p5"
-    },
-    {
-      "id": "p5",
-      "scene": {
-        "setting": "pond",
-        "time": "day",
-        "friends": [
-          {
-            "who": "hazel",
-            "spot": "middle",
-            "pose": "happy"
-          },
-          {
-            "who": "luna",
-            "spot": "left",
-            "pose": "happy"
-          },
-          {
-            "who": "pip",
-            "spot": "right",
-            "pose": "happy"
-          }
-        ],
-        "props": [
-          {
-            "kind": "apple",
-            "count": 4
-          },
-          {
-            "kind": "flower",
-            "count": 1
-          }
-        ]
-      },
-      "text": "Luna sees the pretty flower and the bright red apples. She wants to cheer!",
-      "help": {
-        "type": "say",
-        "target": "luna",
-        "line": "Awoo!",
-        "prompt": "Can you howl \"Awoo!\" with Luna?",
-        "after": "\"Awoo!\" sings Luna, and Hazel does a happy wiggle."
-      },
-      "next": "p6"
-    },
-    {
-      "id": "p6",
-      "scene": {
-        "setting": "pond",
-        "time": "sunset",
-        "friends": [
-          {
-            "who": "hazel",
-            "spot": "middle",
-            "pose": "sleepy"
-          },
-          {
-            "who": "luna",
-            "spot": "left",
-            "pose": "sleepy"
-          },
-          {
-            "who": "pip",
-            "spot": "right",
-            "pose": "sleepy"
-          }
-        ],
-        "props": [
-          {
-            "kind": "apple",
-            "count": 4
-          },
-          {
-            "kind": "flower",
-            "count": 1
-          }
-        ]
-      },
-      "text": "The sky turns pink and gold, and the tidy game is done. It is time for a cozy rest.",
-      "help": {
-        "type": "choose",
-        "prompt": "Will Hazel call Bo, or rest with Luna?",
-        "options": [
-          {
-            "who": "bo",
-            "label": "Call Bo to see",
-            "next": "p7a"
-          },
-          {
-            "who": "luna",
-            "label": "Rest with Luna",
-            "next": "p7b"
-          }
-        ]
-      }
-    },
-    {
-      "id": "p7a",
-      "scene": {
-        "setting": "pond",
-        "time": "sunset",
-        "friends": [
-          {
-            "who": "hazel",
-            "spot": "middle",
-            "pose": "sleepy"
-          },
-          {
-            "who": "bo",
-            "spot": "left",
-            "pose": "sleepy"
-          },
-          {
-            "who": "luna",
-            "spot": "right",
-            "pose": "happy"
-          },
-          {
-            "who": "pip",
-            "spot": "water",
-            "pose": "happy"
-          }
-        ],
-        "props": [
-          {
-            "kind": "apple",
-            "count": 4
-          },
-          {
-            "kind": "flower",
-            "count": 1
-          }
-        ]
-      },
-      "text": "Bo hops over to see the tidy pond, and he wants to thump for joy. Tidy, tidy, what a happy game!",
-      "help": {
-        "type": "say",
-        "target": "bo",
-        "line": "Thump-thump!",
-        "prompt": "Can you go \"Thump-thump!\" with Bo?",
-        "after": "\"Thump-thump!\" goes Bo, and then he snuggles up to Hazel."
-      },
-      "end": true
-    },
-    {
-      "id": "p7b",
-      "scene": {
-        "setting": "pond",
-        "time": "sunset",
-        "friends": [
-          {
-            "who": "hazel",
-            "spot": "middle",
-            "pose": "sleepy"
-          },
-          {
-            "who": "luna",
-            "spot": "left",
-            "pose": "sleepy"
-          },
-          {
-            "who": "pip",
-            "spot": "right",
-            "pose": "happy"
-          }
-        ],
-        "props": [
-          {
-            "kind": "apple",
-            "count": 4
-          },
-          {
-            "kind": "flower",
-            "count": 1
-          }
-        ]
-      },
-      "text": "Luna curls up by Hazel, and she would love to hold the flower. Tidy, tidy, what a happy game!",
-      "help": {
-        "type": "drag",
-        "item": "flower",
-        "to": "luna",
-        "prompt": "Can you drag the flower to Luna?",
-        "after": "Luna cuddles the flower, and Hazel smiles at her tidy pond."
-      },
-      "end": true
-    }
-  ]
+ "format": "kids-stories/0.2",
+ "id": "hazel-tidy-up",
+ "title": "Hazel's Tidy Game",
+ "pack": "public",
+ "mode": "day",
+ "setting": "pond",
+ "theme": "Putting things back together is a game.",
+ "refrain": "Tidy, tidy, what a happy game!",
+ "cast": [
+  "hazel",
+  "luna",
+  "pip",
+  "bo"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Hazel wants a tidy pond, and the apples are ready to come down. Tidy, tidy, what a happy game!",
+   "help": {
+    "type": "count",
+    "kind": "apple",
+    "n": 4,
+    "prompt": "Can you count Hazel's apples?",
+    "after": "One, two, three, four apples up in the tree."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Hazel would love help with her tidy game. Luna is good at searching, and Pip is good at pushing.",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Luna search, or should Pip push?",
+    "options": [
+     {
+      "who": "luna",
+      "label": "Luna the wolf pup",
+      "next": "p3a"
+     },
+     {
+      "who": "pip",
+      "label": "Pip the duckling",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush"
+     },
+     {
+      "kind": "apple",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Luna dives into the green bush to search for fallen apples. Now all Hazel can hear is a rustle.",
+   "help": {
+    "type": "find",
+    "target": "luna",
+    "hide_in": "bush",
+    "prompt": "Can you tap the bush to find Luna?",
+    "after": "Out hops Luna, ready to help tidy up."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pip stretches up to push an apple down for Hazel. It is a big job for a little duckling!",
+   "help": {
+    "type": "drag",
+    "item": "apple",
+    "to": "hazel",
+    "prompt": "Can you drag the apple to Hazel?",
+    "after": "Bump, bump, the apple rolls all the way to Hazel."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Now the little flower wants a turn in the game. Tidy, tidy, what a happy game!",
+   "help": {
+    "type": "color",
+    "target": "flower",
+    "options": [
+     "red",
+     "blue",
+     "yellow"
+    ],
+    "prompt": "What color should Hazel's flower be?",
+    "after": "A {color} flower makes the tidy spot look lovely."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Luna sees the pretty flower and the bright red apples. She wants to cheer!",
+   "help": {
+    "type": "say",
+    "target": "luna",
+    "line": "Awoo!",
+    "prompt": "Can you howl \"Awoo!\" with Luna?",
+    "after": "\"Awoo!\" sings Luna, and Hazel does a happy wiggle."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The sky turns pink and gold, and the tidy game is done. It is time for a cozy rest.",
+   "help": {
+    "type": "choose",
+    "prompt": "Will Hazel call Bo, or rest with Luna?",
+    "options": [
+     {
+      "who": "bo",
+      "label": "Call Bo to see",
+      "next": "p7a"
+     },
+     {
+      "who": "luna",
+      "label": "Rest with Luna",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Bo hops over to see the tidy pond, and he wants to thump for joy. Tidy, tidy, what a happy game!",
+   "help": {
+    "type": "say",
+    "target": "bo",
+    "line": "Thump-thump!",
+    "prompt": "Can you go \"Thump-thump!\" with Bo?",
+    "after": "\"Thump-thump!\" goes Bo, and then he snuggles up to Hazel."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Luna curls up by Hazel, and she would love to hold the flower. Tidy, tidy, what a happy game!",
+   "help": {
+    "type": "drag",
+    "item": "flower",
+    "to": "luna",
+    "prompt": "Can you drag the flower to Luna?",
+    "after": "Luna cuddles the flower, and Hazel smiles at her tidy pond."
+   },
+   "end": true
+  }
+ ]
 }

@@ -74,7 +74,8 @@ Use targeted edits; do not rewrite a whole file.
     the choice prompt tells the child what is being decided, so both choices matter.
 12. Every story has a small wish or problem at the start and a warm ending on every path that answers it.
 13. Bedtime stories are calm and get quieter page by page; every ending says "Good night".
-14. Words a 5-year-old knows, American spelling, short sentences. Text: 1-2 sentences, at most 30 words.
+14. Words a 5-year-old knows, American spelling, short sentences. Text: 1-2 sentences, at most 30 words
+    and at most 97 characters, spaces included.
     Prompt: one question ending with "?", at most 14 words. After: one sentence, at most 16 words.
     Label: at most 24 characters and it names its friend. Never use: scared, scary, bad, hurt, fight, monster, dead.
     No {{child}} and no placeholder other than {{color}} in a color page's after line.

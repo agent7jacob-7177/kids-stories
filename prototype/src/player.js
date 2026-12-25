@@ -349,7 +349,13 @@
         const hideKind = (h.type === 'find' && h.target === fr.who && h.hide_in) || (sc.props || []).map(p => p.kind).find(k => KIT.props[k] && KIT.props[k].hide);
         const hp = refs.props[hideKind] && refs.props[hideKind][0];
         const [x, y] = hp ? [+hp.dataset.x, +hp.dataset.y] : set.spots.middle;
-        const el = makeFriend(fr.who, fr.pose || 'happy', x + 10, y - 2, wornBy(fr.who).find(t => t.look === 'worn')); el.classList.add('hiding');
+        const at = hp ? ART.peekAt(hideKind, fr.who, x, y) : { x: x + 10, y: y + 32 };
+        const el = makeFriend(fr.who, fr.pose || 'happy', at.x, at.y, wornBy(fr.who).find(t => t.look === 'worn')); el.classList.add('hiding');
+        el.dataset.hx = x + 10; // where `reveal` measures from
+        if (hp) { // nothing of the friend shows below the prop's base (the box's feet line is 178 of 187)
+          el.classList.toggle('mirror', at.mirror);
+          el.style.clipPath = `inset(-100% -100% ${187 - 178 - (at.base - at.y) / ART.FRIENDS[fr.who].scale}px -100%)`;
+        }
         L.props.insertBefore(el, hp || null); refs.friends[fr.who] = el; continue;
       }
       const [x, y] = set.spots[fr.spot] || set.spots.middle;
@@ -597,10 +603,10 @@
     const set = ART.SETTINGS[S.page.scene.setting];
     const taken = new Set((S.page.scene.friends || []).filter(f => f.spot !== 'hidden').map(f => f.spot));
     const free = Object.keys(set.spots).filter(k => !taken.has(k) && !['water', 'tree', 'hilltop', 'rock', 'bed'].includes(k));
-    const x0 = +el.dataset.x, y0 = +el.dataset.y;
-    let [x, y] = [x0 + 90, y0 + 16];
-    if (free.length) { free.sort((a, b) => Math.abs(set.spots[a][0] - x0) - Math.abs(set.spots[b][0] - x0)); [x, y] = set.spots[free[0]]; }
-    el.classList.remove('hiding'); L.friends.append(el);
+    const x0 = +el.dataset.x, y0 = +el.dataset.y, hx = +el.dataset.hx;
+    let [x, y] = [hx + 90, y0 + 16];
+    if (free.length) { free.sort((a, b) => Math.abs(set.spots[a][0] - hx) - Math.abs(set.spots[b][0] - hx)); [x, y] = set.spots[free[0]]; }
+    el.classList.remove('hiding'); el.style.clipPath = ''; L.friends.append(el);
     el.animate([{ left: x0 + 'px', top: y0 + 'px' }, { left: (x0 + x) / 2 + 'px', top: Math.min(y0, y) - 110 + 'px', offset: 0.5 }, { left: x + 'px', top: y + 'px' }], { duration: 650, easing: 'ease-in-out' });
     place(el, x, y); face(el, who, x); SFX.voice(who);
     setTimeout(() => bubble(el, 'Peekaboo!', true), 300);

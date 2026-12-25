@@ -41,9 +41,10 @@ class FoundFriendsClearTest {
             val covered = own.overlap(FriendBox.of(other))
             if (covered > MAX_COVER) out += "${found.id} and ${other.id} overlap ${(covered * 100).toInt()}%"
         }
-        val from = found.arcFrom
-        if (from == null || abs(found.x - from.x) > MAX_DISTANCE) {
-            out += "${found.id} comes out at x=${found.x}, far from where it hid (${from?.x})"
+        // Measured from the prop it hid behind: the arc starts where the friend was seen, which depends on its drawing.
+        val prop = layout.props.first { it.kind in HIDE_KINDS }
+        if (found.arcFrom == null || abs(found.x - (prop.x + SceneConstants.HIDDEN_DX)) > MAX_DISTANCE) {
+            out += "${found.id} comes out at x=${found.x}, far from where it hid (${prop.x})"
         }
         return out
     }

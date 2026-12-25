@@ -23,10 +23,13 @@ data class SettingGeo(
 )
 
 /** Prop size in stage units, origin bottom-centre (the drawing has [ArtGeometry.PROP_PAD] extra on every side). */
-data class PropGeo(val w: Float, val h: Float, val zone: String, val colorable: Boolean)
+data class PropGeo(val w: Float, val h: Float, val zone: String, val colorable: Boolean, val peek: PeekGeo? = null)
 
-/** Friend scale on the stage, which way the drawing faces ("left", "right" or null), and its moves. */
-data class FriendGeo(val scale: Float, val faces: String?, val moves: List<String>, val portraitViewBox: List<Float>?)
+/** A hiding prop (task 2424): the x a hidden friend's eyes are centred on, the top edge there and the cut-off height. */
+data class PeekGeo(val dx: Float, val edge: Float, val floor: Float)
+
+/** Friend scale on the stage, which way the drawing faces ("left", "right" or null), its moves and its eyes' middle. */
+data class FriendGeo(val scale: Float, val faces: String?, val moves: List<String>, val portraitViewBox: List<Float>?, val eye: Pt)
 
 object ArtGeometry {
     const val STAGE_W = 1180
@@ -91,9 +94,9 @@ object ArtGeometry {
         "stone" to PropGeo(92.0f, 34.0f, "water", false),
         "lily-pad" to PropGeo(100.0f, 30.0f, "water", false),
         "flower" to PropGeo(54.0f, 74.0f, "front", true),
-        "bush" to PropGeo(184.0f, 112.0f, "ground", false),
-        "log" to PropGeo(196.0f, 72.0f, "ground", false),
-        "leaf-pile" to PropGeo(184.0f, 86.0f, "ground", false),
+        "bush" to PropGeo(184.0f, 112.0f, "ground", false, PeekGeo(0.0f, 112.0f, 10.0f)),
+        "log" to PropGeo(196.0f, 72.0f, "ground", false, PeekGeo(0.0f, 64.0f, 6.0f)),
+        "leaf-pile" to PropGeo(184.0f, 86.0f, "ground", false, PeekGeo(0.0f, 83.0f, 2.0f)),
         "mushroom" to PropGeo(58.0f, 62.0f, "front", false),
         "acorn" to PropGeo(36.0f, 44.0f, "front", false),
         "firefly" to PropGeo(44.0f, 44.0f, "air", false),
@@ -105,45 +108,45 @@ object ArtGeometry {
         "scarf" to PropGeo(104.0f, 58.0f, "front", true),
         "gift" to PropGeo(78.0f, 84.0f, "ground", true),
         "sled" to PropGeo(176.0f, 60.0f, "ground", false),
-        "snow-pile" to PropGeo(184.0f, 84.0f, "ground", false),
+        "snow-pile" to PropGeo(184.0f, 84.0f, "ground", false, PeekGeo(0.0f, 81.0f, 2.0f)),
         "cookie" to PropGeo(50.0f, 50.0f, "front", false),
         "bell" to PropGeo(46.0f, 54.0f, "front", false),
         "shell" to PropGeo(62.0f, 52.0f, "front", false),
         "bucket" to PropGeo(84.0f, 92.0f, "ground", false),
-        "driftwood-pile" to PropGeo(188.0f, 92.0f, "ground", false),
+        "driftwood-pile" to PropGeo(188.0f, 92.0f, "ground", false, PeekGeo(38.0f, 80.0f, 4.0f)),
         "lamp" to PropGeo(84.0f, 112.0f, "ground", false),
-        "quilt-bed" to PropGeo(232.0f, 116.0f, "ground", false),
+        "quilt-bed" to PropGeo(232.0f, 116.0f, "ground", false, PeekGeo(20.0f, 82.0f, 14.0f)),
         "berry" to PropGeo(52.0f, 52.0f, "front", false),
         "basket" to PropGeo(108.0f, 92.0f, "ground", false),
         "kite" to PropGeo(112.0f, 138.0f, "ground", true),
         "dandelion" to PropGeo(60.0f, 96.0f, "front", false),
         "umbrella" to PropGeo(132.0f, 104.0f, "ground", true),
         "puddle" to PropGeo(156.0f, 48.0f, "front", false),
-        "boots" to PropGeo(148.0f, 132.0f, "ground", false),
+        "boots" to PropGeo(148.0f, 132.0f, "ground", false, PeekGeo(0.0f, 128.0f, 4.0f)),
     )
 
     val FRIENDS: Map<String, FriendGeo> = mapOf(
-        "pip" to FriendGeo(0.78f, "left", listOf("waddle", "flap"), null),
-        "fern" to FriendGeo(0.8f, null, listOf("bighop"), listOf(-100.0f, -156.0f, 200.0f, 168.0f)),
-        "tully" to FriendGeo(0.85f, "right", listOf("bob", "wiggle"), listOf(-104.0f, -150.0f, 210.0f, 162.0f)),
-        "olive" to FriendGeo(0.82f, null, listOf("headspin", "flap"), null),
-        "bo" to FriendGeo(0.82f, null, listOf("hop2"), null),
-        "hazel" to FriendGeo(0.8f, "left", listOf("roll"), listOf(-104.0f, -140.0f, 210.0f, 152.0f)),
-        "luna" to FriendGeo(0.86f, null, listOf("howl", "wag"), null),
-        "matt" to FriendGeo(0.86f, null, listOf("jump"), null),
-        "misha" to FriendGeo(0.86f, null, listOf("jump"), null),
-        "otto" to FriendGeo(0.82f, null, listOf("wiggle", "roll"), null),
-        "skip" to FriendGeo(0.8f, null, listOf("wiggle", "hop"), listOf(-100.0f, -156.0f, 200.0f, 168.0f)),
-        "finn" to FriendGeo(0.82f, null, listOf("roll", "flap"), null),
-        "pebble" to FriendGeo(0.78f, null, listOf("hop", "wiggle"), null),
-        "dot" to FriendGeo(0.76f, null, listOf("flap", "hop"), null),
-        "nell" to FriendGeo(0.76f, null, listOf("flap", "hop"), null),
-        "maple" to FriendGeo(0.78f, null, listOf("wag", "hop"), null),
-        "clover" to FriendGeo(0.8f, null, listOf("hop2", "wiggle"), null),
-        "ember" to FriendGeo(0.8f, null, listOf("wag", "hop"), null),
-        "gus" to FriendGeo(0.8f, "right", listOf("bob", "wiggle"), listOf(-100.0f, -168.0f, 200.0f, 180.0f)),
-        "bramble" to FriendGeo(0.84f, null, listOf("roll", "wiggle"), null),
-        "willow" to FriendGeo(0.82f, null, listOf("hop", "wag"), null),
+        "pip" to FriendGeo(0.78f, "left", listOf("waddle", "flap"), null, Pt(-32.0f, -122.0f)),
+        "fern" to FriendGeo(0.8f, null, listOf("bighop"), listOf(-100.0f, -156.0f, 200.0f, 168.0f), Pt(2.0f, -95.0f)),
+        "tully" to FriendGeo(0.85f, "right", listOf("bob", "wiggle"), listOf(-104.0f, -150.0f, 210.0f, 162.0f), Pt(72.0f, -62.0f)),
+        "olive" to FriendGeo(0.82f, null, listOf("headspin", "flap"), null, Pt(0.0f, -110.0f)),
+        "bo" to FriendGeo(0.82f, null, listOf("hop2"), null, Pt(0.0f, -104.0f)),
+        "hazel" to FriendGeo(0.8f, "left", listOf("roll"), listOf(-104.0f, -140.0f, 210.0f, 152.0f), Pt(-50.0f, -56.0f)),
+        "luna" to FriendGeo(0.86f, null, listOf("howl", "wag"), null, Pt(0.0f, -124.0f)),
+        "matt" to FriendGeo(0.86f, null, listOf("jump"), null, Pt(0.0f, -126.0f)),
+        "misha" to FriendGeo(0.86f, null, listOf("jump"), null, Pt(0.0f, -126.0f)),
+        "otto" to FriendGeo(0.82f, null, listOf("wiggle", "roll"), null, Pt(-2.0f, -136.0f)),
+        "skip" to FriendGeo(0.8f, null, listOf("wiggle", "hop"), listOf(-100.0f, -156.0f, 200.0f, 168.0f), Pt(1.0f, -121.0f)),
+        "finn" to FriendGeo(0.82f, null, listOf("roll", "flap"), null, Pt(0.0f, -133.0f)),
+        "pebble" to FriendGeo(0.78f, null, listOf("hop", "wiggle"), null, Pt(0.0f, -112.0f)),
+        "dot" to FriendGeo(0.76f, null, listOf("flap", "hop"), null, Pt(0.0f, -121.0f)),
+        "nell" to FriendGeo(0.76f, null, listOf("flap", "hop"), null, Pt(0.0f, -119.0f)),
+        "maple" to FriendGeo(0.78f, null, listOf("wag", "hop"), null, Pt(-8.0f, -122.0f)),
+        "clover" to FriendGeo(0.8f, null, listOf("hop2", "wiggle"), null, Pt(0.0f, -112.0f)),
+        "ember" to FriendGeo(0.8f, null, listOf("wag", "hop"), null, Pt(0.0f, -135.0f)),
+        "gus" to FriendGeo(0.8f, "right", listOf("bob", "wiggle"), listOf(-100.0f, -168.0f, 200.0f, 180.0f), Pt(48.0f, -96.0f)),
+        "bramble" to FriendGeo(0.84f, null, listOf("roll", "wiggle"), null, Pt(0.0f, -132.0f)),
+        "willow" to FriendGeo(0.82f, null, listOf("hop", "wag"), null, Pt(0.0f, -128.0f)),
     )
 
     val SETTINGS: Map<String, SettingGeo> = mapOf(

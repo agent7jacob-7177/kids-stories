@@ -1,8 +1,12 @@
 package com.code7.kidsstories.stage
 
 import com.code7.kidsstories.PlatformTestBase
+import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.art.generated.Pt
 import com.code7.kidsstories.content.ContentRepository
+import com.code7.kidsstories.content.FriendPlacement
+import com.code7.kidsstories.content.Pose
+import com.code7.kidsstories.content.PropPlacement
 import com.code7.kidsstories.content.Scene
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -42,13 +46,13 @@ class PeekRevealTest : PlatformTestBase() {
     }
 
     @Test
-    fun peekAtRestSitsThirtyFourUnitsLowAndRisesSixteenWhenAnimated() {
-        assertEquals(34f, PeekMotion.offsetY(1400, animate = false))
+    fun peekRisesSixteenFromItsRestWhenAnimated() {
+        assertEquals(0f, PeekMotion.offsetY(1400, animate = false))
         assertEquals(0f, PeekMotion.lift(0))
         assertEquals(0f, PeekMotion.lift(1_600)) // 57% of the cycle: still down
         assertNear(16f, PeekMotion.lift(2_100)) // 75%: the top
         assertEquals(0f, PeekMotion.lift(2_800))
-        assertNear(18f, PeekMotion.offsetY(2_100, animate = true))
+        assertNear(-16f, PeekMotion.offsetY(2_100, animate = true))
     }
 
     private suspend fun hiddenScene(): Scene {
@@ -67,9 +71,42 @@ class PeekRevealTest : PlatformTestBase() {
             assertEquals(hidden, peek.friend.id)
             assertEquals("log", peek.behind?.kind)
             val behind = checkNotNull(peek.behind)
-            assertNear(behind.x + 10f, peek.friend.x)
-            assertNear(behind.y - 2f, peek.friend.y)
+            assertEquals(
+                behind.y -
+                    ArtGeometry.PROPS
+                        .getValue("log")
+                        .peek!!
+                        .floor,
+                peek.clipY,
+            )
         }
+
+    @Test
+    fun everyFriendPeeksByItsEyesOverEveryHidingPropsEdge() {
+        val hiding = ArtGeometry.PROPS.filterValues { it.peek != null }
+        assertEquals(HIDE_KINDS, hiding.keys)
+        for ((kind, prop) in hiding) {
+            for ((who, friend) in ArtGeometry.FRIENDS) {
+                val layout =
+                    layoutScene(
+                        Scene(
+                            setting = "forest",
+                            time = "day",
+                            props = listOf(PropPlacement(kind)),
+                            friends = listOf(FriendPlacement(who, "hidden", Pose.HAPPY)),
+                        ),
+                    )
+                val peeking = layout.peeking.single()
+                val at = layout.props.single()
+                val k = friend.scale * ArtGeometry.FRIEND_BOX_W / ArtGeometry.FRIEND_VIEW_BOX[2]
+                val eyeY = peeking.friend.y + friend.eye.y * k
+                val edge = at.y - prop.peek!!.edge
+                assertNear(edge + PeekMotion.SINK, eyeY) // at rest: just under the edge
+                assertTrue(eyeY - PeekMotion.RISE < edge, "$who behind $kind: the eyes must come up over it")
+                assertTrue(assertNotNull(peeking.clipY) <= at.y)
+            }
+        }
+    }
 
     @Test
     fun aRevealedFriendLeavesTheHidingPlaceByArc() =
@@ -81,7 +118,10 @@ class PeekRevealTest : PlatformTestBase() {
             val out = after.friends.first { it.id == hidden }
             val from = assertNotNull(out.arcFrom)
             val prop = after.props.first { it.kind == "log" }
-            assertNear(prop.x + 10f, from.x)
+            // The arc starts where the friend was seen.
+            val seen = layoutScene(scene).peeking.single().friend
+            assertEquals(Pt(seen.x, seen.y), from)
+            assertEquals("log", prop.kind)
             assertNull(after.friends.first { it.id != hidden }.arcFrom)
         }
 }

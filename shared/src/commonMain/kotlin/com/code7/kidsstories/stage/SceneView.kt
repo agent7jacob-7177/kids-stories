@@ -150,7 +150,7 @@ fun SceneView(
                     layout.peeking.filter { it.behind == p }.forEach {
                         key(
                             it.friend.id,
-                        ) { PeekingFriendItem(it.friend, ctx) }
+                        ) { PeekingFriendItem(it.friend, ctx, it.clipY) }
                     }
                     val ref = TargetRef.Prop(p.kind, p.index)
                     PropItem(p, i, snowmanItems, ctx, hidden = ref in hiddenProps, glow = ref in glowProps)
@@ -158,7 +158,7 @@ fun SceneView(
                 layout.peeking.filter { it.behind == null }.forEach {
                     key(
                         it.friend.id,
-                    ) { PeekingFriendItem(it.friend, ctx) }
+                    ) { PeekingFriendItem(it.friend, ctx, it.clipY) }
                 }
             }
             tintFor(scene.time, geo.indoors)?.let { tint ->

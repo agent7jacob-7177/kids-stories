@@ -45,7 +45,16 @@ internal data class PlacedFriend(
 internal class PeekingFriend(
     val friend: PlacedFriend,
     val behind: PlacedProp?,
-)
+) {
+    /** Nothing of the friend is drawn below this line, the base of its hiding prop. */
+    val clipY: Float? get() =
+        behind?.let { p ->
+            ArtGeometry.PROPS
+                .getValue(p.kind)
+                .peek
+                ?.let { p.y - it.floor }
+        }
+}
 
 internal class SceneLayout(
     val props: List<PlacedProp>,
@@ -226,6 +235,21 @@ private fun standingBoxes(
             }
         }
 
+/** art.js `peekAt`: the feet of a friend hiding behind [prop], its eyes [PeekMotion.SINK] under the prop's edge. */
+private fun peekPlace(
+    prop: PlacedProp?,
+    who: String,
+    mirror: Boolean,
+    fallback: Pt,
+): Pt {
+    val peek = prop?.let { ArtGeometry.PROPS.getValue(it.kind).peek }
+    if (prop == null || peek == null) return Pt(fallback.x, fallback.y + PeekMotion.DROP)
+    val friend = ArtGeometry.FRIENDS.getValue(who)
+    val k = friend.scale * ArtGeometry.FRIEND_BOX_W / ArtGeometry.FRIEND_VIEW_BOX[2]
+    val eyeX = (if (mirror) -friend.eye.x else friend.eye.x) * k
+    return Pt(prop.x + peek.dx - eyeX, prop.y - peek.edge - friend.eye.y * k + PeekMotion.SINK)
+}
+
 /** Standing friends, revealed ones (with their arc) and the ones still hiding behind the first hide prop. */
 private fun placeFriends(
     scene: Scene,
@@ -247,8 +271,9 @@ private fun placeFriends(
         fun mirrorAt(x: Float) =
             (faces == "left" && x < SceneConstants.FACE_SPLIT_LEFT) ||
                 (faces == "right" && x > SceneConstants.FACE_SPLIT_RIGHT)
+        val peekAt = peekPlace(hideProp, f.who, mirrorAt(hideAt.x), hideAt)
         if (f.spot == "hidden" && f.who !in revealed) {
-            val hiding = PlacedFriend(f.who, f.pose, "hidden", hideAt.x, hideAt.y, mirrorAt(hideAt.x))
+            val hiding = PlacedFriend(f.who, f.pose, "hidden", peekAt.x, peekAt.y, mirrorAt(hideAt.x))
             peeking += PeekingFriend(hiding, hideProp)
         } else {
             val revealedNow = f.spot == "hidden"
@@ -261,7 +286,7 @@ private fun placeFriends(
                 } else {
                     f.spot to (geo.spots[f.spot] ?: geo.spots.getValue("middle"))
                 }
-            friends += PlacedFriend(f.who, f.pose, spot, at.x, at.y, mirrorAt(at.x), if (revealedNow) hideAt else null)
+            friends += PlacedFriend(f.who, f.pose, spot, at.x, at.y, mirrorAt(at.x), if (revealedNow) peekAt else null)
         }
     }
     return friends to peeking

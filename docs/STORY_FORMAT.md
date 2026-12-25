@@ -48,7 +48,8 @@ One JSON object per story, `stories/<pack>/<id>.json`.
 
 - `scene.time` must be one of the setting's times (it may change during the story).
 - `friends`: `who` from the cast, `spot` from the setting's spots or `hidden` (find moments only),
-  one friend per spot, at most 4. `water` only for swimmers, `tree` only for perchers (kit `can`).
+  one friend per spot, at most 4. `water` only for swimmers, `tree` only for perchers (kit `can`). Times differ per
+  setting: `burrow` is night only (bedtime stories), `meadow` day only.
   `pose`: `happy`, `sleepy` or `worried`.
 - `props`: kit props allowed in the setting (and time), each kind once, with `count` up to the kit's `count_max`.
   The player lays them out in the setting's zones (apples in the tree, stones in the pond, stars in the sky).
@@ -98,7 +99,7 @@ itself.
 | `scarf` | a friend | worn: on the neck, in front of the body and behind the chin, in the picked colour |
 | `blanket` | a friend | over the friend: lying across its feet, in the picked colour |
 | `gift`, `flower`, `lantern`, any other prop | a friend | held: in front of the friend, in its colour if one was picked |
-| `apple`, `cookie`, `acorn`, `carrot` | a friend | eaten: gone, and not drawn anywhere (the drag moment already shows it eaten) |
+| `apple`, `cookie`, `acorn`, `carrot`, `berry` | a friend | eaten: gone, and not drawn anywhere (the drag moment already shows it eaten) |
 | any prop | a prop (the acorn to the blanket, the lantern to the log) | stays at that prop, on top of it |
 | `carrot`, `scarf` | the snowman | the snowman's nose and scarf, as before (`snowmanStartItems` and the engine's memory) |
 

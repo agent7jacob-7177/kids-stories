@@ -1,0 +1,415 @@
+{
+  "format": "kids-stories/0.2",
+  "id": "meadow-fixture",
+  "title": "Clover and the Kite",
+  "pack": "public",
+  "mode": "day",
+  "setting": "meadow",
+  "theme": "A test story for the meadow setting (task 1968): it plays its friends and things.",
+  "refrain": "Whoosh goes the wind!",
+  "cast": [
+    "clover",
+    "willow",
+    "ember",
+    "dot"
+  ],
+  "start": "p1",
+  "pages": [
+    {
+      "id": "p1",
+      "scene": {
+        "setting": "meadow",
+        "time": "day",
+        "friends": [
+          {
+            "who": "clover",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "willow",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "ember",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "kite",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Clover, Willow and Ember found a kite. Whoosh goes the wind!",
+      "help": {
+        "type": "tap",
+        "target": "kite",
+        "prompt": "Can you tap the kite?",
+        "after": "The kite is ready to fly."
+      },
+      "next": "p2"
+    },
+    {
+      "id": "p2",
+      "scene": {
+        "setting": "meadow",
+        "time": "day",
+        "friends": [
+          {
+            "who": "clover",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "willow",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "ember",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "dandelion",
+            "count": 4
+          },
+          {
+            "kind": "kite",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Four dandelions nod in the breeze.",
+      "help": {
+        "type": "count",
+        "kind": "dandelion",
+        "n": 4,
+        "prompt": "Can you count the dandelions?",
+        "after": "One, two, three, four dandelions!"
+      },
+      "next": "p3"
+    },
+    {
+      "id": "p3",
+      "scene": {
+        "setting": "meadow",
+        "time": "day",
+        "friends": [
+          {
+            "who": "clover",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "willow",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "ember",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "kite",
+            "count": 1
+          }
+        ]
+      },
+      "text": "The kite needs a friend to hold it.",
+      "help": {
+        "type": "choose",
+        "options": [
+          {
+            "who": "willow",
+            "label": "Willow the fawn",
+            "next": "p4a"
+          },
+          {
+            "who": "ember",
+            "label": "Ember the fox",
+            "next": "p4b"
+          }
+        ],
+        "prompt": "Who flies the kite first?"
+      }
+    },
+    {
+      "id": "p4a",
+      "scene": {
+        "setting": "meadow",
+        "time": "day",
+        "friends": [
+          {
+            "who": "clover",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "willow",
+            "spot": "middle",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "kite",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Willow is ready. Willow said...",
+      "help": {
+        "type": "say",
+        "target": "willow",
+        "line": "Snort-snort!",
+        "prompt": "Can you tap Willow to hear her?",
+        "after": "Willow skips in the grass."
+      },
+      "next": "p5"
+    },
+    {
+      "id": "p4b",
+      "scene": {
+        "setting": "meadow",
+        "time": "day",
+        "friends": [
+          {
+            "who": "clover",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "ember",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "kite",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Ember is ready. Ember said...",
+      "help": {
+        "type": "say",
+        "target": "ember",
+        "line": "Yip-yip!",
+        "prompt": "Can you tap Ember to hear her?",
+        "after": "Ember skips in the grass."
+      },
+      "next": "p5"
+    },
+    {
+      "id": "p5",
+      "scene": {
+        "setting": "meadow",
+        "time": "day",
+        "friends": [
+          {
+            "who": "clover",
+            "spot": "hilltop",
+            "pose": "happy"
+          },
+          {
+            "who": "willow",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "dot",
+            "spot": "hidden",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "bush",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Who is peeking from the bush?",
+      "help": {
+        "type": "find",
+        "target": "dot",
+        "hide_in": "bush",
+        "prompt": "Can you find who is there?",
+        "after": "It is Dot! Whoosh goes the wind!"
+      },
+      "next": "p6"
+    },
+    {
+      "id": "p6",
+      "scene": {
+        "setting": "meadow",
+        "time": "day",
+        "friends": [
+          {
+            "who": "clover",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "willow",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "dot",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "kite",
+            "count": 1
+          }
+        ]
+      },
+      "text": "The kite could be any color.",
+      "help": {
+        "type": "color",
+        "target": "kite",
+        "options": [
+          "orange",
+          "green",
+          "purple"
+        ],
+        "prompt": "What color should the kite be?",
+        "after": "Up goes the {color} kite!"
+      },
+      "next": "p7"
+    },
+    {
+      "id": "p7",
+      "scene": {
+        "setting": "meadow",
+        "time": "day",
+        "friends": [
+          {
+            "who": "clover",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "willow",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "ember",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "flower",
+            "count": 3
+          },
+          {
+            "kind": "kite",
+            "count": 1
+          }
+        ]
+      },
+      "text": "The friends want to rest.",
+      "help": {
+        "type": "choose",
+        "options": [
+          {
+            "who": "clover",
+            "label": "Clover the lamb",
+            "next": "p8a"
+          },
+          {
+            "who": "ember",
+            "label": "Ember the fox",
+            "next": "p8b"
+          }
+        ],
+        "prompt": "Who picks a flower?"
+      }
+    },
+    {
+      "id": "p8a",
+      "scene": {
+        "setting": "meadow",
+        "time": "day",
+        "friends": [
+          {
+            "who": "clover",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "willow",
+            "spot": "middle",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "flower",
+            "count": 2
+          }
+        ]
+      },
+      "text": "Willow would love a flower. Whoosh goes the wind!",
+      "help": {
+        "type": "drag",
+        "item": "flower",
+        "to": "willow",
+        "prompt": "Can you give Willow a flower?",
+        "after": "Willow holds it close. Bye bye!"
+      },
+      "end": true
+    },
+    {
+      "id": "p8b",
+      "scene": {
+        "setting": "meadow",
+        "time": "day",
+        "friends": [
+          {
+            "who": "clover",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "ember",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "dandelion",
+            "count": 2
+          }
+        ]
+      },
+      "text": "Ember lies down in the grass. Whoosh goes the wind!",
+      "help": {
+        "type": "rub",
+        "target": "ember",
+        "prompt": "Can you give Ember a tickle?",
+        "after": "Ember giggles. Bye bye!"
+      },
+      "end": true
+    }
+  ]
+}

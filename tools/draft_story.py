@@ -115,10 +115,13 @@ SKELETON = """STORY FORMAT (structure only; write your own story):
 
 
 def kit_summary(kit: dict) -> str:
+    def bare(table: dict) -> dict:  # "since" is for the pack builder, not for the writer
+        return {k: {f: v for f, v in d.items() if f != "since"} for k, d in table.items()}
+
     return json.dumps({
         "settings": {k: {"times": v["times"], "spots": v["spots"], "about": v["notes"]} for k, v in kit["settings"].items()},
-        "props": kit["props"],
-        "friends": kit["friends"],
+        "props": bare(kit["props"]),
+        "friends": bare(kit["friends"]),
         "colors": kit["colors"],
         "poses": kit["poses"],
     }, separators=(",", ":"))
@@ -154,7 +157,7 @@ def hiding_prop_first(story: dict) -> None:
 
 
 # Things that stand at the front of the stage (ZONE_OF 'front' in prototype/src/art.js).
-FRONT = {"flower", "mushroom", "acorn", "carrot", "scarf", "cookie", "bell"}
+FRONT = {"flower", "mushroom", "acorn", "carrot", "scarf", "cookie", "bell", "shell", "berry", "dandelion", "puddle"}
 
 
 def small_things_in_front(story: dict) -> None:
@@ -203,7 +206,7 @@ def carry_scenes(story: dict, kit: dict) -> list:
                     break
         kinds = {pr["kind"] for pr in scene["props"]}
         for pr in prev[0]["scene"]["props"]:
-            eaten = any(b["help"].get("item") == pr["kind"] == "cookie" for b in prev)
+            eaten = any(b["help"].get("item") == pr["kind"] and pr["kind"] in ("cookie", "berry") for b in prev)
             shared = all(pr["kind"] in {q["kind"] for q in b["scene"]["props"]} for b in prev)
             if pr["kind"] not in kinds and shared and not eaten:
                 attempt(scene["props"], dict(pr), f"{pid}: {pr['kind']}")

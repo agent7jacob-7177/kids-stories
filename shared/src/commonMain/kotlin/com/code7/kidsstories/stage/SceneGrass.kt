@@ -26,7 +26,7 @@ internal fun GrassLayer(
     scene: Scene,
     ctx: SceneCtx,
 ) {
-    val tint = grassTint(scene.time)
+    val tint = grassTint(scene.time, ctx.indoors)
     SceneLayer {
         Box(Modifier.fillMaxSize().pop(ctx, SceneConstants.POP_DELAY_FRIENDS)) {
             val strip =
@@ -57,8 +57,11 @@ internal fun GrassLayer(
  * multiplied by the same colour here: an opaque colour of `1 - a + a * c` per channel, applied as a modulate.
  */
 @Suppress("MagicNumber")
-private fun grassTint(time: String): ColorFilter? {
-    val t = tintFor(time) ?: return null
+private fun grassTint(
+    time: String,
+    indoors: Boolean,
+): ColorFilter? {
+    val t = tintFor(time, indoors) ?: return null
 
     fun f(c: Float) = 1f - t.alpha + t.alpha * c
     return ColorFilter.tint(Color(f(t.red), f(t.green), f(t.blue)), BlendMode.Modulate)

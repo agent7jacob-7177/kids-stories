@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="212dp" android:height="184dp"
+    android:viewportWidth="212" android:viewportHeight="184">
+  <group android:translateX="106" android:translateY="144">
+  <group android:translateX="-4" android:translateY="-47">
+  <group android:rotation="-40" android:pivotX="0" android:pivotY="0">
+  <path android:pathData="M0 -60h0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h0a4 4 0 0 1 -4 -4v-4a4 4 0 0 1 4 -4z" android:fillColor="#FFFBEF" android:strokeColor="#FFFBEF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+  <path android:pathData="M-66 0 C-64 -34 -36 -54 0 -54 C36 -54 64 -34 66 0 Q50 -12 33 0 Q16 -12 0 0 Q-16 -12 -33 0 Q-50 -12 -66 0Z" android:fillColor="#FFFBEF" android:strokeColor="#FFFBEF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+  </group>
+  </group>
+  <group android:translateX="-4" android:translateY="-47">
+  <group android:rotation="-40" android:pivotX="0" android:pivotY="0">
+  <path android:pathData="M0 -14 V50 C0 66 24 66 24 50" android:strokeColor="#8B5A2B" android:strokeWidth="8" android:strokeLineCap="round" android:strokeLineJoin="miter"/>
+  <path android:pathData="M0 -60h0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h0a4 4 0 0 1 -4 -4v-4a4 4 0 0 1 4 -4z" android:fillColor="#8B5A2B"/>
+  <path android:pathData="M-66 0 C-64 -34 -36 -54 0 -54 C36 -54 64 -34 66 0 Q50 -12 33 0 Q16 -12 0 0 Q-16 -12 -33 0 Q-50 -12 -66 0Z" android:fillColor="#E63946" android:strokeColor="#E63946" android:strokeWidth="3" android:strokeLineCap="butt" android:strokeLineJoin="round"/>
+  <path android:pathData="M0 -50 C-22 -38 -32 -22 -33 -4 M0 -50 C22 -38 32 -22 33 -4" android:strokeColor="#fff" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="miter" android:strokeAlpha=".5"/>
+  <group android:rotation="-36" android:pivotX="-30" android:pivotY="-32">
+  <path android:pathData="M-43 -32a13 6 0 1 0 26 0a13 6 0 1 0 -26 0z" android:fillColor="#fff" android:fillAlpha=".35"/>
+  </group>
+  </group>
+  </group>
+  </group>
+</vector>

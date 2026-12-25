@@ -1,0 +1,434 @@
+{
+  "format": "kids-stories/0.2",
+  "id": "cove-fixture",
+  "title": "Otto at Sandy Cove",
+  "pack": "public",
+  "mode": "day",
+  "setting": "cove",
+  "theme": "A test story for the cove setting (task 1968): it plays its friends and things.",
+  "refrain": "Splish on the sand!",
+  "cast": [
+    "otto",
+    "skip",
+    "finn",
+    "pebble"
+  ],
+  "start": "p1",
+  "pages": [
+    {
+      "id": "p1",
+      "scene": {
+        "setting": "cove",
+        "time": "day",
+        "friends": [
+          {
+            "who": "otto",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "skip",
+            "spot": "rock",
+            "pose": "happy"
+          },
+          {
+            "who": "finn",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "bucket",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Otto, Skip and Finn came to the cove. Splish on the sand!",
+      "help": {
+        "type": "tap",
+        "target": "otto",
+        "prompt": "Can you tap Otto the otter?",
+        "after": "Otto waves hello."
+      },
+      "next": "p2"
+    },
+    {
+      "id": "p2",
+      "scene": {
+        "setting": "cove",
+        "time": "day",
+        "friends": [
+          {
+            "who": "otto",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "skip",
+            "spot": "rock",
+            "pose": "happy"
+          },
+          {
+            "who": "finn",
+            "spot": "water",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "shell",
+            "count": 3
+          },
+          {
+            "kind": "bucket",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Three shells shine on the sand. Skip wants to see them.",
+      "help": {
+        "type": "count",
+        "kind": "shell",
+        "n": 3,
+        "prompt": "Can you count the shells?",
+        "after": "One, two, three shells! Splish on the sand!"
+      },
+      "next": "p3"
+    },
+    {
+      "id": "p3",
+      "scene": {
+        "setting": "cove",
+        "time": "day",
+        "friends": [
+          {
+            "who": "otto",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "skip",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "finn",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "shell",
+            "count": 3
+          },
+          {
+            "kind": "bucket",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Who will help Otto fill the bucket?",
+      "help": {
+        "type": "choose",
+        "options": [
+          {
+            "who": "skip",
+            "label": "Skip the crab",
+            "next": "p4a"
+          },
+          {
+            "who": "finn",
+            "label": "Finn the seal",
+            "next": "p4b"
+          }
+        ],
+        "prompt": "Who helps Otto first?"
+      }
+    },
+    {
+      "id": "p4a",
+      "scene": {
+        "setting": "cove",
+        "time": "day",
+        "friends": [
+          {
+            "who": "otto",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "skip",
+            "spot": "middle",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "bucket",
+            "count": 1
+          },
+          {
+            "kind": "shell",
+            "count": 2
+          }
+        ]
+      },
+      "text": "Skip the crab is ready. Skip said...",
+      "help": {
+        "type": "say",
+        "target": "skip",
+        "line": "Click-clack!",
+        "prompt": "Can you tap Skip to hear him?",
+        "after": "Skip snaps a happy click."
+      },
+      "next": "p5"
+    },
+    {
+      "id": "p4b",
+      "scene": {
+        "setting": "cove",
+        "time": "day",
+        "friends": [
+          {
+            "who": "otto",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "finn",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "bucket",
+            "count": 1
+          },
+          {
+            "kind": "shell",
+            "count": 2
+          }
+        ]
+      },
+      "text": "Finn the seal pup is ready. Finn said...",
+      "help": {
+        "type": "say",
+        "target": "finn",
+        "line": "Arf-arf!",
+        "prompt": "Can you tap Finn to hear him?",
+        "after": "Finn claps his flippers."
+      },
+      "next": "p5"
+    },
+    {
+      "id": "p5",
+      "scene": {
+        "setting": "cove",
+        "time": "day",
+        "friends": [
+          {
+            "who": "otto",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "skip",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "pebble",
+            "spot": "hidden",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "driftwood-pile",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Someone small is hiding by the driftwood pile.",
+      "help": {
+        "type": "find",
+        "target": "pebble",
+        "hide_in": "driftwood-pile",
+        "prompt": "Can you find who is hiding?",
+        "after": "It is Pebble the mouse! Splish on the sand!"
+      },
+      "next": "p6"
+    },
+    {
+      "id": "p6",
+      "scene": {
+        "setting": "cove",
+        "time": "sunset",
+        "friends": [
+          {
+            "who": "otto",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "skip",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "pebble",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "blanket",
+            "count": 1
+          }
+        ]
+      },
+      "text": "The sun sinks low. Pebble wants a soft blanket.",
+      "help": {
+        "type": "color",
+        "target": "blanket",
+        "options": [
+          "red",
+          "blue",
+          "yellow"
+        ],
+        "prompt": "What color should the blanket be?",
+        "after": "A {color} blanket, how cosy!"
+      },
+      "next": "p7"
+    },
+    {
+      "id": "p7",
+      "scene": {
+        "setting": "cove",
+        "time": "sunset",
+        "friends": [
+          {
+            "who": "otto",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "skip",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "finn",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "blanket",
+            "count": 1
+          },
+          {
+            "kind": "star",
+            "count": 3
+          }
+        ]
+      },
+      "text": "The first stars come out over the sea.",
+      "help": {
+        "type": "choose",
+        "options": [
+          {
+            "who": "skip",
+            "label": "Skip the crab",
+            "next": "p8a"
+          },
+          {
+            "who": "finn",
+            "label": "Finn the seal",
+            "next": "p8b"
+          }
+        ],
+        "prompt": "Who says goodbye with Otto?"
+      }
+    },
+    {
+      "id": "p8a",
+      "scene": {
+        "setting": "cove",
+        "time": "sunset",
+        "friends": [
+          {
+            "who": "otto",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "skip",
+            "spot": "middle",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "bucket",
+            "count": 1
+          },
+          {
+            "kind": "star",
+            "count": 3
+          }
+        ]
+      },
+      "text": "Skip and Otto wave at the sea. Splish on the sand!",
+      "help": {
+        "type": "rub",
+        "target": "skip",
+        "prompt": "Can you give Skip a gentle pat?",
+        "after": "Skip feels happy. Bye bye, cove!"
+      },
+      "end": true
+    },
+    {
+      "id": "p8b",
+      "scene": {
+        "setting": "cove",
+        "time": "sunset",
+        "friends": [
+          {
+            "who": "otto",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "finn",
+            "spot": "water",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "shell",
+            "count": 2
+          },
+          {
+            "kind": "star",
+            "count": 3
+          }
+        ]
+      },
+      "text": "Finn and Otto splash one more time. Splish on the sand!",
+      "help": {
+        "type": "tap",
+        "target": "finn",
+        "prompt": "Can you tap Finn goodbye?",
+        "after": "Bye bye, cove!"
+      },
+      "end": true
+    }
+  ]
+}

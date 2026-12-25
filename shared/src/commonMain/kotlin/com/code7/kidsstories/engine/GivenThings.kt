@@ -5,7 +5,7 @@ import com.code7.kidsstories.content.Page
 import com.code7.kidsstories.content.Story
 
 /** Food a friend eats when dragged over (the drag moment shrinks it). */
-internal val FOOD_ITEMS = setOf("apple", "cookie", "acorn", "carrot")
+internal val FOOD_ITEMS = setOf("apple", "cookie", "acorn", "carrot", "berry")
 
 /** How a thing looks once it has been given (docs/STORY_FORMAT.md, "Given things"). */
 enum class GivenLook {

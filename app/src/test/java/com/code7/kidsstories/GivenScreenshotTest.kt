@@ -43,7 +43,7 @@ import org.robolectric.annotation.GraphicsMode
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w1400dp-h700dp-land-mdpi")
+@Config(sdk = [35], qualifiers = "w1400dp-h1200dp-land-mdpi")
 class GivenScreenshotTest {
     @get:Rule
     val rule = createComposeRule()
@@ -67,9 +67,14 @@ class GivenScreenshotTest {
         props.map { PropPlacement(it) },
     )
 
-    private val scarfColors = listOf("red", "blue", "green", "pink", "purple", "blue", "orange", "green", "yellow")
+    private val scarfColors =
+        listOf("red", "blue", "green", "pink", "purple", "blue", "orange", "green", "yellow") +
+            listOf("blue", "yellow", "red", "blue", "blue", "green", "blue", "purple", "green", "yellow", "red", "pink")
 
-    private val friends = listOf("bo", "fern", "hazel", "luna", "olive", "pip", "tully", "matt", "misha")
+    private val friends =
+        listOf("bo", "fern", "hazel", "luna", "olive", "pip", "tully", "matt", "misha") +
+            listOf("dot", "pebble", "otto", "ember", "nell", "clover", "bramble", "skip", "gus", "finn", "maple") +
+            "willow"
 
     private fun scarfCells() =
         friends.mapIndexed { i, id ->
@@ -168,7 +173,7 @@ class GivenScreenshotTest {
     @Test
     fun everyThingGivenLooksRight() = shoot(thingCells())
 
-    /** The sheet for the PR: nine scarves, then the six things. */
+    /** The sheet for the PR: every friend's scarf, then the six things. */
     @Test
     fun contactSheet() {
         val cells = scarfCells() + thingCells()

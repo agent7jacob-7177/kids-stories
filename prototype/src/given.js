@@ -1,7 +1,7 @@
 /* Given things (task 2190): who has what, from the path the child took. The same rule as the app's GivenRules
    (shared/.../engine/GivenThings.kt) and docs/STORY_FORMAT.md "Given things". Pure: no drawing except the scarf markup. */
 const GIVEN = (() => {
-  const FOOD = ['apple', 'cookie', 'acorn', 'carrot'];
+  const FOOD = ['apple', 'cookie', 'acorn', 'carrot', 'berry'];
   const LOOKS = { worn: 'worn', over: 'over', held: 'held', stays: 'stays', gone: 'gone' };
 
   function stateFor(story, trail, page, nameOf) {

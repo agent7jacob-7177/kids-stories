@@ -69,7 +69,7 @@ body.noframe #stage{border-radius:0;box-shadow:none}
 .friend.in-water::after{content:'';position:absolute;left:8%;right:8%;bottom:8%;height:22px;border-radius:50%;border:5px solid rgba(255,255,255,.75);animation:ripple 2.6s ease-in-out infinite;pointer-events:none}
 .friend.hiding .fpop{transform:translateY(34px)}
 .friend.hiding .fwrap{animation:peek 2.8s ease-in-out infinite}
-[data-time=night] .friend .fpop{filter:brightness(.9) saturate(.92)}
+[data-time=night]:not(.indoors) .friend .fpop{filter:brightness(.9) saturate(.92)}
 .p-snowman:not(.has-nose) .sm-nose,.p-snowman:not(.has-scarf) .sm-scarf{display:none}
 
 /* props */

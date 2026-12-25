@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "stage": {
     "width": 1180,
     "height": 820
@@ -47,32 +47,113 @@
         "hilltop"
       ],
       "notes": "Pine trees, a little house with a glowing window on the left, a gentle hill for sledding on the right."
+    },
+    "cove": {
+      "label": "Sandy cove",
+      "times": [
+        "day",
+        "sunset"
+      ],
+      "spots": [
+        "left",
+        "middle",
+        "right",
+        "water",
+        "rock"
+      ],
+      "notes": "A sandy beach with a rock pool, driftwood and a calm sea; a flat rock on the left (the 'rock' spot).",
+      "since": "0.2.0"
+    },
+    "burrow": {
+      "label": "Cosy burrow",
+      "times": [
+        "night"
+      ],
+      "spots": [
+        "left",
+        "middle",
+        "right",
+        "bed"
+      ],
+      "notes": "Indoors at bedtime: a round earth room with a lit lamp, a quilt bed (the 'bed' spot), a shelf and the moon in a round window.",
+      "since": "0.2.0"
+    },
+    "orchard": {
+      "label": "Berry orchard",
+      "times": [
+        "day",
+        "sunset"
+      ],
+      "spots": [
+        "left",
+        "middle",
+        "right",
+        "tree"
+      ],
+      "notes": "Berry bushes, a ladder against a fruit tree with a branch to sit on (the 'tree' spot), a basket and autumn leaves.",
+      "since": "0.2.0"
+    },
+    "meadow": {
+      "label": "Windy meadow",
+      "times": [
+        "day"
+      ],
+      "spots": [
+        "left",
+        "middle",
+        "right",
+        "hilltop"
+      ],
+      "notes": "Tall grass, dandelions, a gentle breeze and a kite hill on the left (the 'hilltop' spot).",
+      "since": "0.2.0"
+    },
+    "puddles": {
+      "label": "Rainy puddle lane",
+      "times": [
+        "day",
+        "sunset"
+      ],
+      "spots": [
+        "left",
+        "middle",
+        "right",
+        "water"
+      ],
+      "notes": "A lane with puddles to splash (the 'water' spot) and a mossy wall; soft rain by day, a rainbow at sunset.",
+      "since": "0.2.0"
     }
   },
   "props": {
     "apple": {
       "settings": [
-        "pond"
+        "pond",
+        "orchard"
       ],
       "count_max": 5,
       "draggable": true
     },
     "stone": {
       "settings": [
-        "pond"
+        "pond",
+        "cove",
+        "puddles"
       ],
       "count_max": 5
     },
     "lily-pad": {
       "settings": [
-        "pond"
+        "pond",
+        "puddles"
       ],
       "count_max": 4
     },
     "flower": {
       "settings": [
         "pond",
-        "forest"
+        "forest",
+        "meadow",
+        "orchard",
+        "puddles"
       ],
       "count_max": 5,
       "colorable": true,
@@ -81,33 +162,43 @@
     "bush": {
       "settings": [
         "pond",
-        "forest"
+        "forest",
+        "orchard",
+        "meadow"
       ],
       "hide": true
     },
     "log": {
       "settings": [
         "pond",
-        "forest"
+        "forest",
+        "cove",
+        "burrow"
       ],
       "hide": true
     },
     "leaf-pile": {
       "settings": [
-        "forest"
+        "forest",
+        "orchard",
+        "puddles"
       ],
       "hide": true
     },
     "mushroom": {
       "settings": [
-        "forest"
+        "forest",
+        "burrow",
+        "puddles"
       ],
       "count_max": 5
     },
     "acorn": {
       "settings": [
         "forest",
-        "pond"
+        "pond",
+        "orchard",
+        "burrow"
       ],
       "count_max": 5,
       "draggable": true
@@ -115,7 +206,8 @@
     "firefly": {
       "settings": [
         "forest",
-        "pond"
+        "pond",
+        "burrow"
       ],
       "count_max": 5,
       "times": [
@@ -127,7 +219,8 @@
       "settings": [
         "forest",
         "pond",
-        "snowy-hill"
+        "snowy-hill",
+        "cove"
       ],
       "count_max": 5,
       "times": [
@@ -138,7 +231,9 @@
     "lantern": {
       "settings": [
         "forest",
-        "snowy-hill"
+        "snowy-hill",
+        "burrow",
+        "cove"
       ],
       "draggable": true
     },
@@ -146,7 +241,12 @@
       "settings": [
         "forest",
         "pond",
-        "snowy-hill"
+        "snowy-hill",
+        "cove",
+        "burrow",
+        "orchard",
+        "meadow",
+        "puddles"
       ],
       "colorable": true,
       "draggable": true
@@ -159,21 +259,31 @@
     "carrot": {
       "settings": [
         "snowy-hill",
-        "pond"
+        "pond",
+        "burrow"
       ],
       "count_max": 3,
       "draggable": true
     },
     "scarf": {
       "settings": [
-        "snowy-hill"
+        "snowy-hill",
+        "burrow",
+        "puddles"
       ],
       "colorable": true,
       "draggable": true
     },
     "gift": {
       "settings": [
-        "snowy-hill"
+        "snowy-hill",
+        "cove",
+        "burrow",
+        "orchard",
+        "meadow",
+        "puddles",
+        "pond",
+        "forest"
       ],
       "count_max": 3,
       "colorable": true,
@@ -194,16 +304,110 @@
       "settings": [
         "snowy-hill",
         "forest",
-        "pond"
+        "pond",
+        "cove",
+        "burrow",
+        "orchard",
+        "meadow",
+        "puddles"
       ],
       "count_max": 5,
       "draggable": true
     },
     "bell": {
       "settings": [
-        "snowy-hill"
+        "snowy-hill",
+        "burrow"
       ],
       "count_max": 5
+    },
+    "shell": {
+      "settings": [
+        "cove"
+      ],
+      "count_max": 5,
+      "since": "0.2.0"
+    },
+    "bucket": {
+      "settings": [
+        "cove"
+      ],
+      "draggable": true,
+      "since": "0.2.0"
+    },
+    "driftwood-pile": {
+      "settings": [
+        "cove"
+      ],
+      "hide": true,
+      "since": "0.2.0"
+    },
+    "lamp": {
+      "settings": [
+        "burrow"
+      ],
+      "draggable": true,
+      "since": "0.2.0"
+    },
+    "quilt-bed": {
+      "settings": [
+        "burrow"
+      ],
+      "hide": true,
+      "since": "0.2.0"
+    },
+    "berry": {
+      "settings": [
+        "orchard",
+        "burrow"
+      ],
+      "count_max": 5,
+      "draggable": true,
+      "since": "0.2.0"
+    },
+    "basket": {
+      "settings": [
+        "orchard"
+      ],
+      "draggable": true,
+      "since": "0.2.0"
+    },
+    "kite": {
+      "settings": [
+        "meadow"
+      ],
+      "colorable": true,
+      "draggable": true,
+      "since": "0.2.0"
+    },
+    "dandelion": {
+      "settings": [
+        "meadow"
+      ],
+      "count_max": 5,
+      "since": "0.2.0"
+    },
+    "umbrella": {
+      "settings": [
+        "puddles"
+      ],
+      "colorable": true,
+      "draggable": true,
+      "since": "0.2.0"
+    },
+    "puddle": {
+      "settings": [
+        "puddles"
+      ],
+      "count_max": 4,
+      "since": "0.2.0"
+    },
+    "boots": {
+      "settings": [
+        "puddles"
+      ],
+      "hide": true,
+      "since": "0.2.0"
     }
   },
   "friends": {
@@ -214,6 +418,18 @@
     "bo": {"name": "Bo", "animal": "bunny", "sound": "Thump-thump!", "can": [], "packs": ["public", "family"], "pronoun": "he"},
     "hazel": {"name": "Hazel", "animal": "hedgehog", "sound": "Snuffle-snuffle!", "can": [], "packs": ["public", "family"], "pronoun": "she"},
     "luna": {"name": "Luna", "animal": "wolf pup", "sound": "Awoo!", "can": [], "packs": ["public", "family"], "pronoun": "she"},
+    "dot": {"name": "Dot", "animal": "ladybird", "sound": "Bzz-zz!", "can": [], "packs": ["public", "family"], "pronoun": "she", "since": "0.2.0"},
+    "pebble": {"name": "Pebble", "animal": "mouse", "sound": "Squeak-squeak!", "can": [], "packs": ["public", "family"], "pronoun": "she", "since": "0.2.0"},
+    "otto": {"name": "Otto", "animal": "otter", "sound": "Chirrup!", "can": ["water"], "packs": ["public", "family"], "pronoun": "he", "since": "0.2.0"},
+    "ember": {"name": "Ember", "animal": "fox kit", "sound": "Yip-yip!", "can": [], "packs": ["public", "family"], "pronoun": "she", "since": "0.2.0"},
+    "nell": {"name": "Nell", "animal": "robin", "sound": "Tweet-tweedle!", "can": ["tree"], "packs": ["public", "family"], "pronoun": "she", "since": "0.2.0"},
+    "clover": {"name": "Clover", "animal": "lamb", "sound": "Baa-baa!", "can": [], "packs": ["public", "family"], "pronoun": "she", "since": "0.2.0"},
+    "bramble": {"name": "Bramble", "animal": "bear cub", "sound": "Grumble-rumble!", "can": [], "packs": ["public", "family"], "pronoun": "he", "since": "0.2.0"},
+    "skip": {"name": "Skip", "animal": "crab", "sound": "Click-clack!", "can": ["water"], "packs": ["public", "family"], "pronoun": "he", "since": "0.2.0"},
+    "gus": {"name": "Gus", "animal": "snail", "sound": "Sloosh-sloosh!", "can": [], "packs": ["public", "family"], "pronoun": "he", "since": "0.2.0"},
+    "finn": {"name": "Finn", "animal": "seal pup", "sound": "Arf-arf!", "can": ["water"], "packs": ["public", "family"], "pronoun": "he", "since": "0.2.0"},
+    "maple": {"name": "Maple", "animal": "squirrel", "sound": "Chitter-chit!", "can": ["tree"], "packs": ["public", "family"], "pronoun": "she", "since": "0.2.0"},
+    "willow": {"name": "Willow", "animal": "fawn", "sound": "Snort-snort!", "can": [], "packs": ["public", "family"], "pronoun": "she", "since": "0.2.0"},
     "matt": {"name": "Matt", "animal": "elf", "sound": "Jingle-jingle!", "can": [], "packs": ["family"], "pronoun": "he"},
     "misha": {"name": "Misha", "animal": "elf", "sound": "Jingle-jingle!", "can": [], "packs": ["family"], "pronoun": "she"}
   },

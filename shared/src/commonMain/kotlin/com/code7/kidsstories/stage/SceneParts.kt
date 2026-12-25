@@ -84,6 +84,8 @@ internal class SceneCtx(
     val snow: Boolean = false,
     /** False in goldens: nothing idles (no ray spin, no firefly float). */
     val animate: Boolean = true,
+    /** Inside a room: no night wash on it, no twinkles on its walls, friends keep their colours. */
+    val indoors: Boolean = false,
 ) {
     fun u(v: Float): Dp = unit * v
 }

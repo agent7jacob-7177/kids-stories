@@ -13,7 +13,22 @@ import kotlin.test.assertTrue
 /** Task 1984: Matt and Misha stay in the kit, but only an installed family pack that uses them shows them. */
 class LibraryTest : PlatformTestBase() {
     private val repository = ContentRepository()
-    private val publicFriends = listOf("pip", "fern", "tully", "olive", "bo", "hazel", "luna")
+    private val publicFriends =
+        listOf("pip", "fern", "tully", "olive", "bo", "hazel", "luna") +
+            listOf(
+                "dot",
+                "pebble",
+                "otto",
+                "ember",
+                "nell",
+                "clover",
+                "bramble",
+                "skip",
+                "gus",
+                "finn",
+                "maple",
+                "willow",
+            )
 
     @Test
     fun theBundledStoriesShowOnlyThePublicFriends() =
@@ -25,7 +40,7 @@ class LibraryTest : PlatformTestBase() {
                 library.kit.friends.keys
                     .toList(),
             )
-            assertEquals(7, library.kit.friends.size)
+            assertEquals(19, library.kit.friends.size)
             assertTrue(
                 library.kit.friends.values
                     .none { "public" !in it.packs },
@@ -44,7 +59,7 @@ class LibraryTest : PlatformTestBase() {
     @Test
     fun theFullKitStillHasThemForPackChecks() =
         runTest {
-            assertEquals(9, repository.kit().friends.size)
+            assertEquals(21, repository.kit().friends.size)
         }
 
     @Test

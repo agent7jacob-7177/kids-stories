@@ -131,7 +131,7 @@ fun SceneView(
         val unit = maxWidth / ArtGeometry.STAGE_W
         val unitPx = with(density) { unit.toPx() }
         SideEffect { refs.minHitUnits = with(density) { SceneConstants.HIT_MIN_DP.dp.toPx() } / unitPx }
-        val ctx = SceneCtx(unit, unitPx, look, refs, memory, pop, time, night, geo.snow, animate)
+        val ctx = SceneCtx(unit, unitPx, look, refs, memory, pop, time, night, geo.snow, animate, geo.indoors)
         val tapSlop = LocalViewConfiguration.current.touchSlop
         Box(
             Modifier
@@ -161,7 +161,7 @@ fun SceneView(
                     ) { PeekingFriendItem(it.friend, ctx) }
                 }
             }
-            tintFor(scene.time)?.let { tint ->
+            tintFor(scene.time, geo.indoors)?.let { tint ->
                 Box(Modifier.fillMaxSize().drawBehind { drawRect(tint, blendMode = BlendMode.Multiply) })
             }
             EmitLayer(scene, geo, layout, snowmanItems, ctx, celestialBliss, glowProps = glowProps)
@@ -185,7 +185,18 @@ fun SceneView(
     }
 }
 
-internal fun tintFor(time: String): Color? =
+internal fun tintFor(
+    time: String,
+    indoors: Boolean = false,
+): Color? =
+    when {
+        indoors -> null
+
+        // the art is already lamp-lit (the burrow)
+        else -> outdoorTint(time)
+    }
+
+private fun outdoorTint(time: String): Color? =
     when (time) {
         "night" -> Color(SceneConstants.TINT_NIGHT)
         "sunset" -> Color(SceneConstants.TINT_SUNSET)

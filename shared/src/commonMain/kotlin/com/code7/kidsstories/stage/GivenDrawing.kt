@@ -47,6 +47,9 @@ internal class Neck(
 )
 
 internal object FriendNecks {
+    /** The snail's neck is part of its head, so nothing is drawn again over its scarf (it goes on last). */
+    private val nothing = listOf(0f, 0f, 0f, 0f)
+
     private fun above(line: Float) = listOf(-100f, -200f, 100f, line)
 
     val ALL: Map<String, Neck> =
@@ -58,6 +61,18 @@ internal object FriendNecks {
             "olive" to Neck(0f, -66f, 100f, above(-71f), 22f, -58f),
             "hazel" to Neck(-28f, -48f, 42f, listOf(-100f, -200f, -36f, 10f), -34f, -34f, angle = 85f),
             "luna" to Neck(0f, -76f, 70f, above(-82f), 16f, -68f),
+            "otto" to Neck(-2f, -80f, 76f, above(-86f), 16f, -72f),
+            "skip" to Neck(0f, -45f, 92f, above(-51f), 22f, -40f),
+            "finn" to Neck(0f, -80f, 76f, above(-86f), 20f, -72f),
+            "pebble" to Neck(0f, -69f, 60f, above(-75f), 14f, -62f),
+            "dot" to Neck(0f, -71f, 70f, above(-77f), 16f, -63f),
+            "nell" to Neck(0f, -72f, 70f, above(-78f), 18f, -64f),
+            "maple" to Neck(-8f, -76f, 62f, above(-82f), 8f, -68f),
+            "clover" to Neck(0f, -73f, 68f, above(-79f), 16f, -65f),
+            "ember" to Neck(0f, -78f, 62f, above(-84f), 16f, -70f),
+            "gus" to Neck(47f, -48f, 48f, nothing, 60f, -42f),
+            "bramble" to Neck(0f, -80f, 84f, above(-86f), 22f, -72f),
+            "willow" to Neck(0f, -76f, 44f, above(-82f), 10f, -68f),
             "matt" to Neck(0f, -92f, 66f, above(-98f), 16f, -82f),
             "misha" to Neck(0f, -92f, 62f, above(-98f), 16f, -82f),
         )

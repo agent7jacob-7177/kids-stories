@@ -119,7 +119,7 @@ internal fun PeekingFriendItem(
     val box = ArtGeometry.FRIEND_VIEW_BOX
     val footFrac = -box[1] / box[3]
     val painter = painterResource(Art.friend(f.id, f.pose))
-    val nightFilter = remember(ctx.night) { if (ctx.night) nightFriendFilter() else null }
+    val nightFilter = remember(ctx.night) { if (ctx.night && !ctx.indoors) nightFriendFilter() else null }
     Box(
         Modifier
             .offset(ctx.u(f.x - w / 2), ctx.u(f.y - h * footFrac))

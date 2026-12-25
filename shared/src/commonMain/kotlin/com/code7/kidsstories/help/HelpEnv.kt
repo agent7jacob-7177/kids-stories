@@ -22,6 +22,7 @@ internal fun HelpEnv.refOf(target: String): TargetRef =
     if (target in kit.friends) TargetRef.Friend(target) else TargetRef.Prop(target, 0)
 
 /** The sound of each friend's own voice (player.js `SFX.voice`); a friend the kit adds later gets a boing. */
+@Suppress("CyclomaticComplexMethod") // one line per friend
 internal fun friendVoice(id: String): Sfx =
     when (id) {
         "pip" -> Sfx.VOICE_PIP
@@ -31,6 +32,18 @@ internal fun friendVoice(id: String): Sfx =
         "bo" -> Sfx.VOICE_BO
         "hazel" -> Sfx.VOICE_HAZEL
         "luna" -> Sfx.VOICE_LUNA
+        "dot" -> Sfx.VOICE_DOT
+        "pebble" -> Sfx.VOICE_PEBBLE
+        "otto" -> Sfx.VOICE_OTTO
+        "ember" -> Sfx.VOICE_EMBER
+        "nell" -> Sfx.VOICE_NELL
+        "clover" -> Sfx.VOICE_CLOVER
+        "bramble" -> Sfx.VOICE_BRAMBLE
+        "skip" -> Sfx.VOICE_SKIP
+        "gus" -> Sfx.VOICE_GUS
+        "finn" -> Sfx.VOICE_FINN
+        "maple" -> Sfx.VOICE_MAPLE
+        "willow" -> Sfx.VOICE_WILLOW
         "matt" -> Sfx.VOICE_MATT
         "misha" -> Sfx.VOICE_MISHA
         else -> Sfx.BOING
@@ -41,9 +54,10 @@ internal fun propSound(kind: String): Sfx =
     when (kind) {
         "bell" -> Sfx.JINGLE
         "cookie" -> Sfx.CRUNCH
-        "apple" -> Sfx.POP
-        "stone", "lily-pad" -> Sfx.SPLASH
-        "gift", "star", "lantern", "firefly" -> Sfx.SPARKLE
+        "apple", "berry" -> Sfx.POP
+        "stone", "lily-pad", "puddle" -> Sfx.SPLASH
+        "gift", "star", "lantern", "firefly", "shell", "lamp" -> Sfx.SPARKLE
+        "kite" -> Sfx.WHOOSH
         else -> Sfx.BOING
     }
 

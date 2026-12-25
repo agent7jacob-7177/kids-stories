@@ -1,0 +1,428 @@
+{
+  "format": "kids-stories/0.2",
+  "id": "orchard-fixture",
+  "title": "Maple in the Berry Orchard",
+  "pack": "public",
+  "mode": "day",
+  "setting": "orchard",
+  "theme": "A test story for the orchard setting (task 1968): it plays its friends and things.",
+  "refrain": "Berries for friends!",
+  "cast": [
+    "maple",
+    "nell",
+    "dot",
+    "bramble"
+  ],
+  "start": "p1",
+  "pages": [
+    {
+      "id": "p1",
+      "scene": {
+        "setting": "orchard",
+        "time": "day",
+        "friends": [
+          {
+            "who": "maple",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "dot",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "nell",
+            "spot": "tree",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "basket",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Maple, Dot and Nell are in the orchard. Berries for friends!",
+      "help": {
+        "type": "say",
+        "target": "maple",
+        "line": "Chitter-chit!",
+        "prompt": "Can you tap Maple to hear her?",
+        "after": "Maple swishes her tail."
+      },
+      "next": "p2"
+    },
+    {
+      "id": "p2",
+      "scene": {
+        "setting": "orchard",
+        "time": "day",
+        "friends": [
+          {
+            "who": "maple",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "dot",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "nell",
+            "spot": "tree",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "apple",
+            "count": 4
+          },
+          {
+            "kind": "basket",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Four red apples hang in the tree.",
+      "help": {
+        "type": "count",
+        "kind": "apple",
+        "n": 4,
+        "prompt": "Can you count the apples?",
+        "after": "One, two, three, four apples!"
+      },
+      "next": "p3"
+    },
+    {
+      "id": "p3",
+      "scene": {
+        "setting": "orchard",
+        "time": "day",
+        "friends": [
+          {
+            "who": "maple",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "dot",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "nell",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "berry",
+            "count": 3
+          },
+          {
+            "kind": "basket",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Maple wants to fill the basket.",
+      "help": {
+        "type": "choose",
+        "options": [
+          {
+            "who": "nell",
+            "label": "Nell the robin",
+            "next": "p4a"
+          },
+          {
+            "who": "dot",
+            "label": "Dot the ladybird",
+            "next": "p4b"
+          }
+        ],
+        "prompt": "Who helps Maple pick?"
+      }
+    },
+    {
+      "id": "p4a",
+      "scene": {
+        "setting": "orchard",
+        "time": "day",
+        "friends": [
+          {
+            "who": "maple",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "nell",
+            "spot": "tree",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "berry",
+            "count": 3
+          },
+          {
+            "kind": "basket",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Nell hops along the branch. Nell said...",
+      "help": {
+        "type": "say",
+        "target": "nell",
+        "line": "Tweet-tweedle!",
+        "prompt": "Can you tap Nell to hear her?",
+        "after": "Nell flaps her wings. Berries for friends!"
+      },
+      "next": "p5"
+    },
+    {
+      "id": "p4b",
+      "scene": {
+        "setting": "orchard",
+        "time": "day",
+        "friends": [
+          {
+            "who": "maple",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "dot",
+            "spot": "middle",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "berry",
+            "count": 3
+          },
+          {
+            "kind": "basket",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Dot opens her wings. Dot said...",
+      "help": {
+        "type": "say",
+        "target": "dot",
+        "line": "Bzz-zz!",
+        "prompt": "Can you tap Dot to hear her?",
+        "after": "Dot buzzes by. Berries for friends!"
+      },
+      "next": "p5"
+    },
+    {
+      "id": "p5",
+      "scene": {
+        "setting": "orchard",
+        "time": "day",
+        "friends": [
+          {
+            "who": "maple",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "dot",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "bramble",
+            "spot": "hidden",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "leaf-pile",
+            "count": 1
+          }
+        ]
+      },
+      "text": "The leaf pile is wiggling!",
+      "help": {
+        "type": "find",
+        "target": "bramble",
+        "hide_in": "leaf-pile",
+        "prompt": "Can you find who is hiding?",
+        "after": "It is Bramble the bear cub!"
+      },
+      "next": "p6"
+    },
+    {
+      "id": "p6",
+      "scene": {
+        "setting": "orchard",
+        "time": "sunset",
+        "friends": [
+          {
+            "who": "maple",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "dot",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "bramble",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "berry",
+            "count": 3
+          },
+          {
+            "kind": "basket",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Bramble is hungry. Berries for friends!",
+      "help": {
+        "type": "drag",
+        "item": "berry",
+        "to": "bramble",
+        "prompt": "Can you give Bramble a berry?",
+        "after": "Bramble says thank you with a big smile."
+      },
+      "next": "p7"
+    },
+    {
+      "id": "p7",
+      "scene": {
+        "setting": "orchard",
+        "time": "sunset",
+        "friends": [
+          {
+            "who": "maple",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "dot",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "bramble",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "gift",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Maple has a present for a friend.",
+      "help": {
+        "type": "choose",
+        "options": [
+          {
+            "who": "dot",
+            "label": "Dot the ladybird",
+            "next": "p8a"
+          },
+          {
+            "who": "nell",
+            "label": "Nell the robin",
+            "next": "p8b"
+          }
+        ],
+        "prompt": "Who gets the present?"
+      }
+    },
+    {
+      "id": "p8a",
+      "scene": {
+        "setting": "orchard",
+        "time": "sunset",
+        "friends": [
+          {
+            "who": "maple",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "dot",
+            "spot": "middle",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "gift",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Dot gets the present. Berries for friends!",
+      "help": {
+        "type": "color",
+        "target": "gift",
+        "options": [
+          "red",
+          "purple",
+          "yellow"
+        ],
+        "prompt": "What color should the gift be?",
+        "after": "A {color} present for Dot. Bye bye!"
+      },
+      "end": true
+    },
+    {
+      "id": "p8b",
+      "scene": {
+        "setting": "orchard",
+        "time": "sunset",
+        "friends": [
+          {
+            "who": "maple",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "nell",
+            "spot": "tree",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "berry",
+            "count": 2
+          }
+        ]
+      },
+      "text": "Maple gives Nell a berry. Berries for friends!",
+      "help": {
+        "type": "rub",
+        "target": "maple",
+        "prompt": "Can you pat Maple goodbye?",
+        "after": "Maple waves. Bye bye!"
+      },
+      "end": true
+    }
+  ]
+}

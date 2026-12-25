@@ -31,11 +31,11 @@ def test_plan_keeps_the_asked_bedtime_share():
 
 
 def test_plan_spreads_and_stays_public():
-    briefs = plan_batch.plan(KIT, existing(), 12, 1)
-    assert Counter(b["mode"] for b in briefs) == {"day": 6, "bedtime": 6}
+    briefs = plan_batch.plan(KIT, existing(), 24, 1)
+    assert Counter(b["mode"] for b in briefs) == {"day": 12, "bedtime": 12}
     assert {b["setting"] for b in briefs} == set(KIT["settings"])
     assert len({b["theme_key"] for b in briefs}) >= 9
-    assert len({b["id"] for b in briefs}) == 12
+    assert len({b["id"] for b in briefs}) == 24
     assert {f for b in briefs for f in b["cast"]} == {f for f, d in KIT["friends"].items() if "public" in d["packs"]}
     for b in briefs:
         assert b["pack"] == "public" and "{child}" not in json.dumps(b)

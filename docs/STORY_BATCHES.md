@@ -37,6 +37,29 @@ python3 tools/review_server.py --bind 127.0.0.1 --stories $B/edited --batch <bat
 python3 tools/edit_batch.py report $B
 ```
 
+## Story ideas from the family
+A parent writes the idea as a note on the project's page in Task Desk ("a story about the first snow day"). The app
+sends nothing: a note is the only way in. Whoever handles the note does this:
+
+1. **Public or family?** Family when the note says so, or when the idea names or describes a real person, place, school
+   or family event. When unsure, family: a public brief is in this repository for good. The script refuses a public
+   brief for the private names it knows, but it cannot recognize other private details.
+2. **Make the brief** (free, local model):
+
+   ```
+   python3 tools/note_brief.py NOTE --pack public                            # writes tools/briefs/<id>.json
+   python3 tools/note_brief.py NOTE --pack family --out-dir PRIVATE_FOLDER   # refuses a folder in this repository
+   ```
+
+3. **Read it.** It must keep the point of the idea and hold nothing private. To change it, edit the file, or delete it
+   and run the script again. The note's text is not copied, but the model may reuse some of its words. `request` is the
+   note's number.
+4. **Public:** commit the brief (branch, PR). `plan_batch.py` puts every requested brief that no batch holds yet at the
+   front of the next batch, and it counts towards `--count`.
+   **Family:** commit it in the private repository. Draft it with `tools/draft_story.py`, with `--out` in the private
+   repository too, then build the family pack (`docs/PACK_FORMAT.md`, section 12.6).
+5. **Close the note** with the story's id and the batch or pack it goes into.
+
 ## Step notes
 **Plan.** The same seed, count and stories on disk give the same briefs. The planner reads every story and brief
 under `stories/` except the batch itself, and prefers the theme, setting, hero and cast least like them. A batch is

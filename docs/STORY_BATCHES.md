@@ -115,3 +115,4 @@ What the person who read them still had to fix, and what now prevents it:
 | Apples "all around" in the words, but on the tree in the picture (apples always hang on the pond's tree) | look for it on the storyboard |
 | A blanket missing for two pages; a friend gone without a word | look for it on the storyboard |
 | A scarf or present that was given lies on the ground again on the next page | app change, its own task |
+| On a sideways phone (640 or 800 x 360) a long page text wraps to three lines, and the taller card covers the lowest things in the picture: `olive-picnic` p8a (103 characters, in the published pack v1) hides part of its three cookies | open (task 2288). `WindowSizeScreenshotTest` checks every setting's places against a card of up to two lines only. Other pages of the pack have 101 to 109 characters and are not measured yet |

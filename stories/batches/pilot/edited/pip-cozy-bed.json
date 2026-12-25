@@ -120,7 +120,7 @@
      }
     ]
    },
-   "text": "Making a bed is a big job for one duckling. Fern is good at hunting, and Olive is good at fluffing.",
+   "text": "Making a bed is hard for one duckling. Fern is good at hunting, and Olive is good at fluffing.",
    "help": {
     "type": "choose",
     "prompt": "Should Fern hunt, or should Olive fluff?",
@@ -262,7 +262,7 @@
      }
     ]
    },
-   "text": "Pip pats the leaves flat and feels a happy quack coming. Soft leaves, soft bed, for a sleepy head.",
+   "text": "Pip pats the leaves flat and feels a quack coming. Soft leaves, soft bed, for a sleepy head.",
    "help": {
     "type": "say",
     "target": "pip",
@@ -427,7 +427,7 @@
      }
     ]
    },
-   "text": "Fern hops into the bed beside Pip and gives a big, slow yawn. Soft leaves, soft bed, for a sleepy head.",
+   "text": "Fern hops into bed beside Pip with a big, slow yawn. Soft leaves, soft bed, for a sleepy head.",
    "help": {
     "type": "rub",
     "target": "fern",

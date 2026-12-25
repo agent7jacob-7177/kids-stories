@@ -53,7 +53,7 @@ One JSON object per story, `stories/<pack>/<id>.json`.
   `pose`: `happy`, `sleepy` or `worried`.
 - `props`: kit props allowed in the setting (and time), each kind once, with `count` up to the kit's `count_max`.
   The player lays them out in the setting's zones (apples in the tree, stones in the pond, stars in the sky).
-- `text`: 1-2 sentences, at most 30 words. `help.prompt`: one question, at most 14 words, ends with `?`.
+- `text`: 1-2 sentences, at most 30 words, at most 97 characters. `help.prompt`: one question, at most 14 words, ends with `?`.
   `help.after`: one sentence, at most 16 words (not used on choose pages).
 - `{child}` is replaced by the child's name on the device. Family pack only.
 - A page has `next`, or `"end": true`. Choose pages have neither; their options carry `next`.

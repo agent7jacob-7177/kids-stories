@@ -292,7 +292,7 @@
      }
     ]
    },
-   "text": "Night is here, and sleepy Olive has a soft hoot for the sky. Olive counts the stars to say good night.",
+   "text": "Night is here, and Olive has a soft hoot for the sky. Olive counts the stars to say good night.",
    "help": {
     "type": "say",
     "target": "olive",

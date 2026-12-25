@@ -110,7 +110,7 @@
      }
     ]
    },
-   "text": "The snow is too heavy for one little bunny. Bo takes a brave breath and gets ready to ask for help.",
+   "text": "The snow is too heavy for one bunny. Bo takes a brave breath and gets ready to ask for help.",
    "help": {
     "type": "choose",
     "prompt": "Who should Bo ask first, Luna or Hazel?",
@@ -204,7 +204,7 @@
      }
     ]
    },
-   "text": "Bo asks Hazel, \"Will you help me?\" Hazel says yes, but first her chilly little nose needs warming up.",
+   "text": "Bo asks Hazel, \"Will you help me?\" Hazel says yes, but first her chilly nose needs warming up.",
    "help": {
     "type": "rub",
     "target": "hazel",

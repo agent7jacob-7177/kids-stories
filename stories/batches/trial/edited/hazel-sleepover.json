@@ -34,7 +34,7 @@
      }
     ]
    },
-   "text": "The sun is setting. Tonight is Hazel's very first sleepover. Snug and safe, with friends close by.",
+   "text": "The sun is setting. Tonight is Hazel's first sleepover. Snug and safe, with friends close by.",
    "help": {
     "type": "rub",
     "target": "blanket",
@@ -213,7 +213,7 @@
      }
     ]
    },
-   "text": "Time for a little game! Hazel wiggles down into the leaf pile. Snug and safe, with friends close by.",
+   "text": "Time for a little game! Hazel wiggles into the leaf pile. Snug and safe, with friends close by.",
    "help": {
     "type": "find",
     "target": "hazel",
@@ -461,7 +461,7 @@
      }
     ]
    },
-   "text": "Hazel is not shy anymore. Her eyes close as Olive hoots softly. Snug and safe, with friends close by.",
+   "text": "Hazel is not shy now. Her eyes close as Olive hoots softly. Snug and safe, with friends close by.",
    "help": {
     "type": "rub",
     "target": "hazel",
@@ -516,7 +516,7 @@
      }
     ]
    },
-   "text": "Hazel is not shy anymore. She snuggles down with a sleepy yawn. Snug and safe, with friends close by.",
+   "text": "Hazel is not shy now. She snuggles down with a sleepy yawn. Snug and safe, with friends close by.",
    "help": {
     "type": "rub",
     "target": "hazel",

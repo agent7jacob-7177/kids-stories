@@ -167,6 +167,15 @@ def test_wording_errors_do_not_hide_the_refrain_rule():
     assert any("{color}" in e for e in found) and any("max 4" in e for e in found)
 
 
+def test_page_text_over_97_characters_fails():
+    s = copy.deepcopy(GOOD)
+    p1 = next(p for p in s["pages"] if p["id"] == "p1")
+    p1["text"] = (p1["text"] + " " + "la " * 40)[:96] + "a"
+    assert len(p1["text"]) == 97 and not any("characters (max 97)" in e for e in errs(s))
+    p1["text"] += "a"
+    assert any("page p1: text has 98 characters (max 97)" in e for e in errs(s))
+
+
 # ── Rule 4: page text names help target or hiding place ──────────────
 
 def test_page_text_names_help_target_passes():

@@ -80,7 +80,7 @@
      }
     ]
    },
-   "text": "Pip and Tully want to help Fern get sleepy. Pip knows how to get cozy, and Tully knows how to get calm.",
+   "text": "Pip and Tully want to help Fern get sleepy. Pip knows how to be cozy, and Tully how to be calm.",
    "help": {
     "type": "choose",
     "prompt": "Should Pip or Tully help Fern first?",
@@ -237,7 +237,7 @@
      }
     ]
    },
-   "text": "Night is here, and Pip is tucked in the bush for one last quiet game. Soft and slow, the day is done.",
+   "text": "Pip is tucked in the bush for one last quiet game. Soft and slow, the day is done.",
    "help": {
     "type": "find",
     "target": "pip",

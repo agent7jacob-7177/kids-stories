@@ -55,7 +55,7 @@ WRITING RULES
 - A gentle problem and a warm, happy ending on every path. Both options of every choice are good; no wrong choices.
 - Nothing scary or dangerous, no villains, nobody gets hurt, no brands or TV characters. Avoid the words scared,
   scary, bad, hurt, fight, monster, dead.
-- text: 1-2 sentences, at most 30 words. prompt: one question to the child, at most 14 words, ending with "?".
+- text: 1-2 sentences, at most 30 words and 97 characters. prompt: one question to the child, at most 14 words, ending with "?".
   after: one sentence, at most 16 words, saying what happened.
   EVERY prompt ends with "?", for every help type: "Can you drag the flower to Pip?", never "Drag the flower."
 - For find: the hidden friend's entry in scene.friends on THAT page has "spot": "hidden".

@@ -1,0 +1,61 @@
+{
+ "brief": "skip-little-band.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 128,
+   "usage": {
+    "completion_tokens": 12001,
+    "prompt_tokens": 4178,
+    "total_tokens": 16179,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p2: prop flower not available in cove",
+    "page p3: prop flower not available in cove",
+    "page p4a: prop flower not available in cove",
+    "page p4b: prop flower not available in cove",
+    "page p5: prop flower not available in cove",
+    "page p6: prop flower not available in cove",
+    "page p7a: prop flower not available in cove",
+    "page p7b: prop flower not available in cove",
+    "page p8a: prop flower not available in cove",
+    "page p8b: prop flower not available in cove"
+   ],
+   "warnings": [
+    "page p8a: page text does not name the help target or its hiding place",
+    "page p8b: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 78,
+   "usage": {
+    "completion_tokens": 7095,
+    "prompt_tokens": 7729,
+    "total_tokens": 14824,
+    "prompt_tokens_details": {
+     "cached_tokens": 4174
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p8a: page text does not name the help target or its hiding place",
+    "page p8b: page text does not name the help target or its hiding place",
+    "same help type 'tap' twice in a row (at p8a)",
+    "same help type 'tap' twice in a row (at p8a)"
+   ]
+  }
+ ],
+ "carried": [
+  "p4a: fern",
+  "p4b: finn"
+ ],
+ "result": "ok",
+ "total_seconds": 205
+}

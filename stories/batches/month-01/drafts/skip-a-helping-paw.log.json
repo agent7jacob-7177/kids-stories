@@ -1,0 +1,74 @@
+{
+ "brief": "skip-a-helping-paw.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 171,
+   "usage": {
+    "completion_tokens": 15411,
+    "prompt_tokens": 4189,
+    "total_tokens": 19600,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p5b: dot cannot be in the water",
+    "page p7: drag item 'stone' must be a draggable prop on the page"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 82,
+   "usage": {
+    "completion_tokens": 7563,
+    "prompt_tokens": 6892,
+    "total_tokens": 14455,
+    "prompt_tokens_details": {
+     "cached_tokens": 4185
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "carried": [
+  "p2: otto",
+  "p2: dot",
+  "p3: otto",
+  "p3: dot",
+  "p3: driftwood-pile",
+  "p4: driftwood-pile",
+  "p5a: dot",
+  "p5a: driftwood-pile",
+  "p5b: otto",
+  "p5b: driftwood-pile",
+  "p6: otto",
+  "p6: dot",
+  "p6: driftwood-pile",
+  "p7: otto",
+  "p7: dot",
+  "p7: driftwood-pile",
+  "p8: otto",
+  "p8: dot",
+  "p8: stone",
+  "p8: driftwood-pile",
+  "p9: otto",
+  "p9: dot",
+  "p9: stone",
+  "p9: driftwood-pile",
+  "p10a: otto",
+  "p10a: dot",
+  "p10a: stone",
+  "p10a: driftwood-pile",
+  "p10b: dot",
+  "p10b: stone",
+  "p10b: driftwood-pile"
+ ],
+ "result": "ok",
+ "total_seconds": 253
+}

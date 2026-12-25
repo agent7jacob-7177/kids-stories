@@ -1,0 +1,33 @@
+{
+ "id": "clover-counting-walk",
+ "pack": "public",
+ "mode": "day",
+ "setting": "meadow",
+ "season": "spring",
+ "theme_key": "counting-walk",
+ "theme": "Noticing small things is fun.",
+ "hero": "clover",
+ "cast": [
+  "clover",
+  "pebble",
+  "nell",
+  "bramble"
+ ],
+ "premise": "Clover goes for a slow walk and finds something to count at every stop. It is spring. Friends: Clover the lamb (she), Pebble the mouse (she), Nell the robin (she), Bramble the bear cub (he). Every page is at day.",
+ "help_types": [
+  "find",
+  "color",
+  "drag",
+  "rub",
+  "count"
+ ],
+ "choices": [
+  "First choice: who helps Clover first, Pebble or Nell. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Clover at the end, Bramble or Pebble. Each one brings a different ending."
+ ],
+ "props": [
+  "dandelion",
+  "flower"
+ ],
+ "ideas": "Use these help types besides the two choices: find, color, drag, rub, count. Things that fit: dandelion, flower. Hiding places here: bush. Write American English."
+}

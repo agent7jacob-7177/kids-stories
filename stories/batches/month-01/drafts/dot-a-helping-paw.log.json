@@ -1,0 +1,29 @@
+{
+ "brief": "dot-a-helping-paw.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 172,
+   "usage": {
+    "completion_tokens": 15921,
+    "prompt_tokens": 4191,
+    "total_tokens": 20112,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "same help type 'tap' twice in a row (at p8a)",
+    "same help type 'rub' twice in a row (at p8b)",
+    "same help type 'tap' twice in a row (at p8a)",
+    "same help type 'rub' twice in a row (at p8b)"
+   ]
+  }
+ ],
+ "carried": [],
+ "result": "ok",
+ "total_seconds": 172
+}

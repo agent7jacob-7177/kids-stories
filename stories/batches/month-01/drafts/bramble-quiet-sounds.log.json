@@ -1,0 +1,74 @@
+{
+ "brief": "bramble-quiet-sounds.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 174,
+   "usage": {
+    "completion_tokens": 16000,
+    "prompt_tokens": 4218,
+    "total_tokens": 20218,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "length",
+   "errors": [
+    "not valid JSON: Expecting value: line 1 column 1 (char 0)"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 133,
+   "usage": {
+    "completion_tokens": 12405,
+    "prompt_tokens": 4281,
+    "total_tokens": 16686,
+    "prompt_tokens_details": {
+     "cached_tokens": 4214
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4b: drag item 'bell' must be a draggable prop on the page",
+    "page p5: color target 'quilt-bed' must be a colourable prop on the page"
+   ],
+   "warnings": [
+    "page p2: page text does not name the help target or its hiding place",
+    "page p7a: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair2",
+   "seconds": 67,
+   "usage": {
+    "completion_tokens": 6169,
+    "prompt_tokens": 6414,
+    "total_tokens": 12583,
+    "prompt_tokens_details": {
+     "cached_tokens": 4277
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p2: page text does not name the help target or its hiding place",
+    "page p7a: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p4a: pebble",
+  "p4b: nell",
+  "p5: nell",
+  "p5: pebble",
+  "p6: pebble",
+  "p7a: nell",
+  "p7a: pebble",
+  "p7b: ember",
+  "p7b: pebble"
+ ],
+ "result": "ok",
+ "total_seconds": 373
+}

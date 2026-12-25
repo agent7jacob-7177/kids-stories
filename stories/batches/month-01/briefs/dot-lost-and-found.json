@@ -1,0 +1,33 @@
+{
+ "id": "dot-lost-and-found",
+ "pack": "public",
+ "mode": "day",
+ "setting": "meadow",
+ "season": "spring",
+ "theme_key": "something-lost",
+ "theme": "Looking carefully, together, finds things.",
+ "hero": "dot",
+ "cast": [
+  "dot",
+  "bramble",
+  "pebble",
+  "gus"
+ ],
+ "premise": "Dot cannot find a favorite thing, and friends help look in one place after another. It is spring. Friends: Dot the ladybug (she), Bramble the bear cub (he), Pebble the mouse (she), Gus the snail (he). Every page is at day.",
+ "help_types": [
+  "count",
+  "drag",
+  "find",
+  "color",
+  "tap"
+ ],
+ "choices": [
+  "First choice: who helps Dot first, Bramble or Pebble. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Dot at the end, Gus or Bramble. Each one brings a different ending."
+ ],
+ "props": [
+  "bush",
+  "dandelion"
+ ],
+ "ideas": "Use these help types besides the two choices: count, drag, find, color, tap. Things that fit: bush, dandelion. Hiding places here: bush. Write American English."
+}

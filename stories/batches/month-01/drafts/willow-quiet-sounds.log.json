@@ -1,0 +1,48 @@
+{
+ "brief": "willow-quiet-sounds.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 109,
+   "usage": {
+    "completion_tokens": 10245,
+    "prompt_tokens": 4211,
+    "total_tokens": 14456,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4a: drag item 'bell' must be a draggable prop on the page",
+    "page p5: color target 'bell' must be a colourable prop on the page"
+   ],
+   "warnings": [
+    "page p8a: page text does not name the help target or its hiding place",
+    "page p8b: pronoun 'her' does not fit bramble: check who it means"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 111,
+   "usage": {
+    "completion_tokens": 8448,
+    "prompt_tokens": 6960,
+    "total_tokens": 15408,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p8a: page text does not name the help target or its hiding place",
+    "page p8b: pronoun 'her' does not fit bramble: check who it means"
+   ]
+  }
+ ],
+ "carried": [],
+ "result": "ok",
+ "total_seconds": 220
+}

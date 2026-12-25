@@ -1,0 +1,65 @@
+{
+ "brief": "clover-counting-walk.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 126,
+   "usage": {
+    "completion_tokens": 11834,
+    "prompt_tokens": 4208,
+    "total_tokens": 16042,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p2: nell spot 'tree' not in ['left', 'middle', 'right', 'hilltop', 'hidden']",
+    "page p3b: nell spot 'tree' not in ['left', 'middle', 'right', 'hilltop', 'hidden']"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 65,
+   "usage": {
+    "completion_tokens": 6058,
+    "prompt_tokens": 6629,
+    "total_tokens": 12687,
+    "prompt_tokens_details": {
+     "cached_tokens": 4204
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "refrain appears 1x on path ending p7a (aim for 3)",
+    "refrain appears 1x on path ending p7b (aim for 3)",
+    "refrain appears 1x on path ending p7a (aim for 3)",
+    "refrain appears 1x on path ending p7b (aim for 3)"
+   ]
+  }
+ ],
+ "carried": [
+  "p3a: nell",
+  "p3b: pebble",
+  "p4: nell",
+  "p5: nell",
+  "p5: bush",
+  "p6a: pebble",
+  "p6a: nell",
+  "p6a: bush",
+  "p6b: bramble",
+  "p6b: nell",
+  "p6b: gift",
+  "p7a: pebble",
+  "p7a: nell",
+  "p7a: bush",
+  "p7b: bramble",
+  "p7b: nell",
+  "p7b: gift"
+ ],
+ "result": "ok",
+ "total_seconds": 191
+}

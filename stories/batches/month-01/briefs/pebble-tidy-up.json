@@ -1,0 +1,33 @@
+{
+ "id": "pebble-tidy-up",
+ "pack": "public",
+ "mode": "day",
+ "setting": "meadow",
+ "season": "spring",
+ "theme_key": "tidy-up",
+ "theme": "Putting things back together is a game.",
+ "hero": "pebble",
+ "cast": [
+  "pebble",
+  "otto",
+  "nell",
+  "willow"
+ ],
+ "premise": "The wind blew Pebble's things about, and friends help put each one back. It is spring. Friends: Pebble the mouse (she), Otto the otter (he), Nell the robin (she), Willow the fawn (she). Every page is at day.",
+ "help_types": [
+  "tap",
+  "color",
+  "find",
+  "count",
+  "say"
+ ],
+ "choices": [
+  "First choice: who helps Pebble first, Otto or Nell. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Pebble at the end, Willow or Otto. Each one brings a different ending."
+ ],
+ "props": [
+  "flower",
+  "kite"
+ ],
+ "ideas": "Use these help types besides the two choices: tap, color, find, count, say. Things that fit: flower, kite. Hiding places here: bush. Write American English."
+}

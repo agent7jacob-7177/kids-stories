@@ -1,0 +1,55 @@
+{
+ "brief": "maple-picnic.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 108,
+   "usage": {
+    "completion_tokens": 10168,
+    "prompt_tokens": 4184,
+    "total_tokens": 14352,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4b: rub target 'cookie' must be a visible friend or a single prop on the page",
+    "page p6: rub target 'cookie' must be a visible friend or a single prop on the page",
+    "page p7: prop basket not available in meadow",
+    "page p8: prop basket not available in meadow",
+    "page p9a: prop basket not available in meadow",
+    "page p9b: prop basket not available in meadow"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 147,
+   "usage": {
+    "completion_tokens": 13197,
+    "prompt_tokens": 7306,
+    "total_tokens": 20503,
+    "prompt_tokens_details": {
+     "cached_tokens": 4180
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p4b: pronoun 'she' does not fit tully: check who it means",
+    "page p6: pronoun 'she' does not fit tully: check who it means"
+   ]
+  }
+ ],
+ "carried": [
+  "p4a: tully",
+  "p4b: fern",
+  "p9a: fern",
+  "p9a: tully",
+  "p9b: tully"
+ ],
+ "result": "ok",
+ "total_seconds": 255
+}

@@ -1,0 +1,576 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "hazel-first-snow-day",
+ "title": "Hazel's First Snow Day",
+ "pack": "public",
+ "mode": "day",
+ "setting": "snowy-hill",
+ "theme": "Something new can be fun when friends show you how.",
+ "refrain": "New things are fun with friends.",
+ "cast": [
+  "hazel",
+  "bo",
+  "clover",
+  "maple"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Hazel sees the snow. New things are fun with friends.",
+   "help": {
+    "type": "tap",
+    "target": "snowman",
+    "prompt": "Can you tap the snowman?",
+    "after": "Hazel taps the snowman."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Bo and Clover want to play.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Hazel first?",
+    "options": [
+     {
+      "who": "bo",
+      "label": "Bo the bunny",
+      "next": "p3a"
+     },
+     {
+      "who": "clover",
+      "label": "Clover the lamb",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Bo hops to the snowman.",
+   "help": {
+    "type": "say",
+    "target": "bo",
+    "line": "Thump-thump!",
+    "prompt": "Can you tap Bo to hear his snowy thump?",
+    "after": "'Thump-thump!' goes Bo, and Hazel laughs to hear it."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Clover sees the gift.",
+   "help": {
+    "type": "drag",
+    "item": "gift",
+    "to": "hazel",
+    "prompt": "Can you drag the gift?",
+    "after": "Clover drags the gift."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Bo and Clover play with Hazel.",
+   "help": {
+    "type": "count",
+    "kind": "cookie",
+    "n": 3,
+    "prompt": "Can you count the cookies?",
+    "after": "Hazel counts three cookies."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Hazel puts on a scarf. New things are fun with friends.",
+   "help": {
+    "type": "color",
+    "target": "scarf",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "What color is the scarf?",
+    "after": "A {color} scarf, warm and cozy!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Maple and Bo want to join too.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins Hazel?",
+    "options": [
+     {
+      "who": "maple",
+      "label": "Maple the squirrel",
+      "next": "p7a"
+     },
+     {
+      "who": "bo",
+      "label": "Bo the bunny",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Maple brings more cookies.",
+   "help": {
+    "type": "count",
+    "kind": "cookie",
+    "n": 4,
+    "prompt": "How many cookies can you count now?",
+    "after": "One, two, three, four yummy cookies!"
+   },
+   "next": "p8a"
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Bo rubs the snowman.",
+   "help": {
+    "type": "rub",
+    "target": "snowman",
+    "prompt": "Can you rub the snowman?",
+    "after": "Bo rubs the snowman."
+   },
+   "next": "p8b"
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Maple gives Hazel a cookie. New things are fun with friends.",
+   "help": {
+    "type": "tap",
+    "target": "hazel",
+    "prompt": "Can you tap Hazel?",
+    "after": "Hazel feels a happy tap."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Bo gives Hazel a cookie. New things are fun with friends.",
+   "help": {
+    "type": "tap",
+    "target": "bo",
+    "prompt": "Can you tap Bo?",
+    "after": "Bo feels a happy tap."
+   },
+   "end": true
+  }
+ ]
+}

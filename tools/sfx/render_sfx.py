@@ -42,7 +42,7 @@ RECIPES: dict[str, str] = {
     "voice_bo": "SFX.voice.bo(): two sine thumps 110->55 Hz with lowpass noise (t=0/0.18s, peak=0.5)",
     "voice_hazel": "SFX.voice.hazel(): four bandpass noise bursts at 2200 Hz (Q=2, t=0/0.12/0.24/0.36s)",
     "voice_luna": "SFX.voice.luna(): two triangle sweeps 480->820 and 820->560 Hz (vibrato 10 Hz at 6 Hz, lowpass 2000 Hz)",
-    "voice_dot": "SFX.voice.dot(): a soft ladybird buzz, two small ones",
+    "voice_dot": "SFX.voice.dot(): a soft ladybug buzz, two small ones",
     "voice_pebble": "SFX.voice.pebble(): two tiny mouse squeaks",
     "voice_otto": "SFX.voice.otto(): two rising otter chirps",
     "voice_ember": "SFX.voice.ember(): two small fox-kit yips",

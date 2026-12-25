@@ -1,0 +1,32 @@
+{
+ "id": "pip-star-count",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "forest",
+ "season": "autumn",
+ "theme_key": "counting-stars",
+ "theme": "Saying good night to the sky.",
+ "hero": "pip",
+ "cast": [
+  "pip",
+  "pebble",
+  "nell",
+  "bramble"
+ ],
+ "premise": "Pip wants to say good night to the stars before sleeping. It is autumn. Friends: Pip the duckling (she), Pebble the mouse (she), Nell the robin (she), Bramble the bear cub (he). It starts at sunset and ends at night.",
+ "help_types": [
+  "rub",
+  "find",
+  "drag",
+  "color",
+  "say"
+ ],
+ "choices": [
+  "First choice: who helps Pip first, Pebble or Nell. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Pip at the end, Bramble or Pebble. Each one brings a different ending."
+ ],
+ "props": [
+  "star"
+ ],
+ "ideas": "Use these help types besides the two choices: rub, find, drag, color, say. Things that fit: star. Hiding places here: bush, leaf-pile, log. Write American English."
+}

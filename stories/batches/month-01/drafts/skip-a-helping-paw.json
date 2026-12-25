@@ -1,0 +1,578 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "skip-a-helping-paw",
+ "title": "Skip's Helping Paw",
+ "pack": "public",
+ "mode": "day",
+ "setting": "cove",
+ "theme": "It is brave to ask for help, and friends like helping.",
+ "refrain": "With a helping paw, the tower stands tall!",
+ "cast": [
+  "skip",
+  "otto",
+  "dot",
+  "ember"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip walks to the cove. He sees a shiny gift.",
+   "help": {
+    "type": "rub",
+    "target": "gift",
+    "prompt": "Can you rub the gift to wake it up?",
+    "after": "The gift wiggles a little!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip hides behind the wood. He wants to play a game.",
+   "help": {
+    "type": "find",
+    "target": "skip",
+    "hide_in": "driftwood-pile",
+    "prompt": "Can you tap the driftwood to find Skip?",
+    "after": "Skip pops out! He was hiding behind the wood."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip looks at his shell. With a helping paw, the tower stands tall!",
+   "help": {
+    "type": "say",
+    "target": "skip",
+    "line": "Click-clack!",
+    "prompt": "Can you tap Skip to hear his brave sound?",
+    "after": "Click-clack! Skip asks for help."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The day is bright and fun. Who helps Skip build his tower?",
+   "help": {
+    "type": "choose",
+    "prompt": "Can you choose who helps Skip first?",
+    "options": [
+     {
+      "who": "otto",
+      "label": "Otto the otter",
+      "next": "p5a"
+     },
+     {
+      "who": "dot",
+      "label": "Dot the ladybug",
+      "next": "p5b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5a",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto rolls up near the sand. 'Chirrup!' he says.",
+   "help": {
+    "type": "rub",
+    "target": "otto",
+    "prompt": "Can you rub Otto to say hello?",
+    "after": "Otto smiles and gives a big wave!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p5b",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot buzzes down on the sand. 'Bzz-zz!' she says.",
+   "help": {
+    "type": "rub",
+    "target": "dot",
+    "prompt": "Can you rub Dot to say hello?",
+    "after": "Dot smiles and gives a big wave!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "They need to make the tower strong. What color should the gift be?",
+   "help": {
+    "type": "color",
+    "target": "gift",
+    "options": [
+     "red",
+     "blue",
+     "yellow"
+    ],
+    "prompt": "Can you pick a color for the gift?",
+    "after": "A {color} gift, shiny and new!"
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The gift sits on the stone. With a helping paw, the tower stands tall!",
+   "help": {
+    "type": "drag",
+    "item": "gift",
+    "to": "stone",
+    "prompt": "Can you drag the gift to the stone?",
+    "after": "The gift sits on the stone, just right!"
+   },
+   "next": "p8"
+  },
+  {
+   "id": "p8",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The tower is ready. It looks so special.",
+   "help": {
+    "type": "tap",
+    "target": "skip",
+    "prompt": "Can you tap Skip to cheer for him?",
+    "after": "Skip claps his claws, click-clack, as proud as can be."
+   },
+   "next": "p9"
+  },
+  {
+   "id": "p9",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The sun begins to set. Who joins Skip at the end?",
+   "help": {
+    "type": "choose",
+    "prompt": "Can you choose who joins Skip now?",
+    "options": [
+     {
+      "who": "ember",
+      "label": "Ember the fox kit",
+      "next": "p10a"
+     },
+     {
+      "who": "otto",
+      "label": "Otto the otter",
+      "next": "p10b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p10a",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Ember brings a soft blanket. With a helping paw, the tower stands tall!",
+   "help": {
+    "type": "rub",
+    "target": "ember",
+    "prompt": "Can you rub Ember to say thank you?",
+    "after": "Ember snuggles close and smiles."
+   },
+   "end": true
+  },
+  {
+   "id": "p10b",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto brings a shiny shell. With a helping paw, the tower stands tall!",
+   "help": {
+    "type": "rub",
+    "target": "otto",
+    "prompt": "Can you rub Otto to say thank you?",
+    "after": "Otto shows his shiny shell and smiles."
+   },
+   "end": true
+  }
+ ]
+}

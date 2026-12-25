@@ -1,0 +1,445 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "bramble-quiet-sounds",
+ "title": "Bramble's Quiet Sounds",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "theme": "The little sounds at night are friends saying good night.",
+ "refrain": "The quiet night whispers, 'Good night, friend.'",
+ "cast": [
+  "bramble",
+  "nell",
+  "pebble",
+  "ember"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Bramble rests in his cozy bed. He hears a soft little sound.",
+   "help": {
+    "type": "tap",
+    "target": "bell",
+    "prompt": "Can you tap the bell to hear it?",
+    "after": "The bell goes ding-ding!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The quiet night whispers, 'Good night, friend.'",
+   "help": {
+    "type": "rub",
+    "target": "bramble",
+    "prompt": "Can you rub Bramble's soft fur?",
+    "after": "Bramble feels warm and cozy."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell and Pebble want to help. Who does Bramble want first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Bramble first, Nell or Pebble?",
+    "options": [
+     {
+      "who": "nell",
+      "label": "Nell the robin",
+      "next": "p4a"
+     },
+     {
+      "who": "pebble",
+      "label": "Pebble the mouse",
+      "next": "p4b"
+     }
+    ]
+   },
+   "next": null
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell hops near the bed. She has a secret to share.",
+   "help": {
+    "type": "find",
+    "target": "nell",
+    "hide_in": "quilt-bed",
+    "prompt": "Can you lift the quilt to find Nell?",
+    "after": "Nell pops out! 'Tweet-tweedle!' she says."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pebble scurries to the middle. She wants a cozy blanket.",
+   "help": {
+    "type": "drag",
+    "item": "blanket",
+    "to": "pebble",
+    "prompt": "Can you drag the blanket to Pebble?",
+    "after": "Pebble holds the blanket tight."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The quiet night whispers, 'Good night, friend.'",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "What color should the blanket be?",
+    "after": "A {color} blanket, soft and warm!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Ember and Nell want to stay. Who joins Bramble now?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins Bramble at the end, Ember or Nell?",
+    "options": [
+     {
+      "who": "ember",
+      "label": "Ember the fox kit",
+      "next": "p7a"
+     },
+     {
+      "who": "nell",
+      "label": "Nell the robin",
+      "next": "p7b"
+     }
+    ]
+   },
+   "next": null
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The quiet night whispers, 'Good night, friend.'",
+   "help": {
+    "type": "rub",
+    "target": "bramble",
+    "prompt": "Can you rub Bramble's sleepy ears?",
+    "after": "Bramble closes his eyes. Good night!"
+   },
+   "next": null,
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell fluffs her feathers. The quiet burrow is still.",
+   "help": {
+    "type": "tap",
+    "target": "nell",
+    "prompt": "Can you tap Nell's soft wings?",
+    "after": "Nell fluffs her feathers. Good night!"
+   },
+   "next": null,
+   "end": true
+  }
+ ]
+}

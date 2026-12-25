@@ -1,0 +1,67 @@
+{
+ "brief": "bramble-cozy-bed.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 107,
+   "usage": {
+    "completion_tokens": 10002,
+    "prompt_tokens": 4206,
+    "total_tokens": 14208,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4a: say line must be 'Bzz-zz!' for dot"
+   ],
+   "warnings": [
+    "page p7a: text has 6 sentences (aim for 1-2)",
+    "page p7b: text has 6 sentences (aim for 1-2)"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 46,
+   "usage": {
+    "completion_tokens": 4196,
+    "prompt_tokens": 6921,
+    "total_tokens": 11117,
+    "prompt_tokens_details": {
+     "cached_tokens": 4202
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4a: help.after missing"
+   ],
+   "warnings": [
+    "page p7a: text has 6 sentences (aim for 1-2)",
+    "page p7b: text has 6 sentences (aim for 1-2)"
+   ]
+  },
+  {
+   "kind": "repair2",
+   "seconds": 41,
+   "usage": {
+    "completion_tokens": 3694,
+    "prompt_tokens": 9617,
+    "total_tokens": 13311,
+    "prompt_tokens_details": {
+     "cached_tokens": 6917
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p7a: text has 6 sentences (aim for 1-2)",
+    "page p7b: text has 6 sentences (aim for 1-2)"
+   ]
+  }
+ ],
+ "carried": [],
+ "result": "ok",
+ "total_seconds": 194
+}

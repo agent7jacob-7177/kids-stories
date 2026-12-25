@@ -1,0 +1,660 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "finn-tidy-up",
+ "title": "Finn Tidies Up",
+ "pack": "public",
+ "mode": "day",
+ "setting": "puddles",
+ "theme": "Putting things back together is a game.",
+ "refrain": "One by one, the things go back.",
+ "cast": [
+  "finn",
+  "skip",
+  "willow",
+  "otto"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Whoosh, the wind has blown Finn's things about! Finn starts with his chilly boots.",
+   "help": {
+    "type": "rub",
+    "target": "boots",
+    "prompt": "Can you rub the boots to warm them up?",
+    "after": "Rub, rub, and the boots feel warm and snug again!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip wants to help Finn, but first he wants to play. He hides in the big leaf pile!",
+   "help": {
+    "type": "find",
+    "target": "skip",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you tap the leaf pile to find Skip?",
+    "after": "Out pops Skip with a cheery hello!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Willow trots over to help Finn brighten up the umbrella. One by one, the things go back.",
+   "help": {
+    "type": "color",
+    "target": "umbrella",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "Can you pick a bright color for the umbrella?",
+    "after": "A {color} umbrella, as good as new!"
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "There is still lots to tidy, and Finn would love a helper.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will help Finn first, Skip or Willow?",
+    "options": [
+     {
+      "who": "skip",
+      "label": "Skip the crab",
+      "next": "p5a"
+     },
+     {
+      "who": "willow",
+      "label": "Willow the fawn",
+      "next": "p5b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5a",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip scuttles up, waving his little claws. He is just the crab to carry the umbrella for Finn.",
+   "help": {
+    "type": "drag",
+    "item": "umbrella",
+    "to": "skip",
+    "prompt": "Can you drag the umbrella to Skip?",
+    "after": "Skip holds the umbrella high and feels very proud."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p5b",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Willow bends down close to Finn. She has a funny sound that turns tidying into a game.",
+   "help": {
+    "type": "say",
+    "target": "willow",
+    "line": "Snort-snort!",
+    "prompt": "Can you tap Willow to hear her sound?",
+    "after": "\"Snort-snort!\" says Willow, and Finn giggles."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Here comes Otto, waddling over to help Finn too. His fur is chilly from splashing.",
+   "help": {
+    "type": "rub",
+    "target": "otto",
+    "prompt": "Can you rub Otto to warm him up?",
+    "after": "Otto wiggles his toes, all warm and ready to help."
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto helps Finn put the boots in a neat row. One by one, the things go back.",
+   "help": {
+    "type": "tap",
+    "target": "boots",
+    "prompt": "Can you tap the boots to line them up?",
+    "after": "Tap, tap, and the boots stand side by side."
+   },
+   "next": "p8"
+  },
+  {
+   "id": "p8",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The boots and umbrella are looked after, and soon Finn will head home.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who walks home with Finn, Otto or Skip?",
+    "options": [
+     {
+      "who": "otto",
+      "label": "Otto the otter",
+      "next": "p9a"
+     },
+     {
+      "who": "skip",
+      "label": "Skip the crab",
+      "next": "p9b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p9a",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto starts the walk home with Finn. Then he rolls over and asks for a tummy rub.",
+   "help": {
+    "type": "rub",
+    "target": "otto",
+    "prompt": "Can you rub Otto's round tummy?",
+    "after": "Otto gives a happy wiggle from his nose to his tail."
+   },
+   "next": "p10a"
+  },
+  {
+   "id": "p9b",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip scuttles along beside Finn on the way home. He has something to say about a job well done.",
+   "help": {
+    "type": "say",
+    "target": "skip",
+    "line": "Click-clack!",
+    "prompt": "Can you tap Skip to hear his sound?",
+    "after": "\"Click-clack!\" says Skip, as if to say, \"Well done!\""
+   },
+   "next": "p10b"
+  },
+  {
+   "id": "p10a",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The sky turns rosy, and Finn gives a happy sigh beside Otto. One by one, the things go back.",
+   "help": {
+    "type": "tap",
+    "target": "finn",
+    "prompt": "Can you tap Finn to say goodbye to the day?",
+    "after": "Finn smiles a big smile, happy that everything is tidy."
+   },
+   "end": true
+  },
+  {
+   "id": "p10b",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The day is ending, and Skip snuggles close to Finn. One by one, the things go back.",
+   "help": {
+    "type": "rub",
+    "target": "skip",
+    "prompt": "Can you rub Skip to say good night?",
+    "after": "Skip settles down beside Finn, cozy and content."
+   },
+   "end": true
+  }
+ ]
+}

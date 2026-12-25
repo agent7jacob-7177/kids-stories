@@ -1,0 +1,601 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "dot-a-helping-paw",
+ "title": "Dot's Helping Paw",
+ "pack": "public",
+ "mode": "day",
+ "setting": "orchard",
+ "theme": "It is brave to ask for help, and friends like helping.",
+ "refrain": "Dot asks for a helping paw.",
+ "cast": [
+  "dot",
+  "gus",
+  "maple",
+  "pip"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot wants a big apple. But the basket is empty.",
+   "help": {
+    "type": "count",
+    "kind": "apple",
+    "n": 3,
+    "prompt": "Can you count the red apples?",
+    "after": "Three shiny apples on the grass!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot reaches high. Dot asks for a helping paw.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will help Dot first?",
+    "options": [
+     {
+      "who": "gus",
+      "label": "Gus the Snail",
+      "next": "p3a"
+     },
+     {
+      "who": "maple",
+      "label": "Maple the Squirrel",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot looks for Gus. He hides behind the leaves.",
+   "help": {
+    "type": "find",
+    "target": "gus",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you tap the leaf pile to find Gus?",
+    "after": "Gus pops out! He says, 'I will help!'"
+   },
+   "next": "p4a"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot looks for Maple. She hides in the bush.",
+   "help": {
+    "type": "find",
+    "target": "maple",
+    "hide_in": "bush",
+    "prompt": "Can you tap the bush to find Maple?",
+    "after": "Maple pops out! She says, 'I will help!'"
+   },
+   "next": "p4b"
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Gus sees the berries. Dot needs to carry them.",
+   "help": {
+    "type": "drag",
+    "item": "apple",
+    "to": "basket",
+    "prompt": "Can you drag an apple to the basket?",
+    "after": "Plop goes the apple, right into the basket."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Maple sees the acorns. Dot needs to carry them.",
+   "help": {
+    "type": "drag",
+    "item": "apple",
+    "to": "basket",
+    "prompt": "Can you drag an apple to the basket?",
+    "after": "Thump goes the apple, right into the basket."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot has help now. The basket feels light.",
+   "help": {
+    "type": "rub",
+    "target": "basket",
+    "prompt": "Can you rub the basket to polish it?",
+    "after": "The basket shines bright and warm!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The sun goes down. Dot asks for a helping paw.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins Dot at the end?",
+    "options": [
+     {
+      "who": "pip",
+      "label": "Pip the Duckling",
+      "next": "p7a"
+     },
+     {
+      "who": "gus",
+      "label": "Gus the Snail",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The sky turns pink. Pip flies over to Dot.",
+   "help": {
+    "type": "tap",
+    "target": "pip",
+    "prompt": "Can you tap Pip for a hug?",
+    "after": "Dot gives Pip a warm hug!"
+   },
+   "next": "p8a"
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The sky turns pink. Gus crawls up to Dot.",
+   "help": {
+    "type": "rub",
+    "target": "gus",
+    "prompt": "Can you rub Gus's shell?",
+    "after": "Gus's shell gets shiny and bright!"
+   },
+   "next": "p8b"
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The basket is full. Dot asks for a helping paw.",
+   "help": {
+    "type": "rub",
+    "target": "dot",
+    "prompt": "Can you rub Dot to say well done?",
+    "after": "Dot glows with joy, because friends like helping."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "apple",
+      "count": 3
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The basket is full. Dot asks for a helping paw.",
+   "help": {
+    "type": "tap",
+    "target": "dot",
+    "prompt": "Can you tap Dot to wave goodbye?",
+    "after": "Dot waves goodbye to the sunny day, happy to have such good friends."
+   },
+   "end": true
+  }
+ ]
+}

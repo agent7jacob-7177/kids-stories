@@ -1,0 +1,33 @@
+{
+ "id": "bramble-cozy-bed",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "snowy-hill",
+ "season": "winter",
+ "theme_key": "a-cozy-bed",
+ "theme": "A bed feels best when friends help make it.",
+ "hero": "bramble",
+ "cast": [
+  "bramble",
+  "dot",
+  "clover",
+  "luna"
+ ],
+ "premise": "Bramble is making a soft, snug bed for the night. It is winter. Friends: Bramble the bear cub (he), Dot the ladybug (she), Clover the lamb (she), Luna the wolf pup (she). It is night on every page.",
+ "help_types": [
+  "tap",
+  "color",
+  "say",
+  "rub",
+  "drag"
+ ],
+ "choices": [
+  "First choice: who helps Bramble first, Dot or Clover. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Bramble at the end, Luna or Dot. Each one brings a different ending."
+ ],
+ "props": [
+  "blanket",
+  "snow-pile"
+ ],
+ "ideas": "Use these help types besides the two choices: tap, color, say, rub, drag. Things that fit: blanket, snow-pile. Write American English."
+}

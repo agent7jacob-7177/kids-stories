@@ -1,0 +1,33 @@
+{
+ "id": "finn-counting-walk",
+ "pack": "public",
+ "mode": "day",
+ "setting": "cove",
+ "season": "summer",
+ "theme_key": "counting-walk",
+ "theme": "Noticing small things is fun.",
+ "hero": "finn",
+ "cast": [
+  "finn",
+  "skip",
+  "bramble",
+  "maple"
+ ],
+ "premise": "Finn goes for a slow walk and finds something to count at every stop. It is summer. Friends: Finn the seal pup (he), Skip the crab (he), Bramble the bear cub (he), Maple the squirrel (she). It can start by day and end at sunset.",
+ "help_types": [
+  "tap",
+  "count",
+  "drag",
+  "color",
+  "rub"
+ ],
+ "choices": [
+  "First choice: who helps Finn first, Skip or Bramble. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Finn at the end, Maple or Skip. Each one brings a different ending."
+ ],
+ "props": [
+  "shell",
+  "stone"
+ ],
+ "ideas": "Use these help types besides the two choices: tap, count, drag, color, rub. Things that fit: shell, stone. Write American English."
+}

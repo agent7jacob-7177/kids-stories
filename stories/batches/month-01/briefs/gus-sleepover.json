@@ -1,0 +1,32 @@
+{
+ "id": "gus-sleepover",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "snowy-hill",
+ "season": "winter",
+ "theme_key": "first-night-out",
+ "theme": "Trying something new is easier next to a friend.",
+ "hero": "gus",
+ "cast": [
+  "gus",
+  "dot",
+  "ember",
+  "bramble"
+ ],
+ "premise": "Gus is having a first sleepover and wants it to feel like home. It is winter. Friends: Gus the snail (he), Dot the ladybug (she), Ember the fox kit (she), Bramble the bear cub (he). It is night on every page.",
+ "help_types": [
+  "count",
+  "drag",
+  "rub",
+  "say",
+  "tap"
+ ],
+ "choices": [
+  "First choice: who helps Gus first, Dot or Ember. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Gus at the end, Bramble or Dot. Each one brings a different ending."
+ ],
+ "props": [
+  "blanket"
+ ],
+ "ideas": "Use these help types besides the two choices: count, drag, rub, say, tap. Things that fit: blanket. Write American English."
+}

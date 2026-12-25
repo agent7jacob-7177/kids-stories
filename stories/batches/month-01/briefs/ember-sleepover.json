@@ -1,0 +1,32 @@
+{
+ "id": "ember-sleepover",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "season": "winter",
+ "theme_key": "first-night-out",
+ "theme": "Trying something new is easier next to a friend.",
+ "hero": "ember",
+ "cast": [
+  "ember",
+  "nell",
+  "willow",
+  "clover"
+ ],
+ "premise": "Ember is having a first sleepover and wants it to feel like home. It is winter. Friends: Ember the fox kit (she), Nell the robin (she), Willow the fawn (she), Clover the lamb (she). It is night on every page.",
+ "help_types": [
+  "rub",
+  "color",
+  "drag",
+  "say",
+  "tap"
+ ],
+ "choices": [
+  "First choice: who helps Ember first, Nell or Willow. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Ember at the end, Clover or Nell. Each one brings a different ending."
+ ],
+ "props": [
+  "blanket"
+ ],
+ "ideas": "Use these help types besides the two choices: rub, color, drag, say, tap. Things that fit: blanket. Write American English."
+}

@@ -179,7 +179,7 @@ All friends are `packs: public`. Pronouns: she, he (the kit has no other value t
 | 5 | Bo | bunny | exists | Thump-thump! | he | | head, ear-l, ear-r / hop2 | no waistcoat, no carrot-chewing line, no blue jacket |
 | 6 | Hazel | hedgehog | exists | Snuffle-snuffle! | she | | head / roll | no blue spikes, no sneakers, no apron |
 | 7 | Luna | wolf pup | exists | Awoo! | she | | head, tail / howl, wag | no red hood, no big bad wolf look |
-| 8 | Dot | ladybird | drawn (task 2404) | Bzz-zz! | she | | head, wing-l, wing-r (the two wing covers) / flap, hop | red with black spots is common: give her a round face and a pink belly; no striped hero costume |
+| 8 | Dot | ladybug | drawn (task 2404) | Bzz-zz! | she | | head, wing-l, wing-r (the two wing covers) / flap, hop | red with black spots is common: give her a round face and a pink belly; no striped hero costume |
 | 9 | Pebble | mouse | drawn (task 2403) | Squeak-squeak! | she | | head, tail / hop, wiggle | no dress, no bow, no cheese-hole house; plain warm grey-brown |
 | 10 | Otto | otter | drawn (task 2403) | Chirrup! | he | water | head, tail / wiggle, roll | no waistcoat, no river-bank picnic set; cream face, brown body |
 | 11 | Ember | fox kit | drawn (task 2405) | Yip-yip! | she | | head, tail / wag, hop | no green hat or tunic, no sly smile, no white-tipped tail pair; soft orange, cream tail tip |

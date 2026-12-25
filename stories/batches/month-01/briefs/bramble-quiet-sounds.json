@@ -1,0 +1,33 @@
+{
+ "id": "bramble-quiet-sounds",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "season": "autumn",
+ "theme_key": "night-noises",
+ "theme": "The little sounds at night are friends saying good night.",
+ "hero": "bramble",
+ "cast": [
+  "bramble",
+  "nell",
+  "pebble",
+  "ember"
+ ],
+ "premise": "Bramble hears a soft little sound at bedtime and finds out which friend made it. It is autumn. Friends: Bramble the bear cub (he), Nell the robin (she), Pebble the mouse (she), Ember the fox kit (she). It is night on every page.",
+ "help_types": [
+  "rub",
+  "drag",
+  "tap",
+  "color",
+  "find"
+ ],
+ "choices": [
+  "First choice: who helps Bramble first, Nell or Pebble. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Bramble at the end, Ember or Nell. Each one brings a different ending."
+ ],
+ "props": [
+  "bell",
+  "quilt-bed"
+ ],
+ "ideas": "Use these help types besides the two choices: rub, drag, tap, color, find. Things that fit: bell, quilt-bed. Hiding places here: log, quilt-bed. Write American English."
+}

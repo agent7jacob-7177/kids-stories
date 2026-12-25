@@ -418,7 +418,7 @@
     "bo": {"name": "Bo", "animal": "bunny", "sound": "Thump-thump!", "can": [], "packs": ["public", "family"], "pronoun": "he"},
     "hazel": {"name": "Hazel", "animal": "hedgehog", "sound": "Snuffle-snuffle!", "can": [], "packs": ["public", "family"], "pronoun": "she"},
     "luna": {"name": "Luna", "animal": "wolf pup", "sound": "Awoo!", "can": [], "packs": ["public", "family"], "pronoun": "she"},
-    "dot": {"name": "Dot", "animal": "ladybird", "sound": "Bzz-zz!", "can": [], "packs": ["public", "family"], "pronoun": "she", "since": "0.2.0"},
+    "dot": {"name": "Dot", "animal": "ladybug", "sound": "Bzz-zz!", "can": [], "packs": ["public", "family"], "pronoun": "she", "since": "0.2.0"},
     "pebble": {"name": "Pebble", "animal": "mouse", "sound": "Squeak-squeak!", "can": [], "packs": ["public", "family"], "pronoun": "she", "since": "0.2.0"},
     "otto": {"name": "Otto", "animal": "otter", "sound": "Chirrup!", "can": ["water"], "packs": ["public", "family"], "pronoun": "he", "since": "0.2.0"},
     "ember": {"name": "Ember", "animal": "fox kit", "sound": "Yip-yip!", "can": [], "packs": ["public", "family"], "pronoun": "she", "since": "0.2.0"},

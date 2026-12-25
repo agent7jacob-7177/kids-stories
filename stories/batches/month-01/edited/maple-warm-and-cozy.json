@@ -1,0 +1,446 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "maple-warm-and-cozy",
+ "title": "Maple Warms Up",
+ "pack": "public",
+ "mode": "day",
+ "setting": "puddles",
+ "theme": "Friends keep each other warm.",
+ "refrain": "Friends keep each other warm.",
+ "cast": [
+  "maple",
+  "finn",
+  "skip",
+  "clover"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "left",
+      "pose": "worried"
+     }
+    ],
+    "props": [
+     {
+      "kind": "puddle",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Brr, it is chilly by the puddles! Maple's paws are cold, and she wishes she felt warm.",
+   "help": {
+    "type": "count",
+    "kind": "puddle",
+    "n": 3,
+    "prompt": "How many puddles can you count?",
+    "after": "One, two, three puddles, all wet and shiny!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "left",
+      "pose": "worried"
+     }
+    ],
+    "props": [
+     {
+      "kind": "scarf",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Maple finds a scarf, but it feels chilly too. Friends keep each other warm.",
+   "help": {
+    "type": "rub",
+    "target": "scarf",
+    "prompt": "Can you rub the scarf to warm it up?",
+    "after": "Rub, rub, and the scarf is soft and toasty!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "scarf",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Finn and Skip see Maple shiver, and they hurry over to help.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Maple, Finn with a rub or Skip with leaves?",
+    "options": [
+     {
+      "who": "finn",
+      "label": "Finn the seal pup",
+      "next": "p4a"
+     },
+     {
+      "who": "skip",
+      "label": "Skip the crab",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "puddle",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Finn scoots up close to Maple. He knows a good rub will warm her cold paws.",
+   "help": {
+    "type": "rub",
+    "target": "maple",
+    "prompt": "Can you help Finn rub Maple's paws?",
+    "after": "Maple's paws feel warm and tingly now!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip has a clever idea. He will fetch dry leaves to help dry Maple's wet paws.",
+   "help": {
+    "type": "tap",
+    "target": "skip",
+    "prompt": "Can you tap Skip to help him gather leaves?",
+    "after": "Skip pats the dry leaves around Maple's toes."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Maple is warmer now, but who is hiding in the leaf pile? Friends keep each other warm.",
+   "help": {
+    "type": "find",
+    "target": "clover",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you tap the leaves to find Clover?",
+    "after": "Out pops Clover with a woolly hello for Maple!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The sun is going down, and Maple would like a friend to snuggle.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who snuggles with Maple, Clover or Finn?",
+    "options": [
+     {
+      "who": "clover",
+      "label": "Clover the lamb",
+      "next": "p7c"
+     },
+     {
+      "who": "finn",
+      "label": "Finn the seal pup",
+      "next": "p7f"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7c",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Clover cuddles up to Maple, all soft and woolly. Friends keep each other warm.",
+   "help": {
+    "type": "say",
+    "target": "clover",
+    "line": "Baa-baa!",
+    "prompt": "Can you tap Clover to hear her sleepy sound?",
+    "after": "\"Baa-baa,\" says Clover, and the two friends rest."
+   },
+   "end": true
+  },
+  {
+   "id": "p7f",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Finn snuggles up to Maple near the umbrella. Friends keep each other warm.",
+   "help": {
+    "type": "tap",
+    "target": "finn",
+    "prompt": "Can you give Finn a gentle tap?",
+    "after": "\"Arf-arf,\" says Finn softly, and the two friends rest."
+   },
+   "end": true
+  }
+ ]
+}

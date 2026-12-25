@@ -1,0 +1,53 @@
+{
+ "brief": "nell-little-band.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 144,
+   "usage": {
+    "completion_tokens": 13366,
+    "prompt_tokens": 4181,
+    "total_tokens": 17547,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p7b: say line must be 'Sloosh-sloosh!' for gus"
+   ],
+   "warnings": [
+    "page p8a: page text does not name the help target or its hiding place",
+    "page p8b: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 34,
+   "usage": {
+    "completion_tokens": 3097,
+    "prompt_tokens": 6932,
+    "total_tokens": 10029,
+    "prompt_tokens_details": {
+     "cached_tokens": 4177
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p8a: page text does not name the help target or its hiding place",
+    "page p8b: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p4a: clover",
+  "p4b: gus",
+  "p6: gus",
+  "p7a: gus",
+  "p8a: gus"
+ ],
+ "result": "ok",
+ "total_seconds": 178
+}

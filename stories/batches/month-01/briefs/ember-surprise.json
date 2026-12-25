@@ -1,0 +1,33 @@
+{
+ "id": "ember-surprise",
+ "pack": "public",
+ "mode": "day",
+ "setting": "cove",
+ "season": "summer",
+ "theme_key": "a-surprise-present",
+ "theme": "Making something kind for a friend feels good.",
+ "hero": "ember",
+ "cast": [
+  "ember",
+  "finn",
+  "clover",
+  "tully"
+ ],
+ "premise": "Ember gets a little surprise ready for a friend, without the friend peeking. It is summer. Friends: Ember the fox kit (she), Finn the seal pup (he), Clover the lamb (she), Tully the turtle (he). It can start by day and end at sunset.",
+ "help_types": [
+  "find",
+  "drag",
+  "count",
+  "say",
+  "rub"
+ ],
+ "choices": [
+  "First choice: who helps Ember first, Finn or Clover. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Ember at the end, Tully or Finn. Each one brings a different ending."
+ ],
+ "props": [
+  "bucket",
+  "shell"
+ ],
+ "ideas": "Use these help types besides the two choices: find, drag, count, say, rub. Things that fit: bucket, shell. Hiding places here: driftwood-pile, log. Write American English."
+}

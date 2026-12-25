@@ -1,0 +1,439 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "skip-lost-and-found",
+ "title": "Skip's Lost Shell",
+ "pack": "public",
+ "mode": "day",
+ "setting": "cove",
+ "theme": "Looking carefully, together, finds things.",
+ "refrain": "They look and look with happy hearts.",
+ "cast": [
+  "skip",
+  "finn",
+  "ember",
+  "willow"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "worried"
+     }
+    ],
+    "props": [
+     {
+      "kind": "shell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Skip drops a shell. He looks on the sand.",
+   "help": {
+    "type": "count",
+    "kind": "shell",
+    "n": 3,
+    "prompt": "How many shells rest on the sand?",
+    "after": "Three bright shells! They count them together."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Finn comes. He checks the sand. Ember comes. She looks around. They look and look with happy hearts.",
+   "help": {
+    "type": "tap",
+    "target": "skip",
+    "prompt": "Can you tap Skip to cheer him up?",
+    "after": "Skip smiles big and happy again."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Who checks the sandy ground first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Skip look?",
+    "options": [
+     {
+      "who": "finn",
+      "label": "Finn the seal pup",
+      "next": "p4a"
+     },
+     {
+      "who": "ember",
+      "label": "Ember the fox kit",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Finn finds the favorite shell. He rubs it smooth.",
+   "help": {
+    "type": "rub",
+    "target": "shell",
+    "prompt": "Can you rub the smooth shell with Finn?",
+    "after": "The shell shines warm in the sun."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Ember sees the favorite shell. She makes a happy sound.",
+   "help": {
+    "type": "say",
+    "target": "ember",
+    "line": "Yip-yip!",
+    "prompt": "Can you tap Ember to hear her sound?",
+    "after": "Yip-yip! The shell gleams in the light."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The friends search the wood. He looks under. She looks near. They look and look with happy hearts.",
+   "help": {
+    "type": "find",
+    "target": "skip",
+    "hide_in": "driftwood-pile",
+    "prompt": "Can you tap the driftwood to find Skip?",
+    "after": "Skip pops out with a happy click!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "They find the lost shell. It feels smooth.",
+   "help": {
+    "type": "tap",
+    "target": "shell",
+    "prompt": "Can you tap the shiny shell?",
+    "after": "Tap-tap! The shell sparkles bright."
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The sun dips low. Who plays with the treasure?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins Skip to play?",
+    "options": [
+     {
+      "who": "willow",
+      "label": "Willow the fawn",
+      "next": "p8a"
+     },
+     {
+      "who": "finn",
+      "label": "Finn the seal pup",
+      "next": "p8b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Willow walks over. She shares the shell. They look and look with happy hearts.",
+   "help": {
+    "type": "tap",
+    "target": "shell",
+    "prompt": "Can you tap the shell for Willow?",
+    "after": "Willow giggles and keeps it safe."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Finn splashes in. He loves the shell. They look and look with happy hearts.",
+   "help": {
+    "type": "rub",
+    "target": "shell",
+    "prompt": "Can you rub the shell with Finn?",
+    "after": "Finn holds it close and smiles."
+   },
+   "end": true
+  }
+ ]
+}

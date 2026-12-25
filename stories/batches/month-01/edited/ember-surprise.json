@@ -1,0 +1,482 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "ember-surprise",
+ "title": "Ember's Shell Surprise",
+ "pack": "public",
+ "mode": "day",
+ "setting": "cove",
+ "theme": "Making something kind for a friend feels good.",
+ "refrain": "A shell surprise, just for a friend.",
+ "cast": [
+  "ember",
+  "finn",
+  "clover",
+  "tully"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "shell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Ember has found some shiny shells on the sand. A shell surprise, just for a friend.",
+   "help": {
+    "type": "count",
+    "kind": "shell",
+    "n": 3,
+    "prompt": "Can you count the shiny shells?",
+    "after": "Ember has one, two, three shiny shells."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Finn and Clover come along the sand. They both want to help with Ember's surprise.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will help Ember first, Finn or Clover?",
+    "options": [
+     {
+      "who": "finn",
+      "label": "Finn the seal pup",
+      "next": "p3"
+     },
+     {
+      "who": "clover",
+      "label": "Clover the lamb",
+      "next": "p4"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Finn flops across the sand to help. Ember needs the bucket for her surprise.",
+   "help": {
+    "type": "drag",
+    "item": "bucket",
+    "to": "ember",
+    "prompt": "Can you drag the bucket to Ember?",
+    "after": "Two shells go in the bucket, and Ember picks the best one."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Clover helps pick one very special shell. It is a bit sandy, so it needs a gentle rub.",
+   "help": {
+    "type": "rub",
+    "target": "shell",
+    "prompt": "Can you rub the shell?",
+    "after": "Now the shell is smooth and shiny, and Clover grins."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Now Clover is hiding behind the driftwood pile! A shell surprise, just for a friend.",
+   "help": {
+    "type": "find",
+    "target": "clover",
+    "hide_in": "driftwood-pile",
+    "prompt": "Can you find Clover behind the driftwood?",
+    "after": "Clover pops out with a giggle."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "At last, the shell surprise is ready! Ember can hardly wait to show a friend.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will see it first, Tully or Finn?",
+    "options": [
+     {
+      "who": "tully",
+      "label": "Tully the turtle",
+      "next": "p7a"
+     },
+     {
+      "who": "finn",
+      "label": "Finn the seal pup",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Tully plods up as the sky turns orange. He takes a long, slow look at the shell.",
+   "help": {
+    "type": "say",
+    "target": "tully",
+    "line": "Blub-blub!",
+    "prompt": "Can you tap Tully to hear him?",
+    "after": "\"Blub-blub!\" says Tully, because he loves it."
+   },
+   "next": "p8a"
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Tully stretches out his head for a thank-you pat. A shell surprise, just for a friend.",
+   "help": {
+    "type": "rub",
+    "target": "tully",
+    "prompt": "Can you rub Tully's head?",
+    "after": "Tully smiles at Ember, who feels warm and happy inside."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Finn wriggles close as the sky turns orange. He sees the shell and takes a big breath.",
+   "help": {
+    "type": "say",
+    "target": "finn",
+    "line": "Arf-arf!",
+    "prompt": "Can you tap Finn to hear him?",
+    "after": "\"Arf-arf!\" says Finn, because he loves it."
+   },
+   "next": "p8b"
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Finn leans his head close for a thank-you rub. A shell surprise, just for a friend.",
+   "help": {
+    "type": "rub",
+    "target": "finn",
+    "prompt": "Can you rub Finn's ears?",
+    "after": "Finn wiggles with joy, and Ember feels warm and happy inside."
+   },
+   "end": true
+  }
+ ]
+}

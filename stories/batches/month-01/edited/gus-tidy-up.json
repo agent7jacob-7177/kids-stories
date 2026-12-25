@@ -1,0 +1,477 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "gus-tidy-up",
+ "title": "Gus Tidies the Orchard",
+ "pack": "public",
+ "mode": "day",
+ "setting": "orchard",
+ "theme": "Putting things back together is a game.",
+ "refrain": "One thing, two things, back they go.",
+ "cast": [
+  "gus",
+  "otto",
+  "ember",
+  "bramble"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "apple",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Whoosh, the wind has sent Gus's apple tumbling away from the basket! Gus wants to tidy up.",
+   "help": {
+    "type": "tap",
+    "target": "apple",
+    "prompt": "Can you tap the apple to help Gus find it?",
+    "after": "There is the apple, and Gus is very glad to see it!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "apple",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Rustle, rustle, someone in the bush wants to help Gus tidy. One thing, two things, back they go.",
+   "help": {
+    "type": "find",
+    "target": "otto",
+    "hide_in": "bush",
+    "prompt": "Can you tap the bush to find Otto?",
+    "after": "Out pops Otto with a grin, ready to help!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "apple",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The apple still needs looking after, and Gus would love some help.",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Gus ask Otto or Ember to help with the apple?",
+    "options": [
+     {
+      "who": "otto",
+      "label": "Otto the otter",
+      "next": "p4a"
+     },
+     {
+      "who": "ember",
+      "label": "Ember the fox kit",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "apple",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto is happy to help Gus. He thinks the dusty apple needs a good rub first.",
+   "help": {
+    "type": "rub",
+    "target": "apple",
+    "prompt": "Can you rub the apple to clean it?",
+    "after": "The apple is so shiny now, and Otto claps his paws."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "apple",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Ember trots up to help Gus. She spots the apple and gets ready to catch it.",
+   "help": {
+    "type": "tap",
+    "target": "apple",
+    "prompt": "Can you tap the apple to send it to Ember?",
+    "after": "Up hops the apple, and Ember catches it with a smile!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "apple",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto and Ember cheer as Gus gets the apple ready. One thing, two things, back they go.",
+   "help": {
+    "type": "drag",
+    "item": "apple",
+    "to": "basket",
+    "prompt": "Can you drag the apple to the basket?",
+    "after": "Plop, the apple is safe inside the basket!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "apple",
+      "count": 1
+     }
+    ]
+   },
+   "text": "As the sun sinks low, the leaf pile starts to wiggle. Bramble is hiding inside!",
+   "help": {
+    "type": "find",
+    "target": "bramble",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you tap the leaf pile to find Bramble?",
+    "after": "Out pops Bramble, ready to help finish up!"
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "apple",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Ember has trotted home, and the tidying is nearly done. Gus wants a friend for the last bit.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who finishes the tidying with Gus, Bramble or Otto?",
+    "options": [
+     {
+      "who": "bramble",
+      "label": "Bramble the bear cub",
+      "next": "p8a"
+     },
+     {
+      "who": "otto",
+      "label": "Otto the otter",
+      "next": "p8b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "apple",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Bramble helps Gus give the basket one last polish. One thing, two things, back they go.",
+   "help": {
+    "type": "rub",
+    "target": "basket",
+    "prompt": "Can you rub the basket to make it nice and neat?",
+    "after": "The basket looks lovely, and Gus is one happy snail."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "apple",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto looks all around, and Gus has nothing left to tidy. One thing, two things, back they go.",
+   "help": {
+    "type": "say",
+    "target": "gus",
+    "line": "Sloosh-sloosh!",
+    "prompt": "Can you tap Gus to hear his happy sound?",
+    "after": "\"Sloosh-sloosh!\" says Gus, and Otto gives him a big smile."
+   },
+   "end": true
+  }
+ ]
+}

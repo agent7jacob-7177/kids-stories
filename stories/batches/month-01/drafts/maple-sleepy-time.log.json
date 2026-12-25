@@ -1,0 +1,32 @@
+{
+ "brief": "maple-sleepy-time.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 114,
+   "usage": {
+    "completion_tokens": 10699,
+    "prompt_tokens": 4205,
+    "total_tokens": 14904,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p3a: pronoun 'her' does not fit gus: check who it means",
+    "page p4: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p7a: gus",
+  "p7a: pebble",
+  "p7b: pebble",
+  "p7b: dot"
+ ],
+ "result": "ok",
+ "total_seconds": 114
+}

@@ -45,6 +45,12 @@ def test_plan_spreads_and_stays_public():
             assert b["setting"] in KIT["props"][p]["settings"]
 
 
+def test_plan_keeps_sea_animals_near_water():
+    for b in plan_batch.plan(KIT, existing(), 30, 1, bedtime=10):
+        if "water" not in KIT["settings"][b["setting"]]["spots"]:
+            assert not plan_batch.SEA & set(b["cast"]), b["id"]
+
+
 def test_plan_avoids_what_exists(tmp_path):
     first = plan_batch.plan(KIT, existing(), 1, 3)[0]
     again = plan_batch.plan(KIT, existing() + [{**first, "help": Counter()}], 1, 3)[0]
@@ -175,6 +181,23 @@ def test_run_calls_claude_with_sonnet_and_records(tmp_path):
     assert edit_batch.run(tmp_path, str(fake), 30) == 0
     log = json.loads((tmp_path / edit_batch.LOG).read_text())
     assert "--model sonnet" in log["result"] and "--tools Read,Edit" in log["result"] and log["cost_usd"] == 0.5
+
+
+def test_run_works_in_chunks_and_repeats_only_failed_ones(tmp_path):
+    make_batch(tmp_path)
+    names = sorted(json.loads((tmp_path / edit_batch.MANIFEST).read_text())["drafts"])
+    assert len(names) == 2
+    fake = tmp_path / "fake-claude"
+    script = (f"#!{sys.executable}\nimport json, sys\nseen = [w for w in sys.stdin.read().split() if w.startswith('edited/')]\n"
+              "print(json.dumps({'result': ' '.join(seen), 'is_error': 'edited/%s' in seen, 'total_cost_usd': 0.5}))\n")
+    fake.write_text(script % names[1])
+    fake.chmod(0o755)
+    assert edit_batch.run(tmp_path, str(fake), 30, chunk=1) == 1
+    fake.write_text(script % "none")
+    assert edit_batch.run(tmp_path, str(fake), 30, chunk=1) == 0
+    log = json.loads((tmp_path / edit_batch.LOG).read_text())
+    assert [(r["files"], r["ok"]) for r in log["runs"]] == [([names[0]], True), ([names[1]], False), ([names[1]], True)]
+    assert log["runs"][0]["result"] == f"edited/{names[0]}" and log["cost_usd"] == 1.5
 
 
 def test_friends_and_things_stay_in_the_picture():

@@ -1,0 +1,30 @@
+{
+ "brief": "otto-surprise.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 171,
+   "usage": {
+    "completion_tokens": 15070,
+    "prompt_tokens": 4207,
+    "total_tokens": 19277,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "carried": [
+  "p2: nell",
+  "p4a: gus",
+  "p4b: nell",
+  "p7a: nell",
+  "p7b: maple"
+ ],
+ "result": "ok",
+ "total_seconds": 171
+}

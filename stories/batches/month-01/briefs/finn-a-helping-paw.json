@@ -1,0 +1,30 @@
+{
+ "id": "finn-a-helping-paw",
+ "pack": "public",
+ "mode": "day",
+ "setting": "puddles",
+ "season": "spring",
+ "theme_key": "asking-for-help",
+ "theme": "It is brave to ask for help, and friends like helping.",
+ "hero": "finn",
+ "cast": [
+  "finn",
+  "dot",
+  "skip",
+  "otto"
+ ],
+ "premise": "Finn wants to do one thing that feels too big to do alone. It is spring. Friends: Finn the seal pup (he), Dot the ladybug (she), Skip the crab (he), Otto the otter (he). It can start by day and end at sunset.",
+ "help_types": [
+  "count",
+  "rub",
+  "color",
+  "tap",
+  "find"
+ ],
+ "choices": [
+  "First choice: who helps Finn first, Dot or Skip. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Finn at the end, Otto or Dot. Each one brings a different ending."
+ ],
+ "props": [],
+ "ideas": "Use these help types besides the two choices: count, rub, color, tap, find. Hiding places here: boots, leaf-pile. Write American English."
+}

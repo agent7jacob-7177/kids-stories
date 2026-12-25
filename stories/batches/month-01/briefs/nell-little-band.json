@@ -1,0 +1,30 @@
+{
+ "id": "nell-little-band",
+ "pack": "public",
+ "mode": "day",
+ "setting": "meadow",
+ "season": "summer",
+ "theme_key": "making-music",
+ "theme": "Every friend has a sound, and together they make a song.",
+ "hero": "nell",
+ "cast": [
+  "nell",
+  "gus",
+  "clover",
+  "otto"
+ ],
+ "premise": "Nell wants to make a song, and each friend adds their own sound. It is summer. Friends: Nell the robin (she), Gus the snail (he), Clover the lamb (she), Otto the otter (he). Every page is at day.",
+ "help_types": [
+  "drag",
+  "rub",
+  "tap",
+  "say",
+  "find"
+ ],
+ "choices": [
+  "First choice: who helps Nell first, Gus or Clover. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Nell at the end, Otto or Gus. Each one brings a different ending."
+ ],
+ "props": [],
+ "ideas": "Use these help types besides the two choices: drag, rub, tap, say, find. Hiding places here: bush. Write American English."
+}

@@ -1,0 +1,48 @@
+{
+ "brief": "gus-sleepover.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 124,
+   "usage": {
+    "completion_tokens": 11670,
+    "prompt_tokens": 4195,
+    "total_tokens": 15865,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4a: dot and gus share spot 'middle'",
+    "page p4b: ember and gus share spot 'middle'",
+    "page p7a: bramble and gus share spot 'middle'",
+    "page p7b: dot and gus share spot 'middle'"
+   ],
+   "warnings": [
+    "page p5: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 83,
+   "usage": {
+    "completion_tokens": 7639,
+    "prompt_tokens": 7144,
+    "total_tokens": 14783,
+    "prompt_tokens_details": {
+     "cached_tokens": 4191
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p5: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [],
+ "result": "ok",
+ "total_seconds": 207
+}

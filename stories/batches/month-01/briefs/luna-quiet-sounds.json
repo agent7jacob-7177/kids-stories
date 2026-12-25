@@ -1,0 +1,33 @@
+{
+ "id": "luna-quiet-sounds",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "season": "autumn",
+ "theme_key": "night-noises",
+ "theme": "The little sounds at night are friends saying good night.",
+ "hero": "luna",
+ "cast": [
+  "luna",
+  "ember",
+  "gus",
+  "clover"
+ ],
+ "premise": "Luna hears a soft little sound at bedtime and finds out which friend made it. It is autumn. Friends: Luna the wolf pup (she), Ember the fox kit (she), Gus the snail (he), Clover the lamb (she). It is night on every page.",
+ "help_types": [
+  "color",
+  "tap",
+  "count",
+  "say",
+  "find"
+ ],
+ "choices": [
+  "First choice: who helps Luna first, Ember or Gus. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Luna at the end, Clover or Ember. Each one brings a different ending."
+ ],
+ "props": [
+  "bell",
+  "quilt-bed"
+ ],
+ "ideas": "Use these help types besides the two choices: color, tap, count, say, find. Things that fit: bell, quilt-bed. Hiding places here: log, quilt-bed. Write American English."
+}

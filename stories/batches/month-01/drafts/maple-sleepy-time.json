@@ -1,0 +1,504 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "maple-sleepy-time",
+ "title": "Maple Sleeps on Snowy Hill",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "snowy-hill",
+ "theme": "Winding down for sleep, one calm step at a time.",
+ "refrain": "One step down, one step to sleep.",
+ "cast": [
+  "maple",
+  "gus",
+  "pebble",
+  "dot"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Maple is awake in the snow. She needs a cozy helper. One step down, one step to sleep.",
+   "help": {
+    "type": "count",
+    "kind": "star",
+    "n": 4,
+    "prompt": "Can you count the twinkling stars?",
+    "after": "Four bright stars shine above the snow!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Maple needs a cozy helper. Who will come first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Gus or Pebble help Maple?",
+    "options": [
+     {
+      "who": "gus",
+      "label": "Gus the snail",
+      "next": "p3a"
+     },
+     {
+      "who": "pebble",
+      "label": "Pebble the mouse",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Gus slides over to Maple. He brings a soft blanket.",
+   "help": {
+    "type": "drag",
+    "item": "blanket",
+    "to": "maple",
+    "prompt": "Can you drag the blanket to Maple?",
+    "after": "Gus tucks the warm blanket around her paws."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Pebble hops close to Maple. She picks a bright color.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "blue",
+     "pink",
+     "green"
+    ],
+    "prompt": "Which color should Pebble choose for the blanket?",
+    "after": "A {color} blanket, soft and warm!"
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "gus",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "hilltop",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     }
+    ]
+   },
+   "text": "The friends sit together quietly. She feels calm. One step down, one step to sleep.",
+   "help": {
+    "type": "tap",
+    "target": "maple",
+    "prompt": "Can you tap Maple to help her rest?",
+    "after": "Maple nods slowly and closes her eyes."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "gus",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "hilltop",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Dot makes a soft sound. Maple likes the noise.",
+   "help": {
+    "type": "say",
+    "target": "dot",
+    "line": "Bzz-zz!",
+    "prompt": "Can you tap Dot to hear her song?",
+    "after": "Dot hums a quiet tune for Maple."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "gus",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "hilltop",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Who will stay with her tonight?",
+   "help": {
+    "type": "choose",
+    "prompt": "Will Dot or Gus stay for the last hug?",
+    "options": [
+     {
+      "who": "dot",
+      "label": "Dot the ladybug",
+      "next": "p7a"
+     },
+     {
+      "who": "gus",
+      "label": "Gus the snail",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Dot curls up close to Maple. The night is very still. One step down, one step to sleep.",
+   "help": {
+    "type": "tap",
+    "target": "dot",
+    "prompt": "Can you tap Dot to say good night?",
+    "after": "Dot whispers a sweet good night to Maple."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Gus rests beside Maple. The snow falls softly. One step down, one step to sleep.",
+   "help": {
+    "type": "rub",
+    "target": "gus",
+    "prompt": "Can you rub Gus to help him rest?",
+    "after": "Gus snuggles deep and falls asleep."
+   },
+   "end": true
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "brief": "ember-sleepover.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 137,
+   "usage": {
+    "completion_tokens": 12736,
+    "prompt_tokens": 4187,
+    "total_tokens": 16923,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p5: page text does not name the help target or its hiding place",
+    "same help type 'rub' twice in a row (at p8a)",
+    "same help type 'tap' twice in a row (at p8b)",
+    "same help type 'rub' twice in a row (at p8a)",
+    "same help type 'tap' twice in a row (at p8b)"
+   ]
+  }
+ ],
+ "carried": [
+  "p4a: willow",
+  "p4b: nell",
+  "p7a: nell",
+  "p7a: willow",
+  "p7b: willow",
+  "p8a: nell",
+  "p8a: willow",
+  "p8b: willow"
+ ],
+ "result": "ok",
+ "total_seconds": 137
+}

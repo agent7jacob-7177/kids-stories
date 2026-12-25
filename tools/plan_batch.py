@@ -41,6 +41,9 @@ SEASONS = {"pond": ["spring", "summer"], "forest": ["summer", "autumn"], "snowy-
            "cove": ["summer"], "burrow": ["autumn", "winter"], "orchard": ["summer", "autumn"],
            "meadow": ["spring", "summer"], "puddles": ["spring", "autumn"]}
 
+# Sea animals: a seal pup or a crab in an orchard reads oddly; they belong where there is water.
+SEA = {"finn", "skip"}
+
 # key, slug word, modes, settings, theme line, problem ("{hero}" is filled in), things to use (kit props).
 THEMES = [
     ("asking-for-help", "a-helping-paw", ["day"], ["pond", "snowy-hill", "cove", "orchard", "meadow", "puddles"],
@@ -170,7 +173,9 @@ class Plan:
         return sorted(order, key=lambda i: tuple(self.count[k][i] for k in keys))
 
     def out_of_place(self, friend: str, setting: str) -> bool:
-        """A duckling, frog or turtle on a snowy hill reads oddly; allowed, but picked last."""
+        """A duckling, frog or turtle on a snowy hill, or a sea animal away from water: allowed, but picked last."""
+        if friend in SEA and "water" not in self.kit["settings"][setting]["spots"]:
+            return True
         return setting == "snowy-hill" and "water" in self.kit["friends"][friend]["can"]
 
     def pick_cast(self, hero: str, setting: str) -> list:

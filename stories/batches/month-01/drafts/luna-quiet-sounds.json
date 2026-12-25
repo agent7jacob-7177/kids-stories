@@ -1,0 +1,438 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "luna-quiet-sounds",
+ "title": "Luna's Quiet Sounds",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "theme": "The little sounds at night are friends saying good night.",
+ "refrain": "Soft sounds whisper, good night, good night.",
+ "cast": [
+  "luna",
+  "ember",
+  "gus",
+  "clover"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Luna sits in her cozy burrow. Soft sounds whisper, good night, good night.",
+   "help": {
+    "type": "count",
+    "kind": "bell",
+    "n": 3,
+    "prompt": "Can you count the three little bells?",
+    "after": "One, two, three! They chime softly."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Luna hears a tiny sound. She needs a friend to help her look.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who should Luna ask for help first?",
+    "options": [
+     {
+      "who": "ember",
+      "label": "Ember the fox kit",
+      "next": "p3a"
+     },
+     {
+      "who": "gus",
+      "label": "Gus the snail",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Ember shows her bright smile. Soft sounds whisper, good night, good night.",
+   "help": {
+    "type": "say",
+    "target": "ember",
+    "line": "Yip-yip!",
+    "prompt": "Can you tap Ember to hear her sound?",
+    "after": "Ember chirps happily, \"Yip-yip!\""
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Gus hides behind the soft quilt-bed. Luna waits for a friend.",
+   "help": {
+    "type": "find",
+    "target": "gus",
+    "hide_in": "quilt-bed",
+    "prompt": "Can you tap the quilt-bed to find Gus?",
+    "after": "Gus pops out and giggles softly."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The friends gather close as the night grows still. Soft sounds whisper, good night, good night.",
+   "help": {
+    "type": "color",
+    "target": "scarf",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "What color should Luna choose for the cozy scarf?",
+    "after": "A {color} scarf, warm and cozy!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Luna rests her paws on the soft quilt-bed. The burrow feels very calm.",
+   "help": {
+    "type": "tap",
+    "target": "quilt-bed",
+    "prompt": "Can you tap the quilt-bed to make it extra soft?",
+    "after": "Luna pats the quilt-bed, feeling safe and warm."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Clover arrives with a soft blanket. Luna smiles and waits.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who should join Luna for a bedtime snuggle?",
+    "options": [
+     {
+      "who": "clover",
+      "label": "Clover the lamb",
+      "next": "p7a"
+     },
+     {
+      "who": "ember",
+      "label": "Ember the fox kit",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Clover curls up beside her and falls asleep. Good night, little friend.",
+   "help": {
+    "type": "tap",
+    "target": "luna",
+    "prompt": "Can you tap Luna to tuck her in?",
+    "after": "Luna closes her eyes and smiles."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Ember rests her head on her paw and falls asleep. Good night, little friend.",
+   "help": {
+    "type": "rub",
+    "target": "ember",
+    "prompt": "Can you rub Ember to make her cozy?",
+    "after": "Ember snuggles close and falls asleep."
+   },
+   "end": true
+  }
+ ]
+}

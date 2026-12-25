@@ -1,0 +1,33 @@
+{
+ "id": "finn-tidy-up",
+ "pack": "public",
+ "mode": "day",
+ "setting": "puddles",
+ "season": "spring",
+ "theme_key": "tidy-up",
+ "theme": "Putting things back together is a game.",
+ "hero": "finn",
+ "cast": [
+  "finn",
+  "skip",
+  "willow",
+  "otto"
+ ],
+ "premise": "The wind blew Finn's things about, and friends help put each one back. It is spring. Friends: Finn the seal pup (he), Skip the crab (he), Willow the fawn (she), Otto the otter (he). It can start by day and end at sunset.",
+ "help_types": [
+  "drag",
+  "color",
+  "rub",
+  "find",
+  "say"
+ ],
+ "choices": [
+  "First choice: who helps Finn first, Skip or Willow. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Finn at the end, Otto or Skip. Each one brings a different ending."
+ ],
+ "props": [
+  "boots",
+  "umbrella"
+ ],
+ "ideas": "Use these help types besides the two choices: drag, color, rub, find, say. Things that fit: boots, umbrella. Hiding places here: boots, leaf-pile. Write American English."
+}

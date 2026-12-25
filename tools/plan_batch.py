@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Plan a batch of story briefs (docs/STORY_BATCHES.md). Deterministic for a seed. Stdlib only.
 
-usage: python3 tools/plan_batch.py --batch NAME --count N [--seed S] [--bedtime N] [--stories DIR]
+usage: python3 tools/plan_batch.py --batch NAME --count N [--seed S] [--bedtime N] [--stories DIR] [--requests DIR]
 
-Writes stories/batches/NAME/plan.json and stories/batches/NAME/briefs/<id>.json. It reads every story and brief
+Requested stories (tools/note_brief.py writes their briefs to tools/briefs) that no batch holds yet come first and
+count towards --count. Writes stories/batches/NAME/plan.json and stories/batches/NAME/briefs/<id>.json. It reads every story and brief
 under --stories (default stories/) except the batch being planned, and spreads settings, friends, help types,
 day and bedtime, seasons and themes against them. Public stories only: no family friends, no child's name.
 """
@@ -214,17 +215,20 @@ class Plan:
                     candidates.append((self.cost(theme, setting, mode, hero, cast), self.rng.random(),
                                        theme, setting, hero, cast))
         _, _, theme, setting, hero, cast = min(candidates, key=lambda c: (c[0], c[1]))
-        brief = self.brief(theme, setting, mode, hero, cast)
-        self.made[mode] += 1
+        return self.add(self.brief(theme, setting, mode, hero, cast))
+
+    def add(self, brief: dict) -> dict:
+        self.made[brief["mode"]] += 1
         rec = {**brief, "help": Counter(brief["help_types"])}
         self.taken.append(rec)
         self.ids.add(brief["id"])
         self.tally(rec)
         return brief
 
-    def brief(self, theme: tuple, setting: str, mode: str, hero: str, cast: list) -> dict:
+    def brief(self, theme: tuple, setting: str, mode: str, hero: str, cast: list,
+              season: str | None = None) -> dict:
         key, slug, _, _, line, problem, things = theme
-        season = self.least(SEASONS[setting], "season")[0]
+        season = season or self.least(SEASONS[setting], "season")[0]
         types = self.least(HELP_TYPES, "help")[:HELP_PER_STORY]
         if mode == "bedtime" and not {"tap", "rub"} & set(types):
             types[-1] = self.least(["tap", "rub"], "help")[0]
@@ -260,9 +264,22 @@ class Plan:
         }
 
 
-def plan(kit: dict, existing: list, count: int, seed: int, bedtime: int | None = None) -> list:
+def plan(kit: dict, existing: list, count: int, seed: int, bedtime: int | None = None,
+         requests: list | tuple = ()) -> list:
     p = Plan(kit, existing, seed, None if bedtime is None else {"day": count - bedtime, "bedtime": bedtime})
-    return [p.next_brief() for _ in range(count)]
+    briefs = [p.add(r) for r in requests]
+    return briefs + [p.next_brief() for _ in range(count - len(briefs))]
+
+
+def open_requests(folder: Path, existing: list) -> list:
+    """Requested briefs that are not a story or in a batch yet, oldest note first."""
+    taken = {r["id"] for r in existing}
+    found = [json.loads(f.read_text()) for f in sorted(folder.glob("*.json"))]
+    found = [b for b in found if "request" in b and b["id"] not in taken]
+    for b in found:
+        if b["pack"] != "public":
+            raise SystemExit(f"{folder}: {b['id']} is not a public story; it does not belong in this repository")
+    return sorted(found, key=lambda b: (b["request"], b["id"]))
 
 
 def main(argv=None) -> int:
@@ -272,6 +289,7 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--bedtime", type=int, help="how many of them are bedtime stories (default half)")
     ap.add_argument("--stories", type=Path, default=ROOT / "stories")
+    ap.add_argument("--requests", type=Path, default=ROOT / "tools" / "briefs")
     a = ap.parse_args(argv)
     if not NAME.match(a.batch) or len(a.batch) > 40:
         raise SystemExit("--batch: lowercase letters, digits and hyphens, at most 40")
@@ -282,7 +300,11 @@ def main(argv=None) -> int:
     out = a.stories / "batches" / a.batch
     if (out / "drafts").exists():
         raise SystemExit(f"{out} already has drafts; plan under a new batch name")
-    briefs = plan(load_kit(), read_existing(a.stories, out), a.count, a.seed, a.bedtime)
+    existing = read_existing(a.stories, out)
+    requests = open_requests(a.requests, existing)
+    if len(requests) > a.count:
+        raise SystemExit(f"--count: {len(requests)} requested stories are waiting, so at least {len(requests)}")
+    briefs = plan(load_kit(), existing, a.count, a.seed, a.bedtime, requests)
     (out / "briefs").mkdir(parents=True, exist_ok=True)
     for old in (out / "briefs").glob("*.json"):
         old.unlink()

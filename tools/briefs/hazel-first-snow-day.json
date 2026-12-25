@@ -1,0 +1,36 @@
+{
+ "id": "hazel-first-snow-day",
+ "pack": "public",
+ "mode": "day",
+ "setting": "snowy-hill",
+ "season": "winter",
+ "theme_key": "first-snow-day",
+ "theme": "Something new can be fun when friends show you how.",
+ "hero": "hazel",
+ "cast": [
+  "hazel",
+  "bo",
+  "clover",
+  "maple"
+ ],
+ "premise": "Hazel wakes up and everything is white and quiet. She has never seen snow and is not sure about it. Her friends show her one fun thing after another, and together they make a snowman. It is winter. Friends: Hazel the hedgehog (she), Bo the bunny (he), Clover the lamb (she), Maple the squirrel (she). Every page is at day.",
+ "help_types": [
+  "rub",
+  "tap",
+  "drag",
+  "color",
+  "count"
+ ],
+ "choices": [
+  "First choice: who helps Hazel first, Bo or Clover. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Hazel at the end, Maple or Bo. Each one brings a different ending."
+ ],
+ "props": [
+  "cookie",
+  "gift",
+  "scarf",
+  "snowman"
+ ],
+ "ideas": "Use these help types besides the two choices: rub, tap, drag, color, count. Things that fit: cookie, gift, scarf, snowman. Write American English.",
+ "request": 783
+}

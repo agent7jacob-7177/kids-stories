@@ -241,6 +241,8 @@ def validate(story: dict, kit: dict) -> tuple[list[str], list[str]]:
             fail(f"{at}: text has {nw} words (max 30)")
         elif nw > 30:
             warn(f"{at}: text has {nw} words (aim for 30 or fewer)")
+        if len(text) > 97:
+            fail(f"{at}: text has {len(text)} chars (max 97)")
         if sentences(text) > 3:
             warn(f"{at}: text has {sentences(text)} sentences (aim for 1-2)")
         h = p.get("help") or {}

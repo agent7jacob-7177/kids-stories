@@ -6,7 +6,7 @@ Thresholds: speaker similarity at least 0.9802.
 
 | Friend | Line | Heard | Voice | Alignment | Takes | Flags |
 |---|---|---|---|---|---|---|
-| Dot | This is Dot the ladybird. Bzz-zz! | this is dot the ladybird beseses | 0.9868 | 0.86 | 4 | content |
+| Dot | This is Dot the ladybug. Bzz-zz! | this is dot the ladybug beeseses | 0.9858 | 0.851 | picked | content |
 | Pebble | This is Pebble the mouse. Squeak-squeak! | this is pebble the mouse squeak squeak | 0.9884 | 0.996 | 1 | none |
 | Otto | This is Otto the otter. Chirrup! | this is otto the otter cheirup | 0.9852 | 0.938 | 2 | none |
 | Ember | This is Ember the fox kit. Yip-yip! | this is ember the fox kit yip yip | 0.9863 | 0.952 | 1 | none |

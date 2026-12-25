@@ -13,6 +13,9 @@ import sys
 import narrate as N
 
 OUT = N.ROOT / "docs/design/voice/friends"
+# Takes picked by two speech recognisers instead of by narrate.py's four seeds ("Takes" in README.md says "picked").
+# dot (task 2426): in seeds 1363-1365 the buzz was not heard as one, and seed 1366 never stops generating.
+PICKED = {"dot": 1368}
 
 
 def main(only=()):
@@ -36,8 +39,10 @@ def main(only=()):
             continue
         line = {"text": f"This is {f['name']} the {f['animal']}. {f['sound']}", "mode": "day"}
         h = N.clip_hash(line["text"], "day")
-        y, m = N.attempt(M, line, h, N.BASE_SEED)
-        y, m, tries = N.improve(M, {}, line, h, y, m, 1, th)
+        y, m = N.attempt(M, line, h, PICKED.get(fid, N.BASE_SEED))
+        tries = "picked"
+        if fid not in PICKED:
+            y, m, tries = N.improve(M, {}, line, h, y, m, 1, th)
         N.encode_m4a(y, OUT / f"{fid}.m4a")
         fails = ", ".join(N.failures(m, th, "day")) or "none"
         rows.append(f"| {f['name']} | {line['text']} | {m['hyp']} | {m['cos']} | {m['conf']} | {tries} | {fails} |")

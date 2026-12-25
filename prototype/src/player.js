@@ -99,6 +99,18 @@
           bo() { [0, 0.18].forEach(t => { tone({ f0: 110, f1: 55, t, dur: 0.12, peak: 0.5 }); noise({ t, dur: 0.06, peak: 0.12, filter: ['lowpass', 500] }); }); },
           hazel() { [0, 0.12, 0.24, 0.36].forEach(t => noise({ t, dur: 0.06, peak: 0.18, filter: ['bandpass', 2200], q: 2 })); },
           luna() { tone({ type: 'triangle', f0: 480, f1: 820, dur: 0.45, peak: 0.25, vib: 10, vibf: 6, filter: ['lowpass', 2000] }); tone({ type: 'triangle', f0: 820, f1: 560, t: 0.45, dur: 0.5, peak: 0.22, vib: 10, vibf: 6, filter: ['lowpass', 2000] }); },
+          dot() { tone({ type: 'triangle', f0: 240, f1: 260, dur: 0.2, peak: 0.12, filter: ['lowpass', 900], vib: 30, vibf: 34 }); tone({ type: 'triangle', f0: 240, f1: 260, t: 0.26, dur: 0.2, peak: 0.12, filter: ['lowpass', 900], vib: 30, vibf: 34 }); },
+          pebble() { tone({ f0: 1150, f1: 1600, dur: 0.08, peak: 0.11 }); tone({ f0: 1150, f1: 1600, t: 0.15, dur: 0.08, peak: 0.11 }); },
+          otto() { tone({ f0: 560, f1: 1050, dur: 0.11, peak: 0.16 }); tone({ f0: 700, f1: 1280, t: 0.15, dur: 0.12, peak: 0.16 }); },
+          ember() { tone({ type: 'triangle', f0: 620, f1: 900, dur: 0.09, peak: 0.18, filter: ['lowpass', 2400] }); tone({ type: 'triangle', f0: 620, f1: 900, t: 0.18, dur: 0.09, peak: 0.18, filter: ['lowpass', 2400] }); },
+          nell() { tone({ f0: 1800, f1: 2300, dur: 0.1, peak: 0.09 }); tone({ f0: 2100, t: 0.16, dur: 0.06, peak: 0.09 }); tone({ f0: 1900, t: 0.24, dur: 0.06, peak: 0.09 }); tone({ f0: 2200, t: 0.32, dur: 0.06, peak: 0.09 }); },
+          clover() { tone({ type: 'sawtooth', f0: 340, f1: 319.6, dur: 0.18, peak: 0.14, filter: ['lowpass', 1100], vib: 18, vibf: 9 }); tone({ type: 'sawtooth', f0: 320, f1: 300.8, t: 0.26, dur: 0.36, peak: 0.14, filter: ['lowpass', 1100], vib: 18, vibf: 9 }); },
+          bramble() { tone({ type: 'triangle', f0: 150, f1: 140, dur: 0.22, peak: 0.2, filter: ['lowpass', 600], vib: 7, vibf: 8 }); tone({ type: 'triangle', f0: 150, f1: 215, t: 0.26, dur: 0.34, peak: 0.2, filter: ['lowpass', 600], vib: 7, vibf: 8 }); },
+          skip() { noise({ dur: 0.03, peak: 0.16, filter: ['bandpass', 2600], q: 4 }); tone({ f0: 1300, dur: 0.05, peak: 0.08 }); noise({ t: 0.17, dur: 0.03, peak: 0.16, filter: ['bandpass', 1900], q: 4 }); tone({ f0: 950, t: 0.17, dur: 0.05, peak: 0.08 }); },
+          gus() { noise({ dur: 0.26, peak: 0.4, filter: ['lowpass', 500], f1: 1500 }); noise({ t: 0.34, dur: 0.26, peak: 0.4, filter: ['lowpass', 500], f1: 1500 }); },
+          finn() { tone({ type: 'triangle', f0: 430, f1: 300, dur: 0.12, peak: 0.2, filter: ['lowpass', 1500] }); tone({ type: 'triangle', f0: 430, f1: 300, t: 0.24, dur: 0.12, peak: 0.2, filter: ['lowpass', 1500] }); },
+          maple() { tone({ type: 'triangle', f0: 1050, dur: 0.04, peak: 0.11 }); tone({ type: 'triangle', f0: 1250, t: 0.085, dur: 0.04, peak: 0.11 }); tone({ type: 'triangle', f0: 1050, t: 0.17, dur: 0.04, peak: 0.11 }); tone({ type: 'triangle', f0: 1250, t: 0.255, dur: 0.04, peak: 0.11 }); tone({ type: 'triangle', f0: 1050, t: 0.34, dur: 0.04, peak: 0.11 }); tone({ type: 'triangle', f0: 1250, t: 0.425, dur: 0.04, peak: 0.11 }); },
+          willow() { noise({ dur: 0.09, peak: 0.12, filter: ['lowpass', 900] }); tone({ f0: 230, f1: 170, dur: 0.09, peak: 0.12 }); noise({ t: 0.22, dur: 0.09, peak: 0.12, filter: ['lowpass', 900] }); tone({ f0: 230, f1: 170, t: 0.22, dur: 0.09, peak: 0.12 }); },
           matt() { api.jingle(); }, misha() { api.jingle(); },
         }[id];
         v && v();
@@ -276,7 +288,7 @@
 
   function renderScene(page) {
     const sc = page.scene, set = ART.SETTINGS[sc.setting], time = sc.time, h = page.help || {};
-    stage.dataset.time = time;
+    stage.dataset.time = time; stage.classList.toggle('indoors', !!ART.SETTINGS[sc.setting].indoors);
     const [top, bot] = set.sky[time] || Object.values(set.sky)[0];
     L.sky.style.background = `linear-gradient(${top}, ${bot} 60%)`;
     for (const n of ['sky', 'props', 'emit', 'friends', 'fx']) L[n].innerHTML = '';
@@ -291,7 +303,7 @@
       el.addEventListener('pointerdown', e => { e.preventDefault(); SFX.ac(); el.classList.add('bliss'); SFX.sparkle(); sparkleAt(cel[1], cel[2], 5); setTimeout(() => el.classList.remove('bliss'), 1500); });
       (time === 'night' ? L.emit : L.sky).append(el);
     }
-    if (time === 'night') for (let i = 0; i < 28; i++) { const t = div('twinkle'); place(t, (i * 137 + 40) % 1180, 16 + (i * 71) % 300); t.style.animationDelay = (i % 7) * 0.4 + 's'; L.sky.append(t); }
+    if (time === 'night' && !set.indoors) for (let i = 0; i < 28; i++) { const t = div('twinkle'); place(t, (i * 137 + 40) % 1180, 16 + (i * 71) % 300); t.style.animationDelay = (i % 7) * 0.4 + 's'; L.sky.append(t); }
     const rnd = (i, k) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
     if (set.snow) for (let i = 0; i < 34; i++) { const f = div('flake'); f.style.left = (rnd(i, 1) * 1180).toFixed(0) + 'px'; f.style.animationDuration = (7 + rnd(i, 2) * 5).toFixed(1) + 's'; f.style.animationDelay = -(rnd(i, 3) * 12).toFixed(1) + 's'; f.style.width = f.style.height = (5 + rnd(i, 4) * 6).toFixed(0) + 'px'; L.emit.prepend(f); }
     L.far.innerHTML = `<svg class="bg" viewBox="0 0 1180 820" width="1180" height="820">${ART.backdrop(set, 'far', time)}</svg>`;
@@ -418,7 +430,7 @@
   }
   function pet(el, id) { el.classList.add('bliss'); hearts(el, 4); SFX.purr(); setTimeout(() => el.classList.remove('bliss'), 1500); }
   function poke(el, kind, strong) {
-    const pp = $('.pp', el); SFX[{ bell: 'jingle', cookie: 'crunch', apple: 'pop', stone: 'splash', 'lily-pad': 'splash', gift: 'sparkle', star: 'sparkle', lantern: 'sparkle', snowman: 'boing', firefly: 'sparkle' }[kind] || 'boing']();
+    const pp = $('.pp', el); SFX[{ bell: 'jingle', cookie: 'crunch', apple: 'pop', berry: 'pop', stone: 'splash', 'lily-pad': 'splash', puddle: 'splash', shell: 'sparkle', lamp: 'sparkle', kite: 'whoosh', gift: 'sparkle', star: 'sparkle', lantern: 'sparkle', snowman: 'boing', firefly: 'sparkle' }[kind] || 'boing']();
     pp.animate([{ transform: 'scale(1) rotate(0)' }, { transform: 'scale(1.15,.88) rotate(-6deg)' }, { transform: 'scale(.95,1.08) rotate(5deg)' }, { transform: 'scale(1) rotate(0)' }], { duration: 520, easing: 'ease-out' });
     if (kind === 'lantern' && strong) { const dim = !el.classList.contains('dim'); el.classList.toggle('dim', dim); el._halo && el._halo.classList.toggle('dim', dim); S.mem.lanternDim = dim; }
     if (strong) sparkleAround(el, 6);
@@ -566,7 +578,7 @@
       else { m.scarf = true; m.scarfColor = (S.mem.color && S.mem.color.scarf) || m.scarfColor || 'red'; paint(to, m.scarfColor, '.sm-scarf'); to.classList.add('has-scarf'); }
       item.remove(); SFX.boing(); sparkleAround(to, 8); return;
     }
-    if (isF && ['apple', 'cookie', 'acorn', 'carrot'].includes(kind)) {
+    if (isF && GIVEN.FOOD.includes(kind)) {
       item.animate([{ transform: 'translate(-50%,calc(-100% + 40px)) scale(1)' }, { transform: 'translate(-50%,calc(-100% + 40px)) scale(0)' }], { duration: 400, fill: 'forwards' });
       setTimeout(() => item.remove(), 420); SFX.crunch(); bubble(to, 'Yum!', true); hearts(to, 3); return;
     }

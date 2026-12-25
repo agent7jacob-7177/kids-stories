@@ -43,6 +43,7 @@ import com.code7.kidsstories.art.Art
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.content.HelpSpec
 import com.code7.kidsstories.content.Pose
+import com.code7.kidsstories.engine.FOOD_ITEMS
 import com.code7.kidsstories.engine.HelpResult
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.stage.SceneRefs
@@ -74,7 +75,6 @@ private object DragConst {
 }
 
 private val SpringBackEasing = CubicBezierEasing(0.3f, 1.4f, 0.5f, 1f)
-private val FOOD_ITEMS = setOf("apple", "cookie", "acorn", "carrot")
 
 private class ItemMetrics(
     val ratio: Float,

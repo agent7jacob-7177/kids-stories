@@ -42,6 +42,18 @@ RECIPES: dict[str, str] = {
     "voice_bo": "SFX.voice.bo(): two sine thumps 110->55 Hz with lowpass noise (t=0/0.18s, peak=0.5)",
     "voice_hazel": "SFX.voice.hazel(): four bandpass noise bursts at 2200 Hz (Q=2, t=0/0.12/0.24/0.36s)",
     "voice_luna": "SFX.voice.luna(): two triangle sweeps 480->820 and 820->560 Hz (vibrato 10 Hz at 6 Hz, lowpass 2000 Hz)",
+    "voice_dot": "SFX.voice.dot(): a soft ladybird buzz, two small ones",
+    "voice_pebble": "SFX.voice.pebble(): two tiny mouse squeaks",
+    "voice_otto": "SFX.voice.otto(): two rising otter chirps",
+    "voice_ember": "SFX.voice.ember(): two small fox-kit yips",
+    "voice_nell": "SFX.voice.nell(): a robin tweet and a short trill",
+    "voice_clover": "SFX.voice.clover(): a gentle two-part lamb baa",
+    "voice_bramble": "SFX.voice.bramble(): a warm humming bear-cub rumble that rises at the end, never a growl",
+    "voice_skip": "SFX.voice.skip(): two little crab claw clicks, each with a ping",
+    "voice_gus": "SFX.voice.gus(): two slow soft snail slooshes",
+    "voice_finn": "SFX.voice.finn(): two round seal-pup arfs",
+    "voice_maple": "SFX.voice.maple(): a quick squirrel chitter",
+    "voice_willow": "SFX.voice.willow(): two soft fawn snorts",
     "voice_matt": "SFX.voice.matt(): SFX.jingle()",
     "voice_misha": "SFX.voice.misha(): SFX.jingle()",
     "yay": "SFX.yay(): 4 triangle tones [523, 659, 784, 1047] Hz (t=i*0.09s, dur=0.25s, peak=0.14)",
@@ -250,6 +262,76 @@ def _voice_luna(buf: list[float], rng: random.Random, sr: int) -> None:
     )
 
 
+def _voice_dot(buf: list[float], rng: random.Random, sr: int) -> None:
+    _add_tone(buf, osc_type="triangle", f0=240.0, f1=260.0, dur=0.2, peak=0.12, filt=("lowpass", 900.0), vib=30.0, vibf=34.0, sr=sr)
+    _add_tone(buf, osc_type="triangle", f0=240.0, f1=260.0, t=0.26, dur=0.2, peak=0.12, filt=("lowpass", 900.0), vib=30.0, vibf=34.0, sr=sr)
+
+
+def _voice_pebble(buf: list[float], rng: random.Random, sr: int) -> None:
+    _add_tone(buf, f0=1150.0, f1=1600.0, dur=0.08, peak=0.11, sr=sr)
+    _add_tone(buf, f0=1150.0, f1=1600.0, t=0.15, dur=0.08, peak=0.11, sr=sr)
+
+
+def _voice_otto(buf: list[float], rng: random.Random, sr: int) -> None:
+    _add_tone(buf, f0=560.0, f1=1050.0, dur=0.11, peak=0.16, sr=sr)
+    _add_tone(buf, f0=700.0, f1=1280.0, t=0.15, dur=0.12, peak=0.16, sr=sr)
+
+
+def _voice_ember(buf: list[float], rng: random.Random, sr: int) -> None:
+    _add_tone(buf, osc_type="triangle", f0=620.0, f1=900.0, dur=0.09, peak=0.18, filt=("lowpass", 2400.0), sr=sr)
+    _add_tone(buf, osc_type="triangle", f0=620.0, f1=900.0, t=0.18, dur=0.09, peak=0.18, filt=("lowpass", 2400.0), sr=sr)
+
+
+def _voice_nell(buf: list[float], rng: random.Random, sr: int) -> None:
+    _add_tone(buf, f0=1800.0, f1=2300.0, dur=0.1, peak=0.09, sr=sr)
+    _add_tone(buf, f0=2100.0, t=0.16, dur=0.06, peak=0.09, sr=sr)
+    _add_tone(buf, f0=1900.0, t=0.24, dur=0.06, peak=0.09, sr=sr)
+    _add_tone(buf, f0=2200.0, t=0.32, dur=0.06, peak=0.09, sr=sr)
+
+
+def _voice_clover(buf: list[float], rng: random.Random, sr: int) -> None:
+    _add_tone(buf, osc_type="sawtooth", f0=340.0, f1=319.6, dur=0.18, peak=0.14, filt=("lowpass", 1100.0), vib=18.0, vibf=9.0, sr=sr)
+    _add_tone(buf, osc_type="sawtooth", f0=320.0, f1=300.8, t=0.26, dur=0.36, peak=0.14, filt=("lowpass", 1100.0), vib=18.0, vibf=9.0, sr=sr)
+
+
+def _voice_bramble(buf: list[float], rng: random.Random, sr: int) -> None:
+    _add_tone(buf, osc_type="triangle", f0=150.0, f1=140.0, dur=0.22, peak=0.2, filt=("lowpass", 600.0), vib=7.0, vibf=8.0, sr=sr)
+    _add_tone(buf, osc_type="triangle", f0=150.0, f1=215.0, t=0.26, dur=0.34, peak=0.2, filt=("lowpass", 600.0), vib=7.0, vibf=8.0, sr=sr)
+
+
+def _voice_skip(buf: list[float], rng: random.Random, sr: int) -> None:
+    _add_noise(buf, rng, dur=0.03, peak=0.16, filt=("bandpass", 2600.0), q=4.0, sr=sr)
+    _add_tone(buf, f0=1300.0, dur=0.05, peak=0.08, sr=sr)
+    _add_noise(buf, rng, t=0.17, dur=0.03, peak=0.16, filt=("bandpass", 1900.0), q=4.0, sr=sr)
+    _add_tone(buf, f0=950.0, t=0.17, dur=0.05, peak=0.08, sr=sr)
+
+
+def _voice_gus(buf: list[float], rng: random.Random, sr: int) -> None:
+    _add_noise(buf, rng, dur=0.26, peak=0.4, filt=("lowpass", 500.0), f1=1500.0, sr=sr)
+    _add_noise(buf, rng, t=0.34, dur=0.26, peak=0.4, filt=("lowpass", 500.0), f1=1500.0, sr=sr)
+
+
+def _voice_finn(buf: list[float], rng: random.Random, sr: int) -> None:
+    _add_tone(buf, osc_type="triangle", f0=430.0, f1=300.0, dur=0.12, peak=0.2, filt=("lowpass", 1500.0), sr=sr)
+    _add_tone(buf, osc_type="triangle", f0=430.0, f1=300.0, t=0.24, dur=0.12, peak=0.2, filt=("lowpass", 1500.0), sr=sr)
+
+
+def _voice_maple(buf: list[float], rng: random.Random, sr: int) -> None:
+    _add_tone(buf, osc_type="triangle", f0=1050.0, dur=0.04, peak=0.11, sr=sr)
+    _add_tone(buf, osc_type="triangle", f0=1250.0, t=0.085, dur=0.04, peak=0.11, sr=sr)
+    _add_tone(buf, osc_type="triangle", f0=1050.0, t=0.17, dur=0.04, peak=0.11, sr=sr)
+    _add_tone(buf, osc_type="triangle", f0=1250.0, t=0.255, dur=0.04, peak=0.11, sr=sr)
+    _add_tone(buf, osc_type="triangle", f0=1050.0, t=0.34, dur=0.04, peak=0.11, sr=sr)
+    _add_tone(buf, osc_type="triangle", f0=1250.0, t=0.425, dur=0.04, peak=0.11, sr=sr)
+
+
+def _voice_willow(buf: list[float], rng: random.Random, sr: int) -> None:
+    _add_noise(buf, rng, dur=0.09, peak=0.12, filt=("lowpass", 900.0), sr=sr)
+    _add_tone(buf, f0=230.0, f1=170.0, dur=0.09, peak=0.12, sr=sr)
+    _add_noise(buf, rng, t=0.22, dur=0.09, peak=0.12, filt=("lowpass", 900.0), sr=sr)
+    _add_tone(buf, f0=230.0, f1=170.0, t=0.22, dur=0.09, peak=0.12, sr=sr)
+
+
 def _voice_jingle(buf: list[float], rng: random.Random, sr: int) -> None:
     for i, t in enumerate((0.0, 0.07, 0.14, 0.24, 0.31)):
         _add_tone(buf, f0=2093.0 + (i % 3) * 310.0, dur=0.18, t=t, peak=0.08, sr=sr)
@@ -264,6 +346,18 @@ VOICES = {
     "voice_bo": _voice_bo,
     "voice_hazel": _voice_hazel,
     "voice_luna": _voice_luna,
+    "voice_dot": _voice_dot,
+    "voice_pebble": _voice_pebble,
+    "voice_otto": _voice_otto,
+    "voice_ember": _voice_ember,
+    "voice_nell": _voice_nell,
+    "voice_clover": _voice_clover,
+    "voice_bramble": _voice_bramble,
+    "voice_skip": _voice_skip,
+    "voice_gus": _voice_gus,
+    "voice_finn": _voice_finn,
+    "voice_maple": _voice_maple,
+    "voice_willow": _voice_willow,
     "voice_matt": _voice_jingle,
     "voice_misha": _voice_jingle,
 }

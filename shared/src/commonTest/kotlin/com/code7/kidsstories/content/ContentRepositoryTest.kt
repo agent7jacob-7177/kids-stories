@@ -36,9 +36,12 @@ class ContentRepositoryTest : PlatformTestBase() {
     fun kitDecodesSettingsAndMetadata() =
         runTest {
             val kit = repository.kit()
-            assertEquals("0.1", kit.version)
+            assertEquals("0.2", kit.version)
             assertEquals(KitStage(width = 1180, height = 820), kit.stage)
-            assertEquals(setOf("pond", "forest", "snowy-hill"), kit.settings.keys)
+            assertEquals(
+                setOf("pond", "forest", "snowy-hill", "cove", "burrow", "orchard", "meadow", "puddles"),
+                kit.settings.keys,
+            )
             assertEquals(
                 KitSetting(
                     label = "Sunny pond",
@@ -67,10 +70,10 @@ class ContentRepositoryTest : PlatformTestBase() {
     fun kitDecodesPropsAndFriends() =
         runTest {
             val kit = repository.kit()
-            assertEquals(21, kit.props.size)
+            assertEquals(33, kit.props.size)
             assertEquals(
                 KitProp(
-                    settings = listOf("pond", "forest"),
+                    settings = listOf("pond", "forest", "meadow", "orchard", "puddles"),
                     countMax = 5,
                     draggable = true,
                     colorable = true,
@@ -81,7 +84,7 @@ class ContentRepositoryTest : PlatformTestBase() {
             )
             assertEquals(
                 KitProp(
-                    settings = listOf("forest", "pond"),
+                    settings = listOf("forest", "pond", "burrow"),
                     countMax = 5,
                     draggable = false,
                     colorable = false,
@@ -101,7 +104,7 @@ class ContentRepositoryTest : PlatformTestBase() {
                 ),
                 kit.props["snow-pile"],
             )
-            assertEquals(9, kit.friends.size)
+            assertEquals(21, kit.friends.size)
             assertEquals(
                 KitFriend(
                     name = "Pip",

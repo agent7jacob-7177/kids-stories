@@ -17,6 +17,8 @@ data class KitSetting(
     val times: List<String>,
     val spots: List<String>,
     val notes: String,
+    /** The first app version that has this item; absent for the first kit (tools/build_pack.py reads it). */
+    val since: String? = null,
 )
 
 /** A reusable prop definition from `kit/kit.json`. */
@@ -29,6 +31,7 @@ data class KitProp(
     val colorable: Boolean = false,
     val hide: Boolean = false,
     val times: List<String>? = null,
+    val since: String? = null,
 )
 
 /** A character friend definition from `kit/kit.json`. */
@@ -40,6 +43,7 @@ data class KitFriend(
     val can: List<String>,
     val packs: List<String>,
     val pronoun: String,
+    val since: String? = null,
 )
 
 /** Root model for `kit/kit.json` defining settings, props, friends, colours, poses, and placeholders. */

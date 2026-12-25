@@ -129,7 +129,8 @@ fun snowmanStartItems(story: Story): Set<String> {
 }
 
 /** Props a friend can hide behind (`kit.json` `hide: true`). */
-private val HIDE_KINDS = setOf("bush", "log", "leaf-pile", "snow-pile")
+internal val HIDE_KINDS =
+    setOf("bush", "log", "leaf-pile", "snow-pile", "driftwood-pile", "quilt-bed", "boots")
 
 /**
  * A friend's body box in stage units: [ArtGeometry.FRIEND_BOX_W] by [ArtGeometry.FRIEND_BOX_H] times its scale, feet at
@@ -178,7 +179,8 @@ private object FoundConst {
 }
 
 /**
- * player.js `reveal`: a revealed friend steps to the free spot nearest its hiding place (not water, tree, hilltop).
+ * player.js `reveal`: a revealed friend steps to the free spot nearest its hiding place (not water, tree, hilltop,
+ * rock or bed).
  * Task 2328: when every such spot is taken, too far off, or would cover a friend already on the page, it lands on
  * the feet line at the nearest x that is clear of them, so it still comes out close to its hiding prop.
  * Returns the spot name (or "ground") and its place.
@@ -193,7 +195,7 @@ private fun revealedSpot(
     fun worst(at: Pt) = others.maxOfOrNull { FriendBox.at(at.x, at.y, scale).overlap(it) } ?: 0f
     val named =
         geo.spots.keys
-            .filter { it !in taken && it !in setOf("water", "tree", "hilltop") }
+            .filter { it !in taken && it !in setOf("water", "tree", "hilltop", "rock", "bed") }
             .filter { kotlin.math.abs(geo.spots.getValue(it).x - hideX) <= FoundConst.MAX_REACH }
             .sortedBy { kotlin.math.abs(geo.spots.getValue(it).x - hideX) }
             .firstOrNull { worst(geo.spots.getValue(it)) <= FoundConst.MAX_OVERLAP }

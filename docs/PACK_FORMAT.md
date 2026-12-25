@@ -191,7 +191,7 @@ The only network use in the app is this download: **HTTPS GET requests for the s
 ## 9. Compatibility
 - **Old app, new pack:** `format`, `min_app_version` and per-story `min_app_version` make an old app skip what it cannot read, never fail.
 - **New app, no pack:** the 3 bundled stories (all `kids-stories/0.1`) work unchanged. Pack stories are `kids-stories/0.2`; `validate_story.py` accepts both now and the app (task 1958) must. No bundled story file needs editing.
-- **Kit:** the kit (`kit/kit.json`) is bundled, so a story that needs a new setting, prop or friend sets `min_app_version` to the first app release that has it, and the pack builder refuses a story that uses anything the kit at that release lacks.
+- **Kit:** the kit (`kit/kit.json`) is bundled, so a story that needs a new setting, prop or friend must not reach an app without it. A kit item added after the first kit names the first app version that has it (`"since": "0.2.0"` for kit 0.2), and `tools/build_pack.py` puts the newest one a story uses into that story's `min_app_version`. Adding a setting to an existing prop has no `since` of its own: such a story needs an app that has the setting, which does.
 - **Unknown fields:** ignored in the index and narration files, rejected in stories.
 
 ## 10. Checking

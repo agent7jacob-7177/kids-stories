@@ -7,6 +7,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.code7.kidsstories.content.ContentRepository
 import com.code7.kidsstories.content.Kit
 import com.code7.kidsstories.content.Story
@@ -157,13 +158,13 @@ class EndTapTest {
         rule.waitForIdle()
 
         rule.onNodeWithText("Animal Friends").assertIsDisplayed()
-        rule.onNodeWithText("New friends\ncoming soon").assertIsDisplayed()
+        rule.onNodeWithText("New friends\ncoming soon").assertExists()
 
         // Met friends show their names; unmet friends hide their names.
         rule.onNodeWithText("Pip").assertIsDisplayed()
         rule.onNodeWithText("Bo").assertIsDisplayed()
         rule.onNodeWithText("Luna").assertIsDisplayed()
-        rule.onNodeWithText("Matt").assertIsDisplayed()
+        rule.onNodeWithText("Matt").assertExists()
         rule.onNodeWithText("Fern").assertDoesNotExist()
         rule.onNodeWithText("Tully").assertDoesNotExist()
         rule.onNodeWithText("Olive").assertDoesNotExist()
@@ -171,28 +172,29 @@ class EndTapTest {
         rule.onNodeWithText("Misha").assertDoesNotExist()
 
         // Family tag appears only on non-public friends (matt, misha).
-        rule.onNodeWithTag("family-tag-matt", useUnmergedTree = true).assertIsDisplayed()
-        rule.onNodeWithTag("family-tag-misha", useUnmergedTree = true).assertIsDisplayed()
+        rule.onNodeWithTag("family-tag-matt", useUnmergedTree = true).assertExists()
+        rule.onNodeWithTag("family-tag-misha", useUnmergedTree = true).assertExists()
         rule.onNodeWithTag("family-tag-pip", useUnmergedTree = true).assertDoesNotExist()
         rule.onNodeWithTag("family-tag-luna", useUnmergedTree = true).assertDoesNotExist()
 
-        // 5-column kit order: first row left-to-right, second row below it ending with "more".
+        // 5-column kit order: first row left-to-right, second row below it; "more" comes after the last friend.
         val pipBounds = rule.onNodeWithTag("friend-cell-pip").getUnclippedBoundsInRoot()
         val fernBounds = rule.onNodeWithTag("friend-cell-fern").getUnclippedBoundsInRoot()
         val boBounds = rule.onNodeWithTag("friend-cell-bo").getUnclippedBoundsInRoot()
         val hazelBounds = rule.onNodeWithTag("friend-cell-hazel").getUnclippedBoundsInRoot()
+        val mishaBounds = rule.onNodeWithTag("friend-cell-misha").getUnclippedBoundsInRoot()
         val moreBounds = rule.onNodeWithTag("friend-cell-more").getUnclippedBoundsInRoot()
         assertTrue(pipBounds.left < fernBounds.left && fernBounds.left < boBounds.left)
         assertEquals(pipBounds.top, boBounds.top)
         assertTrue(hazelBounds.top > pipBounds.top)
-        assertTrue(hazelBounds.left < moreBounds.left)
-        assertEquals(hazelBounds.top, moreBounds.top)
+        assertTrue(mishaBounds.left < moreBounds.left)
+        assertEquals(mishaBounds.top, moreBounds.top)
 
         // Tap sounds: met friend plays voice, unmet/more cells stay silent, back plays POP.
         rule.onNodeWithTag("friend-cell-pip").performClick()
-        rule.onNodeWithTag("friend-cell-matt").performClick()
         rule.onNodeWithTag("friend-cell-fern").performClick()
-        rule.onNodeWithTag("friend-cell-more").performClick()
+        rule.onNodeWithTag("friend-cell-matt").performScrollTo().performClick()
+        rule.onNodeWithTag("friend-cell-more").performScrollTo().performClick()
         rule.onNodeWithTag("friends-back").performClick()
         assertEquals(1, backed)
         assertEquals(listOf(Sfx.VOICE_PIP, Sfx.VOICE_MATT, Sfx.POP), played)
@@ -214,9 +216,9 @@ class EndTapTest {
         rule.onNodeWithTag("friend-cell-matt").assertDoesNotExist()
         rule.onNodeWithTag("friend-cell-misha").assertDoesNotExist()
         rule.onNodeWithText("Family", useUnmergedTree = true).assertDoesNotExist()
-        // Seven friends and the "more" cell: the second row ends with it, so nothing is left empty.
-        rule.onNodeWithTag("friend-cell-hazel").assertIsDisplayed()
+        // Nineteen friends and the "more" cell: four full rows, the last one reached by scrolling.
         rule.onNodeWithTag("friend-cell-luna").assertIsDisplayed()
+        rule.onNodeWithTag("friend-cell-willow").performScrollTo().assertIsDisplayed()
         rule.onNodeWithTag("friend-cell-more").assertIsDisplayed()
     }
 
@@ -228,7 +230,7 @@ class EndTapTest {
             FriendsBook(kit = shown, met = setOf("matt"), sounds = recordingSounds(mutableListOf()), onBack = {})
         }
         rule.waitForIdle()
-        rule.onNodeWithTag("friend-cell-matt").assertIsDisplayed()
+        rule.onNodeWithTag("friend-cell-matt").performScrollTo().assertIsDisplayed()
         rule.onNodeWithText("Matt").assertIsDisplayed()
         rule.onNodeWithTag("friend-cell-misha").assertDoesNotExist()
     }

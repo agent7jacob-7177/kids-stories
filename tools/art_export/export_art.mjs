@@ -18,7 +18,7 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, 'prototype/src/art.js'), 'utf8')
 const ART = sandbox.window.ART;
 const KIT = JSON.parse(fs.readFileSync(path.join(ROOT, 'kit/kit.json'), 'utf8'));
 
-// Drawings in art.js that are not in the kit yet (task 2403, row #1968) are not exported: the app art holds the kit only.
+// Only what the kit has is exported: a drawing added to art.js before its kit entry stays out of the app.
 const inKit = (table, part) => Object.fromEntries(Object.entries(table).filter(([k]) => KIT[part][k]));
 const FRIENDS = inKit(ART.FRIENDS, 'friends');
 const PROPS = inKit(ART.PROPS, 'props');
@@ -189,7 +189,7 @@ const layerTimes = {};
 for (const [sid, set] of Object.entries(SETTINGS)) {
   for (const time of KIT.settings[sid].times) {
     for (const layer of ['far', 'mid']) {
-      let body = set[layer];
+      let body = ART.backdrop(set, layer, time); // includes what only this time of day has (byTime)
       if (set.windowGlow) body = body.replace(/(class="window"[^>]*?)fill="[^"]*"/, `$1fill="${time === 'night' ? '#FFE27A' : '#FFD56B'}"`);
       add(`setting_${id(sid)}_${time}_${layer}`, `<svg viewBox="0 0 1180 820" width="1180" height="820">${body}</svg>`);
     }
@@ -245,6 +245,7 @@ w('    val prefer: Map<String, List<Pt>>,');
 w('    val windowGlow: Pt?,');
 w('    val clouds: Boolean,');
 w('    val snow: Boolean,');
+w('    val indoors: Boolean,');
 w('    val sky: Map<String, List<Long>>,');
 w('    val celestial: Map<String, CelestialGeo>,');
 w(')');
@@ -303,6 +304,7 @@ for (const [sid, s] of Object.entries(SETTINGS)) {
   w(`            windowGlow = ${s.windowGlow ? pt(s.windowGlow) : 'null'},`);
   w(`            clouds = ${!!s.clouds},`);
   w(`            snow = ${!!s.snow},`);
+  w(`            indoors = ${!!s.indoors},`);
   w('            sky = mapOf(');
   for (const [t, [a, b]] of Object.entries(s.sky)) w(`                ${str(t)} to listOf(${argb(a)}, ${argb(b)}),`);
   w('            ),');

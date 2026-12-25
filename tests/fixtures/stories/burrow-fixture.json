@@ -1,0 +1,422 @@
+{
+  "format": "kids-stories/0.2",
+  "id": "burrow-fixture",
+  "title": "Pebble Says Good Night",
+  "pack": "public",
+  "mode": "bedtime",
+  "setting": "burrow",
+  "theme": "A test story for the burrow setting (task 1968): it plays its friends and things.",
+  "refrain": "Snug in the burrow.",
+  "cast": [
+    "pebble",
+    "bramble",
+    "gus",
+    "dot"
+  ],
+  "start": "p1",
+  "pages": [
+    {
+      "id": "p1",
+      "scene": {
+        "setting": "burrow",
+        "time": "night",
+        "friends": [
+          {
+            "who": "pebble",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "bramble",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "gus",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "lamp",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Pebble, Bramble and Gus are sleepy. Snug in the burrow.",
+      "help": {
+        "type": "tap",
+        "target": "lamp",
+        "prompt": "Can you tap the little lamp?",
+        "after": "The lamp glows warm and soft."
+      },
+      "next": "p2"
+    },
+    {
+      "id": "p2",
+      "scene": {
+        "setting": "burrow",
+        "time": "night",
+        "friends": [
+          {
+            "who": "pebble",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "bramble",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "gus",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "berry",
+            "count": 3
+          },
+          {
+            "kind": "lamp",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Bramble has three berries for a bedtime snack.",
+      "help": {
+        "type": "count",
+        "kind": "berry",
+        "n": 3,
+        "prompt": "Can you count the berries?",
+        "after": "One, two, three berries! Snug in the burrow."
+      },
+      "next": "p3"
+    },
+    {
+      "id": "p3",
+      "scene": {
+        "setting": "burrow",
+        "time": "night",
+        "friends": [
+          {
+            "who": "pebble",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "bramble",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "gus",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "berry",
+            "count": 3
+          },
+          {
+            "kind": "lamp",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Someone can have a berry first.",
+      "help": {
+        "type": "choose",
+        "options": [
+          {
+            "who": "pebble",
+            "label": "Pebble the mouse",
+            "next": "p4a"
+          },
+          {
+            "who": "gus",
+            "label": "Gus the snail",
+            "next": "p4b"
+          }
+        ],
+        "prompt": "Who gets the first berry?"
+      }
+    },
+    {
+      "id": "p4a",
+      "scene": {
+        "setting": "burrow",
+        "time": "night",
+        "friends": [
+          {
+            "who": "pebble",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "bramble",
+            "spot": "middle",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "berry",
+            "count": 2
+          },
+          {
+            "kind": "lamp",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Bramble holds out a berry for Pebble.",
+      "help": {
+        "type": "drag",
+        "item": "berry",
+        "to": "pebble",
+        "prompt": "Can you give Pebble a berry?",
+        "after": "Pebble nibbles it up. Yum!"
+      },
+      "next": "p5"
+    },
+    {
+      "id": "p4b",
+      "scene": {
+        "setting": "burrow",
+        "time": "night",
+        "friends": [
+          {
+            "who": "gus",
+            "spot": "right",
+            "pose": "happy"
+          },
+          {
+            "who": "bramble",
+            "spot": "middle",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "berry",
+            "count": 2
+          },
+          {
+            "kind": "lamp",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Bramble holds out a berry for Gus.",
+      "help": {
+        "type": "drag",
+        "item": "berry",
+        "to": "gus",
+        "prompt": "Can you give Gus a berry?",
+        "after": "Gus munches it slowly. Yum!"
+      },
+      "next": "p5"
+    },
+    {
+      "id": "p5",
+      "scene": {
+        "setting": "burrow",
+        "time": "night",
+        "friends": [
+          {
+            "who": "pebble",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "bramble",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "dot",
+            "spot": "hidden",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "quilt-bed",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Something rustles by the quilt bed.",
+      "help": {
+        "type": "find",
+        "target": "dot",
+        "hide_in": "quilt-bed",
+        "prompt": "Can you find who is there?",
+        "after": "It is Dot the ladybird! Snug in the burrow."
+      },
+      "next": "p6"
+    },
+    {
+      "id": "p6",
+      "scene": {
+        "setting": "burrow",
+        "time": "night",
+        "friends": [
+          {
+            "who": "bramble",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "gus",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "pebble",
+            "spot": "bed",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "scarf",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Gus feels a little chilly tonight.",
+      "help": {
+        "type": "color",
+        "target": "scarf",
+        "options": [
+          "green",
+          "blue",
+          "pink"
+        ],
+        "prompt": "What color should Gus's scarf be?",
+        "after": "A {color} scarf keeps Gus warm."
+      },
+      "next": "p7"
+    },
+    {
+      "id": "p7",
+      "scene": {
+        "setting": "burrow",
+        "time": "night",
+        "friends": [
+          {
+            "who": "bramble",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "gus",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "pebble",
+            "spot": "bed",
+            "pose": "sleepy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "lamp",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Gus gives a big yawn.",
+      "help": {
+        "type": "choose",
+        "options": [
+          {
+            "who": "bramble",
+            "label": "Bramble the bear",
+            "next": "p8a"
+          },
+          {
+            "who": "gus",
+            "label": "Gus the snail",
+            "next": "p8b"
+          }
+        ],
+        "prompt": "Who gets tucked in last?"
+      }
+    },
+    {
+      "id": "p8a",
+      "scene": {
+        "setting": "burrow",
+        "time": "night",
+        "friends": [
+          {
+            "who": "bramble",
+            "spot": "middle",
+            "pose": "sleepy"
+          },
+          {
+            "who": "pebble",
+            "spot": "bed",
+            "pose": "sleepy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "lamp",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Bramble is ready to sleep. Snug in the burrow.",
+      "help": {
+        "type": "rub",
+        "target": "bramble",
+        "prompt": "Can you tuck Bramble in?",
+        "after": "Good night, Bramble. Sleep tight."
+      },
+      "end": true
+    },
+    {
+      "id": "p8b",
+      "scene": {
+        "setting": "burrow",
+        "time": "night",
+        "friends": [
+          {
+            "who": "gus",
+            "spot": "middle",
+            "pose": "sleepy"
+          },
+          {
+            "who": "pebble",
+            "spot": "bed",
+            "pose": "sleepy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "lamp",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Gus is ready to sleep. Snug in the burrow.",
+      "help": {
+        "type": "rub",
+        "target": "gus",
+        "prompt": "Can you tuck Gus in?",
+        "after": "Good night, Gus. Sleep tight."
+      },
+      "end": true
+    }
+  ]
+}

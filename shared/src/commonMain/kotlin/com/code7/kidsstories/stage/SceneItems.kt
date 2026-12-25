@@ -173,7 +173,7 @@ internal fun FriendItem(
                 else -> Art.friend(f.id, pose)
             },
         )
-    val nightFilter = remember(ctx.night) { if (ctx.night) nightFriendFilter() else null }
+    val nightFilter = remember(ctx.night) { if (ctx.night && !ctx.indoors) nightFriendFilter() else null }
     Box(
         Modifier
             .offset(ctx.u(f.x - w / 2), ctx.u(f.y - h * footFrac))

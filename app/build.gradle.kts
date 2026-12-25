@@ -22,7 +22,7 @@ android {
         minSdk = 26
         targetSdk = 37
         versionCode = System.getenv("ANDROID_VERSION_CODE")?.toInt() ?: 1
-        versionName = System.getenv("ANDROID_VERSION_NAME") ?: "0.1.0"
+        versionName = System.getenv("ANDROID_VERSION_NAME") ?: "0.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

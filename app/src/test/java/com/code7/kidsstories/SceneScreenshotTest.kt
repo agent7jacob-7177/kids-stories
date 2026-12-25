@@ -48,6 +48,14 @@ class SceneScreenshotTest {
             ("forest" to "night") to ("goodnight-bo" to "p5"),
             ("snowy-hill" to "day") to (TestStories.SNOW_ID to "p1"),
             ("snowy-hill" to "night") to (TestStories.SNOW_ID to "p9a"),
+            ("cove" to "day") to ("cove-fixture" to "p2"),
+            ("cove" to "sunset") to ("cove-fixture" to "p7"),
+            ("burrow" to "night") to ("burrow-fixture" to "p3"),
+            ("orchard" to "day") to ("orchard-fixture" to "p2"),
+            ("orchard" to "sunset") to ("orchard-fixture" to "p6"),
+            ("meadow" to "day") to ("meadow-fixture" to "p5"),
+            ("puddles" to "day") to ("puddles-fixture" to "p2"),
+            ("puddles" to "sunset") to ("puddles-fixture" to "p6"),
         )
 
     private fun golden(
@@ -122,6 +130,30 @@ class SceneScreenshotTest {
             "night",
             StoryMemory(attached = mapOf("snowman" to listOf("carrot", "scarf")), colors = mapOf("scarf" to "blue")),
         )
+
+    @Test
+    fun coveDay() = scene("cove", "day")
+
+    @Test
+    fun coveSunset() = scene("cove", "sunset")
+
+    @Test
+    fun burrowNight() = scene("burrow", "night")
+
+    @Test
+    fun orchardDay() = scene("orchard", "day")
+
+    @Test
+    fun orchardSunset() = scene("orchard", "sunset")
+
+    @Test
+    fun meadowDay() = scene("meadow", "day")
+
+    @Test
+    fun puddlesDay() = scene("puddles", "day")
+
+    @Test
+    fun puddlesSunset() = scene("puddles", "sunset")
 
     /** Memory applied: the child gave the snowman a carrot nose and a pink scarf (page 6 of the snow fixture). */
     @Test

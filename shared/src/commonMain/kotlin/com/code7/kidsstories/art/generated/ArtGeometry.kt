@@ -17,6 +17,7 @@ data class SettingGeo(
     val windowGlow: Pt?,
     val clouds: Boolean,
     val snow: Boolean,
+    val indoors: Boolean,
     val sky: Map<String, List<Long>>,
     val celestial: Map<String, CelestialGeo>,
 )
@@ -71,6 +72,18 @@ object ArtGeometry {
         "snow-pile" to "ground",
         "cookie" to "front",
         "bell" to "front",
+        "shell" to "front",
+        "bucket" to "ground",
+        "driftwood-pile" to "ground",
+        "lamp" to "ground",
+        "quilt-bed" to "ground",
+        "berry" to "front",
+        "basket" to "ground",
+        "kite" to "ground",
+        "dandelion" to "front",
+        "umbrella" to "ground",
+        "puddle" to "front",
+        "boots" to "ground",
     )
 
     val PROPS: Map<String, PropGeo> = mapOf(
@@ -95,6 +108,18 @@ object ArtGeometry {
         "snow-pile" to PropGeo(184.0f, 84.0f, "ground", false),
         "cookie" to PropGeo(50.0f, 50.0f, "front", false),
         "bell" to PropGeo(46.0f, 54.0f, "front", false),
+        "shell" to PropGeo(62.0f, 52.0f, "front", false),
+        "bucket" to PropGeo(84.0f, 92.0f, "ground", false),
+        "driftwood-pile" to PropGeo(188.0f, 92.0f, "ground", false),
+        "lamp" to PropGeo(84.0f, 112.0f, "ground", false),
+        "quilt-bed" to PropGeo(232.0f, 116.0f, "ground", false),
+        "berry" to PropGeo(52.0f, 52.0f, "front", false),
+        "basket" to PropGeo(108.0f, 92.0f, "ground", false),
+        "kite" to PropGeo(112.0f, 138.0f, "ground", true),
+        "dandelion" to PropGeo(60.0f, 96.0f, "front", false),
+        "umbrella" to PropGeo(132.0f, 104.0f, "ground", true),
+        "puddle" to PropGeo(156.0f, 48.0f, "front", false),
+        "boots" to PropGeo(148.0f, 132.0f, "ground", false),
     )
 
     val FRIENDS: Map<String, FriendGeo> = mapOf(
@@ -107,6 +132,18 @@ object ArtGeometry {
         "luna" to FriendGeo(0.86f, null, listOf("howl", "wag"), null),
         "matt" to FriendGeo(0.86f, null, listOf("jump"), null),
         "misha" to FriendGeo(0.86f, null, listOf("jump"), null),
+        "otto" to FriendGeo(0.82f, null, listOf("wiggle", "roll"), null),
+        "skip" to FriendGeo(0.8f, null, listOf("wiggle", "hop"), listOf(-100.0f, -156.0f, 200.0f, 168.0f)),
+        "finn" to FriendGeo(0.82f, null, listOf("roll", "flap"), null),
+        "pebble" to FriendGeo(0.78f, null, listOf("hop", "wiggle"), null),
+        "dot" to FriendGeo(0.76f, null, listOf("flap", "hop"), null),
+        "nell" to FriendGeo(0.76f, null, listOf("flap", "hop"), null),
+        "maple" to FriendGeo(0.78f, null, listOf("wag", "hop"), null),
+        "clover" to FriendGeo(0.8f, null, listOf("hop2", "wiggle"), null),
+        "ember" to FriendGeo(0.8f, null, listOf("wag", "hop"), null),
+        "gus" to FriendGeo(0.8f, "right", listOf("bob", "wiggle"), listOf(-100.0f, -168.0f, 200.0f, 180.0f)),
+        "bramble" to FriendGeo(0.84f, null, listOf("roll", "wiggle"), null),
+        "willow" to FriendGeo(0.82f, null, listOf("hop", "wag"), null),
     )
 
     val SETTINGS: Map<String, SettingGeo> = mapOf(
@@ -126,6 +163,7 @@ object ArtGeometry {
             windowGlow = null,
             clouds = true,
             snow = false,
+            indoors = false,
             sky = mapOf(
                 "day" to listOf(0xFF9ED8FF, 0xFFE6F6FF),
                 "sunset" to listOf(0xFFFFB27A, 0xFFFBE3C0),
@@ -151,6 +189,7 @@ object ArtGeometry {
             windowGlow = null,
             clouds = false,
             snow = false,
+            indoors = false,
             sky = mapOf(
                 "sunset" to listOf(0xFFF7A26B, 0xFFC9A3D6),
                 "night" to listOf(0xFF1A2350, 0xFF3B3F7A),
@@ -180,6 +219,7 @@ object ArtGeometry {
             windowGlow = Pt(220.0f, 481.0f),
             clouds = true,
             snow = true,
+            indoors = false,
             sky = mapOf(
                 "day" to listOf(0xFFA9DBFF, 0xFFEAF6FF),
                 "night" to listOf(0xFF16204A, 0xFF33407A),
@@ -187,6 +227,134 @@ object ArtGeometry {
             celestial = mapOf(
                 "day" to CelestialGeo("sun", 1000.0f, 196.0f, 150.0f),
                 "night" to CelestialGeo("moon", 990.0f, 196.0f, 170.0f),
+            ),
+        ),
+        "cove" to SettingGeo(
+            spots = mapOf("left" to Pt(386.0f, 636.0f), "middle" to Pt(596.0f, 648.0f), "right" to Pt(1000.0f, 632.0f), "water" to Pt(716.0f, 562.0f), "rock" to Pt(180.0f, 500.0f)),
+            zones = mapOf(
+                "tree" to emptyList(),
+                "water" to listOf(Pt(620.0f, 544.0f), Pt(820.0f, 546.0f), Pt(668.0f, 570.0f), Pt(780.0f, 530.0f)),
+                "front" to listOf(Pt(490.0f, 656.0f), Pt(720.0f, 660.0f), Pt(120.0f, 652.0f), Pt(850.0f, 658.0f), Pt(290.0f, 660.0f)),
+                "ground" to listOf(Pt(500.0f, 610.0f), Pt(800.0f, 620.0f), Pt(100.0f, 640.0f), Pt(330.0f, 596.0f), Pt(290.0f, 626.0f)),
+                "sky" to listOf(Pt(200.0f, 200.0f), Pt(380.0f, 310.0f), Pt(560.0f, 340.0f), Pt(720.0f, 305.0f), Pt(960.0f, 200.0f)),
+                "air" to listOf(Pt(420.0f, 420.0f), Pt(560.0f, 370.0f), Pt(700.0f, 420.0f), Pt(860.0f, 380.0f), Pt(500.0f, 450.0f)),
+            ),
+            prefer = mapOf(
+                "driftwood-pile" to listOf(Pt(500.0f, 606.0f)),
+                "bucket" to listOf(Pt(830.0f, 640.0f)),
+            ),
+            windowGlow = null,
+            clouds = true,
+            snow = false,
+            indoors = false,
+            sky = mapOf(
+                "day" to listOf(0xFF9ED8FF, 0xFFE6F6FF),
+                "sunset" to listOf(0xFFFFB27A, 0xFFFBE3C0),
+            ),
+            celestial = mapOf(
+                "day" to CelestialGeo("sun", 990.0f, 196.0f, 150.0f),
+                "sunset" to CelestialGeo("sun", 930.0f, 300.0f, 150.0f),
+            ),
+        ),
+        "burrow" to SettingGeo(
+            spots = mapOf("left" to Pt(320.0f, 634.0f), "middle" to Pt(590.0f, 648.0f), "right" to Pt(930.0f, 634.0f), "bed" to Pt(200.0f, 550.0f)),
+            zones = mapOf(
+                "tree" to emptyList(),
+                "water" to emptyList(),
+                "front" to listOf(Pt(460.0f, 660.0f), Pt(720.0f, 660.0f), Pt(130.0f, 660.0f), Pt(1110.0f, 662.0f), Pt(390.0f, 664.0f)),
+                "ground" to listOf(Pt(180.0f, 604.0f), Pt(455.0f, 600.0f), Pt(735.0f, 604.0f), Pt(1100.0f, 620.0f), Pt(600.0f, 566.0f)),
+                "sky" to listOf(Pt(380.0f, 300.0f), Pt(590.0f, 300.0f), Pt(720.0f, 380.0f), Pt(160.0f, 180.0f), Pt(500.0f, 410.0f)),
+                "air" to listOf(Pt(460.0f, 420.0f), Pt(590.0f, 370.0f), Pt(730.0f, 410.0f), Pt(860.0f, 430.0f), Pt(330.0f, 420.0f)),
+            ),
+            prefer = mapOf(
+                "quilt-bed" to listOf(Pt(190.0f, 608.0f)),
+                "lamp" to listOf(Pt(735.0f, 606.0f)),
+            ),
+            windowGlow = null,
+            clouds = false,
+            snow = false,
+            indoors = true,
+            sky = mapOf(
+                "night" to listOf(0xFF1A2350, 0xFF3B3F7A),
+            ),
+            celestial = mapOf(
+                "night" to CelestialGeo("moon", 850.0f, 262.0f, 170.0f),
+            ),
+        ),
+        "orchard" to SettingGeo(
+            spots = mapOf("left" to Pt(400.0f, 636.0f), "middle" to Pt(652.0f, 646.0f), "right" to Pt(960.0f, 634.0f), "tree" to Pt(298.0f, 368.0f)),
+            zones = mapOf(
+                "tree" to listOf(Pt(90.0f, 236.0f), Pt(178.0f, 176.0f), Pt(278.0f, 212.0f), Pt(144.0f, 292.0f), Pt(232.0f, 140.0f)),
+                "water" to emptyList(),
+                "front" to listOf(Pt(520.0f, 660.0f), Pt(790.0f, 662.0f), Pt(180.0f, 668.0f), Pt(1134.0f, 660.0f), Pt(300.0f, 654.0f)),
+                "ground" to listOf(Pt(526.0f, 610.0f), Pt(796.0f, 612.0f), Pt(250.0f, 622.0f), Pt(1136.0f, 606.0f)),
+                "sky" to listOf(Pt(200.0f, 190.0f), Pt(560.0f, 310.0f), Pt(700.0f, 330.0f), Pt(940.0f, 200.0f), Pt(420.0f, 310.0f)),
+                "air" to listOf(Pt(470.0f, 420.0f), Pt(600.0f, 370.0f), Pt(720.0f, 430.0f), Pt(840.0f, 390.0f), Pt(520.0f, 470.0f)),
+            ),
+            prefer = mapOf(
+                "basket" to listOf(Pt(796.0f, 624.0f)),
+            ),
+            windowGlow = null,
+            clouds = true,
+            snow = false,
+            indoors = false,
+            sky = mapOf(
+                "day" to listOf(0xFF9ED8FF, 0xFFE6F6FF),
+                "sunset" to listOf(0xFFFFB27A, 0xFFFBE3C0),
+            ),
+            celestial = mapOf(
+                "day" to CelestialGeo("sun", 990.0f, 196.0f, 150.0f),
+                "sunset" to CelestialGeo("sun", 1030.0f, 300.0f, 150.0f),
+            ),
+        ),
+        "meadow" to SettingGeo(
+            spots = mapOf("left" to Pt(340.0f, 636.0f), "middle" to Pt(620.0f, 646.0f), "right" to Pt(960.0f, 634.0f), "hilltop" to Pt(180.0f, 446.0f)),
+            zones = mapOf(
+                "tree" to emptyList(),
+                "water" to emptyList(),
+                "front" to listOf(Pt(480.0f, 660.0f), Pt(760.0f, 662.0f), Pt(150.0f, 660.0f), Pt(1134.0f, 662.0f), Pt(230.0f, 648.0f)),
+                "ground" to listOf(Pt(482.0f, 610.0f), Pt(774.0f, 618.0f), Pt(140.0f, 610.0f), Pt(1130.0f, 618.0f)),
+                "sky" to listOf(Pt(200.0f, 200.0f), Pt(380.0f, 310.0f), Pt(560.0f, 340.0f), Pt(720.0f, 305.0f), Pt(950.0f, 320.0f)),
+                "air" to listOf(Pt(430.0f, 420.0f), Pt(580.0f, 370.0f), Pt(710.0f, 430.0f), Pt(850.0f, 390.0f), Pt(520.0f, 470.0f)),
+            ),
+            prefer = mapOf(
+                "kite" to listOf(Pt(776.0f, 622.0f)),
+            ),
+            windowGlow = null,
+            clouds = true,
+            snow = false,
+            indoors = false,
+            sky = mapOf(
+                "day" to listOf(0xFF9ED8FF, 0xFFE6F6FF),
+            ),
+            celestial = mapOf(
+                "day" to CelestialGeo("sun", 990.0f, 196.0f, 150.0f),
+            ),
+        ),
+        "puddles" to SettingGeo(
+            spots = mapOf("left" to Pt(340.0f, 636.0f), "middle" to Pt(560.0f, 646.0f), "right" to Pt(950.0f, 636.0f), "water" to Pt(722.0f, 566.0f)),
+            zones = mapOf(
+                "tree" to emptyList(),
+                "water" to listOf(Pt(640.0f, 556.0f), Pt(806.0f, 560.0f), Pt(690.0f, 578.0f), Pt(784.0f, 540.0f)),
+                "front" to listOf(Pt(470.0f, 664.0f), Pt(760.0f, 666.0f), Pt(150.0f, 662.0f), Pt(1134.0f, 662.0f), Pt(250.0f, 650.0f)),
+                "ground" to listOf(Pt(468.0f, 610.0f), Pt(790.0f, 624.0f), Pt(130.0f, 614.0f), Pt(1130.0f, 616.0f)),
+                "sky" to listOf(Pt(200.0f, 180.0f), Pt(380.0f, 310.0f), Pt(560.0f, 340.0f), Pt(720.0f, 305.0f), Pt(960.0f, 190.0f)),
+                "air" to listOf(Pt(430.0f, 420.0f), Pt(580.0f, 370.0f), Pt(710.0f, 420.0f), Pt(860.0f, 390.0f), Pt(520.0f, 470.0f)),
+            ),
+            prefer = mapOf(
+                "boots" to listOf(Pt(130.0f, 620.0f)),
+            ),
+            windowGlow = null,
+            clouds = false,
+            snow = false,
+            indoors = false,
+            sky = mapOf(
+                "day" to listOf(0xFF9DBBE6, 0xFFE3EDF8),
+                "sunset" to listOf(0xFFF9B98F, 0xFFFBE3C0),
+            ),
+            celestial = mapOf(
+                "day" to CelestialGeo("sun", 990.0f, 196.0f, 150.0f),
+                "sunset" to CelestialGeo("sun", 1050.0f, 300.0f, 150.0f),
             ),
         ),
     )

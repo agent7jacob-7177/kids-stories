@@ -1,0 +1,416 @@
+{
+  "format": "kids-stories/0.2",
+  "id": "puddles-fixture",
+  "title": "Gus on Puddle Lane",
+  "pack": "public",
+  "mode": "day",
+  "setting": "puddles",
+  "theme": "A test story for the puddles setting (task 1968): it plays its friends and things.",
+  "refrain": "Drip, drop, splash!",
+  "cast": [
+    "gus",
+    "finn",
+    "ember",
+    "willow"
+  ],
+  "start": "p1",
+  "pages": [
+    {
+      "id": "p1",
+      "scene": {
+        "setting": "puddles",
+        "time": "day",
+        "friends": [
+          {
+            "who": "gus",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "finn",
+            "spot": "water",
+            "pose": "happy"
+          },
+          {
+            "who": "ember",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "umbrella",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Gus, Finn and Ember are out in the rain. Drip, drop, splash!",
+      "help": {
+        "type": "color",
+        "target": "umbrella",
+        "options": [
+          "red",
+          "yellow",
+          "blue"
+        ],
+        "prompt": "What color should the umbrella be?",
+        "after": "A {color} umbrella, how bright!"
+      },
+      "next": "p2"
+    },
+    {
+      "id": "p2",
+      "scene": {
+        "setting": "puddles",
+        "time": "day",
+        "friends": [
+          {
+            "who": "gus",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "willow",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "ember",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "puddle",
+            "count": 3
+          },
+          {
+            "kind": "umbrella",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Three little puddles shine on the lane.",
+      "help": {
+        "type": "count",
+        "kind": "puddle",
+        "n": 3,
+        "prompt": "Can you count the puddles?",
+        "after": "One, two, three puddles! Drip, drop, splash!"
+      },
+      "next": "p3"
+    },
+    {
+      "id": "p3",
+      "scene": {
+        "setting": "puddles",
+        "time": "day",
+        "friends": [
+          {
+            "who": "gus",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "finn",
+            "spot": "water",
+            "pose": "happy"
+          },
+          {
+            "who": "ember",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "umbrella",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Gus wants to make a splash.",
+      "help": {
+        "type": "choose",
+        "options": [
+          {
+            "who": "finn",
+            "label": "Finn the seal",
+            "next": "p4a"
+          },
+          {
+            "who": "ember",
+            "label": "Ember the fox",
+            "next": "p4b"
+          }
+        ],
+        "prompt": "Who splashes with Gus?"
+      }
+    },
+    {
+      "id": "p4a",
+      "scene": {
+        "setting": "puddles",
+        "time": "day",
+        "friends": [
+          {
+            "who": "gus",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "finn",
+            "spot": "water",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "puddle",
+            "count": 2
+          }
+        ]
+      },
+      "text": "Finn dives in. Finn said...",
+      "help": {
+        "type": "say",
+        "target": "finn",
+        "line": "Arf-arf!",
+        "prompt": "Can you tap Finn to hear him?",
+        "after": "Finn rolls in the water."
+      },
+      "next": "p5"
+    },
+    {
+      "id": "p4b",
+      "scene": {
+        "setting": "puddles",
+        "time": "day",
+        "friends": [
+          {
+            "who": "gus",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "ember",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "puddle",
+            "count": 2
+          }
+        ]
+      },
+      "text": "Ember jumps in. Ember said...",
+      "help": {
+        "type": "say",
+        "target": "ember",
+        "line": "Yip-yip!",
+        "prompt": "Can you tap Ember to hear her?",
+        "after": "Ember shakes off the drops."
+      },
+      "next": "p5"
+    },
+    {
+      "id": "p5",
+      "scene": {
+        "setting": "puddles",
+        "time": "day",
+        "friends": [
+          {
+            "who": "gus",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "ember",
+            "spot": "right",
+            "pose": "happy"
+          },
+          {
+            "who": "willow",
+            "spot": "hidden",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "boots",
+            "count": 1
+          }
+        ]
+      },
+      "text": "Someone is behind the big boots.",
+      "help": {
+        "type": "find",
+        "target": "willow",
+        "hide_in": "boots",
+        "prompt": "Can you find who is hiding?",
+        "after": "It is Willow the fawn! Drip, drop, splash!"
+      },
+      "next": "p6"
+    },
+    {
+      "id": "p6",
+      "scene": {
+        "setting": "puddles",
+        "time": "sunset",
+        "friends": [
+          {
+            "who": "willow",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "gus",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "finn",
+            "spot": "water",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "scarf",
+            "count": 1
+          }
+        ]
+      },
+      "text": "The rain stops and a rainbow comes out. Willow feels cool.",
+      "help": {
+        "type": "color",
+        "target": "scarf",
+        "options": [
+          "green",
+          "pink",
+          "orange"
+        ],
+        "prompt": "What color should Willow's scarf be?",
+        "after": "A {color} scarf for Willow."
+      },
+      "next": "p7"
+    },
+    {
+      "id": "p7",
+      "scene": {
+        "setting": "puddles",
+        "time": "sunset",
+        "friends": [
+          {
+            "who": "willow",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "gus",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "ember",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "flower",
+            "count": 2
+          }
+        ]
+      },
+      "text": "The friends walk home under the rainbow.",
+      "help": {
+        "type": "choose",
+        "options": [
+          {
+            "who": "willow",
+            "label": "Willow the fawn",
+            "next": "p8a"
+          },
+          {
+            "who": "ember",
+            "label": "Ember the fox",
+            "next": "p8b"
+          }
+        ],
+        "prompt": "Who walks with Gus?"
+      }
+    },
+    {
+      "id": "p8a",
+      "scene": {
+        "setting": "puddles",
+        "time": "sunset",
+        "friends": [
+          {
+            "who": "willow",
+            "spot": "left",
+            "pose": "happy"
+          },
+          {
+            "who": "gus",
+            "spot": "middle",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "puddle",
+            "count": 2
+          }
+        ]
+      },
+      "text": "Willow and Gus take it slow. Drip, drop, splash!",
+      "help": {
+        "type": "say",
+        "target": "gus",
+        "line": "Sloosh-sloosh!",
+        "prompt": "Can you tap Gus to hear him?",
+        "after": "Gus slides all the way home."
+      },
+      "end": true
+    },
+    {
+      "id": "p8b",
+      "scene": {
+        "setting": "puddles",
+        "time": "sunset",
+        "friends": [
+          {
+            "who": "gus",
+            "spot": "middle",
+            "pose": "happy"
+          },
+          {
+            "who": "ember",
+            "spot": "right",
+            "pose": "happy"
+          }
+        ],
+        "props": [
+          {
+            "kind": "puddle",
+            "count": 2
+          }
+        ]
+      },
+      "text": "Ember and Gus take it slow. Drip, drop, splash!",
+      "help": {
+        "type": "rub",
+        "target": "gus",
+        "prompt": "Can you pat Gus goodbye?",
+        "after": "Bye bye, puddle lane!"
+      },
+      "end": true
+    }
+  ]
+}

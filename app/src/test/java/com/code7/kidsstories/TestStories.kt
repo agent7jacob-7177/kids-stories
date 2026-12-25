@@ -12,13 +12,17 @@ import java.io.File
 object TestStories {
     const val SNOW_ID = "snow-fixture"
 
-    val snow: Story by lazy {
-        val file = File("../tests/fixtures/stories/snow-fixture.json")
-        ContentJson.decodeFromString(Story.serializer(), file.readText())
-    }
+    val snow: Story by lazy { fixture(SNOW_ID) }
 
-    /** The story with [id] from the bundled stories, or the snow fixture. */
-    suspend fun ContentRepository.storyOrFixture(id: String): Story = if (id == SNOW_ID) snow else story(id)
+    /** One invented story for each setting of kit 0.2 (task 1968): `tests/fixtures/stories/<setting>-fixture.json`. */
+    val NEW_SETTING_IDS = listOf("cove", "burrow", "orchard", "meadow", "puddles").map { "$it-fixture" }
+
+    fun fixture(id: String): Story =
+        ContentJson.decodeFromString(Story.serializer(), File("../tests/fixtures/stories/$id.json").readText())
+
+    /** The story with [id] from the bundled stories, or a test fixture. */
+    suspend fun ContentRepository.storyOrFixture(id: String): Story =
+        if (id.endsWith("-fixture")) fixture(id) else story(id)
 
     /** Every bundled story, then the snow fixture. */
     suspend fun ContentRepository.storiesWithFixture(): List<Story> = storyIds().map { story(it) } + snow

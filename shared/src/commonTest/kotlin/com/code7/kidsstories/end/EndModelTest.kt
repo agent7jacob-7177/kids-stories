@@ -55,7 +55,22 @@ class EndModelTest : PlatformTestBase() {
         runTest {
             val kit = repository.kit()
             assertEquals(
-                listOf("pip", "fern", "tully", "olive", "bo", "hazel", "luna", "matt", "misha"),
+                listOf("pip", "fern", "tully", "olive", "bo", "hazel", "luna") +
+                    listOf(
+                        "dot",
+                        "pebble",
+                        "otto",
+                        "ember",
+                        "nell",
+                        "clover",
+                        "bramble",
+                        "skip",
+                        "gus",
+                        "finn",
+                        "maple",
+                        "willow",
+                    ) +
+                    listOf("matt", "misha"),
                 kit.friends.keys.toList(),
             )
             for ((id, friend) in kit.friends) {

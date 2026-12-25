@@ -62,7 +62,7 @@ New friends take a main colour that is not within a close shade of an existing o
 | meadow (task 2404) | left (340,636), middle (620,646), right (960,634), hilltop (180,446) | tree and water (empty), front, ground, sky, air |
 | puddles (task 2405) | left (340,636), middle (560,646), right (950,636), water (722,566) | tree (empty), water, front, ground, sky, air |
 
-Plus `hidden` (a friend peeking behind a prop, find moments only). The burrow is indoors (`indoors: true` in art.js): no night wash is laid over it and the moon shows through its round window. The prototype does this; the app must too (#1968). The burrow's two front rows are nest straw, the cove's dune grass, the orchard's, meadow's and puddle lane's meadow grass. The puddle lane has what only one time of day shows (rain clouds and rain by day, the rainbow at sunset) in `byTime` in art.js, drawn on top of `far` and `mid` (`ART.backdrop`); the export and the app must do the same (#1968).
+Plus `hidden` (a friend peeking behind a prop, find moments only). The burrow is indoors (`indoors: true` in art.js): no night wash is laid over it and the moon shows through its round window. The prototype does this; the app does too. The burrow's two front rows are nest straw, the cove's dune grass, the orchard's, meadow's and puddle lane's meadow grass. The puddle lane has what only one time of day shows (rain clouds and rain by day, the rainbow at sunset) in `byTime` in art.js, drawn on top of `far` and `mid` (`ART.backdrop`); the export does the same.
 
 ### Safe areas
 
@@ -117,7 +117,7 @@ A new friend needs at least two moves from this list (or a new one added in #196
 
 ### Worn, held and laid things
 
-- **Scarf (worn).** Drawn before the `head` group so the head covers its top edge (the turtle's head is drawn before its shell and the snail's neck is part of its head, so their scarves go on last; #1968 carries the snail's case to the app). Band centre, width, angle and the hanging end, in the friend's own units (`NECKS` in `given.js`; the band height is 16):
+- **Scarf (worn).** Drawn before the `head` group so the head covers its top edge (the turtle's head is drawn before its shell and the snail's neck is part of its head, so their scarves go on last; the app does the same). Band centre, width, angle and the hanging end, in the friend's own units (`NECKS` in `given.js`; the band height is 16):
 
 | Friend | centre x, y | width | angle | end x, y |
 |---|---|---|---|---|
@@ -149,7 +149,7 @@ A new friend needs at least two moves from this list (or a new one added in #196
 
 ## 4. Kit list
 
-Marks: **exists** = in `kit/kit.json` and `art.js` today (checked in this task). **drawn** = approved by Jacob (2026-12-24, names as listed) and drawn in `art.js`, not yet in `kit/kit.json` (row #1968); previews are `docs/design/style/new-friends.png`, `scene-cove-*.jpg`, `scene-burrow-night.jpg`, `scene-orchard-*.jpg`, `scene-meadow-day.jpg` and `scene-puddles-*.jpg`, made by `render_new.py`; `family.jpg` shows all 19 friends and 8 settings together. **proposed** = a name or idea for Jacob to approve; nothing is drawn yet. Sounds, pronouns and names of proposed entries are suggestions only.
+Marks: **exists** = in `kit/kit.json` and `art.js` today (checked in this task). **drawn** = approved by Jacob (2026-12-24, names as listed), drawn in `art.js` and, since row #1968, in `kit/kit.json` 0.2 (`since: 0.2.0`); previews are `docs/design/style/new-friends.png`, `scene-cove-*.jpg`, `scene-burrow-night.jpg`, `scene-orchard-*.jpg`, `scene-meadow-day.jpg` and `scene-puddles-*.jpg`, made by `render_new.py`; `family.jpg` shows all 19 friends and 8 settings together. **proposed** = a name or idea for Jacob to approve; nothing is drawn yet. Sounds, pronouns and names of proposed entries are suggestions only.
 
 ### 4.1 Settings (8)
 
@@ -195,7 +195,7 @@ All friends are `packs: public`. Pronouns: she, he (the kit has no other value t
 Notes:
 - The two family-only elves in the kit are not part of this list; they stay as they are.
 - `claw-l`, `claw-r`, `flipper-l` and `flipper-r` have their `player.css` origins (task 2403). Dot's wing covers use `wing-l` and `wing-r`, so they need no new ones. `feelers` have theirs too (task 2405).
-- New sounds and the `can` list must be added to `kit/kit.json` and to the narration clips (task 1956's batch tool) in #1968.
+- The sounds and `can` lists are in `kit/kit.json`; `docs/design/voice/friends/` has voice D saying each name and sound, and story narration is rendered per story by the batch tool.
 - Pronoun mix: 11 she and 8 he; even out when names are final.
 - Checking "clear of known characters" is a design check by eye, not a legal one (UNVERIFIED: no trademark search was done). Re-check each friend when its first picture exists.
 
@@ -227,7 +227,7 @@ Settings column uses the kit's current 3 settings. "New" is where it could also 
 | cookie | exists | snowy-hill, forest, pond | all | 5, draggable, food |
 | bell | exists | snowy-hill | burrow | 5 |
 
-Proposed new props (kind, settings): `shell` (cove, 5), `bucket` (cove, draggable), `driftwood-pile` (cove, hiding place), `kite` (meadow, colourable, draggable), `dandelion` (meadow, 5), `umbrella` (puddles, colourable, draggable), `puddle` (puddles, 4), `boots` (puddles, hiding place), `berry` (orchard, burrow, 5, food, draggable), `basket` (orchard, draggable), `lamp` (burrow, draggable), `quilt-bed` (burrow, hiding place). `shell` (62 x 52), `bucket` (84 x 92), `driftwood-pile` (188 x 92), `lamp` (84 x 112) and `quilt-bed` (232 x 116) are **drawn (task 2403)**; `berry` (52 x 52), `basket` (108 x 92), `kite` (112 x 138, resting on the ground with its reel: nothing floats without a holder) and `dandelion` (60 x 96) are **drawn (task 2404)**. `umbrella` (132 x 104, resting on its rim and handle), `puddle` (156 x 48, flat, no contact shadow) and `boots` (148 x 132) are **drawn (task 2405)**. `berry` is food, so #1968 must add it to the food lists. Each needs a `kit.json` entry with `settings`, `count_max` and flags, and a zone in each setting.
+Proposed new props (kind, settings): `shell` (cove, 5), `bucket` (cove, draggable), `driftwood-pile` (cove, hiding place), `kite` (meadow, colourable, draggable), `dandelion` (meadow, 5), `umbrella` (puddles, colourable, draggable), `puddle` (puddles, 4), `boots` (puddles, hiding place), `berry` (orchard, burrow, 5, food, draggable), `basket` (orchard, draggable), `lamp` (burrow, draggable), `quilt-bed` (burrow, hiding place). `shell` (62 x 52), `bucket` (84 x 92), `driftwood-pile` (188 x 92), `lamp` (84 x 112) and `quilt-bed` (232 x 116) are **drawn (task 2403)**; `berry` (52 x 52), `basket` (108 x 92), `kite` (112 x 138, resting on the ground with its reel: nothing floats without a holder) and `dandelion` (60 x 96) are **drawn (task 2404)**. `umbrella` (132 x 104, resting on its rim and handle), `puddle` (156 x 48, flat, no contact shadow) and `boots` (148 x 132) are **drawn (task 2405)**. `berry` is food and is in the food lists. Each has a `kit.json` entry with `settings`, `count_max` and flags, and a zone in each setting.
 
 ### 4.4 Sounds
 

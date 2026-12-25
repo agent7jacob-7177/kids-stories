@@ -81,7 +81,7 @@ internal fun SkyLayer(
                 Brush.verticalGradient(0f to top, SceneConstants.SKY_BOTTOM_STOP to bottom, 1f to bottom),
             ),
         )
-        if (ctx.night) Twinkles(ctx)
+        if (ctx.night && !ctx.indoors) Twinkles(ctx)
         if (geo.clouds && scene.time == "day") SceneConstants.CLOUDS.forEach { Cloud(it, ctx) }
         val sun = geo.celestial[scene.time]
         if (sun != null && !ctx.night) Celestial(sun, ctx, celestialBliss)

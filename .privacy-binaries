@@ -1,0 +1,3 @@
+# Binary files the pre-push privacy scan lets through, one glob per line. Add a file only after checking its content.
+# Rendered voice clip, transcribed: "This is Dot the ladybug. Bzz-zz!" (task 2426)
+docs/design/voice/friends/dot.m4a

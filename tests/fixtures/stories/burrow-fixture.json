@@ -258,7 +258,7 @@
         "target": "dot",
         "hide_in": "quilt-bed",
         "prompt": "Can you find who is there?",
-        "after": "It is Dot the ladybird! Snug in the burrow."
+        "after": "It is Dot the ladybug! Snug in the burrow."
       },
       "next": "p6"
     },

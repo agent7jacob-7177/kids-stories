@@ -67,7 +67,6 @@ body.noframe #stage{border-radius:0;box-shadow:none}
 .friend .claw-l{transform-origin:85% 90%}.friend .claw-r{transform-origin:15% 90%}.friend .flipper-l{transform-origin:85% 12%}.friend .flipper-r{transform-origin:15% 12%}.friend .feelers{transform-origin:50% 100%}
 .friend.in-water .fpop{clip-path:inset(-80% -50% 15% -50%)}
 .friend.in-water::after{content:'';position:absolute;left:8%;right:8%;bottom:8%;height:22px;border-radius:50%;border:5px solid rgba(255,255,255,.75);animation:ripple 2.6s ease-in-out infinite;pointer-events:none}
-.friend.hiding .fpop{transform:translateY(34px)}
 .friend.hiding .fwrap{animation:peek 2.8s ease-in-out infinite}
 [data-time=night]:not(.indoors) .friend .fpop{filter:brightness(.9) saturate(.92)}
 .p-snowman:not(.has-nose) .sm-nose,.p-snowman:not(.has-scarf) .sm-scarf{display:none}
@@ -221,7 +220,7 @@ body.noframe #stage{border-radius:0;box-shadow:none}
 @keyframes fall{from{transform:translate(0,0)}50%{transform:translate(18px,430px)}to{transform:translate(-6px,860px)}}
 @keyframes glow{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
 @keyframes ripple{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.12);opacity:.45}}
-@keyframes peek{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(-16px)}}
+@keyframes peek{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(calc(-16px / var(--s,1)))}}
 @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(8px,-14px)}}
 @keyframes ffpulse{0%,100%{opacity:.55}50%{opacity:1}}
 @keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.08) rotate(6deg)}}

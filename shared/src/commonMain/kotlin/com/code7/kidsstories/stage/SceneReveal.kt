@@ -16,9 +16,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
@@ -31,9 +33,12 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** player.css `.friend.hiding .fpop` and `@keyframes peek`: where a hidden friend sits and how it peeks. */
+/** art.js `peekAt` and player.css `@keyframes peek`: where a hidden friend sits and how it peeks. */
 internal object PeekMotion {
-    /** At rest the friend sits this far below its standing place, behind the prop. */
+    /** At rest the eyes are this far below the hiding prop's top edge (task 2424); [RISE] brings them over it. */
+    const val SINK = 8f
+
+    /** With no hiding prop on the page, the friend just stands this far low. */
     const val DROP = 34f
 
     /** It rises this far, 75% through each 2.8 s cycle, and is back down at 60% and 100%. */
@@ -53,11 +58,11 @@ internal object PeekMotion {
             }
     }
 
-    /** Offset from the friend's standing place, in stage units, down positive. [animate] false is the golden's rest. */
+    /** Offset from the friend's resting place, in stage units, down positive. [animate] false is the golden's rest. */
     fun offsetY(
         ms: Long,
         animate: Boolean,
-    ): Float = DROP - if (animate) lift(ms) else 0f
+    ): Float = if (animate) -lift(ms) else 0f
 }
 
 /** player.js `reveal`: the friend goes from behind its prop to the free spot over 650 ms, ease-in-out. */
@@ -108,11 +113,15 @@ internal fun Modifier.revealArc(
     }
 }
 
-/** A friend hiding behind its prop (player.css `.friend.hiding`): drawn 34 units low, no shadow, peeking up. */
+/**
+ * A friend hiding behind its prop (player.css `.friend.hiding`): placed by its eyes against the prop's top edge, cut
+ * off at [clipY] (stage units, the prop's base), no shadow, peeking up.
+ */
 @Composable
 internal fun PeekingFriendItem(
     f: PlacedFriend,
     ctx: SceneCtx,
+    clipY: Float?,
 ) {
     val w = ArtGeometry.FRIEND_BOX_W * f.scale
     val h = ArtGeometry.FRIEND_BOX_H * f.scale
@@ -124,7 +133,14 @@ internal fun PeekingFriendItem(
         Modifier
             .offset(ctx.u(f.x - w / 2), ctx.u(f.y - h * footFrac))
             .size(ctx.u(w), ctx.u(h))
-            .pop(ctx, SceneConstants.POP_DELAY_FRIENDS),
+            .drawWithContent {
+                if (clipY == null) {
+                    drawContent()
+                } else {
+                    val cut = (clipY - (f.y - h * footFrac)) * ctx.unitPx
+                    clipRect(-size.width, -size.height, size.width * 2, cut) { this@drawWithContent.drawContent() }
+                }
+            }.pop(ctx, SceneConstants.POP_DELAY_FRIENDS),
     ) {
         val mirrored = Modifier.fillMaxSize().graphicsLayer { scaleX = if (f.mirror) -1f else 1f }
         Box(

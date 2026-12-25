@@ -47,21 +47,24 @@
       (ART.ZONE_OF[t.holder] === 'sky' || ART.ZONE_OF[t.holder] === 'air' ? air : props).push(itemAt(t.kind, t.color, at[0], at[1] - ART.PROPS[t.holder].h * GIVEN.STAYS_LIFT, 1));
     }
     const wornBy = id => given.things.filter(t => t.holder === id && ['worn', 'over', 'held'].includes(t.look));
-    const friend = (fr, x, y, hiding) => {
+    const friend = (fr, x, y, hiding, peek) => {
       const f = ART.FRIENDS[fr.who], s = f.scale * (fr.spot === 'tree' ? 0.72 : 1);
-      const mirror = (f.faces === 'left' && x < 560) || (f.faces === 'right' && x > 620);
-      const yy = hiding ? y + 34 * s : y;
+      const mirror = peek ? peek.mirror : (f.faces === 'left' && x < 560) || (f.faces === 'right' && x > 620);
       const scarf = wornBy(fr.who).find(t => t.look === 'worn');
       const drawing = scarf ? GIVEN.dress(ART.friendSVG(fr.who), fr.who, hex(scarf.color) || ART.PAINT.red) : ART.friendSVG(fr.who);
-      const inner = `<svg x="${x - 90 * s}" y="${yy - 178 * s}" width="${180 * s}" height="${187 * s}" overflow="visible" viewBox="-100 -198 200 208" class="pose-${fr.pose || 'happy'}">${drawing.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/<ellipse class="shadow"[^>]*>/, fr.spot === 'water' || fr.spot === 'tree' || hiding ? '' : '$&')}</svg>`;
+      const inner = `<svg x="${x - 90 * s}" y="${y - 178 * s}" width="${180 * s}" height="${187 * s}" overflow="visible" viewBox="-100 -198 200 208" class="pose-${fr.pose || 'happy'}">${drawing.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/<ellipse class="shadow"[^>]*>/, fr.spot === 'water' || fr.spot === 'tree' || hiding ? '' : '$&')}</svg>`;
       const clip = fr.spot === 'water' ? ` clip-path="inset(0 0 15% 0)"` : '';
-      return `<g class="pose-${fr.pose || 'happy'}"${clip} ${mirror ? `transform="translate(${2 * x} 0) scale(-1 1)"` : ''}>${inner}</g>`;
+      const drawn = `<g class="pose-${fr.pose || 'happy'}"${clip} ${mirror ? `transform="translate(${2 * x} 0) scale(-1 1)"` : ''}>${inner}</g>`;
+      // A hidden friend is cut off at its prop's base.
+      return peek ? `<svg x="0" y="0" width="1180" height="${peek.base}" viewBox="0 0 1180 ${peek.base}" overflow="hidden">${drawn}</svg>` : drawn;
     };
     const hidden = [], front = [];
     for (const fr of sc.friends || []) {
       if (fr.spot === 'hidden') {
-        const hp = (placed[hideKinds] || [])[0] || set.spots.middle;
-        hidden.push(friend(fr, hp[0] + 10, hp[1] - 2, true));
+        const hp = (placed[hideKinds] || [])[0];
+        const peek = hp && ART.peekAt(hideKinds, fr.who, hp[0], hp[1]);
+        const [hx, hy] = peek ? [peek.x, peek.y] : [set.spots.middle[0] + 10, set.spots.middle[1] + 32];
+        hidden.push(friend(fr, hx, hy, true, peek));
       } else {
         const [x, y] = set.spots[fr.spot] || set.spots.middle; front.push(friend(fr, x, y, false));
         for (const t of wornBy(fr.who).filter(t => t.look !== 'worn')) front.push(itemAt(t.kind, t.color, x, y + 6, t.look === 'over' ? GIVEN.OVER_SCALE : GIVEN.HELD_SCALE));

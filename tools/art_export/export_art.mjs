@@ -251,10 +251,13 @@ w('    val celestial: Map<String, CelestialGeo>,');
 w(')');
 w();
 w('/** Prop size in stage units, origin bottom-centre (the drawing has [ArtGeometry.PROP_PAD] extra on every side). */');
-w('data class PropGeo(val w: Float, val h: Float, val zone: String, val colorable: Boolean)');
+w('data class PropGeo(val w: Float, val h: Float, val zone: String, val colorable: Boolean, val peek: PeekGeo? = null)');
 w();
-w('/** Friend scale on the stage, which way the drawing faces ("left", "right" or null), and its moves. */');
-w('data class FriendGeo(val scale: Float, val faces: String?, val moves: List<String>, val portraitViewBox: List<Float>?)');
+w('/** A hiding prop (task 2424): the x a hidden friend\'s eyes are centred on, the top edge there and the cut-off height. */');
+w('data class PeekGeo(val dx: Float, val edge: Float, val floor: Float)');
+w();
+w('/** Friend scale on the stage, which way the drawing faces ("left", "right" or null), its moves and its eyes\' middle. */');
+w('data class FriendGeo(val scale: Float, val faces: String?, val moves: List<String>, val portraitViewBox: List<Float>?, val eye: Pt)');
 w();
 w('object ArtGeometry {');
 w(`    const val STAGE_W = ${KIT.stage.width}`);
@@ -281,13 +284,13 @@ for (const [k, v] of Object.entries(ART.ZONE_OF).filter(([k]) => PROPS[k])) w(` 
 w('    )');
 w();
 w('    val PROPS: Map<String, PropGeo> = mapOf(');
-for (const [k, p] of Object.entries(PROPS)) w(`        ${str(k)} to PropGeo(${num(p.w)}, ${num(p.h)}, ${str(ART.ZONE_OF[k])}, ${!!(KIT.props[k] && KIT.props[k].colorable)}),`);
+for (const [k, p] of Object.entries(PROPS)) w(`        ${str(k)} to PropGeo(${num(p.w)}, ${num(p.h)}, ${str(ART.ZONE_OF[k])}, ${!!(KIT.props[k] && KIT.props[k].colorable)}${p.peek ? `, PeekGeo(${p.peek.map(num).join(', ')})` : ''}),`);
 w('    )');
 w();
 w('    val FRIENDS: Map<String, FriendGeo> = mapOf(');
 for (const [k, f] of Object.entries(FRIENDS)) {
   const pv = f.pv ? `listOf(${f.pv.split(/\s+/).map(num).join(', ')})` : 'null';
-  w(`        ${str(k)} to FriendGeo(${num(f.scale)}, ${f.faces ? str(f.faces) : 'null'}, listOf(${f.moves.map(str).join(', ')}), ${pv}),`);
+  w(`        ${str(k)} to FriendGeo(${num(f.scale)}, ${f.faces ? str(f.faces) : 'null'}, listOf(${f.moves.map(str).join(', ')}), ${pv}, Pt(${f.eye.map(num).join(', ')})),`);
 }
 w('    )');
 w();

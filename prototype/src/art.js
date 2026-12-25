@@ -495,6 +495,21 @@ window.ART = (function () {
     puddle: P(156, 48, () => `<path d="M-72 -16 C-78 -34 -44 -42 -20 -38 C0 -48 40 -46 52 -36 C76 -36 82 -18 66 -10 C58 0 20 -2 6 -4 C-14 4 -44 0 -52 -6 C-66 -6 -70 -10 -72 -16Z" fill="#4FAEDD"/><ellipse cx="0" cy="-22" rx="56" ry="13" fill="#7ACBF0"/><ellipse cx="6" cy="-22" rx="30" ry="7" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M-44 -24 q10 -7 24 -7" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>`, { flat: true }),
     boots: P(148, 132, () => { const boot = (c) => `<path d="M-30 -122 L26 -122 L26 -52 C50 -48 68 -36 68 -20 L68 -8 L-32 -8Z" fill="${c}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/><rect x="-35" y="-130" width="66" height="17" rx="8" fill="#F0A81E"/><rect x="-35" y="-13" width="106" height="13" rx="6" fill="#C9841A"/><rect x="-20" y="-106" width="9" height="66" rx="4.5" fill="#fff" opacity=".45"/>`; return `<g transform="translate(22 -4) scale(.92)">${boot('#E9A91C')}</g><g transform="translate(-36 0)">${boot('#FFC93C')}</g>`; }),
   };
+  // Task 2424: where a hidden friend peeks. A friend's `eye` is the middle of its eyes in its own drawing. A hiding
+  // prop's `peek` is [x the eyes are centred on, height of the top edge there, height under which the friend is cut off].
+  const EYES = { pip: [-32, -122], fern: [2, -95], tully: [72, -62], olive: [0, -110], bo: [0, -104], hazel: [-50, -56], luna: [0, -124], dot: [0, -121], pebble: [0, -112], otto: [-2, -136], ember: [0, -135], nell: [0, -119], clover: [0, -112], bramble: [0, -132], skip: [1, -121], gus: [48, -96], finn: [0, -133], maple: [-8, -122], willow: [0, -128], matt: [0, -126], misha: [0, -126] };
+  for (const [k, eye] of Object.entries(EYES)) FRIENDS[k].eye = eye;
+  const PEEKS = { bush: [0, 112, 10], log: [0, 64, 6], 'leaf-pile': [0, 83, 2], 'snow-pile': [0, 81, 2], 'driftwood-pile': [38, 80, 4],
+    'quilt-bed': [20, 82, 14], boots: [0, 128, 4] };
+  for (const [k, peek] of Object.entries(PEEKS)) PROPS[k].peek = peek;
+  const PEEK_SINK = 8; // at rest the eyes are this far below the edge; the peek animation lifts them 16
+  /** The hidden friend's feet, facing and cut-off line behind the hiding prop of `kind` at (px, py). */
+  function peekAt(kind, who, px, py) {
+    const f = FRIENDS[who], k = 0.9 * f.scale, [dx, edge, floor] = PROPS[kind].peek;
+    const mirror = (f.faces === 'left' && px + 10 < 560) || (f.faces === 'right' && px + 10 > 620);
+    return { x: px + dx - (mirror ? -1 : 1) * f.eye[0] * k, y: py - edge - f.eye[1] * k + PEEK_SINK, mirror, base: py - floor };
+  }
+
   function propSVG(kind, color) {
     const p = PROPS[kind];
     const pad = 40;
@@ -832,5 +847,5 @@ window.ART = (function () {
 
   const HAND = `<svg viewBox="0 0 64 80" width="64" height="80"><path d="M22 6 C22 0 32 0 32 6 L32 34 L36 30 C38 26 46 27 46 33 L46 36 C48 32 56 33 56 39 L56 41 C58 38 64 40 64 46 L62 62 C60 72 52 78 42 78 L34 78 C26 78 20 74 16 68 L4 50 C0 44 6 38 12 42 L22 50Z" fill="#fff" stroke="#3b2f2f" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
 
-  return { PAINT, FRIENDS, friendSVG, PROPS, propSVG, ZONE_OF, SETTINGS, backdrop, SUN, MOON, DEFS, HAND, cloud, GRASS, EDGE };
+  return { PAINT, FRIENDS, friendSVG, PROPS, propSVG, peekAt, ZONE_OF, SETTINGS, backdrop, SUN, MOON, DEFS, HAND, cloud, GRASS, EDGE };
 })();

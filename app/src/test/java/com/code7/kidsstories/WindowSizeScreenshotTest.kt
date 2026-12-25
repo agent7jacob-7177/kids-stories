@@ -294,13 +294,19 @@ class WindowSizeScreenshotTest {
         rule.onRoot().captureRoboImage("src/test/screenshots/window_story_wide.png")
     }
 
-    /** Task 2289: every pond place is clear of the card, so the left cookie of p7a is whole (tablet, phone). */
-    private fun assertCookiesAboveCard() {
-        val cardTop = ArtGeometry.STAGE_H - 14f - 128f
-        val geo = ArtGeometry.SETTINGS.getValue("pond")
-        for ((zone, places) in geo.zones) {
-            if (zone == "sky" || zone == "air") continue
-            for (pt in places) assertTrue("$zone place at ${pt.y} reaches the card at $cardTop", pt.y <= cardTop)
+    /**
+     * Tasks 2289 and 2288: no place in any setting reaches under a card of up to two lines, as every bundled page has.
+     * A longer text makes a taller card on a phone, which this does not cover (docs/STORY_BATCHES.md).
+     */
+    private fun assertPlacesAboveCard() {
+        // 820 - 14 - 128 is 678; the card measures a little taller on a 960 x 600 tablet (675.5).
+        val cardTop = ArtGeometry.STAGE_H - 14f - 131f
+        for ((setting, geo) in ArtGeometry.SETTINGS) {
+            for ((name, places) in geo.zones + geo.prefer) {
+                for (pt in places) {
+                    assertTrue("$setting $name place at ${pt.y} reaches the card at $cardTop", pt.y <= cardTop)
+                }
+            }
         }
     }
 
@@ -308,7 +314,7 @@ class WindowSizeScreenshotTest {
     @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
     fun storyCookiesTablet() {
         renderStory("pips-big-paddle", "p7a")
-        assertCookiesAboveCard()
+        assertPlacesAboveCard()
         rule.onRoot().captureRoboImage("src/test/screenshots/window_story_cookies_tablet.png")
     }
 
@@ -316,7 +322,7 @@ class WindowSizeScreenshotTest {
     @Config(qualifiers = "w640dp-h360dp-land-mdpi")
     fun storyCookiesPhone() {
         renderStory("pips-big-paddle", "p7a")
-        assertCookiesAboveCard()
+        assertPlacesAboveCard()
         rule.onRoot().captureRoboImage("src/test/screenshots/window_story_cookies_phone.png")
     }
 

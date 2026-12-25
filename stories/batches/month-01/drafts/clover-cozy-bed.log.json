@@ -1,0 +1,116 @@
+{
+ "brief": "clover-cozy-bed.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 121,
+   "usage": {
+    "completion_tokens": 11393,
+    "prompt_tokens": 4211,
+    "total_tokens": 15604,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p1: prop blanket count 3 must be 1..1",
+    "page p2: prop blanket count 3 must be 1..1",
+    "page p_choice1: prop blanket count 3 must be 1..1",
+    "page p3a: prop blanket count 3 must be 1..1",
+    "page p3b: prop blanket count 3 must be 1..1",
+    "page p4: prop blanket count 3 must be 1..1",
+    "page p5: prop blanket count 3 must be 1..1",
+    "page p_choice2: prop blanket count 3 must be 1..1",
+    "page p6a: willow and clover share spot 'bed'",
+    "page p6a: prop blanket count 3 must be 1..1",
+    "page p6b: gus and clover share spot 'bed'",
+    "page p6b: prop blanket count 3 must be 1..1"
+   ],
+   "warnings": [
+    "page p4: page text does not name the help target or its hiding place",
+    "page p5: page text does not name the help target or its hiding place",
+    "page p6a: page text does not name the help target or its hiding place",
+    "page p6b: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 44,
+   "usage": {
+    "completion_tokens": 3966,
+    "prompt_tokens": 7338,
+    "total_tokens": 11304,
+    "prompt_tokens_details": {
+     "cached_tokens": 4207
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p1: count n=1 must be 2-5 and equal the page's blanket count (1)"
+   ],
+   "warnings": [
+    "page p4: page text does not name the help target or its hiding place",
+    "page p5: page text does not name the help target or its hiding place",
+    "page p6a: page text does not name the help target or its hiding place",
+    "page p6b: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair2",
+   "seconds": 57,
+   "usage": {
+    "completion_tokens": 5140,
+    "prompt_tokens": 10281,
+    "total_tokens": 15421,
+    "prompt_tokens_details": {
+     "cached_tokens": 7334
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p1: prop blanket count 3 must be 1..1"
+   ],
+   "warnings": [
+    "page p4: page text does not name the help target or its hiding place",
+    "page p5: page text does not name the help target or its hiding place",
+    "page p6a: page text does not name the help target or its hiding place",
+    "page p6b: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair3",
+   "seconds": 83,
+   "usage": {
+    "completion_tokens": 7324,
+    "prompt_tokens": 13215,
+    "total_tokens": 20539,
+    "prompt_tokens_details": {
+     "cached_tokens": 10277
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p4: page text does not name the help target or its hiding place",
+    "page p5: page text does not name the help target or its hiding place",
+    "page p6a: page text does not name the help target or its hiding place",
+    "page p6b: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p4: berry",
+  "p5: log",
+  "p5: berry",
+  "p_choice2: log",
+  "p_choice2: berry",
+  "p6a: log",
+  "p6a: berry",
+  "p6b: log",
+  "p6b: berry"
+ ],
+ "result": "ok",
+ "total_seconds": 305
+}

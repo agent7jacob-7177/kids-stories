@@ -1,0 +1,578 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "skip-a-helping-paw",
+ "title": "Skip Asks for Help",
+ "pack": "public",
+ "mode": "day",
+ "setting": "cove",
+ "theme": "It is brave to ask for help, and friends like helping.",
+ "refrain": "A little help makes big jobs small.",
+ "cast": [
+  "skip",
+  "otto",
+  "dot",
+  "ember"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip the crab finds a big present. It is all sandy, so it needs a good rub.",
+   "help": {
+    "type": "rub",
+    "target": "gift",
+    "prompt": "Can you rub the sand off the present?",
+    "after": "Now the present is clean, and Skip loves it."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The present is too big for one little crab. Skip feels shy, so he hides in the driftwood.",
+   "help": {
+    "type": "find",
+    "target": "skip",
+    "hide_in": "driftwood-pile",
+    "prompt": "Can you tap the driftwood to find Skip?",
+    "after": "There is Skip, peeking out with a shy little grin."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip lifts his claws to call his friends. A little help makes big jobs small.",
+   "help": {
+    "type": "say",
+    "target": "skip",
+    "line": "Click-clack!",
+    "prompt": "Can you tap Skip to help him ask?",
+    "after": "\"Click-clack,\" calls Skip, and that means, \"Will you help me?\""
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto and Dot both want to help, and Skip feels very brave. Who will go first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Otto or Dot help Skip first?",
+    "options": [
+     {
+      "who": "otto",
+      "label": "Otto the otter",
+      "next": "p5a"
+     },
+     {
+      "who": "dot",
+      "label": "Dot the ladybug",
+      "next": "p5b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5a",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto splashes out of the sea, dripping wet. \"I can push and pull!\" he tells Skip.",
+   "help": {
+    "type": "rub",
+    "target": "otto",
+    "prompt": "Can you rub Otto dry so he can help?",
+    "after": "\"Chirrup,\" says Otto, all fluffy and ready to work."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p5b",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot buzzes up to Skip. \"I can find the best spot for it!\" she says.",
+   "help": {
+    "type": "rub",
+    "target": "dot",
+    "prompt": "Can you rub Dot's back to cheer her on?",
+    "after": "\"Bzz-zz,\" says Dot, and she is ready to look."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Before the big move, Skip wants the present to look its very best.",
+   "help": {
+    "type": "color",
+    "target": "gift",
+    "options": [
+     "red",
+     "blue",
+     "yellow"
+    ],
+    "prompt": "What color should the present be?",
+    "after": "Now the {color} present looks just right!"
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     }
+    ]
+   },
+   "text": "A flat stone is the perfect spot for Skip's present. A little help makes big jobs small.",
+   "help": {
+    "type": "drag",
+    "item": "gift",
+    "to": "stone",
+    "prompt": "Can you drag the present to the stone?",
+    "after": "Up it goes, and the present sits safe on the stone!"
+   },
+   "next": "p8"
+  },
+  {
+   "id": "p8",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The present is up on its stone at last. Skip did it, with a little help!",
+   "help": {
+    "type": "tap",
+    "target": "skip",
+    "prompt": "Can you tap Skip to cheer for him?",
+    "after": "Skip claps his claws, click-clack, as proud as can be."
+   },
+   "next": "p9"
+  },
+  {
+   "id": "p9",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The big job is done! Now Skip wants to share this happy time with a friend.",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Skip sit with Ember or with Otto?",
+    "options": [
+     {
+      "who": "ember",
+      "label": "Ember the fox kit",
+      "next": "p10a"
+     },
+     {
+      "who": "otto",
+      "label": "Otto the otter",
+      "next": "p10b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p10a",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     }
+    ]
+   },
+   "text": "As the sun sets, Ember brings Skip a cozy blanket. A little help makes big jobs small.",
+   "help": {
+    "type": "rub",
+    "target": "ember",
+    "prompt": "Can you rub Ember to say thank you?",
+    "after": "Ember snuggles close, and Skip is so glad he asked for help."
+   },
+   "end": true
+  },
+  {
+   "id": "p10b",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "As the sun sets, Otto brings Skip a pretty shell. A little help makes big jobs small.",
+   "help": {
+    "type": "rub",
+    "target": "otto",
+    "prompt": "Can you rub Otto to say thank you?",
+    "after": "Otto grins, and Skip is so glad he asked for help."
+   },
+   "end": true
+  }
+ ]
+}

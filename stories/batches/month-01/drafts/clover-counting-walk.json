@@ -1,0 +1,493 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "clover-counting-walk",
+ "title": "Clover's Counting Walk",
+ "pack": "public",
+ "mode": "day",
+ "setting": "meadow",
+ "theme": "Noticing small things is fun.",
+ "refrain": "Clover looks, and counts, and giggles.",
+ "cast": [
+  "clover",
+  "pebble",
+  "nell",
+  "bramble"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "dandelion",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Clover walks in the tall grass. She looks, and counts, and giggles.",
+   "help": {
+    "type": "count",
+    "kind": "dandelion",
+    "n": 4,
+    "prompt": "How many yellow dandelions do you see?",
+    "after": "Four dandelions! Clover smiles."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "dandelion",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Clover meets two friends. Who will help her first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will help Clover first?",
+    "options": [
+     {
+      "who": "pebble",
+      "label": "Pebble the mouse",
+      "next": "p3a"
+     },
+     {
+      "who": "nell",
+      "label": "Nell the robin",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "dandelion",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pebble wants to carry a bright flower.",
+   "help": {
+    "type": "drag",
+    "item": "flower",
+    "to": "pebble",
+    "prompt": "Can you drag the flower to Pebble?",
+    "after": "Pebble holds the flower tight."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Nell wants to check the green bush.",
+   "help": {
+    "type": "rub",
+    "target": "bush",
+    "prompt": "Can you rub the soft bush?",
+    "after": "Nell peeks inside the bush."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Someone hides in the bush! Clover looks, and counts, and giggles.",
+   "help": {
+    "type": "find",
+    "target": "pebble",
+    "hide_in": "bush",
+    "prompt": "Can you tap the bush to find Pebble?",
+    "after": "Pebble pops out! She giggles!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 4
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Clover wants to play with a new friend. She smiles.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will play with Clover next?",
+    "options": [
+     {
+      "who": "bramble",
+      "label": "Bramble the bear cub",
+      "next": "p6a"
+     },
+     {
+      "who": "pebble",
+      "label": "Pebble the mouse",
+      "next": "p6b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p6a",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 4
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Bramble brings a shiny gift. He holds it up.",
+   "help": {
+    "type": "color",
+    "target": "gift",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "Which color will you pick for Bramble's gift?",
+    "after": "A {color} gift, shiny and new!"
+   },
+   "next": "p7a"
+  },
+  {
+   "id": "p6b",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 4
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pebble plays a hiding game! She giggles!",
+   "help": {
+    "type": "say",
+    "target": "pebble",
+    "line": "Squeak-squeak!",
+    "prompt": "Can you tap Pebble to hear her happy squeak?",
+    "after": "'Squeak-squeak!' says Pebble, and Clover laughs along."
+   },
+   "next": "p7b"
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 4
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Clover and Bramble play all day. She looks, and counts, and giggles.",
+   "help": {
+    "type": "rub",
+    "target": "bramble",
+    "prompt": "Can you rub Bramble's fuzzy head?",
+    "after": "Bramble snuggles close."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 4
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Clover and Pebble walk home together. She looks, and counts, and giggles.",
+   "help": {
+    "type": "rub",
+    "target": "pebble",
+    "prompt": "Can you rub Pebble's tiny paw?",
+    "after": "Pebble squeaks with joy."
+   },
+   "end": true
+  }
+ ]
+}

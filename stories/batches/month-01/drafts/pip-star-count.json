@@ -1,0 +1,435 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "pip-star-count",
+ "title": "Pip and the Starry Sky",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "forest",
+ "theme": "Saying good night to the sky.",
+ "refrain": "Pip looks up and greets the sky.",
+ "cast": [
+  "pip",
+  "pebble",
+  "nell",
+  "bramble"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "star",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Pip steps into the quiet forest. Pip looks up and greets the sky.",
+   "help": {
+    "type": "count",
+    "kind": "star",
+    "n": 3,
+    "prompt": "How many stars can you see in the sky?",
+    "after": "Pip sees three bright stars."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "star",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Pip waves her little wing. She wants to say a happy sound.",
+   "help": {
+    "type": "say",
+    "target": "pip",
+    "line": "Quack!",
+    "prompt": "Can you tap Pip to say hello?",
+    "after": "Pip quacks a happy sound."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "star",
+      "count": 3
+     },
+     {
+      "kind": "leaf-pile"
+     }
+    ]
+   },
+   "text": "Pip needs a friend to help. Who will she ask first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will Pip call for help?",
+    "options": [
+     {
+      "who": "pebble",
+      "label": "Pebble the mouse",
+      "next": "p4a"
+     },
+     {
+      "who": "nell",
+      "label": "Nell the robin",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "star",
+      "count": 3
+     },
+     {
+      "kind": "leaf-pile"
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pebble stands by the bright stars. Pip wants to share the light.",
+   "help": {
+    "type": "drag",
+    "item": "lantern",
+    "to": "pebble",
+    "prompt": "Can you drag the lantern to Pebble?",
+    "after": "Pebble catches the warm lantern light."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "star",
+      "count": 3
+     },
+     {
+      "kind": "leaf-pile"
+     }
+    ]
+   },
+   "text": "Nell sees the plain stars. She wants to paint a gift bright.",
+   "help": {
+    "type": "say",
+    "target": "nell",
+    "line": "Tweet-tweedle!",
+    "prompt": "Can you tap Nell to hear her song?",
+    "after": "\"Tweet-tweedle,\" sings Nell, soft and slow."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile"
+     },
+     {
+      "kind": "star",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The sky gets dark and quiet. Pip looks up and greets the sky.",
+   "help": {
+    "type": "find",
+    "target": "bramble",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you tap the leaves to find your friend?",
+    "after": "Bramble pops out with a soft smile."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "star",
+      "count": 3
+     },
+     {
+      "kind": "leaf-pile"
+     }
+    ]
+   },
+   "text": "The little bear feels chilly. Pip wants to warm him up.",
+   "help": {
+    "type": "rub",
+    "target": "bramble",
+    "prompt": "Can you rub Bramble to keep him cozy?",
+    "after": "Bramble feels warm and happy."
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "star",
+      "count": 3
+     },
+     {
+      "kind": "leaf-pile"
+     }
+    ]
+   },
+   "text": "Pip is ready for bed. Who will sleep with her?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will Pip sleep with tonight?",
+    "options": [
+     {
+      "who": "bramble",
+      "label": "Bramble the bear",
+      "next": "p8a"
+     },
+     {
+      "who": "pebble",
+      "label": "Pebble the mouse",
+      "next": "p8b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "star",
+      "count": 3
+     },
+     {
+      "kind": "leaf-pile"
+     }
+    ]
+   },
+   "text": "Bramble snuggles close. Pip looks up and greets the sky.",
+   "help": {
+    "type": "rub",
+    "target": "bramble",
+    "prompt": "Can you rub Bramble good night?",
+    "after": "Bramble snuggles down to sleep."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "star",
+      "count": 3
+     },
+     {
+      "kind": "leaf-pile"
+     }
+    ]
+   },
+   "text": "Pebble curls up in a soft leaf. Pip looks up and greets the sky.",
+   "help": {
+    "type": "tap",
+    "target": "pebble",
+    "prompt": "Can you tap Pebble to say good night?",
+    "after": "Pebble closes her eyes and smiles."
+   },
+   "end": true
+  }
+ ]
+}

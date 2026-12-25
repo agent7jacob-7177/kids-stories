@@ -1,0 +1,61 @@
+{
+ "brief": "skip-lost-and-found.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 115,
+   "usage": {
+    "completion_tokens": 10783,
+    "prompt_tokens": 4215,
+    "total_tokens": 14998,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4a: rub target 'shell' must be a visible friend or a single prop on the page",
+    "page p4b: say line must be 'Yip-yip!' for ember",
+    "page p6: tap target 'shell' must be a visible friend or a single prop on the page",
+    "page p8a: tap target 'shell' must be a visible friend or a single prop on the page",
+    "page p8b: rub target 'shell' must be a visible friend or a single prop on the page"
+   ],
+   "warnings": [
+    "page p2: text has 5 sentences (aim for 1-2)",
+    "page p2: page text does not name the help target or its hiding place",
+    "page p5: text has 4 sentences (aim for 1-2)",
+    "page p5: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 84,
+   "usage": {
+    "completion_tokens": 7680,
+    "prompt_tokens": 7228,
+    "total_tokens": 14908,
+    "prompt_tokens_details": {
+     "cached_tokens": 4211
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p2: text has 5 sentences (aim for 1-2)",
+    "page p2: page text does not name the help target or its hiding place",
+    "page p5: text has 4 sentences (aim for 1-2)",
+    "page p5: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p4a: ember",
+  "p4b: finn",
+  "p8a: finn",
+  "p8a: ember",
+  "p8b: ember"
+ ],
+ "result": "ok",
+ "total_seconds": 199
+}

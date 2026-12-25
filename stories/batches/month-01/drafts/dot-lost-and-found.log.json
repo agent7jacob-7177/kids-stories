@@ -1,0 +1,59 @@
+{
+ "brief": "dot-lost-and-found.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 129,
+   "usage": {
+    "completion_tokens": 12083,
+    "prompt_tokens": 4210,
+    "total_tokens": 16293,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4a: drag item 'dandelion' must be a draggable prop on the page",
+    "page p4b: color target 'dandelion' must be a colourable prop on the page"
+   ],
+   "warnings": [
+    "page p4a: pronoun 'her' does not fit bramble: check who it means"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 79,
+   "usage": {
+    "completion_tokens": 7325,
+    "prompt_tokens": 6481,
+    "total_tokens": 13806,
+    "prompt_tokens_details": {
+     "cached_tokens": 4206
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p4a: pronoun 'her' does not fit bramble: check who it means",
+    "refrain appears 0x on path ending p7a (aim for 3)",
+    "refrain appears 0x on path ending p7b (aim for 3)",
+    "refrain appears 0x on path ending p7a (aim for 3)",
+    "refrain appears 0x on path ending p7b (aim for 3)"
+   ]
+  }
+ ],
+ "carried": [
+  "p4a: pebble",
+  "p4b: bramble",
+  "p5: flower",
+  "p6: flower",
+  "p7a: pebble",
+  "p7a: flower",
+  "p7b: pebble",
+  "p7b: flower"
+ ],
+ "result": "ok",
+ "total_seconds": 208
+}

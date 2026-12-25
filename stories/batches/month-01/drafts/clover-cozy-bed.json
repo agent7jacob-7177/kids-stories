@@ -1,0 +1,550 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "clover-cozy-bed",
+ "title": "Clover's Cozy Bed",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "theme": "A bed feels best when friends help make it.",
+ "refrain": "The quiet burrow waits for a good night's sleep.",
+ "cast": [
+  "clover",
+  "willow",
+  "pebble",
+  "gus"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Clover looks at the quiet burrow. She sees three berries.",
+   "help": {
+    "type": "count",
+    "kind": "berry",
+    "n": 3,
+    "prompt": "Can you count the berries?",
+    "after": "Three berries wait on the shelf."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "She checks the soft bed. The quiet burrow waits for a good night's sleep.",
+   "help": {
+    "type": "drag",
+    "item": "blanket",
+    "to": "quilt-bed",
+    "prompt": "Can you drag the blanket to the quilt-bed?",
+    "after": "The blanket sits right on the bed."
+   },
+   "next": "p_choice1"
+  },
+  {
+   "id": "p_choice1",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Clover needs help to make the bed cozy. Who will she call first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Willow or Pebble, who helps Clover first?",
+    "options": [
+     {
+      "who": "willow",
+      "label": "Willow the fawn",
+      "next": "p3a"
+     },
+     {
+      "who": "pebble",
+      "label": "Pebble the mouse",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Willow hops to the soft bed. She loves to pat things down.",
+   "help": {
+    "type": "rub",
+    "target": "willow",
+    "prompt": "Can you rub Willow's soft tummy?",
+    "after": "Willow purrs and shares the berries."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Pebble scurries to the soft bed. She wants to give a gentle hug.",
+   "help": {
+    "type": "tap",
+    "target": "pebble",
+    "prompt": "Can you tap Pebble on the nose?",
+    "after": "Pebble squeaks, eats the berries, and tucks in."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "He hides near the moss. The quiet burrow waits for a good night's sleep.",
+   "help": {
+    "type": "find",
+    "target": "gus",
+    "hide_in": "quilt-bed",
+    "prompt": "Can you tap the quilt bed to find Gus?",
+    "after": "Gus peeks out from the quilt, slow and sleepy."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "She stretches her woolly legs. It is time to rest.",
+   "help": {
+    "type": "tap",
+    "target": "clover",
+    "prompt": "Can you tap Clover's fluffy ear?",
+    "after": "Clover smiles and lies down to rest."
+   },
+   "next": "p_choice2"
+  },
+  {
+   "id": "p_choice2",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The cozy bed is ready. Who stays by Clover's side?",
+   "help": {
+    "type": "choose",
+    "prompt": "Willow or Gus, who joins Clover at the end?",
+    "options": [
+     {
+      "who": "willow",
+      "label": "Willow the fawn",
+      "next": "p6a"
+     },
+     {
+      "who": "gus",
+      "label": "Gus the snail",
+      "next": "p6b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p6a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "She curls up on the quilt-bed. The quiet burrow waits for a good night's sleep.",
+   "help": {
+    "type": "tap",
+    "target": "willow",
+    "prompt": "Can you tap Willow's soft nose?",
+    "after": "Willow closes her eyes and whispers, Good night."
+   },
+   "end": true
+  },
+  {
+   "id": "p6b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "left",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "He slides onto the quilt-bed. The quiet burrow waits for a good night's sleep.",
+   "help": {
+    "type": "rub",
+    "target": "gus",
+    "prompt": "Can you rub Gus's slow shell?",
+    "after": "Gus snuggles in and whispers, Good night."
+   },
+   "end": true
+  }
+ ]
+}

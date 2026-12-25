@@ -1,0 +1,584 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "otto-little-band",
+ "title": "Otto's Little Band",
+ "pack": "public",
+ "mode": "day",
+ "setting": "puddles",
+ "theme": "Every friend has a sound, and together they make a song.",
+ "refrain": "They make a happy, bubbling song!",
+ "cast": [
+  "otto",
+  "finn",
+  "nell",
+  "skip"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Otto stands by the mossy wall. Someone is hiding in the old boots.",
+   "help": {
+    "type": "find",
+    "target": "nell",
+    "hide_in": "boots",
+    "prompt": "Can you tap the boots to find Nell?",
+    "after": "Nell pops out with a happy smile."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto wants to start a little band. They make a happy, bubbling song!",
+   "help": {
+    "type": "drag",
+    "item": "flower",
+    "to": "otto",
+    "prompt": "Can you drag the flower to Otto?",
+    "after": "Otto drags the flower close. It looks just right!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto hears a sound from the lane. Who should help Otto first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Can you choose who helps Otto first?",
+    "options": [
+     {
+      "who": "finn",
+      "label": "the seal pup",
+      "next": "p4a"
+     },
+     {
+      "who": "nell",
+      "label": "the robin",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Finn the seal pup hops down the lane. He finds a smooth stone to tap.",
+   "help": {
+    "type": "say",
+    "target": "finn",
+    "line": "Arf-arf!",
+    "prompt": "Can you tap Finn to hear him sing?",
+    "after": "Arf-arf! rings out loud and clear."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell the robin flutters down the lane. She finds a smooth stone to tap.",
+   "help": {
+    "type": "say",
+    "target": "nell",
+    "line": "Tweet-tweedle!",
+    "prompt": "Can you tap Nell to hear her sing?",
+    "after": "Tweet-tweedle! sings in the warm air."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto rubs a smooth stone to polish it. They make a happy, bubbling song!",
+   "help": {
+    "type": "rub",
+    "target": "stone",
+    "prompt": "Can you rub the stone with Otto?",
+    "after": "The stone grows warm and shiny bright."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The band is almost ready to play. Who should join Otto at the end?",
+   "help": {
+    "type": "choose",
+    "prompt": "Can you choose who joins Otto at the end?",
+    "options": [
+     {
+      "who": "skip",
+      "label": "the crab",
+      "next": "p7a"
+     },
+     {
+      "who": "finn",
+      "label": "the seal pup",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip the crab clicks along the path. He wants to add a splashy sound.",
+   "help": {
+    "type": "color",
+    "target": "umbrella",
+    "options": [
+     "red",
+     "blue",
+     "yellow"
+    ],
+    "prompt": "Can you pick a color for the umbrella?",
+    "after": "A {color} umbrella, bright and bold!"
+   },
+   "next": "p8a"
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Finn the seal pup hops back to the lane. He wants to add a splashy sound.",
+   "help": {
+    "type": "count",
+    "kind": "puddle",
+    "n": 2,
+    "prompt": "How many puddles can you count for Finn?",
+    "after": "One, two, splish, splosh, what a splashy beat!"
+   },
+   "next": "p8b"
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip clicks and splashes with the group. They make a happy, bubbling song!",
+   "help": {
+    "type": "tap",
+    "target": "skip",
+    "prompt": "Can you tap Skip to celebrate?",
+    "after": "They all cheer for the little band."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Finn taps and splashes with the group. They make a happy, bubbling song!",
+   "help": {
+    "type": "tap",
+    "target": "finn",
+    "prompt": "Can you tap Finn to celebrate?",
+    "after": "They all cheer for the little band."
+   },
+   "end": true
+  }
+ ]
+}

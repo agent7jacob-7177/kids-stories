@@ -1,0 +1,89 @@
+{
+ "brief": "finn-counting-walk.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 173,
+   "usage": {
+    "completion_tokens": 16000,
+    "prompt_tokens": 4199,
+    "total_tokens": 20199,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "length",
+   "errors": [
+    "not valid JSON: Expecting value: line 1 column 1 (char 0)"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 173,
+   "usage": {
+    "completion_tokens": 16000,
+    "prompt_tokens": 4262,
+    "total_tokens": 20262,
+    "prompt_tokens_details": {
+     "cached_tokens": 4195
+    }
+   },
+   "finish": "length",
+   "errors": [
+    "not valid JSON: Expecting value: line 1 column 1 (char 0)"
+   ]
+  },
+  {
+   "kind": "repair2",
+   "seconds": 57,
+   "usage": {
+    "completion_tokens": 5444,
+    "prompt_tokens": 4325,
+    "total_tokens": 9769,
+    "prompt_tokens_details": {
+     "cached_tokens": 4258
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p3a: drag item 'stone' must be a draggable prop on the page",
+    "page p7: maple spot 'tree' not in ['left', 'middle', 'right', 'water', 'rock', 'hidden']",
+    "page p8a: maple spot 'tree' not in ['left', 'middle', 'right', 'water', 'rock', 'hidden']"
+   ],
+   "warnings": [
+    "page p6: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair3",
+   "seconds": 120,
+   "usage": {
+    "completion_tokens": 11034,
+    "prompt_tokens": 6822,
+    "total_tokens": 17856,
+    "prompt_tokens_details": {
+     "cached_tokens": 4321
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p6: page text does not name the help target or its hiding place",
+    "page p8a: text has 4 sentences (aim for 1-2)"
+   ]
+  }
+ ],
+ "carried": [
+  "p5: shell",
+  "p6: shell",
+  "p7: shell",
+  "p8a: bramble",
+  "p8a: stone",
+  "p8a: shell",
+  "p8b: maple",
+  "p8b: shell"
+ ],
+ "result": "ok",
+ "total_seconds": 524
+}

@@ -1,0 +1,464 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "maple-picnic",
+ "title": "Maple's Picnic Cookies",
+ "pack": "public",
+ "mode": "day",
+ "setting": "meadow",
+ "theme": "Sharing makes a snack taste better.",
+ "refrain": "A snack is sweeter when it's shared.",
+ "cast": [
+  "maple",
+  "fern",
+  "tully",
+  "bramble"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Maple has carried her cookies all the way to the meadow. She hopes to share them.",
+   "help": {
+    "type": "count",
+    "kind": "cookie",
+    "n": 3,
+    "prompt": "How many cookies can you count?",
+    "after": "One, two, three yummy cookies for Maple's picnic!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Maple waves her paw to call her friends to the picnic. A snack is sweeter when it's shared.",
+   "help": {
+    "type": "tap",
+    "target": "maple",
+    "prompt": "Can you tap Maple to help her wave?",
+    "after": "Maple waves and waves, hoping her friends will see."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Hooray, Fern and Tully have come! Maple can't wait to treat them.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who does Maple look after first, Fern or Tully?",
+    "options": [
+     {
+      "who": "fern",
+      "label": "Fern the frog",
+      "next": "p4a"
+     },
+     {
+      "who": "tully",
+      "label": "Tully the turtle",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Fern hops up first, and Maple has a cookie just for her.",
+   "help": {
+    "type": "drag",
+    "item": "cookie",
+    "to": "fern",
+    "prompt": "Can you drag a cookie to Fern?",
+    "after": "Fern says thank you with a great big froggy smile."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Maple wants to give Tully a cookie, but her paw is stiff from carrying them.",
+   "help": {
+    "type": "rub",
+    "target": "maple",
+    "prompt": "Can you rub Maple's stiff paw?",
+    "after": "Her paw feels better, and now she is ready to treat Tully."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Next, Maple spreads out a blanket so everyone can sit together.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "Can you pick a color for the blanket?",
+    "after": "A {color} blanket, just right for a picnic!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Maple wants the blanket to be nice and flat. A snack is sweeter when it's shared.",
+   "help": {
+    "type": "rub",
+    "target": "blanket",
+    "prompt": "Can you rub the blanket to smooth it flat?",
+    "after": "Smooth and flat, just right for sitting!"
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The blanket is ready, so Maple wants to set out the cookies.",
+   "help": {
+    "type": "drag",
+    "item": "cookie",
+    "to": "blanket",
+    "prompt": "Can you drag a cookie to the blanket?",
+    "after": "The cookie sits on the blanket, ready for munching!"
+   },
+   "next": "p8"
+  },
+  {
+   "id": "p8",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The picnic is ready, and Maple has room for a friend right beside her.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins Maple for a last treat, Bramble or Fern?",
+    "options": [
+     {
+      "who": "bramble",
+      "label": "Bramble the bear",
+      "next": "p9a"
+     },
+     {
+      "who": "fern",
+      "label": "Fern the frog",
+      "next": "p9b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p9a",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Maple saves the last cookie for Bramble on the hilltop. A snack is sweeter when it's shared.",
+   "help": {
+    "type": "tap",
+    "target": "bramble",
+    "prompt": "Can you tap Bramble to call him over?",
+    "after": "Bramble giggles and waves, so happy to be asked!"
+   },
+   "end": true
+  },
+  {
+   "id": "p9b",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Fern snuggles close to Maple with a full, round tummy. A snack is sweeter when it's shared.",
+   "help": {
+    "type": "rub",
+    "target": "fern",
+    "prompt": "Can you rub Fern's full tummy?",
+    "after": "\"Ribbit,\" says Fern, which means thank you, Maple."
+   },
+   "end": true
+  }
+ ]
+}

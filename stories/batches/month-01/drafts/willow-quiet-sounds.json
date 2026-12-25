@@ -1,0 +1,478 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "willow-quiet-sounds",
+ "title": "Willow and the Quiet Sounds",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "snowy-hill",
+ "theme": "The little sounds at night are friends saying good night.",
+ "refrain": "The gentle night sounds call out, then say good night.",
+ "cast": [
+  "willow",
+  "bramble",
+  "pebble",
+  "ember"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Willow stands on the snowy hill. A soft sound floats in the air.",
+   "help": {
+    "type": "count",
+    "kind": "bell",
+    "n": 3,
+    "prompt": "Can you count the little bells?",
+    "after": "Three shiny bells ring soft and clear!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The gentle night sounds call out, then say good night. Willow looks around for a friend.",
+   "help": {
+    "type": "rub",
+    "target": "willow",
+    "prompt": "Can you give Willow a warm rub?",
+    "after": "Her fur feels cozy and warm."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Willow hears a tiny tap tap tap. Who will help first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will help Willow first?",
+    "options": [
+     {
+      "who": "bramble",
+      "label": "Bramble the bear cub",
+      "next": "p4a"
+     },
+     {
+      "who": "pebble",
+      "label": "Pebble the mouse",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Bramble the bear cub steps forward. He has a big lantern.",
+   "help": {
+    "type": "drag",
+    "item": "lantern",
+    "to": "willow",
+    "prompt": "Can you drag the lantern to Willow?",
+    "after": "Bramble holds the lantern close."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Pebble the mouse tiptoes over. She wants to make a sound.",
+   "help": {
+    "type": "say",
+    "target": "pebble",
+    "line": "Squeak-squeak!",
+    "prompt": "Can you tap Pebble to say hello?",
+    "after": "Pebble says, Squeak-squeak! soft and sweet."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The gentle night sounds call out, then say good night. Willow stands ready for the next step.",
+   "help": {
+    "type": "color",
+    "target": "scarf",
+    "options": [
+     "blue",
+     "green",
+     "pink"
+    ],
+    "prompt": "What color should the scarf glow?",
+    "after": "A {color} scarf glows bright and warm!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The wind blows gently over the snow. Willow feels a little tired.",
+   "help": {
+    "type": "rub",
+    "target": "snow-pile",
+    "prompt": "Can you rub the soft snow pile?",
+    "after": "The snow feels smooth and quiet."
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Night comes deep and still. Who will stay by Willow?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will join Willow now?",
+    "options": [
+     {
+      "who": "ember",
+      "label": "Ember the fox kit",
+      "next": "p8a"
+     },
+     {
+      "who": "bramble",
+      "label": "Bramble the bear cub",
+      "next": "p8b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The gentle night sounds call out, then say good night. Ember curls up beside her.",
+   "help": {
+    "type": "rub",
+    "target": "willow",
+    "prompt": "Can you give Willow a gentle rub?",
+    "after": "Willow sleeps now. Good night, little friend."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The gentle night sounds call out, then say good night. Bramble tucks a big paw near her.",
+   "help": {
+    "type": "rub",
+    "target": "bramble",
+    "prompt": "Can you rub Bramble to say good night?",
+    "after": "Bramble sleeps now. Good night, little bear."
+   },
+   "end": true
+  }
+ ]
+}

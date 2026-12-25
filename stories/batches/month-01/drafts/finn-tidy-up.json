@@ -1,0 +1,660 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "finn-tidy-up",
+ "title": "Finn's Tidy Up",
+ "pack": "public",
+ "mode": "day",
+ "setting": "puddles",
+ "theme": "Putting things back together is a game.",
+ "refrain": "One friend, two friends, friends in the rain.",
+ "cast": [
+  "finn",
+  "skip",
+  "willow",
+  "otto"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The wind blew Finn’s things around. Finn looked at the wet ground.",
+   "help": {
+    "type": "rub",
+    "target": "boots",
+    "prompt": "Can you rub the boots to warm them up?",
+    "after": "Rub-rub goes the boots. They feel nice!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip hid in the dry leaves. He waited for help.",
+   "help": {
+    "type": "find",
+    "target": "skip",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you tap the leaf pile to find Skip?",
+    "after": "Skip pops out! He says hello."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Willow trotted over with her big ears. The sun felt warm.",
+   "help": {
+    "type": "color",
+    "target": "umbrella",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "Can you pick a bright color for the umbrella?",
+    "after": "A {color} umbrella, shiny and new!"
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Finn needed help putting things away. Who should he ask first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Finn ask Skip or Willow to help first?",
+    "options": [
+     {
+      "who": "skip",
+      "label": "Skip the crab",
+      "next": "p5a"
+     },
+     {
+      "who": "willow",
+      "label": "Willow the fawn",
+      "next": "p5b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5a",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip scuttled forward with his little claws. He wanted to help.",
+   "help": {
+    "type": "drag",
+    "item": "umbrella",
+    "to": "skip",
+    "prompt": "Can you drag the umbrella to Skip?",
+    "after": "Skip holds the umbrella tight."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p5b",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Willow lowered her head with a soft blink. She was ready.",
+   "help": {
+    "type": "say",
+    "target": "willow",
+    "line": "Snort-snort!",
+    "prompt": "Can you tap Willow to hear her sound?",
+    "after": "Willow makes a happy snort!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto waddled over on his webbed feet. He brought good cheer.",
+   "help": {
+    "type": "rub",
+    "target": "otto",
+    "prompt": "Can you rub Otto to say thank you?",
+    "after": "Otto wiggles his toes in delight."
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The rain stopped. It was time to pack up.",
+   "help": {
+    "type": "tap",
+    "target": "boots",
+    "prompt": "Can you tap the boots to line them up?",
+    "after": "Tap, tap, and the boots stand side by side."
+   },
+   "next": "p8"
+  },
+  {
+   "id": "p8",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The sky turned pink and gold. It was time to pack up.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins Finn for the walk home?",
+    "options": [
+     {
+      "who": "otto",
+      "label": "Otto the otter",
+      "next": "p9a"
+     },
+     {
+      "who": "skip",
+      "label": "Skip the crab",
+      "next": "p9b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p9a",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto grabbed the basket and gave a big smile.",
+   "help": {
+    "type": "rub",
+    "target": "otto",
+    "prompt": "Can you rub Otto’s happy belly?",
+    "after": "Otto’s tummy feels warm and cozy."
+   },
+   "next": "p10a"
+  },
+  {
+   "id": "p9b",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip clicked his claws and looked at the path.",
+   "help": {
+    "type": "say",
+    "target": "skip",
+    "line": "Click-clack!",
+    "prompt": "Can you tap Skip to hear his sound?",
+    "after": "Skip makes a happy click-clack!"
+   },
+   "next": "p10b"
+  },
+  {
+   "id": "p10a",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "They walked together to the cozy nest. It was a perfect day.",
+   "help": {
+    "type": "tap",
+    "target": "finn",
+    "prompt": "Can you tap Finn to say good day?",
+    "after": "Finn closes his eyes and smiles."
+   },
+   "end": true
+  },
+  {
+   "id": "p10b",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "They strolled slowly to the quiet shore. The moon rose up.",
+   "help": {
+    "type": "rub",
+    "target": "skip",
+    "prompt": "Can you rub Skip to say good night?",
+    "after": "Skip settles down and feels safe."
+   },
+   "end": true
+  }
+ ]
+}

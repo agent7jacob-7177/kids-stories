@@ -1,0 +1,469 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "pebble-sleepy-time",
+ "title": "Pebble's Sleepy Night",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "theme": "Winding down for sleep, one calm step at a time.",
+ "refrain": "Soft and slow, night comes to Pebble.",
+ "cast": [
+  "pebble",
+  "dot",
+  "willow",
+  "maple"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "bed",
+      "pose": "worried"
+     },
+     {
+      "who": "willow",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pebble cannot sleep, and her quilt goes wiggle, wiggle. Soft and slow, night comes to Pebble.",
+   "help": {
+    "type": "find",
+    "target": "willow",
+    "hide_in": "quilt-bed",
+    "prompt": "Can you tap the quilt to find Willow?",
+    "after": "It is Willow, peeking out with a soft smile."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pebble is still wide awake. Dot and Willow each know a way to help her rest.",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Dot hum, or should Willow rub Pebble's back?",
+    "options": [
+     {
+      "who": "dot",
+      "label": "Dot the ladybug",
+      "next": "p3a"
+     },
+     {
+      "who": "willow",
+      "label": "Willow the fawn",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot knows a tiny humming song. Pebble snuggles down to listen.",
+   "help": {
+    "type": "say",
+    "target": "dot",
+    "line": "Bzz-zz!",
+    "prompt": "Can you tap Dot to hear her humming song?",
+    "after": "\"Bzz-zz,\" hums Dot, as soft as can be."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Willow knows that a gentle back rub helps. Pebble rolls over and waits.",
+   "help": {
+    "type": "rub",
+    "target": "pebble",
+    "prompt": "Can you help Willow rub Pebble's back?",
+    "after": "Pebble lets out a long, sleepy sigh."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pebble gives a little yawn and reaches for her blanket. Soft and slow, night comes to Pebble.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "blue",
+     "green",
+     "purple"
+    ],
+    "prompt": "What color should Pebble's blanket be?",
+    "after": "The {color} blanket tucks Pebble in, snug and warm."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Ting, ting, go the little bells, very softly. Pebble listens from under her blanket.",
+   "help": {
+    "type": "count",
+    "kind": "bell",
+    "n": 2,
+    "prompt": "Can you count the quiet bells?",
+    "after": "One, two, and then the little bells are still."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "maple",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Maple has tiptoed in, and Pebble's eyes feel heavy. Who will be the last to say good night?",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Maple or Dot say the last good night?",
+    "options": [
+     {
+      "who": "maple",
+      "label": "Maple the squirrel",
+      "next": "p7a"
+     },
+     {
+      "who": "dot",
+      "label": "Dot the ladybug",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "maple",
+      "spot": "right",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Maple curls up close, with her fluffy tail tucked in. Soft and slow, night comes to Pebble.",
+   "help": {
+    "type": "tap",
+    "target": "maple",
+    "prompt": "Can you tap Maple to say good night?",
+    "after": "\"Good night,\" whispers Maple, and Pebble closes her eyes."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Dot snuggles by the bed and yawns a tiny yawn. Soft and slow, night comes to Pebble.",
+   "help": {
+    "type": "rub",
+    "target": "dot",
+    "prompt": "Can you gently rub Dot to say good night?",
+    "after": "\"Good night, Dot,\" says Pebble, and they both drift off to sleep."
+   },
+   "end": true
+  }
+ ]
+}

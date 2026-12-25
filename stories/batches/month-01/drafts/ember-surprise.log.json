@@ -1,0 +1,51 @@
+{
+ "brief": "ember-surprise.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 127,
+   "usage": {
+    "completion_tokens": 11841,
+    "prompt_tokens": 4210,
+    "total_tokens": 16051,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p5: text has 4 sentences (aim for 1-2)",
+    "page p5: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p2: shell",
+  "p3: clover",
+  "p3: shell",
+  "p4: finn",
+  "p4: bucket",
+  "p5: bucket",
+  "p5: shell",
+  "p6: driftwood-pile",
+  "p6: bucket",
+  "p7a: finn",
+  "p7a: clover",
+  "p7a: driftwood-pile",
+  "p7a: bucket",
+  "p7b: clover",
+  "p7b: driftwood-pile",
+  "p7b: bucket",
+  "p8a: finn",
+  "p8a: clover",
+  "p8a: driftwood-pile",
+  "p8a: bucket",
+  "p8b: clover",
+  "p8b: driftwood-pile",
+  "p8b: bucket"
+ ],
+ "result": "ok",
+ "total_seconds": 127
+}

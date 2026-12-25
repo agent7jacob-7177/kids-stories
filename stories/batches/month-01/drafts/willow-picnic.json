@@ -1,0 +1,438 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "willow-picnic",
+ "title": "Willow's Picnic Cookies",
+ "pack": "public",
+ "mode": "day",
+ "setting": "puddles",
+ "theme": "Sharing makes a snack taste better.",
+ "refrain": "Willow shares her sweet cookies with friends.",
+ "cast": [
+  "willow",
+  "skip",
+  "dot",
+  "finn"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Willow brings a cookie to the puddles. She smiles.",
+   "help": {
+    "type": "tap",
+    "target": "cookie",
+    "prompt": "Can you tap the cookie?",
+    "after": "The cookie wiggles in the basket."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Willow shares her sweet cookies with friends.",
+   "help": {
+    "type": "rub",
+    "target": "cookie",
+    "prompt": "Can you rub the cookie warm?",
+    "after": "The cookie feels soft and warm."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Who should help first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will help first?",
+    "options": [
+     {
+      "who": "skip",
+      "label": "Skip the crab",
+      "next": "p4a"
+     },
+     {
+      "who": "dot",
+      "label": "Dot the ladybug",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Skip wants a snack too. He waits.",
+   "help": {
+    "type": "drag",
+    "item": "cookie",
+    "to": "skip",
+    "prompt": "Can you drag a cookie to Skip?",
+    "after": "Skip takes a crunchy cookie."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot finds a little flower. She hops.",
+   "help": {
+    "type": "color",
+    "target": "flower",
+    "options": [
+     "red",
+     "yellow",
+     "blue"
+    ],
+    "prompt": "Which color should the flower be?",
+    "after": "A {color} flower, just for Dot!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Willow shares her sweet cookies with friends.",
+   "help": {
+    "type": "count",
+    "kind": "cookie",
+    "n": 3,
+    "prompt": "Can you count the cookies?",
+    "after": "One, two, three cookies remain."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Finn waddles over. He joins the fun.",
+   "help": {
+    "type": "tap",
+    "target": "finn",
+    "prompt": "Can you tap Finn hello?",
+    "after": "Finn waves his flipper happily."
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Willow shares her sweet cookies with friends.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will sit with Willow?",
+    "options": [
+     {
+      "who": "finn",
+      "label": "Finn the seal pup",
+      "next": "p8a"
+     },
+     {
+      "who": "skip",
+      "label": "Skip the crab",
+      "next": "p8b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Willow shares her sweet cookie with friends.",
+   "help": {
+    "type": "rub",
+    "target": "cookie",
+    "prompt": "Can you rub the last cookie?",
+    "after": "The cookie crumbles into sweet crumbs."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Willow shares her sweet cookie with friends.",
+   "help": {
+    "type": "tap",
+    "target": "cookie",
+    "prompt": "Can you tap the last cookie?",
+    "after": "The cookie crumbles into sweet crumbs."
+   },
+   "end": true
+  }
+ ]
+}

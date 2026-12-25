@@ -1,0 +1,83 @@
+{
+ "brief": "maple-warm-and-cozy.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 137,
+   "usage": {
+    "completion_tokens": 12788,
+    "prompt_tokens": 4211,
+    "total_tokens": 16999,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p6: clover spot 'rock' not in ['left', 'middle', 'right', 'water', 'hidden']"
+   ],
+   "warnings": [
+    "page p4a: pronoun 'her' does not fit finn: check who it means",
+    "page p4a: pronoun 'her' does not fit finn: check who it means",
+    "page p4a: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 36,
+   "usage": {
+    "completion_tokens": 3388,
+    "prompt_tokens": 6262,
+    "total_tokens": 9650,
+    "prompt_tokens_details": {
+     "cached_tokens": 4207
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p6: clover cannot be in the water"
+   ],
+   "warnings": [
+    "page p4a: pronoun 'her' does not fit finn: check who it means",
+    "page p4a: pronoun 'her' does not fit finn: check who it means",
+    "page p4a: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair2",
+   "seconds": 53,
+   "usage": {
+    "completion_tokens": 4911,
+    "prompt_tokens": 8297,
+    "total_tokens": 13208,
+    "prompt_tokens_details": {
+     "cached_tokens": 6258
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p4a: pronoun 'her' does not fit finn: check who it means",
+    "page p4a: pronoun 'her' does not fit finn: check who it means",
+    "page p4a: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p4a: skip",
+  "p4a: scarf",
+  "p4b: finn",
+  "p4b: scarf",
+  "p5: scarf",
+  "p6: scarf",
+  "p7c: skip",
+  "p7c: finn",
+  "p7c: scarf",
+  "p7f: clover",
+  "p7f: skip",
+  "p7f: scarf"
+ ],
+ "result": "ok",
+ "total_seconds": 226
+}

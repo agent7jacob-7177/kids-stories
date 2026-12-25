@@ -1,0 +1,536 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "gus-sleepover",
+ "title": "Gus's First Sleepover",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "snowy-hill",
+ "theme": "Trying something new is easier next to a friend.",
+ "refrain": "A new night feels warm beside a friend.",
+ "cast": [
+  "gus",
+  "dot",
+  "ember",
+  "bramble"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "It is Gus's very first sleepover, and he feels a little shy. There are cookies to share!",
+   "help": {
+    "type": "count",
+    "kind": "cookie",
+    "n": 3,
+    "prompt": "How many cookies can you count on the snow?",
+    "after": "One, two, three cookies, just right for sharing!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Gus wants his blanket to feel as cozy as home. A new night feels warm beside a friend.",
+   "help": {
+    "type": "rub",
+    "target": "blanket",
+    "prompt": "Can you rub the blanket to warm it for Gus?",
+    "after": "Now the blanket is soft and warm, just right for a snail."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Gus would like a friend to help him feel at home. Dot and Ember are both ready.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Gus, Dot with a snack or Ember with a light?",
+    "options": [
+     {
+      "who": "dot",
+      "label": "Dot the ladybug",
+      "next": "p4a"
+     },
+     {
+      "who": "ember",
+      "label": "Ember the fox kit",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Dot thinks a bedtime nibble will help Gus feel at home. She picks out a cookie just for him.",
+   "help": {
+    "type": "drag",
+    "item": "cookie",
+    "to": "gus",
+    "prompt": "Can you drag a cookie to Gus?",
+    "after": "Gus takes a tiny nibble and smiles at Dot."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Ember thinks a little light will help Gus feel at home. She goes to get the lantern.",
+   "help": {
+    "type": "drag",
+    "item": "lantern",
+    "to": "gus",
+    "prompt": "Can you drag the lantern to Gus?",
+    "after": "The lantern glows softly beside Gus and lights up the snow."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "In the quiet, Dot has a soft little sound for Gus. A new night feels warm beside a friend.",
+   "help": {
+    "type": "say",
+    "target": "dot",
+    "line": "Bzz-zz!",
+    "prompt": "Can you tap Dot to hear her soft sound?",
+    "after": "\"Bzz-zz,\" hums Dot, and Gus feels much less shy."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Gus is getting sleepy now. He would like one friend close beside him.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who cuddles up with Gus, Bramble or Dot?",
+    "options": [
+     {
+      "who": "bramble",
+      "label": "Bramble the bear cub",
+      "next": "p7a"
+     },
+     {
+      "who": "dot",
+      "label": "Dot the ladybug",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Bramble pads down and curls up beside Gus. A new night feels warm beside a friend.",
+   "help": {
+    "type": "tap",
+    "target": "bramble",
+    "prompt": "Can you give sleepy Bramble a gentle tap?",
+    "after": "Good night, Bramble, and good night, Gus."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lantern",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Dot settles down, snug and close to Gus. A new night feels warm beside a friend.",
+   "help": {
+    "type": "tap",
+    "target": "dot",
+    "prompt": "Can you give sleepy Dot a soft tap?",
+    "after": "Good night, Dot, and good night, Gus."
+   },
+   "end": true
+  }
+ ]
+}

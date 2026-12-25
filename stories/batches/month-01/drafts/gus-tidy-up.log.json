@@ -1,0 +1,86 @@
+{
+ "brief": "gus-tidy-up.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 118,
+   "usage": {
+    "completion_tokens": 11128,
+    "prompt_tokens": 4210,
+    "total_tokens": 15338,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p5: say line must be 'Sloosh-sloosh!' for gus"
+   ],
+   "warnings": [
+    "page p2: page text does not name the help target or its hiding place",
+    "page p5: page text does not name the help target or its hiding place",
+    "page p6: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 60,
+   "usage": {
+    "completion_tokens": 5532,
+    "prompt_tokens": 6361,
+    "total_tokens": 11893,
+    "prompt_tokens_details": {
+     "cached_tokens": 4206
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p5: say line must be 'Sloosh-sloosh!' for gus"
+   ],
+   "warnings": [
+    "page p2: page text does not name the help target or its hiding place",
+    "page p5: page text does not name the help target or its hiding place",
+    "page p6: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair2",
+   "seconds": 56,
+   "usage": {
+    "completion_tokens": 3307,
+    "prompt_tokens": 8514,
+    "total_tokens": 11821,
+    "prompt_tokens_details": {
+     "cached_tokens": 6357
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p2: page text does not name the help target or its hiding place",
+    "page p5: page text does not name the help target or its hiding place",
+    "page p6: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p3: otto",
+  "p3: bush",
+  "p4a: bush",
+  "p4b: otto",
+  "p4b: bush",
+  "p5: bush",
+  "p6: bush",
+  "p7: leaf-pile",
+  "p7: bush",
+  "p8a: otto",
+  "p8a: leaf-pile",
+  "p8a: bush",
+  "p8b: ember",
+  "p8b: leaf-pile",
+  "p8b: bush"
+ ],
+ "result": "ok",
+ "total_seconds": 235
+}

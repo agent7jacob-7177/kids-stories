@@ -1,0 +1,593 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "nell-picnic",
+ "title": "Nell's Orchard Cookies",
+ "pack": "public",
+ "mode": "day",
+ "setting": "orchard",
+ "theme": "Sharing makes a snack taste better.",
+ "refrain": "Nell shares the treats, and everyone feels warm.",
+ "cast": [
+  "nell",
+  "willow",
+  "otto",
+  "maple"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell brings a cookie to the orchard. She wants to share it with friends.",
+   "help": {
+    "type": "tap",
+    "target": "cookie",
+    "prompt": "Can you tap a cookie for Nell?",
+    "after": "She taps a cookie and sees it is yummy."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "A sweet smell floats in the air. Nell waits for her friends to arrive. Nell shares the treats, and everyone feels warm.",
+   "help": {
+    "type": "find",
+    "target": "maple",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you tap the leaf pile to find Maple?",
+    "after": "Maple pops out with a happy smile."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Willow and Otto arrive with big smiles. Who helps Nell first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Nell first?",
+    "options": [
+     {
+      "who": "willow",
+      "label": "Willow the fawn",
+      "next": "p4a"
+     },
+     {
+      "who": "otto",
+      "label": "Otto the otter",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Willow hops over to the cookies. She is ready to share.",
+   "help": {
+    "type": "say",
+    "target": "willow",
+    "line": "Snort-snort!",
+    "prompt": "Can you tap Willow to hear her sound?",
+    "after": "Willow makes a happy sound right away."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto waddles over to the cookies. He is ready to share.",
+   "help": {
+    "type": "rub",
+    "target": "otto",
+    "prompt": "Can you rub Otto's paws clean?",
+    "after": "Now Otto's paws are clean and ready for snack time."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "They help Nell sort the cookies. Soon they sit together on the grass.",
+   "help": {
+    "type": "tap",
+    "target": "basket",
+    "prompt": "Can you tap the basket to check for more?",
+    "after": "The basket holds a soft, quiet hug."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The sun begins to dip low. Nell spreads out a blanket for sitting. Nell shares the treats, and everyone feels warm.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "red",
+     "green",
+     "blue"
+    ],
+    "prompt": "Can you pick a color for the blanket?",
+    "after": "A {color} blanket, soft and cozy!"
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Golden light paints the orchard. Nell looks at her friends and feels happy.",
+   "help": {
+    "type": "drag",
+    "item": "cookie",
+    "to": "willow",
+    "prompt": "Can you drag a cookie to Willow?",
+    "after": "Willow takes a bite and smiles at Nell."
+   },
+   "next": "p8"
+  },
+  {
+   "id": "p8",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The sky turns purple and pink. Nell points to the quiet hilltop. Who joins her there?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins Nell at the end?",
+    "options": [
+     {
+      "who": "maple",
+      "label": "Maple the squirrel",
+      "next": "p9a"
+     },
+     {
+      "who": "willow",
+      "label": "Willow the fawn",
+      "next": "p10b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p9a",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Maple climbs the tree with Nell. They watch the last light fade away. Nell shares the treats, and everyone feels warm.",
+   "help": {
+    "type": "tap",
+    "target": "maple",
+    "prompt": "Can you tap Maple to say good night?",
+    "after": "She gives a gentle nod and says good night."
+   },
+   "end": true
+  },
+  {
+   "id": "p10b",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Willow trots to the right with Nell. They watch the stars wake up. Nell shares the treats, and everyone feels warm.",
+   "help": {
+    "type": "rub",
+    "target": "willow",
+    "prompt": "Can you rub Willow to give a warm pat?",
+    "after": "She rests her head down and feels cozy."
+   },
+   "end": true
+  }
+ ]
+}

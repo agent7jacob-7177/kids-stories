@@ -1,0 +1,62 @@
+{
+ "brief": "pip-star-count.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 127,
+   "usage": {
+    "completion_tokens": 11602,
+    "prompt_tokens": 4200,
+    "total_tokens": 15802,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4a: drag item 'star' must be a draggable prop on the page",
+    "page p4b: color target 'star' must be a colourable prop on the page",
+    "page p4b: color options must be 3 different kit colours",
+    "page p8a: help.prompt must be a question ending with '?'",
+    "page p8a: help.after missing",
+    "page p8a: help.type None not in ['choose', 'color', 'count', 'drag', 'find', 'rub', 'say', 'tap']",
+    "page p8b: help.prompt must be a question ending with '?'",
+    "page p8b: help.after missing",
+    "page p8b: help.type None not in ['choose', 'color', 'count', 'drag', 'find', 'rub', 'say', 'tap']"
+   ],
+   "warnings": [
+    "page p5: page text does not name the help target or its hiding place",
+    "page p6: pronoun 'him' does not fit pip: check who it means",
+    "page p6: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 98,
+   "usage": {
+    "completion_tokens": 8779,
+    "prompt_tokens": 7083,
+    "total_tokens": 15862,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p5: page text does not name the help target or its hiding place",
+    "page p6: pronoun 'him' does not fit pip: check who it means",
+    "page p6: page text does not name the help target or its hiding place",
+    "bedtime ending p8b should say good night",
+    "bedtime ending p8b should say good night"
+   ]
+  }
+ ],
+ "carried": [
+  "p8a: pebble",
+  "p8b: bramble"
+ ],
+ "result": "ok",
+ "total_seconds": 225
+}

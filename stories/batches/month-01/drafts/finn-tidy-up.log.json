@@ -1,0 +1,87 @@
+{
+ "brief": "finn-tidy-up.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 137,
+   "usage": {
+    "completion_tokens": 12839,
+    "prompt_tokens": 4210,
+    "total_tokens": 17049,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p1: prop boots count 2 must be 1..1",
+    "page p1: rub target 'boots' must be a visible friend or a single prop on the page",
+    "page p2: prop boots count 2 must be 1..1",
+    "page p3: prop boots count 2 must be 1..1",
+    "page p4: prop boots count 2 must be 1..1",
+    "page p6: prop boots count 2 must be 1..1",
+    "page p7: prop boots count 2 must be 1..1",
+    "page p8: prop boots count 2 must be 1..1",
+    "page p9a: prop boots count 2 must be 1..1",
+    "page p9b: prop boots count 2 must be 1..1",
+    "page p10a: prop boots count 2 must be 1..1",
+    "page p10b: prop boots count 2 must be 1..1"
+   ],
+   "warnings": [
+    "page p10a: page text does not name the help target or its hiding place",
+    "page p10b: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 59,
+   "usage": {
+    "completion_tokens": 5364,
+    "prompt_tokens": 8091,
+    "total_tokens": 13455,
+    "prompt_tokens_details": {
+     "cached_tokens": 4206
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p10a: page text does not name the help target or its hiding place",
+    "page p10b: page text does not name the help target or its hiding place",
+    "refrain appears 0x on path ending p10a (aim for 3)",
+    "refrain appears 0x on path ending p10b (aim for 3)",
+    "refrain appears 0x on path ending p10a (aim for 3)",
+    "refrain appears 0x on path ending p10b (aim for 3)"
+   ]
+  }
+ ],
+ "carried": [
+  "p3: skip",
+  "p3: leaf-pile",
+  "p4: leaf-pile",
+  "p5a: willow",
+  "p5a: boots",
+  "p5a: leaf-pile",
+  "p5b: skip",
+  "p5b: boots",
+  "p5b: leaf-pile",
+  "p6: skip",
+  "p6: umbrella",
+  "p6: leaf-pile",
+  "p7: skip",
+  "p7: leaf-pile",
+  "p8: skip",
+  "p8: leaf-pile",
+  "p9a: skip",
+  "p9a: leaf-pile",
+  "p9b: otto",
+  "p9b: leaf-pile",
+  "p10a: skip",
+  "p10a: leaf-pile",
+  "p10b: otto",
+  "p10b: leaf-pile"
+ ],
+ "result": "ok",
+ "total_seconds": 196
+}

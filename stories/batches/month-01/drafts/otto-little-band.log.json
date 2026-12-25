@@ -1,0 +1,45 @@
+{
+ "brief": "otto-little-band.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 130,
+   "usage": {
+    "completion_tokens": 12140,
+    "prompt_tokens": 4190,
+    "total_tokens": 16330,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p2: drag item 'lily-pad' must be a draggable prop on the page",
+    "page p7a: skip and finn share spot 'right'",
+    "page p7b: skip and finn share spot 'right'",
+    "page p8a: skip and finn share spot 'right'",
+    "page p8b: skip and finn share spot 'right'"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 80,
+   "usage": {
+    "completion_tokens": 7346,
+    "prompt_tokens": 7325,
+    "total_tokens": 14671,
+    "prompt_tokens_details": {
+     "cached_tokens": 4186
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "carried": [],
+ "result": "ok",
+ "total_seconds": 210
+}

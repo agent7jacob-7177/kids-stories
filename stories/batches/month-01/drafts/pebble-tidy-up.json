@@ -1,0 +1,526 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "pebble-tidy-up",
+ "title": "Pebble's Tidy Game",
+ "pack": "public",
+ "mode": "day",
+ "setting": "meadow",
+ "theme": "Putting things back together is a game.",
+ "refrain": "Things are scattered, friends help them home!",
+ "cast": [
+  "pebble",
+  "otto",
+  "nell",
+  "willow"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The spring wind blew Pebble’s flowers away. She sees three bright blooms. Things are scattered, friends help them home!",
+   "help": {
+    "type": "count",
+    "kind": "flower",
+    "n": 3,
+    "prompt": "How many flowers did the wind blow down?",
+    "after": "Three bright flowers on the green grass now."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Pebble needs a helper today. She is ready to play.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who should help Pebble today?",
+    "options": [
+     {
+      "who": "otto",
+      "label": "The otter",
+      "next": "p3a"
+     },
+     {
+      "who": "nell",
+      "label": "The robin",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 3
+     }
+    ]
+   },
+   "text": "He taps the kite gently. He puts it right for her.",
+   "help": {
+    "type": "tap",
+    "target": "otto",
+    "prompt": "Can you tap Otto to help?",
+    "after": "Otto taps the kite gently."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 3
+     }
+    ]
+   },
+   "text": "She calls out to the kite. She shares a happy sound.",
+   "help": {
+    "type": "say",
+    "target": "nell",
+    "line": "Tweet-tweedle!",
+    "prompt": "Can you tap Nell so she says hello?",
+    "after": "Nell calls out with a happy sound."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The kite needs a bright shade. It looks so bright now. Things are scattered, friends help them home!",
+   "help": {
+    "type": "color",
+    "target": "kite",
+    "options": [
+     "red",
+     "blue",
+     "yellow"
+    ],
+    "prompt": "Which color should the kite be?",
+    "after": "A {color} kite, ready for play!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Nell hides in the bush. She waits to pop out.",
+   "help": {
+    "type": "find",
+    "target": "nell",
+    "hide_in": "bush",
+    "prompt": "Can you tap the bush to find Nell?",
+    "after": "Nell pops out with a happy smile."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Pebble looks at the tidy kite. She makes a happy squeak.",
+   "help": {
+    "type": "say",
+    "target": "pebble",
+    "line": "Squeak-squeak!",
+    "prompt": "Can you tap Pebble to hear her sound?",
+    "after": "Pebble makes a happy squeak-squeak!"
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 3
+     }
+    ]
+   },
+   "text": "She needs a friend to play.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will play with Pebble at the end?",
+    "options": [
+     {
+      "who": "willow",
+      "label": "The fawn",
+      "next": "p8a"
+     },
+     {
+      "who": "otto",
+      "label": "The otter",
+      "next": "p8b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Willow stays close and happy. She gives a gentle pat. Things are scattered, friends help them home!",
+   "help": {
+    "type": "tap",
+    "target": "willow",
+    "prompt": "Can you tap Willow to say good day?",
+    "after": "Willow stays close and happy forever."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Otto stays close and happy. He gives a gentle pat. Things are scattered, friends help them home!",
+   "help": {
+    "type": "tap",
+    "target": "otto",
+    "prompt": "Can you tap Otto to say thank you?",
+    "after": "Otto stays close and happy forever."
+   },
+   "end": true
+  }
+ ]
+}

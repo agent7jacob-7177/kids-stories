@@ -1,0 +1,45 @@
+{
+ "brief": "pebble-sleepy-time.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 114,
+   "usage": {
+    "completion_tokens": 10397,
+    "prompt_tokens": 4216,
+    "total_tokens": 14613,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p1: page text does not name the help target or its hiding place",
+    "bedtime ending p7a should be a calm tap or rub",
+    "bedtime ending p7a should say good night",
+    "bedtime ending p7a should be a calm tap or rub",
+    "bedtime ending p7a should say good night"
+   ]
+  }
+ ],
+ "carried": [
+  "p2: quilt-bed",
+  "p3a: willow",
+  "p3a: quilt-bed",
+  "p3b: dot",
+  "p3b: quilt-bed",
+  "p4: quilt-bed",
+  "p5: quilt-bed",
+  "p6: quilt-bed",
+  "p7a: dot",
+  "p7a: willow",
+  "p7a: quilt-bed",
+  "p7b: willow",
+  "p7b: maple",
+  "p7b: quilt-bed"
+ ],
+ "result": "ok",
+ "total_seconds": 114
+}

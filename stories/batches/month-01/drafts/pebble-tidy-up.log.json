@@ -1,0 +1,30 @@
+{
+ "brief": "pebble-tidy-up.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 144,
+   "usage": {
+    "completion_tokens": 13022,
+    "prompt_tokens": 4202,
+    "total_tokens": 17224,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p3a: page text does not name the help target or its hiding place",
+    "page p3b: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p7: willow",
+  "p8b: willow"
+ ],
+ "result": "ok",
+ "total_seconds": 144
+}

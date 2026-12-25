@@ -1,0 +1,387 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "bramble-cozy-bed",
+ "title": "Bramble's Cozy Bed",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "snowy-hill",
+ "theme": "A bed feels best when friends help make it.",
+ "refrain": "A cozy bed feels best with friends.",
+ "cast": [
+  "bramble",
+  "dot",
+  "clover",
+  "luna"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "middle",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Night covers the snowy hill, and Bramble wants a cozy bed. He waves one big, sleepy paw.",
+   "help": {
+    "type": "tap",
+    "target": "bramble",
+    "prompt": "Can you tap Bramble's big paw?",
+    "after": "Bramble wiggles his paw and gives a great big yawn."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "middle",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "First, Bramble needs a blanket to keep him toasty warm. A cozy bed feels best with friends.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "Can you pick a color for the blanket?",
+    "after": "Now Bramble has a {color} blanket, warm and snug."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "middle",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Making a bed is a big job for one sleepy bear. A helper would be lovely.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will help Bramble, Dot or Clover?",
+    "options": [
+     {
+      "who": "dot",
+      "label": "Dot the ladybug",
+      "next": "p4a"
+     },
+     {
+      "who": "clover",
+      "label": "Clover the lamb",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot flutters down beside Bramble, ready to help. She has a buzzy little hello for him.",
+   "help": {
+    "type": "say",
+    "target": "dot",
+    "prompt": "Can you say hello to Dot?",
+    "line": "Bzz-zz!",
+    "after": "\"Bzz-zz!\" says Dot, as cheerful as can be."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Clover hops over to help Bramble. Her curly wool looks as warm as a winter mitten.",
+   "help": {
+    "type": "rub",
+    "target": "clover",
+    "prompt": "Can you rub Clover's curly wool?",
+    "after": "Clover's soft wool warms Bramble's chilly paws."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot and Clover help spread the blanket on the snow. A cozy bed feels best with friends.",
+   "help": {
+    "type": "drag",
+    "item": "blanket",
+    "to": "snow-pile",
+    "prompt": "Can you drag the blanket to the snow pile?",
+    "after": "The blanket spreads over the snow and makes a lovely bed."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The bed is ready, and Bramble's eyes feel heavy. A friend close by would be nice.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will snuggle near Bramble, Luna or Dot?",
+    "options": [
+     {
+      "who": "luna",
+      "label": "Luna the wolf pup",
+      "next": "p7a"
+     },
+     {
+      "who": "dot",
+      "label": "Dot the ladybug",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "\"Good night,\" Luna calls from the hilltop. A cozy bed feels best with friends.",
+   "help": {
+    "type": "rub",
+    "target": "luna",
+    "prompt": "Can you rub Luna's sleepy ears?",
+    "after": "Luna's ears droop lower as Bramble drifts off to sleep."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "snow-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot tucks in her wings and whispers, \"Good night.\" A cozy bed feels best with friends.",
+   "help": {
+    "type": "tap",
+    "target": "dot",
+    "prompt": "Can you gently tap Dot's shiny shell?",
+    "after": "Dot gives one tiny wiggle and falls fast asleep."
+   },
+   "end": true
+  }
+ ]
+}

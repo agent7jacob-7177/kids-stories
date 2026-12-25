@@ -1,0 +1,447 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "finn-counting-walk",
+ "title": "Finn's Shell Walk",
+ "pack": "public",
+ "mode": "day",
+ "setting": "cove",
+ "theme": "Noticing small things is fun.",
+ "refrain": "Little things make Finn smile.",
+ "cast": [
+  "finn",
+  "skip",
+  "bramble",
+  "maple"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "shell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Finn flops along the sand, looking for tiny treasures like shells. Little things make Finn smile.",
+   "help": {
+    "type": "count",
+    "kind": "shell",
+    "n": 3,
+    "prompt": "Can you count the shells?",
+    "after": "Finn counts one, two, three pretty shells."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "shell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Skip and Bramble come to join the walk. They both want to help Finn look.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Finn first, Skip or Bramble?",
+    "options": [
+     {
+      "who": "skip",
+      "label": "Skip the crab",
+      "next": "p3a"
+     },
+     {
+      "who": "bramble",
+      "label": "Bramble the bear",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Skip wants to carry treasures for Finn. All he needs is that bucket.",
+   "help": {
+    "type": "drag",
+    "item": "bucket",
+    "to": "skip",
+    "prompt": "Can you drag the bucket to Skip?",
+    "after": "Skip taps the bucket with his claws, click-clack."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "shell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Bramble finds smooth stones for Finn. His round tummy is ready for a rub.",
+   "help": {
+    "type": "rub",
+    "target": "bramble",
+    "prompt": "Can you rub Bramble's tummy?",
+    "after": "Bramble giggles a big, rumbly giggle."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Look, there is a little gift by the shells! Little things make Finn smile.",
+   "help": {
+    "type": "color",
+    "target": "gift",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "What color should the gift be?",
+    "after": "Finn claps his flippers for the {color} gift."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The sun sinks low, and someone new is coming. Finn gets his flipper ready to wave.",
+   "help": {
+    "type": "tap",
+    "target": "finn",
+    "prompt": "Can you tap Finn to say hi?",
+    "after": "\"Hello, friend!\" says Finn with a big wave."
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Now Maple is up on the rock, and Skip is close by. There is time for one more bit of fun.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins Finn at the end, Maple or Skip?",
+    "options": [
+     {
+      "who": "maple",
+      "label": "Maple the squirrel",
+      "next": "p8a"
+     },
+     {
+      "who": "skip",
+      "label": "Skip the crab",
+      "next": "p8b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "rock",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "shell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Maple wants to see Finn's gift shine. Little things make Finn smile.",
+   "help": {
+    "type": "rub",
+    "target": "gift",
+    "prompt": "Can you rub the gift to polish it?",
+    "after": "The gift gleams, and Maple claps her paws for Finn."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Skip scuttles up to show Finn a smooth stone. Little things make Finn smile.",
+   "help": {
+    "type": "tap",
+    "target": "skip",
+    "prompt": "Can you tap Skip to say hello?",
+    "after": "\"Click-clack!\" go Skip's claws as the two friends smile."
+   },
+   "end": true
+  }
+ ]
+}

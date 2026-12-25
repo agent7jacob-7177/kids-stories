@@ -116,3 +116,20 @@ What the person who read them still had to fix, and what now prevents it:
 | A blanket missing for two pages; a friend gone without a word | look for it on the storyboard |
 | A scarf or present that was given lies on the ground again on the next page | app change, its own task |
 | On a sideways phone (640 or 800 x 360) a long page text wraps to three lines, and the taller card covers the lowest things in the picture: `olive-picnic` p8a (103 characters, in the published pack v1) hides part of its three cookies | open (task 2288). `WindowSizeScreenshotTest` checks every setting's places against a card of up to two lines only. Other pages of the pack have 101 to 109 characters and are not measured yet |
+
+**The first month (`stories/batches/month-01`, 30 stories, 2026-12-24).** 20 day and 10 bedtime stories, 18 friends, 7
+settings. Drafts: 114 s to 524 s each, 110 minutes for all, $0. Text edit with Claude Sonnet: three runs of ten, 914 s,
+3.22 at the CLI's list price (0.11 a story). The checker passed all 30 before anyone read them. Reading every path and
+measuring the pictures still led to these fixes, most of them in the scenes or help moments (made in the draft and in
+the edited story, then `edit_manifest.json` was updated, as in the pilot):
+
+| Found | Look for it in the next batch |
+|---|---|
+| A friend helps on one page and is gone on the next without a word (7 stories) | list who leaves between two pages; keep them, or say that they go home |
+| A thing's number jumps (cookies 1, 2, 1; shells 3, 1, 3), or a thing only one branch brought is there for both (5 stories) | list counts that drop between two pages |
+| The words promise what the help moment never does: apples meant for the basket stay on the tree | follow the wish from the first page to the ending |
+| Food dragged to a friend is eaten in the app, but the words said the friend holds it | drag food only when it is eaten |
+| Both sides of a choice led to the same action | give one side another help moment |
+| "Snug in bed" with no bed in the picture | in the burrow, a friend on the `bed` spot needs the `quilt-bed` prop |
+| A prop behind another one: the blanket or the log behind the quilt bed, the basket behind the bush, the present behind the driftwood, two cookies on one place | props are drawn in list order: list `quilt-bed`, the blanket and `driftwood-pile` before what must be seen; in the orchard, one hiding prop at a time |
+| 55 pages over 97 characters (three lines on a sideways phone) | none left; the refrain is best under about 45 characters |

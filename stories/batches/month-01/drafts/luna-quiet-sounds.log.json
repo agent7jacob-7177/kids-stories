@@ -1,0 +1,65 @@
+{
+ "brief": "luna-quiet-sounds.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 131,
+   "usage": {
+    "completion_tokens": 12261,
+    "prompt_tokens": 4214,
+    "total_tokens": 16475,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4: color target 'quilt-bed' must be a colourable prop on the page"
+   ],
+   "warnings": [
+    "page p7a: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 177,
+   "usage": {
+    "completion_tokens": 16000,
+    "prompt_tokens": 6619,
+    "total_tokens": 22619,
+    "prompt_tokens_details": {
+     "cached_tokens": 4210
+    }
+   },
+   "finish": "length",
+   "errors": [
+    "not valid JSON: Expecting value: line 1 column 1 (char 0)"
+   ]
+  },
+  {
+   "kind": "repair2",
+   "seconds": 40,
+   "usage": {
+    "completion_tokens": 3740,
+    "prompt_tokens": 6682,
+    "total_tokens": 10422,
+    "prompt_tokens_details": {
+     "cached_tokens": 6615
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p7a: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p7a: ember",
+  "p7a: gus",
+  "p7b: gus"
+ ],
+ "result": "ok",
+ "total_seconds": 348
+}

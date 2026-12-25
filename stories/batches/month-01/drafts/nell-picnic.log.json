@@ -1,0 +1,64 @@
+{
+ "brief": "nell-picnic.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 162,
+   "usage": {
+    "completion_tokens": 14999,
+    "prompt_tokens": 4194,
+    "total_tokens": 19193,
+    "prompt_tokens_details": {
+     "cached_tokens": 3827
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p1: tap target 'cookie' must be a visible friend or a single prop on the page",
+    "page p8: prop cookie count 0 must be 1..5"
+   ],
+   "warnings": [
+    "page p2: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 111,
+   "usage": {
+    "completion_tokens": 10086,
+    "prompt_tokens": 6761,
+    "total_tokens": 16847,
+    "prompt_tokens_details": {
+     "cached_tokens": 4190
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p2: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p3: maple",
+  "p4a: otto",
+  "p4a: maple",
+  "p4b: willow",
+  "p4b: maple",
+  "p5: maple",
+  "p6: basket",
+  "p7: basket",
+  "p8: basket",
+  "p9a: willow",
+  "p9a: otto",
+  "p9a: cookie",
+  "p9a: basket",
+  "p10b: otto",
+  "p10b: maple",
+  "p10b: cookie",
+  "p10b: basket"
+ ],
+ "result": "ok",
+ "total_seconds": 272
+}

@@ -141,7 +141,7 @@
           },
           {
             "who": "dot",
-            "label": "Dot the ladybird",
+            "label": "Dot the ladybug",
             "next": "p4b"
           }
         ],
@@ -341,7 +341,7 @@
         "options": [
           {
             "who": "dot",
-            "label": "Dot the ladybird",
+            "label": "Dot the ladybug",
             "next": "p8a"
           },
           {

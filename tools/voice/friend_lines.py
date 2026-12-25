@@ -3,24 +3,36 @@
 Same voice lock, settings, QA and frozen thresholds as `narrate.py render`; the app's clips, manifest and
 narration_state.json are only read. Story narration itself is still rendered per story by narrate.py.
 
-usage: <qwen3tts venv>/bin/python tools/voice/friend_lines.py   (the `n()` wrapper of README.md, this script)
-Writes docs/design/voice/friends/<id>.m4a and README.md with the QA numbers.
+usage: <qwen3tts venv>/bin/python tools/voice/friend_lines.py [ID ...]   (the `n()` wrapper of README.md, this script)
+Writes docs/design/voice/friends/<id>.m4a and README.md with the QA numbers. With friend ids only those clips are
+rendered, and the other rows of README.md stay as they are.
 """
 import json
+import sys
 
 import narrate as N
 
 OUT = N.ROOT / "docs/design/voice/friends"
 
 
-def main():
+def main(only=()):
     kit = json.loads((N.ROOT / "kit/kit.json").read_text())
+    newer = [fid for fid, f in kit["friends"].items() if "since" in f]
+    if unknown := set(only) - set(newer):
+        raise SystemExit(f"not a newer friend: {', '.join(sorted(unknown))}")
+    old = {}
+    if only:
+        for row in (OUT / "README.md").read_text().splitlines():
+            if row.startswith("| "):
+                old[row.split("|")[1].strip()] = row
     th = N.load_state()["thresholds"]
     M = N.Models()
     OUT.mkdir(parents=True, exist_ok=True)
     rows = []
-    for fid, f in kit["friends"].items():
-        if "since" not in f:
+    for fid in newer:
+        f = kit["friends"][fid]
+        if only and fid not in only:
+            rows.append(old[f["name"]])
             continue
         line = {"text": f"This is {f['name']} the {f['animal']}. {f['sound']}", "mode": "day"}
         h = N.clip_hash(line["text"], "day")
@@ -40,4 +52,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

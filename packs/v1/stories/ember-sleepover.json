@@ -1,0 +1,540 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "ember-sleepover",
+ "title": "Ember's First Sleepover",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "theme": "Trying something new is easier next to a friend.",
+ "refrain": "With a friend close by, the night feels just right.",
+ "cast": [
+  "ember",
+  "nell",
+  "willow",
+  "clover"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "worried"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Tonight is Ember's first sleepover. But the burrow looks dim with the lamp so low.",
+   "help": {
+    "type": "tap",
+    "target": "lamp",
+    "prompt": "Can you tap the lamp to make it glow?",
+    "after": "The lamp glows warm, and Ember feels a little better."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "worried"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Ember finds a big, soft blanket. With a friend close by, the night feels just right.",
+   "help": {
+    "type": "rub",
+    "target": "blanket",
+    "prompt": "Can you rub the blanket for Ember?",
+    "after": "The blanket is soft and big enough to share."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell and Willow have come to stay the night. They both want to help Ember get ready.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will help Ember first, Nell or Willow?",
+    "options": [
+     {
+      "who": "nell",
+      "label": "Nell the robin",
+      "next": "p4a"
+     },
+     {
+      "who": "willow",
+      "label": "Willow the fawn",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell has brought a cookie for a bedtime snack. She wants to share it with Ember.",
+   "help": {
+    "type": "drag",
+    "item": "cookie",
+    "to": "ember",
+    "prompt": "Can you drag the cookie to Ember?",
+    "after": "Ember smiles, because sharing with Nell feels nice."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Willow thinks a cheerful blanket will help Ember feel at home.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "pink",
+     "yellow",
+     "green"
+    ],
+    "prompt": "What color should Willow's blanket be?",
+    "after": "Willow spreads out a {color} blanket for Ember."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Ember asks Nell for a little song. With a friend close by, the night feels just right.",
+   "help": {
+    "type": "say",
+    "target": "nell",
+    "line": "Tweet-tweedle!",
+    "prompt": "Can you say Tweet-tweedle with Nell?",
+    "after": "\"Tweet-tweedle,\" sings Nell, soft and low."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "It is nearly time to sleep. Ember would like a friend to snuggle right beside her.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will snuggle with Ember, Clover or Nell?",
+    "options": [
+     {
+      "who": "clover",
+      "label": "Clover the lamb",
+      "next": "p7a"
+     },
+     {
+      "who": "nell",
+      "label": "Nell the robin",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Clover tiptoes in and snuggles up to Ember. Her soft nose is still cold from the night air.",
+   "help": {
+    "type": "rub",
+    "target": "clover",
+    "prompt": "Can you rub Clover's nose?",
+    "after": "Clover's nose feels warm now, and she gives a sleepy sigh."
+   },
+   "next": "p8a"
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell hops close to Ember and fluffs up her tail feathers. She is getting cozy for sleep.",
+   "help": {
+    "type": "tap",
+    "target": "nell",
+    "prompt": "Can you tap Nell's tail?",
+    "after": "Nell's tail gives one last little wiggle."
+   },
+   "next": "p8b"
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "\"Good night,\" says Clover, by the blanket. With a friend close by, the night feels just right.",
+   "help": {
+    "type": "tap",
+    "target": "blanket",
+    "prompt": "Can you gently pat the blanket?",
+    "after": "The blanket is warm, and all is quiet."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "\"Good night,\" peeps Nell, by the quilt bed. With a friend close by, the night feels just right.",
+   "help": {
+    "type": "rub",
+    "target": "quilt-bed",
+    "prompt": "Can you softly smooth the quilt bed?",
+    "after": "The quilt bed is soft, and Ember drifts off to sleep."
+   },
+   "end": true
+  }
+ ]
+}

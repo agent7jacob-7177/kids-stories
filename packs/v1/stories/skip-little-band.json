@@ -1,0 +1,527 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "skip-little-band",
+ "title": "Skip's Cove Band",
+ "pack": "public",
+ "mode": "day",
+ "setting": "cove",
+ "theme": "making-music",
+ "refrain": "Tap, tap, hum, goes Skip's happy tune.",
+ "cast": [
+  "skip",
+  "finn",
+  "fern",
+  "tully"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "shell",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Skip the crab wants to make a song on the beach. First he looks for shells to click and clack.",
+   "help": {
+    "type": "count",
+    "kind": "shell",
+    "n": 5,
+    "prompt": "How many shells can you count for Skip?",
+    "after": "One, two, three, four, five shells to click and clack!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Skip gets his claws ready to snap out a beat. Tap, tap, hum, goes Skip's happy tune.",
+   "help": {
+    "type": "tap",
+    "target": "skip",
+    "prompt": "Can you tap Skip to start the beat?",
+    "after": "Snap, snap, goes Skip, but he needs friends to make a band."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Here come Finn and Fern to join in! Who should help Skip first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Finn or Fern help Skip first?",
+    "options": [
+     {
+      "who": "finn",
+      "label": "Finn the seal pup",
+      "next": "p4a"
+     },
+     {
+      "who": "fern",
+      "label": "Fern the frog",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Finn the seal pup flops over, but his nose itches. He cannot sing with an itchy nose!",
+   "help": {
+    "type": "rub",
+    "target": "finn",
+    "prompt": "Can you rub Finn's nose to stop the itch?",
+    "after": "\"Arf-arf,\" sings Finn, loud and happy."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Fern the frog spots the little bucket. \"That would make a great drum for Skip!\" she says.",
+   "help": {
+    "type": "drag",
+    "item": "bucket",
+    "to": "skip",
+    "prompt": "Can you drag the bucket to Skip?",
+    "after": "Skip taps his new drum, bom, bom, bom!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 5
+     }
+    ]
+   },
+   "text": "A band needs a stage, so the friends spread out a blanket. Tap, tap, hum, goes Skip's happy tune.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "red",
+     "blue",
+     "yellow"
+    ],
+    "prompt": "What color should the blanket stage be?",
+    "after": "The {color} blanket makes a fine stage for the band."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Skip's band wants one more sound. Who can make it?",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Tully's shell or Finn's tummy make the next sound?",
+    "options": [
+     {
+      "who": "tully",
+      "label": "Tully the turtle",
+      "next": "p7a"
+     },
+     {
+      "who": "finn",
+      "label": "Finn the seal pup",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Tully the turtle paddles up in the water. His hard shell can go knock, knock!",
+   "help": {
+    "type": "tap",
+    "target": "tully",
+    "prompt": "Can you tap Tully's shell like a drum?",
+    "after": "Knock, knock, goes Tully's shell, right on the beat."
+   },
+   "next": "p8a"
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Finn rolls over on his back. His round tummy is just right for music!",
+   "help": {
+    "type": "rub",
+    "target": "finn",
+    "prompt": "Can you rub Finn's tummy to make music?",
+    "after": "\"Arf-arf,\" giggles Finn, because the rub tickles."
+   },
+   "next": "p8b"
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 5
+     }
+    ]
+   },
+   "text": "As the sun dips low, Tully sings the last note. Tap, tap, hum, goes Skip's happy tune.",
+   "help": {
+    "type": "say",
+    "target": "tully",
+    "line": "Blub-blub!",
+    "prompt": "Can you tap Tully to hear the last note?",
+    "after": "\"Blub-blub,\" sings Tully, and the whole band cheers!"
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 5
+     }
+    ]
+   },
+   "text": "As the sun dips low, Finn lifts his nose to sing. Tap, tap, hum, goes Skip's happy tune.",
+   "help": {
+    "type": "tap",
+    "target": "finn",
+    "prompt": "Can you tap Finn on his nose?",
+    "after": "\"Arf,\" sings Finn, and the whole band cheers for the happy song!"
+   },
+   "end": true
+  }
+ ]
+}

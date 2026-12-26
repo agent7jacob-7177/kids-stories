@@ -1,0 +1,449 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "otto-surprise",
+ "title": "Otto's Berry Surprise",
+ "pack": "public",
+ "mode": "day",
+ "setting": "orchard",
+ "theme": "Making something kind for a friend feels good.",
+ "refrain": "Otto hums as he makes something kind.",
+ "cast": [
+  "otto",
+  "nell",
+  "gus",
+  "maple"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Otto wants to make a surprise for his friend Maple. He spots some juicy berries by his basket.",
+   "help": {
+    "type": "count",
+    "kind": "berry",
+    "n": 3,
+    "prompt": "How many berries can you count for Otto?",
+    "after": "One, two, three juicy berries for the surprise!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The basket is still empty, just waiting for something nice. Otto hums as he makes something kind.",
+   "help": {
+    "type": "tap",
+    "target": "basket",
+    "prompt": "Can you tap the basket to get it ready?",
+    "after": "Tap, tap, the basket is ready to fill!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Nell the robin and Gus the snail both want to help Otto. Who will go first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Nell or Gus help Otto first?",
+    "options": [
+     {
+      "who": "nell",
+      "label": "Nell the robin",
+      "next": "p4a"
+     },
+     {
+      "who": "gus",
+      "label": "Gus the snail",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Nell hops closer to Otto. \"Every surprise needs a song,\" she says.",
+   "help": {
+    "type": "say",
+    "target": "nell",
+    "line": "Tweet-tweedle!",
+    "prompt": "Can you tap Nell to hear her song?",
+    "after": "\"Tweet-tweedle,\" sings Nell, and Otto claps his paws."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Gus looks for a pretty leaf for the surprise. He slides deep into the leaf pile!",
+   "help": {
+    "type": "find",
+    "target": "gus",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you tap the leaves to find Gus?",
+    "after": "There is Gus, peeking out with a big grin!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Now it is time to wrap up the surprise for Maple. Otto hums as he makes something kind.",
+   "help": {
+    "type": "color",
+    "target": "gift",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "What color should Otto wrap the gift?",
+    "after": "A {color} gift, all ready for Maple!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The sun sinks low, and here comes Maple the squirrel! What should happen first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Maple peek at the gift, or should Nell sing first?",
+    "options": [
+     {
+      "who": "maple",
+      "label": "Maple the squirrel",
+      "next": "p7a"
+     },
+     {
+      "who": "nell",
+      "label": "Nell the robin",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Otto gives Maple the gift, and her tail goes swish. Otto hums as he makes something kind.",
+   "help": {
+    "type": "say",
+    "target": "maple",
+    "line": "Chitter-chit!",
+    "prompt": "Can you tap Maple to hear her say thank you?",
+    "after": "\"Chitter-chit,\" says Maple, as happy as can be."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "basket",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Nell gets ready to sing while Otto gives Maple the gift. Otto hums as he makes something kind.",
+   "help": {
+    "type": "tap",
+    "target": "nell",
+    "prompt": "Can you tap Nell to start her happy song?",
+    "after": "Nell sings, Maple smiles, and Otto feels warm all over."
+   },
+   "end": true
+  }
+ ]
+}

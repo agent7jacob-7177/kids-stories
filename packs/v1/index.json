@@ -1,7 +1,7 @@
 {
  "format": "kids-stories-pack/1",
- "pack_version": 2,
- "generated_at": "2026-12-25T23:34:55Z",
+ "pack_version": 3,
+ "generated_at": "2026-12-26T09:21:24Z",
  "min_app_version": "0.1.0",
  "stories": [
   {
@@ -188,6 +188,546 @@
     "path": "voice/tully-surprise/narration.json",
     "sha256": "b06611988d3c770da098fd6c7aa4e4542895e4a5fbf3c788c0c281b6551b8f80",
     "bytes": 15514
+   }
+  },
+  {
+   "id": "bramble-cozy-bed",
+   "title": "Bramble's Cozy Bed",
+   "mode": "bedtime",
+   "setting": "snowy-hill",
+   "teaser_friend": "bramble",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/bramble-cozy-bed.json",
+    "sha256": "88927a9c65c21d68d3aa25a8bcc8e36e576bfc2159e0eac3ca38320f27e016de",
+    "bytes": 7266
+   },
+   "narration": {
+    "path": "voice/bramble-cozy-bed/narration.json",
+    "sha256": "1c09a64b65fe2844d6f20a5c9efa9ee1cd18f1235cc2d86f8372a53915e75ec6",
+    "bytes": 12264
+   }
+  },
+  {
+   "id": "clover-counting-walk",
+   "title": "Clover's Counting Walk",
+   "mode": "day",
+   "setting": "meadow",
+   "teaser_friend": "clover",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/clover-counting-walk.json",
+    "sha256": "24affde2019165e9e14ad44ee630493d36c005010fe05b96d854b351c3e886fa",
+    "bytes": 9001
+   },
+   "narration": {
+    "path": "voice/clover-counting-walk/narration.json",
+    "sha256": "cd7cbf3684b79e990cf46bca06f91b6fc499fb4cc8f9cd06e3ce97be93c0cf5d",
+    "bytes": 13425
+   }
+  },
+  {
+   "id": "ember-sleepover",
+   "title": "Ember's First Sleepover",
+   "mode": "bedtime",
+   "setting": "burrow",
+   "teaser_friend": "ember",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/ember-sleepover.json",
+    "sha256": "b44f8e4fb53f9350d3f170b4cba8ac9f41eb25d4c12024510a455df2b56c6e24",
+    "bytes": 9819
+   },
+   "narration": {
+    "path": "voice/ember-sleepover/narration.json",
+    "sha256": "79d977c74b2aaad22259045bdf9b83fc08904ffcac1cab41e6dedcdaeafc3a61",
+    "bytes": 14783
+   }
+  },
+  {
+   "id": "dot-a-helping-paw",
+   "title": "Dot Asks for Help",
+   "mode": "day",
+   "setting": "orchard",
+   "teaser_friend": "dot",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/dot-a-helping-paw.json",
+    "sha256": "44bae806fb52073bf45eff5db6a5a525913a0bca1696f21f60de6991ecee0444",
+    "bytes": 10722
+   },
+   "narration": {
+    "path": "voice/dot-a-helping-paw/narration.json",
+    "sha256": "0caecfe3eeee5e451141eb84515f0e00371dbd20dcd895b7b3ee860de39d30d1",
+    "bytes": 15264
+   }
+  },
+  {
+   "id": "gus-sleepover",
+   "title": "Gus's First Sleepover",
+   "mode": "bedtime",
+   "setting": "snowy-hill",
+   "teaser_friend": "gus",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/gus-sleepover.json",
+    "sha256": "9a8fd2366812e15c8ab4c7bdd091d9ad650dcea6a1e3754582fdac8bb82807e1",
+    "bytes": 9566
+   },
+   "narration": {
+    "path": "voice/gus-sleepover/narration.json",
+    "sha256": "7c72b89fb322a27b2dc2d9c67413d3c7c9562bb0825c35e29189aa23d98b265e",
+    "bytes": 11889
+   }
+  },
+  {
+   "id": "ember-surprise",
+   "title": "Ember's Shell Surprise",
+   "mode": "day",
+   "setting": "cove",
+   "teaser_friend": "ember",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/ember-surprise.json",
+    "sha256": "bf3df78845e170a487db558271e78b01687314eb8590aa64f28393c4a8097d29",
+    "bytes": 8756
+   },
+   "narration": {
+    "path": "voice/ember-surprise/narration.json",
+    "sha256": "8ff06287dbbe3b7e7ef359e5d63ce3d2ce5798fbd80191203c8266f6177ea49a",
+    "bytes": 12528
+   }
+  },
+  {
+   "id": "bramble-quiet-sounds",
+   "title": "Bramble and the Night Sounds",
+   "mode": "bedtime",
+   "setting": "burrow",
+   "teaser_friend": "bramble",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/bramble-quiet-sounds.json",
+    "sha256": "f253a3249c3326e62dd3276ee1ab7ef644cf440278da76794154568a14e7f929",
+    "bytes": 8229
+   },
+   "narration": {
+    "path": "voice/bramble-quiet-sounds/narration.json",
+    "sha256": "ea4a626a6531b9d4132b94324ec1afdf4fc35620a74804abb219b30c0dddac97",
+    "bytes": 12248
+   }
+  },
+  {
+   "id": "dot-lost-and-found",
+   "title": "Dot and the Missing Spot",
+   "mode": "day",
+   "setting": "meadow",
+   "teaser_friend": "dot",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/dot-lost-and-found.json",
+    "sha256": "cb082ff898a75c3dbfcd5742422ec2560de64d952fedf02ca631923545a376c1",
+    "bytes": 7877
+   },
+   "narration": {
+    "path": "voice/dot-lost-and-found/narration.json",
+    "sha256": "aa6b9c5bb6711e73b7c8d40ac39f905634a20afecff8fd7f70ef7a1cfa20d9d7",
+    "bytes": 12475
+   }
+  },
+  {
+   "id": "maple-sleepy-time",
+   "title": "Maple and the Sleepy Stars",
+   "mode": "bedtime",
+   "setting": "snowy-hill",
+   "teaser_friend": "maple",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/maple-sleepy-time.json",
+    "sha256": "eb8ec6b987dd2c1741e40ed0ed2b09351f9b660181b64c9f04afeb745ca06798",
+    "bytes": 8934
+   },
+   "narration": {
+    "path": "voice/maple-sleepy-time/narration.json",
+    "sha256": "f01c2a30b789dc4aed46f570f5918585e91f8685cd2d95f0f510f8650ab6db1a",
+    "bytes": 11806
+   }
+  },
+  {
+   "id": "finn-a-helping-paw",
+   "title": "Finn and the Puddle Flower",
+   "mode": "day",
+   "setting": "puddles",
+   "teaser_friend": "finn",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/finn-a-helping-paw.json",
+    "sha256": "f08722fcff73fc4edd09fd82dff503f74371e7629f1fc5df0a0afb24faec67a0",
+    "bytes": 8387
+   },
+   "narration": {
+    "path": "voice/finn-a-helping-paw/narration.json",
+    "sha256": "2239fb4555b7167ecc1405b176e4932f35e6b414045c6a581a58586ccbd87a0e",
+    "bytes": 13624
+   }
+  },
+  {
+   "id": "clover-cozy-bed",
+   "title": "Clover's Cozy Bed",
+   "mode": "bedtime",
+   "setting": "burrow",
+   "teaser_friend": "clover",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/clover-cozy-bed.json",
+    "sha256": "698e3f8a44071c5560d8fa5e7abce5539ad1635ad1dd1f0e73c08efe1ba96cf9",
+    "bytes": 9913
+   },
+   "narration": {
+    "path": "voice/clover-cozy-bed/narration.json",
+    "sha256": "f7e2e8e4d10fd2196922bf2196818f9be10b6cef591841b69cbd989922df0c14",
+    "bytes": 12643
+   }
+  },
+  {
+   "id": "gus-tidy-up",
+   "title": "Gus Tidies the Orchard",
+   "mode": "day",
+   "setting": "orchard",
+   "teaser_friend": "gus",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/gus-tidy-up.json",
+    "sha256": "ec803efbf648ba65b09bb5c00e28085d50b09e30ad243e53dad61ca66c322af8",
+    "bytes": 8728
+   },
+   "narration": {
+    "path": "voice/gus-tidy-up/narration.json",
+    "sha256": "507d006bdfc055ba70d56f423e8de7cdce3f711a2cded9773aef67d1a4e57383",
+    "bytes": 13470
+   }
+  },
+  {
+   "id": "pip-star-count",
+   "title": "Pip Says Good Night",
+   "mode": "bedtime",
+   "setting": "forest",
+   "teaser_friend": "pip",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/pip-star-count.json",
+    "sha256": "9d5378b8a32351eb1ccce5dc89755ba82463275844740cee10ee6586c022f855",
+    "bytes": 8015
+   },
+   "narration": {
+    "path": "voice/pip-star-count/narration.json",
+    "sha256": "34fbb38f00bcb990f78fba4b5ec3613e9aea97a0bcfaddcceab5957b2d52c2c7",
+    "bytes": 12690
+   }
+  },
+  {
+   "id": "finn-counting-walk",
+   "title": "Finn's Shell Walk",
+   "mode": "day",
+   "setting": "cove",
+   "teaser_friend": "finn",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/finn-counting-walk.json",
+    "sha256": "d9e27a9209e81b0c13d6ea368ea9018270c0d0b6f7ee173c4c38bc0d9877e996",
+    "bytes": 7896
+   },
+   "narration": {
+    "path": "voice/finn-counting-walk/narration.json",
+    "sha256": "637459273f6fbc5836468dabd95b8865837e77a72b619c8732b85bfbb85bb87a",
+    "bytes": 11709
+   }
+  },
+  {
+   "id": "luna-quiet-sounds",
+   "title": "Luna's Quiet Sounds",
+   "mode": "bedtime",
+   "setting": "burrow",
+   "teaser_friend": "luna",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/luna-quiet-sounds.json",
+    "sha256": "0d3cac9c5b0aca02a8c4b29ea0d0a128604661a98c4225ed434a744b67e25856",
+    "bytes": 7946
+   },
+   "narration": {
+    "path": "voice/luna-quiet-sounds/narration.json",
+    "sha256": "8f5734814a9f82f38ffa71fac7f6ea23754dc1a4ea3a3c7d4cbc7081b992c0e6",
+    "bytes": 12200
+   }
+  },
+  {
+   "id": "hazel-first-snow-day",
+   "title": "Hazel's First Snow Day",
+   "mode": "day",
+   "setting": "snowy-hill",
+   "teaser_friend": "hazel",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/hazel-first-snow-day.json",
+    "sha256": "a285248dc250ff4776a7d50ecf4c0a8cd2cf18cbe3027aaa504f8ac4b2cffd03",
+    "bytes": 10243
+   },
+   "narration": {
+    "path": "voice/hazel-first-snow-day/narration.json",
+    "sha256": "0e424d6ee5df3ce8945c1b948e6fa57a7da69596b2bb136360dfc94a304070a8",
+    "bytes": 15256
+   }
+  },
+  {
+   "id": "pebble-sleepy-time",
+   "title": "Pebble's Sleepy Night",
+   "mode": "bedtime",
+   "setting": "burrow",
+   "teaser_friend": "pebble",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/pebble-sleepy-time.json",
+    "sha256": "ba678e37cc53a8bcf8b8b6ed1535b7e05f1522537a1707061615142e0b80e2e9",
+    "bytes": 8468
+   },
+   "narration": {
+    "path": "voice/pebble-sleepy-time/narration.json",
+    "sha256": "9ca02a5917375895aad62e522a5eabe66027ccbefad23f96e2c7d49ac6158ed0",
+    "bytes": 12302
+   }
+  },
+  {
+   "id": "finn-tidy-up",
+   "title": "Finn Tidies Up",
+   "mode": "day",
+   "setting": "puddles",
+   "teaser_friend": "finn",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/finn-tidy-up.json",
+    "sha256": "a6f33dddcc121cf8a9da323eafdd45518d68e93f16517c4bd8e0089714bea917",
+    "bytes": 11929
+   },
+   "narration": {
+    "path": "voice/finn-tidy-up/narration.json",
+    "sha256": "a56d0307112dd91f67553c9a8e06b7fa983375c50f6e2b60f9120d41e3ba056a",
+    "bytes": 17819
+   }
+  },
+  {
+   "id": "willow-quiet-sounds",
+   "title": "Willow and the Quiet Sounds",
+   "mode": "bedtime",
+   "setting": "snowy-hill",
+   "teaser_friend": "willow",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/willow-quiet-sounds.json",
+    "sha256": "e8d890b85e42b77be8912f25e1f82ba3ad232e28211b2247a7206b619400cab8",
+    "bytes": 8818
+   },
+   "narration": {
+    "path": "voice/willow-quiet-sounds/narration.json",
+    "sha256": "8acbf809811937336be5cb75fae293718ac558bfd34f441a41fb8769e44b3d29",
+    "bytes": 13640
+   }
+  },
+  {
+   "id": "maple-picnic",
+   "title": "Maple's Picnic Cookies",
+   "mode": "day",
+   "setting": "meadow",
+   "teaser_friend": "maple",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/maple-picnic.json",
+    "sha256": "fadd41294b35de69b97ab89c3172e5debae83899278f2d0068ab18ef6f726aef",
+    "bytes": 8568
+   },
+   "narration": {
+    "path": "voice/maple-picnic/narration.json",
+    "sha256": "c72bbc320d6f4f6acefbf144316be0f6e38dd35978f5ef87e23543092e389161",
+    "bytes": 14582
+   }
+  },
+  {
+   "id": "nell-picnic",
+   "title": "Nell's Orchard Cookies",
+   "mode": "day",
+   "setting": "orchard",
+   "teaser_friend": "nell",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/nell-picnic.json",
+    "sha256": "68cfefc7120c53f069e3c6bf54cf0a64a558239dc22d90562ae344ca945824b5",
+    "bytes": 10604
+   },
+   "narration": {
+    "path": "voice/nell-picnic/narration.json",
+    "sha256": "d1fcbdde5fa9ba65c8a8dffe98a5a18f5a858b0d8905fafa414b13e385542497",
+    "bytes": 14824
+   }
+  },
+  {
+   "id": "otto-little-band",
+   "title": "Otto's Puddle Band",
+   "mode": "day",
+   "setting": "puddles",
+   "teaser_friend": "otto",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/otto-little-band.json",
+    "sha256": "d6825a9142c8cb41636a0f2103c6edcbfea7fc0a31021fc037340001a2d46e1c",
+    "bytes": 10432
+   },
+   "narration": {
+    "path": "voice/otto-little-band/narration.json",
+    "sha256": "f5bf3317fda3599cb5d4651c07e6dcc427cf33e26d138d56a749a22a9f557a2e",
+    "bytes": 15411
+   }
+  },
+  {
+   "id": "pebble-tidy-up",
+   "title": "Pebble's Tidy Game",
+   "mode": "day",
+   "setting": "meadow",
+   "teaser_friend": "pebble",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/pebble-tidy-up.json",
+    "sha256": "82a97c13ebaf74dc4e181070c40db90dda4725e31be30fe5f642dee643afb6cd",
+    "bytes": 9413
+   },
+   "narration": {
+    "path": "voice/pebble-tidy-up/narration.json",
+    "sha256": "fddc11a870faf57555d0ae3b60b18067a9671a4ed65072dec9ba538dc08d70c1",
+    "bytes": 13653
+   }
+  },
+  {
+   "id": "skip-a-helping-paw",
+   "title": "Skip Asks for Help",
+   "mode": "day",
+   "setting": "cove",
+   "teaser_friend": "skip",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/skip-a-helping-paw.json",
+    "sha256": "7f4cc10ced376cecb6be50e7b00d429a408a48d8a8a436c38a82315d5660e581",
+    "bytes": 10459
+   },
+   "narration": {
+    "path": "voice/skip-a-helping-paw/narration.json",
+    "sha256": "ebd0debcac84b0d840fd6762e26dea06b259530324d0304f7e7a146be6c32be4",
+    "bytes": 16521
+   }
+  },
+  {
+   "id": "maple-warm-and-cozy",
+   "title": "Maple Warms Up",
+   "mode": "day",
+   "setting": "puddles",
+   "teaser_friend": "maple",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/maple-warm-and-cozy.json",
+    "sha256": "41f0d41c7f673cb905616ca2fc751c07725d9f922ff28f45cc5cab394087415a",
+    "bytes": 8002
+   },
+   "narration": {
+    "path": "voice/maple-warm-and-cozy/narration.json",
+    "sha256": "ed5f7c03b1cdc7318a03dfcfbffb639ba239d107a338ab87e2de1aa4d6bc491c",
+    "bytes": 11197
+   }
+  },
+  {
+   "id": "nell-little-band",
+   "title": "Nell's Little Band",
+   "mode": "day",
+   "setting": "meadow",
+   "teaser_friend": "nell",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/nell-little-band.json",
+    "sha256": "3529281390c3ae323727636bed9c83637b47740a99ed8d9f62833464c229d784",
+    "bytes": 9691
+   },
+   "narration": {
+    "path": "voice/nell-little-band/narration.json",
+    "sha256": "103d0e87e29736ad99a71289048c3f817ac0e0bf69bfa9d65782a820054d7665",
+    "bytes": 14330
+   }
+  },
+  {
+   "id": "otto-surprise",
+   "title": "Otto's Berry Surprise",
+   "mode": "day",
+   "setting": "orchard",
+   "teaser_friend": "otto",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/otto-surprise.json",
+    "sha256": "73a1af109fe1c10ef4eeb32b87115982381baf5e392974d5bd68b51655de446e",
+    "bytes": 8122
+   },
+   "narration": {
+    "path": "voice/otto-surprise/narration.json",
+    "sha256": "fcd96cdff78582ef640d53c25a67906734d71a0e1cc5562312b8b18f194dedf3",
+    "bytes": 12353
+   }
+  },
+  {
+   "id": "skip-little-band",
+   "title": "Skip's Cove Band",
+   "mode": "day",
+   "setting": "cove",
+   "teaser_friend": "skip",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/skip-little-band.json",
+    "sha256": "e57feda2540013c4025f5ac0b67b9e22004c24a97d7ce45de6db326163966273",
+    "bytes": 9511
+   },
+   "narration": {
+    "path": "voice/skip-little-band/narration.json",
+    "sha256": "808820ec340d5c8486a5d4dd44c696186b796b479311ded5c3e1b3a210e20735",
+    "bytes": 15238
+   }
+  },
+  {
+   "id": "willow-picnic",
+   "title": "Willow's Picnic Cookies",
+   "mode": "day",
+   "setting": "puddles",
+   "teaser_friend": "willow",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/willow-picnic.json",
+    "sha256": "256fd2b412b780ef29e08a5d15295b68862293daeb1215e124defc4e1bdbd5c5",
+    "bytes": 8076
+   },
+   "narration": {
+    "path": "voice/willow-picnic/narration.json",
+    "sha256": "b15eefd1cdbdc45ca788aa3241a8d06360491d85b0a14a2a4defc9c20e921edf",
+    "bytes": 13508
+   }
+  },
+  {
+   "id": "skip-lost-and-found",
+   "title": "Skip's Lost Shell",
+   "mode": "day",
+   "setting": "cove",
+   "teaser_friend": "skip",
+   "min_app_version": "0.2.0",
+   "story": {
+    "path": "stories/skip-lost-and-found.json",
+    "sha256": "5be2ac0043af98b7343bd2fa2c8322d28f2285ab0263ecf4afa363470b7bb56f",
+    "bytes": 8220
+   },
+   "narration": {
+    "path": "voice/skip-lost-and-found/narration.json",
+    "sha256": "ed233c28975ac5e57d00577ef89ad2b93855bac393e8e3ae4716cc3b5e3c020b",
+    "bytes": 13240
    }
   }
  ]

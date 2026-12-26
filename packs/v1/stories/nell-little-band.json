@@ -1,0 +1,538 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "nell-little-band",
+ "title": "Nell's Little Band",
+ "pack": "public",
+ "mode": "day",
+ "setting": "meadow",
+ "theme": "Every friend has a sound, and together they make a song.",
+ "refrain": "Every friend adds a sound to the song.",
+ "cast": [
+  "nell",
+  "gus",
+  "clover",
+  "otto"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell wishes she could make a song with her friends. Every friend adds a sound to the song.",
+   "help": {
+    "type": "tap",
+    "target": "nell",
+    "prompt": "Can you tap Nell to start the music?",
+    "after": "\"La, la, la!\" sings Nell to get things going."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Here comes Gus, slow and steady through the grass. He wants to look his best for the band.",
+   "help": {
+    "type": "rub",
+    "target": "gus",
+    "prompt": "Can you rub Gus to make his shell shiny?",
+    "after": "Gus's shell shines, and he is ready to play!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Clover has come along too, and Nell is ready to hear a new sound.",
+   "help": {
+    "type": "choose",
+    "prompt": "Whose sound comes first, Gus's tapping or Clover's swishing?",
+    "options": [
+     {
+      "who": "gus",
+      "label": "Gus the snail",
+      "next": "p4a"
+     },
+     {
+      "who": "clover",
+      "label": "Clover the lamb",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Gus slides up to Nell with a tapping idea. A flower could tap a tune on his shell.",
+   "help": {
+    "type": "drag",
+    "item": "flower",
+    "to": "gus",
+    "prompt": "Can you drag the flower to Gus?",
+    "after": "Tap, tap, goes the flower on Gus's shell!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Clover trots up to Nell with a swishy idea. A flower could brush across her fluffy wool.",
+   "help": {
+    "type": "drag",
+    "item": "flower",
+    "to": "clover",
+    "prompt": "Can you drag the flower to Clover?",
+    "after": "Swish, swish, goes the flower on Clover's wool!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The band is ready, but Gus is hiding in the bush. Every friend adds a sound to the song.",
+   "help": {
+    "type": "find",
+    "target": "gus",
+    "hide_in": "bush",
+    "prompt": "Can you tap the bush to find Gus?",
+    "after": "Gus peeks out and giggles, ready to play again!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Now the song needs a big ending, and Nell thinks about who can help.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps end the song, Otto or Gus?",
+    "options": [
+     {
+      "who": "otto",
+      "label": "Otto the otter",
+      "next": "p7a"
+     },
+     {
+      "who": "gus",
+      "label": "Gus the snail",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto bounces up to join the band. His two paws are just right for clapping.",
+   "help": {
+    "type": "tap",
+    "target": "otto",
+    "prompt": "Can you tap Otto to hear him clap?",
+    "after": "Clap, clap, goes Otto, keeping time for the band!"
+   },
+   "next": "p8a"
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Gus has been saving a very special sound for the end of the song.",
+   "help": {
+    "type": "say",
+    "target": "gus",
+    "line": "Sloosh-sloosh!",
+    "prompt": "Can you tap Gus to hear his sound?",
+    "after": "\"Sloosh-sloosh!\" goes Gus, right on time."
+   },
+   "next": "p8b"
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 1
+     }
+    ]
+   },
+   "text": "With Otto clapping, Nell's song is big and merry. Every friend adds a sound to the song.",
+   "help": {
+    "type": "rub",
+    "target": "nell",
+    "prompt": "Can you rub Nell to cheer for her song?",
+    "after": "Nell beams, because her wish for a song came true!"
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell has the song she wished for, thanks to Gus. Every friend adds a sound to the song.",
+   "help": {
+    "type": "tap",
+    "target": "gus",
+    "prompt": "Can you tap Gus to cheer for him?",
+    "after": "Gus wiggles with joy, and the whole band smiles!"
+   },
+   "end": true
+  }
+ ]
+}

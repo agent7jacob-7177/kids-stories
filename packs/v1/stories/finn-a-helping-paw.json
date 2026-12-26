@@ -1,0 +1,463 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "finn-a-helping-paw",
+ "title": "Finn and the Puddle Flower",
+ "pack": "public",
+ "mode": "day",
+ "setting": "puddles",
+ "theme": "It is brave to ask for help, and friends like helping.",
+ "refrain": "Friends come when Finn asks for help.",
+ "cast": [
+  "finn",
+  "dot",
+  "skip",
+  "otto"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "puddle",
+      "count": 3
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Finn the seal pup wants the bright flower, but it is far away. He could use a cheer.",
+   "help": {
+    "type": "tap",
+    "target": "finn",
+    "prompt": "Can you tap Finn to cheer him on?",
+    "after": "Finn lifts his nose and feels brave."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "puddle",
+      "count": 3
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Wide puddles lie in Finn's way, so he calls for help. Friends come when Finn asks for help.",
+   "help": {
+    "type": "count",
+    "kind": "puddle",
+    "n": 3,
+    "prompt": "Can you count the puddles, please?",
+    "after": "There are one, two, three splashy puddles to cross!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "puddle",
+      "count": 3
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Finn wonders how to get across. A friend could find a way, or a friend could make one.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who should help Finn cross, Dot or Skip?",
+    "options": [
+     {
+      "who": "dot",
+      "label": "Dot flies to look",
+      "next": "p4a"
+     },
+     {
+      "who": "skip",
+      "label": "Skip makes a bridge",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot is hiding in the leaf pile, peeking out to find Finn a way across.",
+   "help": {
+    "type": "find",
+    "target": "dot",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you find Dot in the leaf pile?",
+    "after": "\"This way, Finn!\" calls Dot as she pops out."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "lily-pad",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip tugs a big lily pad to make Finn a bridge. It needs one more push.",
+   "help": {
+    "type": "rub",
+    "target": "lily-pad",
+    "prompt": "Can you rub the lily pad to help Skip?",
+    "after": "Whoosh, the lily pad slides into place!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot and Skip both stay to help. Finn feels a chill, and he would love a cozy blanket.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "Can you pick a color for Finn's blanket?",
+    "after": "Finn snuggles into a soft {color} blanket."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot and Skip help Finn get the bright flower at last. Friends come when Finn asks for help.",
+   "help": {
+    "type": "drag",
+    "item": "flower",
+    "to": "finn",
+    "prompt": "Can you drag the flower to Finn?",
+    "after": "Finn holds the flower proudly in his flippers."
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Finn has his flower, and there is still time to play. What a fine day for a game!",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will play with Finn, Otto or Dot?",
+    "options": [
+     {
+      "who": "otto",
+      "label": "Otto splashes by",
+      "next": "p8a"
+     },
+     {
+      "who": "dot",
+      "label": "Dot plays peekaboo",
+      "next": "p8b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto splashes up at sunset and boops Finn's nose. Friends come when Finn asks for help.",
+   "help": {
+    "type": "rub",
+    "target": "finn",
+    "prompt": "Can you rub Finn's nose too?",
+    "after": "Finn giggles with Otto as the sky turns pink."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot is hiding in the leaf pile as the sun goes down. Friends come when Finn asks for help.",
+   "help": {
+    "type": "find",
+    "target": "dot",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you find Dot in the leaves?",
+    "after": "Peekaboo, out pops Dot to dance with Finn!"
+   },
+   "end": true
+  }
+ ]
+}

@@ -1,0 +1,432 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "dot-lost-and-found",
+ "title": "Dot and the Missing Spot",
+ "pack": "public",
+ "mode": "day",
+ "setting": "meadow",
+ "theme": "Looking carefully, together, finds things.",
+ "refrain": "Friends look high, and friends look low.",
+ "cast": [
+  "dot",
+  "bramble",
+  "pebble",
+  "gus"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "worried"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Oh no, Dot cannot find her favorite red spot! She starts by looking among the dandelions.",
+   "help": {
+    "type": "count",
+    "kind": "dandelion",
+    "n": 4,
+    "prompt": "Can you count the yellow dandelions?",
+    "after": "Dot sees four bright dandelions, but no red spot."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "hidden",
+      "pose": "worried"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Maybe the spot is in the green bush. Dot crawls right in to look, and now she is hidden!",
+   "help": {
+    "type": "find",
+    "target": "dot",
+    "hide_in": "bush",
+    "prompt": "Can you find Dot in the bush?",
+    "after": "Out pops Dot, but she has not found her spot yet."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Bramble and Pebble come to help Dot search. Friends look high, and friends look low.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will help Dot first, Bramble or Pebble?",
+    "options": [
+     {
+      "who": "bramble",
+      "label": "Bramble the bear cub",
+      "next": "p4a"
+     },
+     {
+      "who": "pebble",
+      "label": "Pebble the mouse",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Bramble picks a flower to cheer Dot up. Dot would love to hold it.",
+   "help": {
+    "type": "drag",
+    "item": "flower",
+    "to": "dot",
+    "prompt": "Can you drag the flower to Dot?",
+    "after": "Dot hugs the flower and feels ready to look again."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pebble holds up a flower to cheer Dot on. Which color would make Dot smile?",
+   "help": {
+    "type": "color",
+    "target": "flower",
+    "options": [
+     "red",
+     "yellow",
+     "purple"
+    ],
+    "prompt": "What color should Pebble's flower be?",
+    "after": "Pebble shows Dot a {color} flower, and Dot smiles."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Rustle, rustle goes the bush. Is the spot in there? Friends look high, and friends look low.",
+   "help": {
+    "type": "tap",
+    "target": "bush",
+    "prompt": "Can you tap the bush for Dot?",
+    "after": "The leaves shake and swish, but the spot is not there."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The red spot is still missing, but Dot does not give up. One more good look might do it!",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will help Dot look now, Gus or Bramble?",
+    "options": [
+     {
+      "who": "gus",
+      "label": "Gus the snail",
+      "next": "p7a"
+     },
+     {
+      "who": "bramble",
+      "label": "Bramble the bear cub",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Gus sees the red spot, right on Dot's own back! Friends look high, and friends look low.",
+   "help": {
+    "type": "tap",
+    "target": "gus",
+    "prompt": "Can you tap Gus to cheer for him?",
+    "after": "Gus beams with pride, and Dot does a happy wiggle."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Bramble sees the red spot, right on Dot's own back! Friends look high, and friends look low.",
+   "help": {
+    "type": "rub",
+    "target": "bramble",
+    "prompt": "Can you rub Bramble's happy ears?",
+    "after": "Bramble chuckles, and Dot feels happy from top to toe."
+   },
+   "end": true
+  }
+ ]
+}

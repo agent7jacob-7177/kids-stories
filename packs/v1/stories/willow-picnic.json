@@ -1,0 +1,438 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "willow-picnic",
+ "title": "Willow's Picnic Cookies",
+ "pack": "public",
+ "mode": "day",
+ "setting": "puddles",
+ "theme": "Sharing makes a snack taste better.",
+ "refrain": "Sharing makes a snack taste sweet.",
+ "cast": [
+  "willow",
+  "skip",
+  "dot",
+  "finn"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Willow the fawn has one yummy cookie, and she wants a picnic. Is her cookie nice and crunchy?",
+   "help": {
+    "type": "tap",
+    "target": "cookie",
+    "prompt": "Can you tap Willow's cookie to find out?",
+    "after": "Tap, tap, it is a very crunchy cookie!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip and Dot come over, so Willow wants to warm up her cookie. Sharing makes a snack taste sweet.",
+   "help": {
+    "type": "rub",
+    "target": "cookie",
+    "prompt": "Can you rub the cookie to warm it up?",
+    "after": "Now the cookie is warm and smells so yummy."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip is hungry, and Dot wants to make the picnic pretty. Who should Willow help first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Skip get a snack, or Dot find a flower?",
+    "options": [
+     {
+      "who": "skip",
+      "label": "Skip the crab",
+      "next": "p4a"
+     },
+     {
+      "who": "dot",
+      "label": "Dot the ladybug",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Look, Willow has more cookies! Skip holds out his claws and waits for one.",
+   "help": {
+    "type": "drag",
+    "item": "cookie",
+    "to": "skip",
+    "prompt": "Can you drag a cookie to Skip?",
+    "after": "Skip takes the cookie with a happy click."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "While Willow sets out more cookies, Dot finds a little flower for the picnic.",
+   "help": {
+    "type": "color",
+    "target": "flower",
+    "options": [
+     "red",
+     "yellow",
+     "blue"
+    ],
+    "prompt": "What color should Dot's flower be?",
+    "after": "A {color} flower makes the picnic look lovely."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Willow sets out the cookies for everyone to see. Sharing makes a snack taste sweet.",
+   "help": {
+    "type": "count",
+    "kind": "cookie",
+    "n": 3,
+    "prompt": "How many cookies can you count?",
+    "after": "One, two, three cookies, all ready to share!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Splash! Finn the seal pup pops up in the water to join the picnic.",
+   "help": {
+    "type": "tap",
+    "target": "finn",
+    "prompt": "Can you tap Finn to say hello?",
+    "after": "Finn waves a flipper and wiggles with joy."
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Now it is time to sit and munch. Who will sit right by Willow?",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Finn or Skip sit by Willow?",
+    "options": [
+     {
+      "who": "finn",
+      "label": "Finn the seal pup",
+      "next": "p8a"
+     },
+     {
+      "who": "skip",
+      "label": "Skip the crab",
+      "next": "p8b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "At sunset, Finn and Willow share the last cookie. Sharing makes a snack taste sweet.",
+   "help": {
+    "type": "rub",
+    "target": "cookie",
+    "prompt": "Can you rub the last cookie to break it up?",
+    "after": "It crumbles into bits, so every friend gets a sweet taste."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "At sunset, Skip and Willow share the last cookie. Sharing makes a snack taste sweet.",
+   "help": {
+    "type": "tap",
+    "target": "cookie",
+    "prompt": "Can you tap the last cookie to share it?",
+    "after": "Snap goes the cookie, and there is a bit for everyone!"
+   },
+   "end": true
+  }
+ ]
+}

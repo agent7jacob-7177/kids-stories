@@ -1,0 +1,439 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "skip-lost-and-found",
+ "title": "Skip's Lost Shell",
+ "pack": "public",
+ "mode": "day",
+ "setting": "cove",
+ "theme": "Looking carefully, together, finds things.",
+ "refrain": "Friends make looking lots of fun.",
+ "cast": [
+  "skip",
+  "finn",
+  "ember",
+  "willow"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "worried"
+     }
+    ],
+    "props": [
+     {
+      "kind": "shell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Skip the crab has lost his favorite shell! He checks each shell he can see on the sand.",
+   "help": {
+    "type": "count",
+    "kind": "shell",
+    "n": 3,
+    "prompt": "How many shells can you count with Skip?",
+    "after": "One, two, three, but not one is his favorite."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip looks in a new spot, and Finn and Ember come to help. Friends make looking lots of fun.",
+   "help": {
+    "type": "tap",
+    "target": "skip",
+    "prompt": "Can you tap Skip to cheer him up?",
+    "after": "Skip smiles and snaps his claws, ready to look again."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Finn has a good nose, and Ember has sharp eyes. Who should help Skip look first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Finn or Ember look for the shell first?",
+    "options": [
+     {
+      "who": "finn",
+      "label": "Finn the seal pup",
+      "next": "p4a"
+     },
+     {
+      "who": "ember",
+      "label": "Ember the fox kit",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Finn noses up a sandy shell for Skip. Could it be the one?",
+   "help": {
+    "type": "rub",
+    "target": "shell",
+    "prompt": "Can you rub the sand off the shell?",
+    "after": "The shell is pretty, but it is not Skip's favorite."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Ember spots a shell in the sand. She gets ready to call Skip over to see.",
+   "help": {
+    "type": "say",
+    "target": "ember",
+    "line": "Yip-yip!",
+    "prompt": "Can you tap Ember so she calls Skip?",
+    "after": "\"Yip-yip,\" calls Ember, but this shell is not Skip's favorite."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip crawls into the driftwood pile to look. Friends make looking lots of fun.",
+   "help": {
+    "type": "find",
+    "target": "skip",
+    "hide_in": "driftwood-pile",
+    "prompt": "Can you tap the driftwood to find Skip?",
+    "after": "Out pops Skip, clicking with joy, because he saw something shiny!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "It is Skip's favorite shell at last! He wants to give it a gentle tap hello.",
+   "help": {
+    "type": "tap",
+    "target": "shell",
+    "prompt": "Can you tap Skip's favorite shell?",
+    "after": "Tink, tink, the shell sparkles as if it is happy, too."
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip is so happy that he wants to share his shell. Who will he share it with?",
+   "help": {
+    "type": "choose",
+    "prompt": "Should Skip share his shell with Willow or Finn?",
+    "options": [
+     {
+      "who": "willow",
+      "label": "Willow the fawn",
+      "next": "p8a"
+     },
+     {
+      "who": "finn",
+      "label": "Finn the seal pup",
+      "next": "p8b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "rock",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "As the sun goes down, Skip shows his shell to Willow the fawn. Friends make looking lots of fun.",
+   "help": {
+    "type": "tap",
+    "target": "shell",
+    "prompt": "Can you tap the shell to show Willow?",
+    "after": "Willow giggles as the shell goes tink, tink."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "As the sun goes down, Finn wants to help Skip's shell shine. Friends make looking lots of fun.",
+   "help": {
+    "type": "rub",
+    "target": "shell",
+    "prompt": "Can you rub the shell with Finn?",
+    "after": "The shell glows, and Skip and Finn smile side by side."
+   },
+   "end": true
+  }
+ ]
+}

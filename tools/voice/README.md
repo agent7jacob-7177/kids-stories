@@ -108,6 +108,10 @@ python3 tools/build_pack.py --batch stories/batches/pilot/edited $HOME/.local/sh
 
 (`n` is the function above; `report` and `page` load no model.)
 
+- **On a GPU** (task 2680): set `NARRATE_DEVICE=cuda:0` and use a second venv with a CUDA build of torch
+  (`uv pip install --torch-backend auto qwen-tts soundfile torchaudio`; the CPU venv stays as it is). The voice model
+  needs about 8 GB of free GPU memory in `float32`, the same precision as on the CPU, so the clip hashes, the QA and
+  the thresholds are the same. The GPU is shared: hold its lease for the whole run, and wait until the memory is free.
 - **`--out`** must be outside the repository and is never committed. It holds `<id>/narration.json` and clips
   (`docs/PACK_FORMAT.md` 3.2), and the batch's state: `narration_state.json` (hashes, seeds, QA numbers, compute
   seconds, failed lines), `_clips/` and `_raw/`. Keep the folder: it is what makes a run resumable.

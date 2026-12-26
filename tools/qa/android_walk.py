@@ -12,6 +12,10 @@ KS_PAGE_S (default 150) is how long a page may take before the walk calls it stu
 with its auto help (the breathing page of goodnight-bo) can take more than 60 s on the emulator.
 Story pack walk (task 1962): KS_ONLINE_S=120 leaves the app open that long on day 0, so it downloads the published pack;
 KS_OFFLINE_FROM=1 turns airplane mode on before that day; KS_PCAP=1 records the traffic in OUTDIR/traffic.pcap.
+Pack update walk (task 2680): KS_HOLD_FLAG=FILE writes OUTDIR/ready after day 0 and waits (KS_HOLD_S, default 3600) until FILE
+exists, so a new pack can be published while the app holds the old one; KS_STAY_S=40 leaves the app open that long on every
+later day before it goes offline, for its daily check. KS_WALK_DAYS=13,14 walks only those days. With any of these the walk
+prints the installed pack version each day.
 Update walk (task 1994): KS_UPDATE_APK=new.apk KS_UPDATE_DAY=2 installs that build over the first one before day 2.
 Long play (task 1994): KS_SOAK=1 keeps the same app process for every day (Home button, next date, back to the app) and
 prints the memory after each story; the walk fails when the process changed."""
@@ -40,6 +44,10 @@ PAGE_S = int(os.environ.get("KS_PAGE_S", "150"))
 ONLINE_S = int(os.environ.get("KS_ONLINE_S", "0"))
 OFFLINE_FROM = int(os.environ.get("KS_OFFLINE_FROM", "-1"))
 SOAK = bool(os.environ.get("KS_SOAK"))
+HOLD_FLAG = os.environ.get("KS_HOLD_FLAG", "")
+HOLD_S = int(os.environ.get("KS_HOLD_S", "3600"))
+STAY_S = int(os.environ.get("KS_STAY_S", "0"))
+WALK_DAYS = {int(v) for v in os.environ.get("KS_WALK_DAYS", "").split(",") if v.strip()}
 PCAP = ["-tcpdump", f"{OUT}/traffic.pcap"] if os.environ.get("KS_PCAP") else []
 os.makedirs(OUT, exist_ok=True)
 problems = ["the walk did not finish"]  # cleared once every day has been walked
@@ -105,6 +113,12 @@ def arrow_visible(xy):
     return hits >= 6
 
 
+def pack_version():
+    index = adb("shell", "cat", f"/data/data/{PKG}/files/packs/index.json")
+    found = re.search(r'"pack_version"\s*:\s*(\d+)', index)
+    return found.group(1) if found else "none"
+
+
 def texts():
     return [t for t, _, _ in nodes() if t]
 
@@ -162,7 +176,18 @@ try:
         if day == 0 and ONLINE_S:
             time.sleep(ONLINE_S)
             print("installed:", adb("shell", "find", f"/data/data/{PKG}/files", "-name", "*.json").strip())
-        if day < FIRST:
+        if day and STAY_S and not 0 <= OFFLINE_FROM <= day:
+            time.sleep(STAY_S)
+        if HOLD_FLAG or STAY_S or WALK_DAYS:
+            print(f"pack version on day {day}: {pack_version()}", flush=True)
+        if day == 0 and HOLD_FLAG:
+            open(f"{OUT}/ready", "w").close()
+            limit = time.time() + HOLD_S
+            while not os.path.exists(HOLD_FLAG):
+                if time.time() > limit:
+                    raise SystemExit(f"FAIL: no {HOLD_FLAG} after {HOLD_S} s")
+                time.sleep(5)
+        if day < FIRST or (WALK_DAYS and day not in WALK_DAYS):
             continue
         shot(f"d{day}_00_home")
         gift = find("Today's story")
@@ -207,6 +232,9 @@ try:
             first_pid = first_pid or pid
             if pid != first_pid:
                 problems.append(f"day {day}: the app process changed ({first_pid} -> {pid or 'none'})")
+    missed = sorted(d for d in WALK_DAYS if not FIRST <= d < DAYS)
+    if missed:
+        problems.append(f"days {missed} were not walked: DAYS is {DAYS}")
     problems.remove("the walk did not finish")
     crash = adb("logcat", "-b", "crash", "-d").strip()
     print("\ncrash buffer:", crash[:3000] or "empty")

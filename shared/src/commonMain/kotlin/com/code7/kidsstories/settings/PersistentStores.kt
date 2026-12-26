@@ -85,6 +85,7 @@ internal fun persistentContainer(): AppContainer {
             clock = DayClock.System,
             sequence = { repository.scheduleIds() },
             teasers = { repository.scheduleTeasers() },
+            playable = { repository.schedulePlayable() },
         )
     repository = ContentRepository(packs = packs, schedule = schedule, family = familyStore)
     val family =

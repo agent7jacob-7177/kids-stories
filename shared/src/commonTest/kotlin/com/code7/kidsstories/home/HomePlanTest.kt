@@ -132,4 +132,55 @@ class HomePlanTest : PlatformTestBase() {
             assertEquals("s29", plan.today.id)
             assertEquals(ids.dropLast(1).reversed() + SnowFixture.ID, plan.shelf.map { it.id })
         }
+
+    @Test
+    fun skippedStoriesRepeatInsteadOfShowingTheNewestInstalledStoryEveryDay() =
+        runTest {
+            val base = stories().first()
+            val seq = List(42) { "s$it" }
+            val playable = List(12) { true } + List(30) { false }
+            val installed = seq.take(12).map { base.copy(id = it) }
+            val teasers = seq.mapIndexed { i, id -> id to listOf("pip", "bo", "luna", "fern")[i % 4] }.toMap()
+
+            val day13 =
+                checkNotNull(
+                    planHome(
+                        ScheduleView(seq, teasers, ScheduleState(13, 20_000L, 1), playable),
+                        installed,
+                        emptySet(),
+                    ),
+                )
+            assertEquals("s0", day13.today.id)
+            assertEquals(teasers["s1"], day13.tomorrow)
+
+            val day14 =
+                checkNotNull(
+                    planHome(
+                        ScheduleView(seq, teasers, ScheduleState(14, 20_000L, 2), playable),
+                        installed,
+                        emptySet(),
+                    ),
+                )
+            assertEquals("s1", day14.today.id)
+            assertEquals(teasers["s2"], day14.tomorrow)
+        }
+
+    @Test
+    fun unskippedNotDownloadedStoryStillShowsNewestInstalledStory() =
+        runTest {
+            val base = stories().first()
+            val seq = List(15) { "s$it" }
+            val playable = List(15) { true }
+            // Stories 12 and 13 are playable by this app, just not downloaded yet (offline).
+            val installed = seq.take(12).map { base.copy(id = it) }
+            val plan =
+                checkNotNull(
+                    planHome(
+                        ScheduleView(seq, emptyMap(), ScheduleState(14, 20_000L, 0), playable),
+                        installed,
+                        emptySet(),
+                    ),
+                )
+            assertEquals("s11", plan.today.id)
+        }
 }

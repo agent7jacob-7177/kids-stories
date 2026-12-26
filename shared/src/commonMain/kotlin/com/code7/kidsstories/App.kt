@@ -79,7 +79,13 @@ class AppContainer(
     /** The family pack added from a file (task 1974); null in tests and previews. */
     val family: FamilyPacks? = null,
     /** The daily schedule (task 1959); the real app shares it with [packUpdater] and [repository]. */
-    val schedule: DailySchedule = DailySchedule(MemoryScheduleStorage(), clock, { repository.scheduleIds() }),
+    val schedule: DailySchedule =
+        DailySchedule(
+            MemoryScheduleStorage(),
+            clock,
+            { repository.scheduleIds() },
+            playable = { repository.schedulePlayable() },
+        ),
     narratorFactory: () -> Narrator = ::platformNarrator,
     soundsFactory: () -> Sounds = ::platformSounds,
 ) {

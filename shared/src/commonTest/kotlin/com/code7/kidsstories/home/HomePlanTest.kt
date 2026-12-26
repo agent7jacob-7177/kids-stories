@@ -87,6 +87,21 @@ class HomePlanTest : PlatformTestBase() {
         }
 
     @Test
+    fun unknownTeaserFriendFallsBackToAKnownSilhouette() =
+        runTest {
+            val all = stories()
+            val plan =
+                checkNotNull(
+                    planHome(
+                        view(2, teasers = mapOf("later-1" to "bramble")),
+                        all,
+                        emptySet(),
+                    ),
+                )
+            assertEquals(tomorrowFriend(plan.today), plan.tomorrow)
+        }
+
+    @Test
     fun withoutATeaserTheNextStorysOwnCastGivesTheFriend() =
         runTest {
             val all = stories()

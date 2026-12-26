@@ -87,6 +87,7 @@ fun planHome(
     view: ScheduleView,
     stories: List<Story>,
     read: Set<String>,
+    knownFriends: Set<String> = TOMORROW_FRIENDS.toSet(),
 ): HomePlan? {
     if (stories.isEmpty()) return null
     val byId = stories.associateBy { it.id }
@@ -106,7 +107,7 @@ fun planHome(
             .filter { it.id != today.id }
             .filter { s -> position[s.id].let { it == null || it < unlocked } || s.id in read }
             .sortedByDescending { position[it.id] ?: -1 }
-    return HomePlan(today, shelf, tomorrowsFriend(view, byId, today))
+    return HomePlan(today, shelf, tomorrowsFriend(view, byId, today, knownFriends))
 }
 
 /** The silhouette for tomorrow: the next story's `teaser_friend`, else a friend from its cast, else the prototype's. */
@@ -114,12 +115,13 @@ private fun tomorrowsFriend(
     view: ScheduleView,
     byId: Map<String, Story>,
     today: Story,
+    knownFriends: Set<String>,
 ): String {
     val nextId = view.tomorrowPosition?.let { view.ids[it] }
     val cast = nextId?.let { byId[it] }?.cast.orEmpty()
-    return nextId?.let { view.teasers[it] }?.takeIf { it.isNotEmpty() }
-        ?: cast.firstOrNull { it !in today.cast }
-        ?: cast.firstOrNull()
+    return nextId?.let { view.teasers[it] }?.takeIf { it in knownFriends }
+        ?: cast.firstOrNull { it !in today.cast && it in knownFriends }
+        ?: cast.firstOrNull { it in knownFriends }
         ?: tomorrowFriend(today)
 }
 

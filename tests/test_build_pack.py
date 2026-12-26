@@ -489,3 +489,29 @@ def test_verify_published(tmp_path, b1):
         assert any(x.startswith("FAIL stories/hazel-two.json") and "404" in x for x in lines)
     finally:
         srv.shutdown()
+
+
+def test_audio_is_listed_for_the_privacy_scan_only_when_checked(tmp_path, b1, repos, monkeypatch):
+    work, bare = repos
+    p1 = first_pack(tmp_path, b1)
+    clip = p1 / "voice" / "one" / "0123456789.m4a"
+    clip.parent.mkdir(parents=True)
+    clip.write_bytes(b"\0clip")
+    monkeypatch.setattr(publish_pack, "check_pack", lambda *a: ([], []))  # the clip is only a stand-in
+    publish_pack.publish(p1, work, push=True, out=lambda m: None)
+    assert ".privacy-binaries" not in g(bare, "ls-tree", "--name-only", "gh-pages").split()
+
+    second = tmp_path / "second.m4a"
+    second.write_bytes(b"\0other")
+    clip.unlink()
+    second.rename(clip.with_name("abcdef0123.m4a"))
+    idx = json.loads((p1 / "index.json").read_text())
+    idx["pack_version"] += 1
+    (p1 / "index.json").write_text(json.dumps(idx))
+    lines = []
+    assert publish_pack.main([str(p1), "--repo", str(work), "--audio-checked"]) == 0  # dry run writes nothing
+    assert g(bare, "rev-list", "--count", "gh-pages").strip() == "1"
+    publish_pack.publish(p1, work, push=True, out=lines.append, audio_checked=True)
+    assert "  list 1 checked clips in .privacy-binaries" in lines
+    listed = [x for x in g(bare, "show", "gh-pages:.privacy-binaries").splitlines() if not x.startswith("#")]
+    assert listed == ["packs/v1/voice/one/abcdef0123.m4a"]

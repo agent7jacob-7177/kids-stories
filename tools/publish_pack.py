@@ -2,10 +2,13 @@
 """Put a checked pack under packs/v1/ on the gh-pages branch, in one commit. Stdlib + git.
 
 usage: python3 tools/publish_pack.py PACK_DIR [--repo .] [--remote origin] [--branch gh-pages] [--push]
+                                                [--audio-checked]
 
 Dry run is the default: prints what would change and touches nothing (it only fetches the branch).
 --push commits in a temporary worktree and pushes that one commit. Nothing else on the branch is
-touched except a .nojekyll file at its root. Refuses a pack that fails check_pack, whose pack_version
+touched except a .nojekyll file at its root and, with --audio-checked, .privacy-binaries there: the exact
+clips of this pack, which the pre-push privacy scan then lets through. Give that option only after every new
+clip was transcribed and matches its approved text (tools/voice/README.md, "Pack narration"). Refuses a pack that fails check_pack, whose pack_version
 is not higher than the published one, or that removes or moves a published story (a story may only
 become withdrawn). Never force-pushes. No GitHub Actions: this runs locally.
 """
@@ -25,6 +28,9 @@ sys.path.insert(0, str(HERE))
 from check_pack import bundled_ids_from, check_pack  # noqa: E402
 
 DEST = "packs/v1"
+AUDIO_LIST = ".privacy-binaries"
+AUDIO_HEAD = ("# The voice clips of the published pack, one path per line, for the pre-push privacy scan.\n"
+              "# Written by tools/publish_pack.py --audio-checked: each was transcribed and matches its approved text.\n")
 
 
 class PublishError(Exception):
@@ -58,7 +64,7 @@ def check_append_only(old: dict, new: dict) -> None:
 
 
 def publish(pack: Path, repo: Path, remote="origin", branch="gh-pages", push=False, out=print,
-            bundled_dir: Path | None = None) -> bool:
+            bundled_dir: Path | None = None, audio_checked=False) -> bool:
     """Returns True when something would change (or was pushed)."""
     pack = Path(pack)
     errs, _ = check_pack(pack, bundled_ids_from(bundled_dir or HERE.parent / "stories" / "samples" / "edited"))
@@ -113,6 +119,9 @@ def publish(pack: Path, repo: Path, remote="origin", branch="gh-pages", push=Fal
                 out(f"  {label} {DEST}/{k}")
         if nojekyll:
             out("  add .nojekyll")
+        clips = [f"{DEST}/{k}" for k in sorted(new_files) if k.endswith(".m4a")]
+        if audio_checked:
+            out(f"  list {len(clips)} checked clips in {AUDIO_LIST}")
         if not push:
             out("dry run: nothing written or pushed; use --push")
             return True
@@ -120,7 +129,11 @@ def publish(pack: Path, repo: Path, remote="origin", branch="gh-pages", push=Fal
             shutil.rmtree(dest)
         shutil.copytree(pack, dest)
         (wt / ".nojekyll").touch()
-        git(wt, "add", "-A", "--", DEST, ".nojekyll")
+        touched = [DEST, ".nojekyll"]
+        if audio_checked:
+            (wt / AUDIO_LIST).write_text(AUDIO_HEAD + "".join(f"{c}\n" for c in clips), encoding="utf-8")
+            touched.append(AUDIO_LIST)
+        git(wt, "add", "-A", "--", *touched)
         git(wt, "commit", "-q", "-m", f"Publish pack v{new_idx['pack_version']}")
         git(wt, "push", remote, f"HEAD:refs/heads/{branch}")
         out(f"pushed {git(wt, 'rev-parse', '--short', 'HEAD').stdout.strip()} to {remote}/{branch}")
@@ -138,9 +151,11 @@ def main(argv=None) -> int:
     ap.add_argument("--remote", default="origin")
     ap.add_argument("--branch", default="gh-pages")
     ap.add_argument("--push", action="store_true")
+    ap.add_argument("--audio-checked", action="store_true",
+                    help="every new clip was transcribed and matches its text: list this pack's clips for the privacy scan")
     a = ap.parse_args(argv)
     try:
-        publish(Path(a.pack), Path(a.repo), a.remote, a.branch, a.push)
+        publish(Path(a.pack), Path(a.repo), a.remote, a.branch, a.push, audio_checked=a.audio_checked)
     except PublishError as ex:
         print(f"REFUSED: {ex}", file=sys.stderr)
         return 1

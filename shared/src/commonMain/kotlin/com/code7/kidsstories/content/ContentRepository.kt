@@ -1,7 +1,9 @@
 package com.code7.kidsstories.content
 
+import com.code7.kidsstories.pack.PackApp
 import com.code7.kidsstories.pack.PackSchedule
 import com.code7.kidsstories.pack.PackStore
+import com.code7.kidsstories.pack.appMeets
 import com.code7.kidsstories.resources.Res
 
 /**
@@ -16,6 +18,7 @@ class ContentRepository(
     private val schedule: PackSchedule = PackSchedule.Interim,
     /** The family pack's own store (task 1974); its stories have no schedule position. */
     private val family: PackStore? = null,
+    private val appVersion: () -> String = { PackApp.VERSION },
 ) {
     /** Decodes `files/kit.json`. */
     suspend fun kit(): Kit = ContentJson.decodeFromString(Kit.serializer(), read("files/kit.json").decodeToString())
@@ -29,6 +32,18 @@ class ContentRepository(
      * bundled story the index does not list (the family story, until task 1974) has no position here.
      */
     suspend fun scheduleIds(): List<String> = packs?.appliedIndex()?.stories?.map { it.id } ?: bundledIds().sorted()
+
+    /**
+     * Whether each position in [scheduleIds] can be played by this app version (`min_app_version` met and not
+     * withdrawn). A story that is merely not downloaded yet stays `true` so offline fallback keeps today's rule.
+     */
+    suspend fun schedulePlayable(): List<Boolean> {
+        val index = packs?.appliedIndex() ?: return List(bundledIds().size) { true }
+        val version = appVersion()
+        return index.stories.map { entry ->
+            !entry.withdrawn && (entry.bundled || entry.minAppVersion == null || appMeets(version, entry.minAppVersion))
+        }
+    }
 
     /** `teaser_friend` of each story of the applied index, for tomorrow's silhouette. */
     suspend fun scheduleTeasers(): Map<String, String> =

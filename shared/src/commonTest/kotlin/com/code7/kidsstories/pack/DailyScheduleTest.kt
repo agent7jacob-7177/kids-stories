@@ -141,4 +141,30 @@ class DailyScheduleTest {
                 temp.delete()
             }
         }
+
+    @Test
+    fun skippedStoriesRepeatUntilAppUpdatesAndThenUnlockWithoutReset() =
+        runTest {
+            val clock = Clock(noon)
+            val seq = (0 until 42).map { "s$it" }
+            var canPlay = List(12) { true } + List(30) { false }
+            val storage = MemoryScheduleStorage()
+            val s = DailySchedule(storage, clock.day, { seq }, playable = { canPlay })
+
+            // Day 1..14 on old app
+            val seen = ArrayList<Int?>()
+            repeat(14) {
+                seen += s.view().todayPosition
+                clock.seconds += dayS
+            }
+            assertEquals<List<Int?>>((0..11).toList() + listOf(0, 1), seen)
+
+            // App updates on day 15: all 42 playable; skipped stories 12..13 are unlocked and 14 is today's.
+            canPlay = List(42) { true }
+            val afterUpdate = s.view()
+            assertEquals(15, afterUpdate.state.unlocked)
+            assertEquals(0, afterUpdate.state.replay)
+            assertEquals(14, afterUpdate.todayPosition)
+            assertEquals(15, afterUpdate.tomorrowPosition)
+        }
 }

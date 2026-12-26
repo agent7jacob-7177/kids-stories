@@ -102,21 +102,22 @@ The app asks for a cheap conditional request: `If-None-Match` with the ETag it l
 ## 5. Schedule: one story a day
 The reference is `tools/pack_schedule.py`; `tests/test_pack_schedule.py` is the case table the app ports.
 
-State on the device (two numbers and a date): `unlocked` (how many stories, counted by position in the applied index), `last_day` (a local calendar date) and `replay` (days counted after the last story). The day is the **device's local calendar date**, never 24-hour spans, so a story unlocks at local midnight. The rule runs at app start, on resume, and whenever Home is shown.
+State on the device (two numbers and a date): `unlocked` (how many stories, counted by position in the applied index), `last_day` (a local calendar date) and `replay` (days counted after the last story, or on days whose unlocked story this app version skips). The day is the **device's local calendar date**, never 24-hour spans, so a story unlocks at local midnight. The rule runs at app start, on resume, and whenever Home is shown.
 
 | Situation | What happens |
 |---|---|
 | First run | `unlocked = 1`, `last_day = today`. Position 0 is today's story. |
 | Same day | Nothing. |
 | A new day | `unlocked += days since last_day`, at most 30 per check, never past the number of stories. |
-| Missed days | The stories of the missed days unlock together. Today's story is the **newest** one; the others wait on the shelf. Nothing says "you missed". |
-| After the last story | All are unlocked and stay unlocked. Today's story is a repeat, one different story a day, starting again from position 0 (`replay` walks the shelf). Days past the end are not banked: when new stories arrive, they unlock one a day from then on. |
+| Missed days | The stories of the missed days unlock together. Today's story is the **newest** playable one (or a repeat if none of the days after the last playable story had a playable one); the others wait on the shelf. Nothing says "you missed". |
+| After the last story | All are unlocked and stay unlocked. Today's story is a repeat, one different playable story a day, starting again from the first playable position (`replay` walks the shelf). Days past the end are not banked: when new stories arrive, they unlock one a day from then on. |
+| Stories skipped by `min_app_version` | `unlocked` still counts every day, and `replay` counts each day whose unlocked story this app version cannot play (or that is `withdrawn`). Today's story and tomorrow's silhouette repeat one playable unlocked story a day, as after the last story. When a later playable story unlocks or the app updates, `replay` resets and today's story is the newest unlocked one; previously skipped stories are already unlocked on the shelf without resetting state. |
 | New stories appended | `total` grows and `unlocked` keeps its value, so the next story unlocks the next day. |
 | Clock moved back | Nothing is taken away and nothing is given; `last_day` becomes the new date. Moving back and forward again gains only the days actually passed. |
 | Clock moved far forward | At most 30 stories in one check. This is a children's app and the stories are public, so it is not a security feature, only a guard against a shelf emptied by accident. |
 | Time zone or daylight-saving change | Same rules on the new local date. A trip east can skip a day and a trip west can repeat one; both are fine. |
 
-Positions come from the **applied index** only (section 6). Today's story must be installed to be shown. If it is not (still downloading, offline), Home shows the newest unlocked story that **is** installed. There is no error and no spinner in front of the child. Played/unplayed flags belong to the progress store, not to the schedule.
+Positions come from the **applied index** only (section 6). Today's story must be installed to be shown. If a playable story is not installed yet (still downloading, offline), Home shows the newest unlocked story that **is** installed. There is no error and no spinner in front of the child. Played/unplayed flags belong to the progress store, not to the schedule.
 
 Bundled stories the index does not list are not scheduled by the pack. (The family story that used to be one left the app in task 1984; the app bundles two stories, `goodnight-bo` and `pips-big-paddle`.) With no index applied (a new install that never reached the network), the schedule is the bundled stories sorted by id, with the same rules: day 1 Goodnight, Bo; day 2 Pip and the Big Pond; from day 3 the two repeat, one a day, until a pack index adds more (`FirstDaysTest`).
 

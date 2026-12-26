@@ -671,6 +671,20 @@ class PackDownloadTest {
         assertUntouched()
     }
 
+    @Test
+    fun `schedulePlayable marks newer min_app_version and withdrawn entries unplayable`() {
+        server.publish { it.editStory(SPLASH) { s -> s.with("min_app_version", "1.0.1") } }
+        unlocked = 5
+        assertIs<PackResult.Updated>(check())
+        val oldRepo =
+            ContentRepository(read = bundledReader(), packs = store, schedule = { 5 }, appVersion = { "1.0.0" })
+        val newRepo =
+            ContentRepository(read = bundledReader(), packs = store, schedule = { 5 }, appVersion = { "1.0.1" })
+        // pack-example: [goodnight-bo (bundled), pips-big-paddle (bundled), stones, splash (1.0.1), withdrawn]
+        assertEquals(listOf(true, true, true, false, false), runBlocking { oldRepo.schedulePlayable() })
+        assertEquals(listOf(true, true, true, true, false), runBlocking { newRepo.schedulePlayable() })
+    }
+
     private fun bundledReader(): suspend (String) -> ByteArray =
         { path ->
             when (path) {

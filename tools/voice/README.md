@@ -128,3 +128,16 @@ python3 tools/build_pack.py --batch stories/batches/pilot/edited $HOME/.local/sh
 - **Day/bedtime lines:** the app looks a clip up by text for the story that is playing: its own clips first, then
   the bundled ones, then any other story's. A clip of the other pace plays at 0.85 speed in a bedtime story and
   1/0.85 in a day story, so a line shared by a day and a bedtime story needs no warning and no edit (task 2235).
+
+## Second listen (`listen_check.py`, tasks 1956 and 2680)
+
+`narrate.py` checks its clips with one recogniser. Before a pack is published, a second one hears every clip:
+
+```sh
+U="uv run --no-project --python 3.12 --with faster-whisper --with nvidia-cublas-cu12 --with nvidia-cudnn-cu12==9.*"
+L=$($U python -c "import nvidia,os;b=list(nvidia.__path__)[0];print(os.path.join(b,'cublas','lib')+':'+os.path.join(b,'cudnn','lib'))")
+LD_LIBRARY_PATH=$L $U python tools/voice/listen_check.py $HOME/.cache/kids-stories-voice/batches/<batch> heard.json
+```
+
+It needs the GPU, so hold its lease. Read every line it prints. In month 1 it heard 893 lines, and 7 were recorded again
+with new seeds because they sounded like another word.

@@ -44,7 +44,8 @@ python3 tools/publish_pack.py <pack folder> --push --audio-checked     # one com
 ```
 **`--audio-checked`** says that every new clip was transcribed by a second recogniser and matches its approved text. The
 tool then lists exactly this pack's clips in `.privacy-binaries` on `gh-pages`, and the pre-push privacy scan lets those
-through. Without it, the scan blocks a push with new clips. Never give it for clips nobody checked.
+through. Without it, the scan blocks a push with new clips. Never give it for clips nobody checked. The check is
+`tools/voice/listen_check.py`.
 
 Works through a temporary git worktree (removed afterwards) and touches only `packs/v1/`, `.nojekyll` and `.privacy-binaries`. Refuses a pack that
 fails `check_pack`, whose `pack_version` is not higher than the published one, or that removes or moves a published story or
@@ -61,6 +62,8 @@ python3 tools/verify_published.py https://agent7jacob-7177.github.io/kids-storie
 Downloads `index.json` and every file it lists over https (no redirects followed), checks size and sha256, and prints status,
 Content-Type and whether `Content-Length` is present for each. Exit 1 on any FAIL; a missing `Content-Length` or an unexpected
 audio Content-Type is a WARN. `--allow-http` is for local tests only.
+
+After a publish, `python3 tools/story_stock.py` prints the day on which fewer than 10 unseen stories are left.
 
 ## Tests
 `python3 -m pytest -q tests/test_build_pack.py` (temporary folders, local bare git repos, a local HTTP server).

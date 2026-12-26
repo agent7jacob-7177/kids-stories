@@ -60,6 +60,18 @@ sends nothing: a note is the only way in. Whoever handles the note does this:
    repository too, then build the family pack (`docs/PACK_FORMAT.md`, section 12.6).
 5. **Close the note** with the story's id and the batch or pack it goes into.
 
+## Every month
+One batch of 30 stories a month keeps up with one story a day. `<batch>` is `month-02`, `month-03` and so on.
+
+1. **First week:** plan, draft, edit, check and read the batch (the flow above), merge it, and open the review page.
+   Plan with `--count 30 --bedtime 10` and a new `--seed`.
+2. **A parent reviews it** and approves or flags every story (`docs/REVIEW_FORMAT.md`).
+3. **After approval:** narrate the approved stories (`tools/voice/README.md`), do the second listen, build the pack on
+   the published one, walk it in a **released** app build, publish and verify (`docs/PUBLISHING.md`).
+4. **Look at the stock:** `python3 tools/story_stock.py` prints how many stories a child who came on the first day and
+   opens the app daily has not seen yet, and the first day with fewer than 10 left. Run it with `--app-version` of the
+   app in the stores too: stories that need a newer app do not count for it. New stories must be out before that day.
+
 ## Step notes
 **Plan.** The same seed, count and stories on disk give the same briefs. The planner reads every story and brief
 under `stories/` except the batch itself, and prefers the theme, setting, hero and cast least like them. A batch is
@@ -133,3 +145,4 @@ the edited story, then `edit_manifest.json` was updated, as in the pilot):
 | "Snug in bed" with no bed in the picture | in the burrow, a friend on the `bed` spot needs the `quilt-bed` prop |
 | A prop behind another one: the blanket or the log behind the quilt bed, the basket behind the bush, the present behind the driftwood, two cookies on one place | props are drawn in list order: list `quilt-bed`, the blanket and `driftwood-pile` before what must be seen; in the orchard, one hiding prop at a time |
 | 55 pages over 97 characters (three lines on a sideways phone) | none left; the refrain is best under about 45 characters |
+| Seen only in the app: Otto "splashes up" on the grass while Skip the crab sits in the water (`finn-a-helping-paw` p8a) | a friend who splashes or swims stands on the `water` spot |

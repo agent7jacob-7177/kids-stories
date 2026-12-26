@@ -1,6 +1,6 @@
 # Checking a build
 
-Before a build goes to TestFlight and the LAN page, it is walked on the Android tablet emulator and the iPad simulator, and the narration is checked on both and in the browser prototype. The tools are in `tools/qa/`, and each script's header has its usage. Every script exits non-zero when a check fails. The iPad scripts use a booted iPad Pro 13-inch simulator unless given a UDID. The Android scripts run on a Linux host with the Android SDK and the `tu_tablet35` AVD (agent007). The iPad scripts run on a build Mac as the login user (agentaa7), with Maestro. Screenshots are reviewed with vision as contact sheets, and every finding is checked against the story files and the code before it is called a bug.
+Before a build goes to TestFlight and the LAN page, it is walked on the Android tablet emulator and the iPad simulator, and the narration is checked on both and in the browser prototype. The tools are in `tools/qa/`, and each script's header has its usage. Every script exits non-zero when a check fails. The iPad scripts use a booted iPad Pro 13-inch simulator unless given a UDID. The Android scripts run on a Linux host with the Android SDK and the `tu_tablet35` AVD. The iPad scripts run on a build Mac as the login user, with Maestro. Screenshots are reviewed with vision as contact sheets, and every finding is checked against the story files and the code before it is called a bug.
 
 | Tool | What it checks |
 |---|---|
@@ -8,7 +8,7 @@ Before a build goes to TestFlight and the LAN page, it is walked on the Android 
 | `ios_walk.sh` | The same walk on the iPad simulator, with Maestro. Installs once, then `KS_DAY_SHIFT` 0, 1 and 2 on consecutive launches give the three stories. |
 | `narration_check.py` | Android. Page 1 of each story plays its clip (AudioFlinger frames against the manifest), with no TTS. A word tap plays a short span of the clip. Bedtime plays the shared clip about 1/0.85 slower. (Task 1984: the check for a typed name and the snowy story went with the family story;) |
 | `highlight_check.py` | Android. A screen recording while page 1 is read. The word pill moves in reading order, every move is within 0.25 s of a word start in the clip, and every word a frame of the recording falls on is visited. |
-| `perf_compare.py` | Android. Frame times (`dumpsys gfxinfo`) and memory (`dumpsys meminfo`) of several release APKs on the tablet emulator, same scenes and steps, plus each APK's size. Hold the `emulator:agent7` lease. Emulator numbers compare builds with each other only (task 1966). |
+| `perf_compare.py` | Android. Frame times (`dumpsys gfxinfo`) and memory (`dumpsys meminfo`) of several release APKs on the tablet emulator, same scenes and steps, plus each APK's size. Hold the `emulator:<host>` lease. Emulator numbers compare builds with each other only (task 1966). |
 | `touch_audit.py` | Android. Lists the clickable nodes under 48 dp and the text lines under 18 dp of the screen the emulator shows now. `android_walk.py` and `gate_check.py` run it on every screenshot when `KS_AUDIT=1`. |
 | `gate_check.py` | Android. The grown-up gate with the soft keyboard up: hold, wrong and right answer, Cancel, Settings, About, a licence page, and Back to Home. |
 | `ios_tap_check.sh` | iPad. The speaker button and a tap on the card's first word (`POINT`, for any day's story via `KS_DAY_SHIFT`), told apart in the app's audio queue log (a pop, then a short span of the clip). It fails when no word span plays. |
@@ -21,6 +21,7 @@ Before a build goes to TestFlight and the LAN page, it is walked on the Android 
 
 ## Pitfalls
 - The iPad simulator runs on the Mac's clock, and a time zone moves it by at most a day. Open other days' stories with `SIMCTL_CHILD_KS_DAY_SHIFT` (task 1541), in order (see "Opening each bundled story").
+- `KS_DAY_SHIFT` moves only the story day. The app looks for new stories once per 24 real hours, so later days repeat old stories unless a check runs. Between days, with the app closed, move `last_check_ms` and `last_attempt_ms` in the pack folder's `meta.json` back 25 hours (task 2773).
 - Maestro writes `takeScreenshot` files under `~/.maestro/tests/<run>/`, never into the working directory. Quote any flow value that contains `: ` (a JavaScript ternary), or the flow fails to parse.
 - The emulator's `screenrecord` gives about 5 real frames a second, so short words fall between frames. The iPad simulator records at about 60.
 - `highlight_check.py` matches each pill move to the nearest word start. That catches a highlight that runs late or early by more than about half a word: with the clip's word times stretched by 1.4 it fails, worst 0.26 to 0.53 s. It does not catch a pill that is always exactly one word off. That is checked on the iPad recording, where every word is seen and the moves can be matched in order: 19 moves for 19 words, each within 0.08 s of its own word.
@@ -49,7 +50,7 @@ Sizes, from 0529451 (before narration) to 171c3d5 (main when measured; the two l
 
 ## Build 3 (2026-12-22, main aabb9d0, TestFlight 0.1.0 (3), APK 0.1.59)
 - **Walks:** all three stories ran from the gift to the end screen on the Android tablet emulator (the release APK) and on the iPad simulator (iPad Pro 13-inch (M5)), with no crash and no failed step. Review of the screenshots found no blank or cut-off page, and every story page has its Next arrow.
-- **Narration (Android, release APK):** `narration_check.py` 16 of 16. New in this build: with the name set to "aditya" in lowercase, the snowy story's first line plays Aditya's own clip (131072 frames against 130080) and no TTS track.
+- **Narration (Android, release APK):** `narration_check.py` 16 of 16. New in this build: with a typed name in lowercase, the snowy story's first line plays that name's own clip (131072 frames against 130080) and no TTS track.
 - **Browser prototype:** `proto_check.py` 6 of 6.
 - **Picture nits, not blocking:** Pip's flower stays on the grass after "tucks the flower under her wing"; one of Bo's cookies lies far from him; the present is already at the house while Matt walks there; the "?" on tomorrow's silhouette sat above short friends (fixed with task 1959).
 
@@ -83,7 +84,7 @@ Tablet emulator `tu_tablet35` (2560x1600, software GL), `tools/qa/perf_compare.p
 
 Release APK size: Build 3 6,899,601 bytes (three stories); base 5,699,702; this task 5,879,245 (+180 KB, +3% over base).
 
-**After the fix (agent07 review, same day).** The grass was two stage-sized vectors, about 16 MB of bitmap each on a tablet; it is now the 70-unit strip it fills, and the light is one small picture drawn once. Second run, same emulator and steps, two or more runs per cell:
+**After the fix (review, same day).** The grass was two stage-sized vectors, about 16 MB of bitmap each on a tablet; it is now the 70-unit strip it fills, and the light is one small picture drawn once. Second run, same emulator and steps, two or more runs per cell:
 
 | Scene | Build | Frames in 22 s | p50 / p90 / p99 ms | PSS MB | Native heap MB |
 |---|---|---|---|---|---|
@@ -95,3 +96,20 @@ Release APK size: Build 3 6,899,601 bytes (three stories); base 5,699,702; this 
 | | **merged version** | 169, 172 | 350 / 450 / 550-600 | 76-77 | 49 |
 
 The merged version costs about 4 MB and up to about 7% of the frames against base; its release APK is 5,903,318 bytes. Still to check on a real tablet before the store build (#1994).
+
+## 1.0.1 on the iPad simulator (task 2773, 2026-12-26)
+iPad Pro 13-inch simulator, commit 9165e92, story pack 4. The app is iPad only on Apple, so no iPhone window was checked.
+
+| Check | Result |
+|---|---|
+| Private names in the built app | none |
+| `ios_tap_check.sh`, fresh install | passed: a pop, then a 0.16 s span of the clip |
+| Update from 1.0.0 (e9d15a1) on day 13, data kept | 10 stories before and right after the update; 18 after the next daily check, the first 10 still there |
+| New stories played to the end | days 13 (snowy hill), 14 (meadow), 15 (burrow), 16 (orchard), 18 (cove), 22 (puddles): the expected story each day, every page looked at |
+| Day 15 offline | played to the end, 19 stories kept |
+| Stories unlocked | 18 on day 13, 27 on day 22 |
+| Crash reports | none |
+
+After an update the new stories arrive with the next daily check, so up to a day later. Until then the app repeats an old story. This is by design (`docs/PACK_FORMAT.md`, section 4).
+
+Not checked: a real iPad.

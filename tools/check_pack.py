@@ -78,6 +78,13 @@ def update_hashes(root: Path) -> None:
     idx_p.write_text(dump(idx))
 
 
+def vnorm(v: str) -> tuple:
+    t = [int(x) for x in v.split(".")]
+    while len(t) < 3:
+        t.append(0)
+    return tuple(t)
+
+
 def check_pack(root: Path, bundled_ids=BUNDLED_FALLBACK, kit=None) -> tuple[list[str], list[str]]:
     kit = kit or load_kit()
     E: list[str] = []
@@ -173,6 +180,9 @@ def check_pack(root: Path, bundled_ids=BUNDLED_FALLBACK, kit=None) -> tuple[list
             fail(f"{at}: teaser_friend must be a kit friend")
         elif "public" not in tf.get("packs", []):
             fail(f"{at}: teaser_friend {e['teaser_friend']!r} is not a public friend")
+        elif vnorm(tf.get("since", "0")) > vnorm(str(idx.get("min_app_version") or "0")):
+            fail(f"{at}: teaser_friend {e['teaser_friend']!r} is newer than the index's min_app_version: older apps "
+                 "crash on it, even when they skip the story")
         if "min_app_version" in e and not VERSION.fullmatch(str(e["min_app_version"])):
             fail(f"{at}: min_app_version must be dotted numbers")
         flags = [k for k in ("bundled", "withdrawn") if e.get(k) is True]

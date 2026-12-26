@@ -23,7 +23,7 @@ export JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-21-openjdk-amd64}"
 export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
 
 COUNT="$(git rev-list --count HEAD)"
-VERSION_NAME="0.2.${COUNT}" # 0.2: has kit 0.2 (stories that need it say min_app_version 0.2.0)
+VERSION_NAME="1.0.${COUNT}" # has kit 0.2: stories that need it say min_app_version 1.0.1 (the store builds 0.2.0 and 1.0.0 lack it)
 BUILD_DATE="$(date '+%Y-%m-%d %H:%M %Z')"
 export ANDROID_VERSION_CODE="$COUNT"
 export ANDROID_VERSION_NAME="$VERSION_NAME"
@@ -63,4 +63,4 @@ fi
 sed -e "s|{{VERSION}}|v${VERSION_NAME}|g" -e "s|{{BUILD_DATE}}|${BUILD_DATE}|g" \
     scripts/lan/index.html.template > "$OUT_DIR/index.html"
 
-echo "Install page: http://10.131.1.40:8790/"
+echo "Install page: http://$(hostname -I | cut -d" " -f1):8790/"

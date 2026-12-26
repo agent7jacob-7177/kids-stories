@@ -176,7 +176,7 @@ private fun HomeRoute(
     // Counts the day again each time Home is shown (this leaves the composition while a story plays).
     val plan by produceState<HomePlan?>(null, library) {
         val read = storiesRead(library.stories, container.progress)
-        value = planHome(container.schedule.view(), library.stories, read)
+        value = planHome(container.schedule.view(), library.stories, read, library.kit.friends.keys)
     }
     val shown = plan
     if (shown == null) {
@@ -240,7 +240,7 @@ private fun EndRoute(
     val found by produceState(setOf(here.path), here) { value = container.progress.pathsFound(here.id) + here.path }
     // The same friend as on Home, from the schedule; the card waits until it is known.
     val tomorrow by produceState<String?>(null, library) {
-        value = planHome(container.schedule.view(), library.stories, emptySet())?.tomorrow
+        value = planHome(container.schedule.view(), library.stories, emptySet(), library.kit.friends.keys)?.tomorrow
     }
     EndScreen(
         story = story,

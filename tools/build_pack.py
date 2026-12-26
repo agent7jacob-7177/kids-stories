@@ -32,7 +32,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import review_store  # noqa: E402
-from check_pack import VERSION, bundled_ids_from, check_pack, dump, update_hashes  # noqa: E402
+from check_pack import VERSION, bundled_ids_from, check_pack, dump, update_hashes, vnorm  # noqa: E402
 from validate_story import load_kit  # noqa: E402
 
 ROOT = HERE.parent
@@ -48,13 +48,6 @@ class BuildError(Exception):
 
 def vtuple(v: str) -> tuple:
     return tuple(int(x) for x in v.split("."))
-
-
-def vnorm(v: str) -> tuple:
-    t = list(vtuple(v))
-    while len(t) < 3:
-        t.append(0)
-    return tuple(t)
 
 
 def strings(obj):
@@ -116,6 +109,23 @@ def hero(story: dict, kit: dict) -> str:
 def entry_from(story: dict, kit: dict, teaser: str | None = None) -> dict:
     return {"id": story["id"], "title": story["title"], "mode": story["mode"],
             "setting": story["setting"], "teaser_friend": teaser or hero(story, kit)}
+
+
+def safe_teaser(e: dict, story: dict | None, kit: dict, pos: int, min_app_version: str) -> str:
+    """A friend every app that reads this index can draw. Home shows the teaser of tomorrow's story even when the
+    app skips that story (min_app_version), and an app without that friend's picture crashes on start (task 2680)."""
+    def known(who):
+        f = kit["friends"].get(who, {})
+        return "public" in f.get("packs", []) and vnorm(f.get("since", "0")) <= vnorm(min_app_version)
+    if known(e["teaser_friend"]):
+        return e["teaser_friend"]
+    for who in (story or {}).get("cast", []):
+        if known(who):
+            return who
+    everyone = sorted(who for who in kit["friends"] if known(who))
+    if not everyone:
+        raise BuildError(f"{e['id']}: no friend that every app knows")
+    return everyone[pos % len(everyone)]
 
 
 def order_new(new: list[dict], history: list[dict]) -> list[dict]:
@@ -256,6 +266,9 @@ def build(batches, previous, out, *, narration=None, min_app_version=DEFAULT_MIN
         e.pop("min_app_version", None)
         if since and vnorm(since) > vnorm(min_app_version):
             e["min_app_version"] = since
+
+    for pos, e in enumerate(entries):
+        e["teaser_friend"] = safe_teaser(e, found[e["id"]][1] if e["id"] in found else None, kit, pos, min_app_version)
 
     if not found and not prev:
         raise BuildError("no approved stories to publish")

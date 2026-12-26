@@ -32,8 +32,8 @@ python3 tools/build_pack.py \
 - **Narration** is optional per story; clips are renamed to `<hash10>.m4a`. With no narration for a story, the previous pack's
   narration (if any) is kept.
 - `--min-app-version` defaults to `0.1.0` (the app compares it with its real version; test builds are 0.1.x). A story using a kit
-  item whose entry in `kit/kit.json` has `"since": "x.y.z"` newer than that gets its own `min_app_version`. The kit has no `since`
-  fields today, so every item counts as present in 0.1.0 (UNVERIFIED against the 0.1.x apps). An unreadable `since` refuses the story.
+  item whose entry in `kit/kit.json` has `"since": "x.y.z"` newer than that gets its own `min_app_version`. Kit 0.2 needs
+  1.0.1. The teaser friend is always one that every app knows. An unreadable `since` refuses the story.
 - Built in a temporary folder beside `--out`, hashed from the bytes on disk, run through `check_pack`, then renamed. On any failure
   `--out` is not created. `--out` must be new or empty.
 
@@ -50,6 +50,9 @@ Works through a temporary git worktree (removed afterwards) and touches only `pa
 fails `check_pack`, whose `pack_version` is not higher than the published one, or that removes or moves a published story or
 brings back a withdrawn one. The same pack again says "nothing to publish". It never force-pushes. Files of the published pack that
 the new pack no longer has (withdrawn stories, replaced clips) are removed in the same commit.
+
+**Before publishing stories that use new kit items:** walk the store build with the new index past the position of the first
+such story (`tools/qa/android_walk.py`, `KS_HOLD_FLAG`). Pack 3 passed every file check and still crashed the store builds.
 
 ## 3. Verify the live site
 ```

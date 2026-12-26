@@ -314,6 +314,24 @@ def test_story_needing_newer_kit_gets_own_min_app_version(tmp_path, b1):
     assert "min_app_version" not in {x["id"]: x for x in index(out2)["stories"]}["luna-one"]
 
 
+def test_teaser_is_a_friend_every_app_can_draw(tmp_path, b1):
+    s = json.loads((b1[0] / "luna-one.json").read_text())
+    kit = kit_with({("friends", s["cast"][0]): "1.0.1"})
+    out = tmp_path / "out"
+    build([b1], "none", out, now=T0, kit=kit)
+    for e in index(out)["stories"]:
+        assert "since" not in kit["friends"][e["teaser_friend"]], e["id"]
+    assert check_pack(out, kit=kit)[0] == []
+    idx = index(out)
+    next(e for e in idx["stories"] if e["id"] == "luna-one")["teaser_friend"] = s["cast"][0]
+    (out / "index.json").write_text(json.dumps(idx))
+    assert any("older apps" in m for m in check_pack(out, kit=kit)[0])
+    # an index only newer apps read may use the newer friend
+    out2 = tmp_path / "out2"
+    build([b1], "none", out2, now=T0, kit=kit, min_app_version="1.0.1")
+    assert next(e for e in index(out2)["stories"] if e["id"] == "luna-one")["teaser_friend"] == s["cast"][0]
+
+
 def test_unreadable_kit_version_refused(tmp_path, b1):
     s = json.loads((b1[0] / "luna-one.json").read_text())
     kit = kit_with({("friends", s["cast"][0]): "soon"})

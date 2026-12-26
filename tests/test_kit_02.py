@@ -30,7 +30,7 @@ def test_fixture_story_passes_and_plays_every_time(setting):
 
 @pytest.mark.parametrize("setting", NEW)
 def test_a_story_of_a_new_setting_needs_the_newer_app(setting):
-    assert kit_since(fixture(setting), KIT, setting) == "0.2.0"
+    assert kit_since(fixture(setting), KIT, setting) == "1.0.1"
 
 
 def test_fixtures_use_every_new_friend_and_prop():

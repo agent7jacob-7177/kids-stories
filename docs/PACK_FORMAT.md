@@ -1,6 +1,6 @@
 # Story pack format v1 (`kids-stories-pack/1`)
 
-The contract between the pack builder (task 1957), the narration renderer (1956), the checker (`tools/check_pack.py`) and the app (1958 download, 1959 schedule, 1960 shelf, 1961 settings). Task 1949 wrote it; changes go through agent07 main. The example that every later task tests against is `tests/fixtures/pack-example/`.
+The contract between the pack builder (task 1957), the narration renderer (1956), the checker (`tools/check_pack.py`) and the app (1958 download, 1959 schedule, 1960 shelf, 1961 settings). Task 1949 wrote it; changes go through the main agent. The example that every later task tests against is `tests/fixtures/pack-example/`.
 
 A pack is a folder of static files. The app downloads it with plain GETs and keeps it on the device. Nothing else about the app depends on the network.
 
@@ -63,7 +63,7 @@ Story entry:
 |---|---|
 | `id` | lowercase slug, at most 40 characters, unique in the index and across the bundled stories. Equals the story file's `id` and its file name. |
 | `title`, `mode`, `setting` | same values as in the story file. They let the shelf and the tomorrow teaser draw a book without opening the story. |
-| `teaser_friend` | a kit friend with `public` in its `packs`. The silhouette shown the day before this story unlocks (task 1959). |
+| `teaser_friend` | a kit friend with `public` in its `packs`. The silhouette shown the day before this story unlocks (task 1959). Apps up to 1.0.0 draw it even when they skip the story, and crash on a friend they do not have, so it must be a friend that every app reading this index knows: `build_pack.py` picks one and `check_pack.py` refuses others (task 2680). |
 | `story` | `{path, sha256, bytes}`. `path` is exactly `stories/<id>.json`. |
 | `narration` | `{path, sha256, bytes}` with `path` exactly `voice/<id>/narration.json`, or `null`/absent for a story with no clips (the platform voice reads it). |
 | `bundled: true` | the story is inside the app. The id must be one of the app's bundled ids; no `story` or `narration`. It only fixes its place in the schedule. |
@@ -185,13 +185,13 @@ The only network use in the app is this download: **HTTPS GET requests for the s
 - No analytics, crash reporting or other SDK, and no request that depends on the child, the settings, the stories played, the date or what was already installed. (The 7-ahead rule and the "skip if the sha matches" rule are decided on the device.)
 - Request headers: the same on every device. `User-Agent: GiggleHollow` and `Accept-Language: en` replace the platform defaults, because Android's default `User-Agent` names the device model and build and iOS sends the device language (task 2100). Besides those only `If-None-Match` for `index.json` and what the HTTP stack needs (`Host`, `Connection`, `Accept`, `Accept-Encoding`). No app version and no `Authorization`.
 - POST, PUT and uploads of any kind: never.
-- What the server can see anyway: an IP address and time of a GET for a public file, as for any web page. GitHub Pages logs are GitHub's; this repo cannot see them. The privacy page (agent7jacob.com) must say so in one sentence (task 1983).
+- What the server can see anyway: an IP address and time of a GET for a public file, as for any web page. GitHub Pages logs are GitHub's; this repo cannot see them. The privacy page must say so in one sentence (task 1983).
 - Android needs the `INTERNET` permission for this, and `ACCESS_NETWORK_STATE` (task 1961) so that "Wi-Fi only" can tell an unmetered connection from a metered one (and nothing else new). iOS needs no entitlement; App Transport Security is satisfied by HTTPS. The Data Safety and App Privacy answers are task 1983's.
 
 ## 9. Compatibility
 - **Old app, new pack:** `format`, `min_app_version` and per-story `min_app_version` make an old app skip what it cannot read, never fail.
 - **New app, no pack:** the 3 bundled stories (all `kids-stories/0.1`) work unchanged. Pack stories are `kids-stories/0.2`; `validate_story.py` accepts both now and the app (task 1958) must. No bundled story file needs editing.
-- **Kit:** the kit (`kit/kit.json`) is bundled, so a story that needs a new setting, prop or friend must not reach an app without it. A kit item added after the first kit names the first app version that has it (`"since": "0.2.0"` for kit 0.2), and `tools/build_pack.py` puts the newest one a story uses into that story's `min_app_version`. Adding a setting to an existing prop has no `since` of its own: such a story needs an app that has the setting, which does.
+- **Kit:** the kit (`kit/kit.json`) is bundled, so a story that needs a new setting, prop or friend must not reach an app without it. A kit item added after the first kit names the first app version that has it (`"since": "1.0.1"` for kit 0.2: the store builds 0.2.0 and 1.0.0 were made before it; check the kit inside the released build, not its version number), and `tools/build_pack.py` puts the newest one a story uses into that story's `min_app_version`. Adding a setting to an existing prop has no `since` of its own: such a story needs an app that has the setting, which does.
 - **Unknown fields:** ignored in the index and narration files, rejected in stories.
 
 ## 10. Checking

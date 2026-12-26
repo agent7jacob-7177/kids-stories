@@ -242,6 +242,7 @@ class Models:
         import torch, torchaudio
         torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "8")))
         self.torch, self.ta = torch, torchaudio
+        self.device = os.environ.get("NARRATE_DEVICE", "cpu")   # the voice model only; the word check stays on the CPU
         self._tts = self._prompt = self._w2v = None
         self.ref_emb = None
 
@@ -255,7 +256,7 @@ class Models:
                 path = snapshot_download(MODEL_ID, local_files_only=True)
             except Exception:
                 path = MODEL_ID
-            self._tts = Qwen3TTSModel.from_pretrained(path, device_map="cpu", dtype=self.torch.float32)
+            self._tts = Qwen3TTSModel.from_pretrained(path, device_map=self.device, dtype=self.torch.float32)
             self._prompt = self._tts.create_voice_clone_prompt(ref_audio=str(REF_FLAC), ref_text=norm(REF_TXT.read_text()))
             print(f"[models] Base model + clone prompt ready in {time.time() - t0:.0f}s", flush=True)
         return self._tts
@@ -270,7 +271,7 @@ class Models:
     def embed(self, x):
         tts = self.tts
         with self.torch.inference_mode():
-            return tts.model.extract_speaker_embedding(audio=np.ascontiguousarray(x, dtype=np.float32), sr=SR).float().flatten()
+            return tts.model.extract_speaker_embedding(audio=np.ascontiguousarray(x, dtype=np.float32), sr=SR).float().cpu().flatten()
 
     def cos(self, x, ref=None):
         if ref is None:

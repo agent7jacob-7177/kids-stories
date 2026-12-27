@@ -113,3 +113,15 @@ iPad Pro 13-inch simulator, commit 9165e92, story pack 4. The app is iPad only o
 After an update the new stories arrive with the next daily check, so up to a day later. Until then the app repeats an old story. This is by design (`docs/PACK_FORMAT.md`, section 4).
 
 Not checked: a real iPad.
+
+## 1.0.1 on Android (2026-12-26, commit 9165e92, bundle 1.0.1 / 10001, task 2772)
+Tablet and phone emulators, with the release bundle turned into APKs.
+
+- **Walk:** ten stories to the end on the tablet, eight of them new, all five new places, three bedtime stories. No crash, no missing picture. Two new stories on the small and on the large phone screen, and the grown-up gate on all three.
+- **Update from 0.2.0, the closed test's version:** on days 13 and 14 the old app shows story 12 again; after the update on day 15 it shows a new story, the older ones are on the shelf and the sound setting is kept.
+- **Offline:** day 15 after the pack was loaded, and a fresh install that never had a network.
+- **Too old for the pack** (a local index whose newer stories need 9.9.9): four different installed stories on four days in a row.
+- **Requests:** 99 to the pack's host, all GET, no query, body or cookie.
+- **Narration:** 7 of 7. **Highlight:** `highlight_check.py` reported a failure on 1.0.1 and on 0.2.0. Its recordings also hold pill-coloured spots outside the sentence: the "Bedtime" tag on Home before the tap, and the glowing mushrooms after the line. Without those readings the worst move is 0.15 s from its word (limit 0.25 s).
+- **In the crash log of the "too old" run:** a process that died at start, in Android's certificate code, each time the test changed the date. The test replaces the system certificates; the app was not running at that moment and went on normally. The runs with the real certificates have an empty crash log.
+- **Not checked:** a real phone or tablet.

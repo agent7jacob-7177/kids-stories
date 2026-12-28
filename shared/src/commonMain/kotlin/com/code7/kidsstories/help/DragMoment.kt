@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,6 +46,7 @@ import com.code7.kidsstories.content.HelpSpec
 import com.code7.kidsstories.content.Pose
 import com.code7.kidsstories.engine.FOOD_ITEMS
 import com.code7.kidsstories.engine.HelpResult
+import com.code7.kidsstories.player.LocalAnimateScene
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.stage.SceneRefs
 import com.code7.kidsstories.stage.TargetRef
@@ -110,6 +112,9 @@ class DragMoment(
     private var dragAnchor by mutableStateOf(Offset.Zero)
     private var springJob: Job? = null
 
+    /** Set by [Overlay] from `LocalAnimateScene`, for the drag and [auto], which run outside composition. */
+    private var animate = true
+
     /**
      * At rest the overlay's copy sits exactly on the scene's (which keeps its ground shadow). Once the item is
      * pressed, moved or given away, only the overlay's copy may show, or a second item stays behind at home.
@@ -125,10 +130,12 @@ class DragMoment(
                 withFrameMillis { polledBounds = scope.refs.bounds(itemRef) }
             }
         }
+        val animating = LocalAnimateScene.current
+        SideEffect { animate = animating }
         val shrinkScale = remember { Animatable(1f) }
         LaunchedEffect(shrinking) {
             if (shrinking) {
-                shrinkScale.animateTo(0f, tween(DragConst.EAT_SHRINK_MS, easing = LinearEasing))
+                if (animating) shrinkScale.animateTo(0f, tween(DragConst.EAT_SHRINK_MS, easing = LinearEasing))
                 itemVisible = false
             }
         }
@@ -247,13 +254,17 @@ class DragMoment(
                         startDrag(scope)
                         val draggedPastSlop = trackDrag(down.id, down.position, startOffset, unitPx, tapSlop)
                         val springBack: (Offset) -> Unit = { from ->
-                            springJob =
-                                coroutines.launch {
-                                    Animatable(from, Offset.VectorConverter).animateTo(
-                                        Offset.Zero,
-                                        tween(DragConst.SPRING_BACK_MS, easing = SpringBackEasing),
-                                    ) { offsetFromHome = value }
-                                }
+                            if (!animate) {
+                                offsetFromHome = Offset.Zero
+                            } else {
+                                springJob =
+                                    coroutines.launch {
+                                        Animatable(from, Offset.VectorConverter).animateTo(
+                                            Offset.Zero,
+                                            tween(DragConst.SPRING_BACK_MS, easing = SpringBackEasing),
+                                        ) { offsetFromHome = value }
+                                    }
+                            }
                         }
                         if (draggedPastSlop) {
                             drop(scope, springBack)
@@ -326,7 +337,8 @@ class DragMoment(
         val mid = Offset((start.x + target.x) / 2f, minOf(start.y, target.y) - DragConst.AUTO_ARC_LIFT)
         try {
             scope.finger.path(listOf(start, mid, target), DragConst.AUTO_DRAG_MS) { point ->
-                if (!finished) {
+                // Reduce motion: the item does not travel; [finish] puts it where it belongs.
+                if (!finished && animate) {
                     dragging = true
                     moveTo(scope.refs, point)
                 }

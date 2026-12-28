@@ -329,6 +329,13 @@ fun allPaths(story: Story): List<String>
   - **Live vs static finger.** Live (`LocalAnimateScene` true): the finger moves in over 600 ms, from 140 right and 160 below when it was hidden, presses 170 ms, releases 140 ms, waits 500 ms, twice, then hides; a choose page gets rings and no finger. Static (`LocalAnimateScene` false, goldens): no taps; the hand is drawn still at `x + w*(low ? .5 : .34)`, `y + (low ? -h*.05 : h*.22)` of the first spot not done, rotated -62 when `y > 520`, and the glow does not pulse. The fingertip (27, 4) of the 64 x 80 hand is the point it is placed at.
   - **Goldens and gaps.** `hints_{tap,count,color,choose,drag_auto}.png`; `docs/design/hints/compare_{tap,color}.png` from `make_compare.py`. Real differences left: the prototype's friend element is about 4% larger than the app's friend bounds, so the ellipse is a little smaller; the prototype's colour pill sits in the 1.04-scaled layer (swatches 85 apart, 7 units lower), so there the still finger is turned -62 and the app's is upright.
 
+### Reduce motion: `LocalAnimateScene`
+`LocalAnimateScene` is no longer only for goldens. It is the app's one reduce-motion switch: `App()` provides `!isReduceMotionEnabled()` at its root and reads it again on each resume. **Every new animation must read it.** No second flag and no copy per screen.
+- With it false nothing bounces, wiggles, slides, scales or flies. A thing appears at its end state, or fades. Friends' moves are dropped, sparks, hearts, z's and the ripple are not shown, a speech bubble stands still for its usual time, the banner only fades, a dropped item is home at once, the auto help's hand stays where it starts, and the shelf arrows jump.
+- Every tap still plays its sound, gives its answer and calls the same callback, and every story can be finished. Never let an animation's end be the only way something happens.
+- Time anything a child has to see or wait for with `delay`, not with an animation: with Android's animator scale at 0 every animation ends on its first frame.
+- Code that runs outside composition takes the value from its composable (`SideEffect`, as `Hints`, `StageFinger` and `DragMoment` do).
+
 ## 10. Friends come alive (1335 LIFE)
 `friends/FriendLife.kt` provides a `FriendLife` state holder and `Modifier.friendLife(id, life)`, which StoryScreen applies through `friendModifier`. It is wired in through `onUnconsumedTap`.
 - A tap plays the friend's sound and a move from `player.js` `MOVES` (hop, bighop, hop2, jump, bob).

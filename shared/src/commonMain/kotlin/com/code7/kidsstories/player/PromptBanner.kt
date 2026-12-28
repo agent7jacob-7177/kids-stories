@@ -80,11 +80,13 @@ fun PromptBanner(
     if (visible <= 0.01f) return
     val colors = bannerColors(shown.mode, bedtime)
     val u = scale.dp
+    // Reduce motion: the banner only fades, at its place.
+    val slide = if (LocalAnimateScene.current) 30f * (1f - visible) else 0f
     Box(Modifier.fillMaxSize()) {
         Row(
             Modifier
                 .align(Alignment.TopCenter)
-                .offset(y = u * (22f - 30f * (1f - visible)))
+                .offset(y = u * (22f - slide))
                 .graphicsLayer { alpha = visible.coerceIn(0f, 1f) }
                 .widthIn(max = u * BannerConst.BANNER_MAX_UNITS)
                 .drawBehind { drawBannerShadow(u.toPx(), bedtime) }

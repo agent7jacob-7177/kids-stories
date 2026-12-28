@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -85,6 +86,9 @@ class StageFinger : HelpFinger {
     private var glideFrom: Offset? by mutableStateOf(null)
     private var moveSeq by mutableIntStateOf(0)
 
+    /** Set by [Draw] from `LocalAnimateScene`, for [path], which runs outside composition. */
+    private var animate = true
+
     /** Puts the hand down, still, at [at] (the static hint for goldens, player.js `SHOT`). */
     fun place(
         at: Offset,
@@ -143,10 +147,13 @@ class StageFinger : HelpFinger {
         for (k in 1..steps) {
             delay(ms / steps)
             val p = pointAlong(points, k / steps.toFloat())
-            glideMs = 0
-            glideFrom = null
-            position = p
-            moveSeq++
+            // Reduce motion: the hand stays at the start; the caller still gets every step.
+            if (animate) {
+                glideMs = 0
+                glideFrom = null
+                position = p
+                moveSeq++
+            }
             onStep(p)
         }
         pressed = false
@@ -158,12 +165,13 @@ class StageFinger : HelpFinger {
     @Composable
     fun Draw() {
         val animate = LocalAnimateScene.current
+        SideEffect { this.animate = animate }
         val alpha by animateFloatAsState(
             if (visible) 1f else 0f,
             if (animate) tween(FingerConst.FADE_MS) else tween(0),
         )
         val press by animateFloatAsState(
-            if (pressed) 1f else 0f,
+            if (pressed && animate) 1f else 0f,
             if (animate) tween(FingerConst.PRESS_VISUAL_MS) else tween(0),
         )
         val glide = remember { Animatable(position, Offset.VectorConverter) }

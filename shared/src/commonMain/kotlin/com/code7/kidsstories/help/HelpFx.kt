@@ -34,8 +34,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.code7.kidsstories.card.fredokaFontFamily
+import com.code7.kidsstories.player.LocalAnimateScene
 import com.code7.kidsstories.stage.SceneRefs
 import com.code7.kidsstories.stage.TargetRef
+import kotlinx.coroutines.delay
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -407,7 +409,14 @@ class HelpFx {
 
     @Composable
     private fun MoveRunner(m: MoveReq) {
-        LaunchedEffect(m.id) {
+        val animate = LocalAnimateScene.current
+        LaunchedEffect(m.id, animate) {
+            if (!animate) {
+                // Reduce motion: no pose is written, the move is simply over.
+                moves.remove(m)
+                poses.remove(m.friend)
+                return@LaunchedEffect
+            }
             val (duration, keys) = MOVES.getValue(m.name)
             val t = Animatable(0f)
             try {
@@ -432,9 +441,13 @@ private fun FxView(
     unit: Dp,
     onDone: () -> Unit,
 ) {
+    if (!LocalAnimateScene.current) {
+        StillFxView(item, unit, onDone)
+        return
+    }
     val t = remember { Animatable(0f) }
     LaunchedEffect(item.id) {
-        val ms = if (item.kind == FxKind.RIPPLE) 500 else 1400
+        val ms = if (item.kind == FxKind.RIPPLE) FxTiming.RIPPLE_MS else FxTiming.ITEM_MS
         t.animateTo(1f, tween(ms, delayMillis = item.delayMs, easing = LinearEasing))
         onDone()
     }
@@ -471,12 +484,40 @@ private fun FxView(
     }
 }
 
+private object FxTiming {
+    const val RIPPLE_MS = 500
+    const val ITEM_MS = 1400
+
+    /** Where in `@keyframes bubble` a bubble is read: popped in, not yet faded. A still bubble stands there. */
+    const val BUBBLE_READ = .25f
+}
+
+/**
+ * Reduce motion: a bubble carries text, so it stands still for as long as it would have shown; sparks, hearts, z's
+ * and the ripple are not shown. Timed with `delay`, not an animation: with the system's animator scale at 0 an
+ * animation ends on its first frame.
+ */
+@Composable
+private fun StillFxView(
+    item: FxItem,
+    unit: Dp,
+    onDone: () -> Unit,
+) {
+    val bubble = item.kind == FxKind.BUBBLE
+    LaunchedEffect(item.id) {
+        if (bubble) delay((item.delayMs + FxTiming.ITEM_MS).toLong())
+        onDone()
+    }
+    if (bubble) Bubble(item, FxTiming.BUBBLE_READ, unit, scaled = false)
+}
+
 /** player.css `@keyframes bubble`, text outlined in brown as the CSS text-shadow does. */
 @Composable
 private fun Bubble(
     item: FxItem,
     p: Float,
     unit: Dp,
+    scaled: Boolean = true,
 ) {
     val size = if (item.big) 62f else 40f
     val (rise, scale, alpha) =
@@ -492,8 +533,10 @@ private fun Bubble(
             .offset(unit * item.x - unit * 300f, unit * (item.y + size * rise) - unit * size)
             .graphicsLayer {
                 this.alpha = alpha
-                scaleX = scale
-                scaleY = scale
+                if (scaled) {
+                    scaleX = scale
+                    scaleY = scale
+                }
             },
     ) {
         val base =

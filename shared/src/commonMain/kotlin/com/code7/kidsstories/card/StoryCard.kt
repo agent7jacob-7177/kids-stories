@@ -65,6 +65,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import com.code7.kidsstories.narration.wordIndexAt
 import com.code7.kidsstories.narration.wordRanges
+import com.code7.kidsstories.player.LocalAnimateScene
 import com.code7.kidsstories.stage.StageSizing
 import kotlinx.coroutines.launch
 import kotlin.math.pow
@@ -255,6 +256,7 @@ private fun CardText(
     val bounce = remember { Animatable(0f) }
     var tapped by remember { mutableStateOf(-1) }
     val scope = rememberCoroutineScope()
+    val animate = LocalAnimateScene.current
     val style =
         TextStyle(
             fontFamily = andikaFontFamily(),
@@ -277,7 +279,7 @@ private fun CardText(
                         drawWordPill(result, ranges[highlightedWord], colors.highlight, fontSize.toPx(), unit, 1f)
                     }
                     if (tapped in ranges.indices && bounce.value > 0f) {
-                        val pop = 1f + 0.12f * bounce.value
+                        val pop = if (animate) 1f + 0.12f * bounce.value else 1f
                         val alpha = if (tapped == highlightedWord) 1f else 0.75f * bounce.value
                         drawWordPill(
                             result,
@@ -365,15 +367,21 @@ private fun CardButton(
     val scope = rememberCoroutineScope()
     val press = remember { Animatable(1f) }
     val pop = remember { Animatable(if (visible) 1f else 0f) }
-    LaunchedEffect(visible) {
-        // transition: transform .35s cubic-bezier(.3,1.6,.5,1)
-        pop.animateTo(if (visible) 1f else 0f, tween(350, easing = CubicBezierEasing(0.3f, 1.6f, 0.5f, 1f)))
+    val animate = LocalAnimateScene.current
+    LaunchedEffect(visible, animate) {
+        val target = if (visible) 1f else 0f
+        if (animate) {
+            // transition: transform .35s cubic-bezier(.3,1.6,.5,1)
+            pop.animateTo(target, tween(350, easing = CubicBezierEasing(0.3f, 1.6f, 0.5f, 1f)))
+        } else {
+            pop.snapTo(target)
+        }
     }
     val nudgePhase = remember { Animatable(0f) }
     if (nudge) {
-        LaunchedEffect(visible) {
+        LaunchedEffect(visible, animate) {
             nudgePhase.snapTo(0f)
-            if (visible) {
+            if (visible && animate) {
                 // animation: nudge 1.5s ease-in-out .5s infinite: scale 1 -> 1.06 and 6 px right, and back.
                 kotlinx.coroutines.delay(500)
                 nudgePhase.animateTo(
@@ -393,9 +401,10 @@ private fun CardButton(
     }
     val clickable =
         if (visible) {
-            Modifier.pointerInput(onClick) {
+            Modifier.pointerInput(onClick, animate) {
                 detectTapGestures(
                     onPress = {
+                        if (!animate) return@detectTapGestures
                         scope.launch { press.animateTo(0.88f, tween(70)) }
                         tryAwaitRelease()
                         scope.launch {

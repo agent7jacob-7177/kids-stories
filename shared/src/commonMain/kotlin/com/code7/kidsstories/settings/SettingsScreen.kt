@@ -3,6 +3,7 @@
 package com.code7.kidsstories.settings
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -49,6 +50,7 @@ import com.code7.kidsstories.card.fredokaFontFamily
 import com.code7.kidsstories.home.bounceTap
 import com.code7.kidsstories.nav.BackButton
 import com.code7.kidsstories.pack.rememberPackFilePicker
+import com.code7.kidsstories.player.LocalAnimateScene
 import com.code7.kidsstories.sound.NoSounds
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.sound.Sounds
@@ -134,15 +136,8 @@ private fun NameField(
     val fredoka = fredokaFontFamily()
     // What is typed, which may end in a space; what is saved is the cleaned name.
     var typed by remember { mutableStateOf(settings.childName.takeUnless { it == ChildNameRules.FALLBACK }.orEmpty()) }
-    val bounce = remember { Animatable(1f) }
     var focused by remember { mutableStateOf(false) }
-    LaunchedEffect(focused) {
-        if (focused) {
-            sounds.play(Sfx.POP)
-            bounce.animateTo(1.06f, tween(90))
-            bounce.animateTo(1f, spring(Spring.DampingRatioMediumBouncy))
-        }
-    }
+    val bounce = rememberFocusBounce(focused, sounds)
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text("Child's name", fontFamily = fredoka, fontSize = 24.sp, color = Ink, fontWeight = FontWeight.Bold)
         Box(
@@ -190,6 +185,25 @@ private fun NameField(
             )
         }
     }
+}
+
+/** The name field's scale: a pop and a small bounce when it takes focus; with reduce motion only the pop. */
+@Composable
+private fun rememberFocusBounce(
+    focused: Boolean,
+    sounds: Sounds,
+): Animatable<Float, AnimationVector1D> {
+    val animate = LocalAnimateScene.current
+    val bounce = remember { Animatable(1f) }
+    LaunchedEffect(focused) {
+        if (focused) {
+            sounds.play(Sfx.POP)
+            if (!animate) return@LaunchedEffect
+            bounce.animateTo(1.06f, tween(90))
+            bounce.animateTo(1f, spring(Spring.DampingRatioMediumBouncy))
+        }
+    }
+    return bounce
 }
 
 @Composable

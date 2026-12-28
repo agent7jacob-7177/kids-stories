@@ -270,9 +270,12 @@ private fun SwatchDot(
     pressed: Boolean,
     onSemanticClick: () -> Unit,
 ) {
+    val animate = LocalAnimateScene.current
     val scale = remember { Animatable(1f) }
-    LaunchedEffect(pressed) {
-        if (pressed) {
+    LaunchedEffect(pressed, animate) {
+        if (!animate) {
+            scale.snapTo(1f)
+        } else if (pressed) {
             scale.animateTo(0.88f, tween(70))
         } else {
             scale.animateTo(1f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMedium))

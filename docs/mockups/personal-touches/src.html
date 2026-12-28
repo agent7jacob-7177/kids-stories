@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giggle Hollow: voices and drawings (mockups for approval)</title>
+<style>
+@font-face{font-family:Andika;src:url(@ANDIKA@) format("woff2")}
+@font-face{font-family:Andika;font-weight:700;src:url(@ANDIKA_BOLD@) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:300 700;src:url(@FREDOKA@) format("woff2")}
+:root{--cream:#FFF6E6;--paper:#FFF5DF;--edge:#E6D5B8;--ink:#3B2F2F;--muted:#6B5B5B;--orange:#E8590C;--green:#6BCB77;--blue:#4D96FF;--red:#C92A3A;--soft:#FFE9C9;--warn:#FFE3D3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9cdb8;color:var(--ink);font-family:Fredoka,sans-serif;padding:20px}
+.intro{max-width:1180px;margin:0 auto 24px;font-size:18px;line-height:1.5}
+.intro h1{color:var(--orange);font-size:32px}
+.bar{position:sticky;top:0;z-index:20;background:#d9cdb8;padding:8px 0;max-width:1180px;margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap}
+.bar button{font:700 18px Fredoka;border:0;border-radius:40px;padding:10px 20px;background:var(--cream);color:var(--ink);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--orange);color:#fff}
+.step{max-width:1180px;margin:0 auto 36px}
+.step h2{font-size:22px}.step p{color:#4d3f3f;font-size:16px;margin:2px 0 8px;line-height:1.4}
+.pair{display:flex;flex-direction:column;gap:12px}
+.frame{width:100%;overflow:hidden;position:relative;border:8px solid #2b2424;border-radius:26px;background:var(--cream)}
+.frame.tablet{aspect-ratio:1180/820}.frame.phone{aspect-ratio:640/360;max-width:656px}
+.cap{font-size:13px;color:#5a4c4c;margin-bottom:4px}
+.screen{position:absolute;left:0;top:0;transform-origin:0 0;width:1180px;height:820px;display:flex;flex-direction:column;background:var(--cream);
+  --h1:44px;--t:24px;--s:18px;--btn:96px;--bf:30px;--pad:32px;--gap:20px}
+.phone .screen{width:640px;height:360px;--h1:22px;--t:15px;--s:12px;--btn:52px;--bf:18px;--pad:12px;--gap:8px}
+.top{display:flex;align-items:center;gap:var(--gap);padding:var(--pad) var(--pad) 0}
+.back{width:var(--btn);height:var(--btn);border-radius:50%;background:#fff;border:3px solid var(--edge);display:grid;place-items:center;font-size:calc(var(--bf)*1.3);flex:none}
+h3{font-size:var(--h1);color:var(--orange);font-weight:700;line-height:1.1}
+.body{flex:1;min-height:0;display:flex;gap:var(--gap);padding:var(--gap) var(--pad);align-items:stretch}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--gap);justify-content:center}
+.foot{display:flex;gap:var(--gap);padding:0 var(--pad) var(--pad);justify-content:center}
+.btn{min-height:var(--btn);border-radius:100px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 calc(var(--pad)*1.2);font-weight:700;font-size:var(--bf);background:#fff;border:3px solid var(--edge);white-space:nowrap}
+.btn.go{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.rec{background:var(--red);border-color:var(--red);color:#fff}
+.btn.grow{flex:1}
+.card{background:#fff;border-radius:28px;padding:var(--gap) var(--pad);font-size:var(--t);line-height:1.35}
+.phone .card{border-radius:16px}
+.card b{font-weight:700}
+.note{font-size:var(--s);color:var(--muted);line-height:1.35}
+.row{display:flex;align-items:center;gap:var(--gap);background:#fff;border-radius:28px;padding:0 var(--pad);min-height:var(--btn);font-size:var(--bf);font-weight:700}
+.phone .row{border-radius:16px;min-height:48px}
+.row .sub{display:block;font-weight:400;font-size:var(--s);color:var(--muted)}
+.row .grow{flex:1;min-width:0}
+.pill{background:var(--soft);border-radius:50px;padding:.3em .8em;font-size:var(--s);font-weight:700;white-space:nowrap}
+.pill.del{background:var(--warn);color:#9b1c2b}
+.art{display:grid;place-items:center;min-height:0;position:relative}
+.friend{display:block}.friend svg{width:100%;height:100%;overflow:visible}
+.friend .eh,.friend .es,.friend .brow,.friend .wmouth{display:none}
+.story{font-family:Andika,sans-serif;font-size:calc(var(--t)*1.35);line-height:1.45;background:var(--paper);border:4px solid #E7D3AE;border-radius:28px;padding:var(--gap) var(--pad);text-align:center}
+.recbar{background:var(--red);color:#fff;display:flex;align-items:center;gap:var(--gap);padding:var(--gap) var(--pad);font-size:var(--h1);font-weight:700}
+.dot{width:.7em;height:.7em;border-radius:50%;background:#fff;animation:p 1s infinite alternate;flex:none}
+@keyframes p{to{opacity:.2}}
+.meter{display:flex;gap:6px;align-items:center;height:1.4em;margin-left:auto}
+.meter i{width:.18em;background:#fff;border-radius:9px}
+.time{font-variant-numeric:tabular-nums}
+.over{position:absolute;inset:0;background:#2b2424aa;display:grid;place-items:center;z-index:3}
+.dialog{background:var(--cream);border-radius:28px;padding:var(--pad);width:min(640px,90%);display:flex;flex-direction:column;gap:var(--gap);font-size:var(--t)}
+.dialog .foot{padding:0}
+.sys{background:#F2F2F7;border-radius:20px;width:min(420px,75%);text-align:center;font-family:system-ui,sans-serif;font-size:var(--s);overflow:hidden;color:#111}
+.sys div{padding:var(--gap) var(--pad)}.sys strong{display:block;font-size:var(--t);margin-bottom:6px}
+.sys .b{display:flex;padding:0;border-top:1px solid #ccc}.sys .b span{flex:1;padding:var(--gap);color:#0a64d8;border-left:1px solid #ccc}
+.table{background:#fff8}
+.paper{background:#fdfdf8;box-shadow:0 8px 22px #0004;border-radius:6px;transform:rotate(-2deg)}
+.camera{flex:1;position:relative;background:#7b6650;display:grid;place-items:center;min-height:0}
+.guide{position:absolute;inset:6% 18%;border:5px dashed #fff;border-radius:24px}
+.checker{background:repeating-conic-gradient(#e9e0cf 0 25%,#fff 0 50%) 0/40px 40px;border-radius:28px}
+.slider{height:14px;border-radius:9px;background:var(--edge);position:relative}.slider:after{content:"";position:absolute;left:55%;top:50%;width:var(--bf);height:var(--bf);margin:calc(var(--bf)/-2);border-radius:50%;background:var(--orange)}
+.scroll{overflow:hidden;justify-content:flex-start}
+</style>
+</head>
+<body>
+<div class="intro">
+<h1>Voices and drawings: the grown-up screens</h1>
+<p>Pictures for approval (#1976). Nothing here is built. Rules behind them: <code>docs/PERSONAL_TOUCHES.md</code>. Each screen is shown on a tablet (1180 × 820) and on a small phone held sideways (640 × 360). Lists longer than the screen scroll. The drawing of a cat is made up for this page. System prompts are sketches: Apple and Google draw the real ones.</p>
+<p><b>To decide:</b> (1) where the recorded name is heard: the public stories never say a name, so these pictures assume it also plays when the home screen opens and after a story; (2) recordings are left out of backups, so a lost tablet loses them.</p>
+</div>
+<div class="bar"><button data-v="both" aria-pressed="true">Tablet and phone</button><button data-v="tablet" aria-pressed="false">Tablet</button><button data-v="phone" aria-pressed="false">Phone</button></div>
+<main></main>
+<script>
+/*@ART@*/
+</script>
+<script>
+document.body.insertAdjacentHTML('afterbegin', ART.DEFS);
+const friend = (id, size) => `<span class="friend" style="width:${size}px;height:${size}px">${ART.friendSVG(id)}</span>`;
+const F = (id, t) => d => friend(id, d ? Math.round(t * .42) : t);
+const hdr = (title, right = '') => `<div class="top"><div class="back">‹</div><h3>${title}</h3><div style="margin-left:auto">${right}</div></div>`;
+const btn = (t, c = '') => `<div class="btn ${c}">${t}</div>`;
+const meter = `<span class="meter">${[30,60,90,55,100,70,40,80,50,25].map(h=>`<i style="height:${h}%"></i>`).join('')}</span>`;
+const recbar = (time, what) => `<div class="recbar"><span class="dot"></span>Recording<span class="time">${time}</span>${meter}</div>`;
+const scenery = `<svg viewBox="0 0 1180 820" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%">${ART.backdrop(ART.SETTINGS.pond,'far','day')}${ART.backdrop(ART.SETTINGS.pond,'mid','day')}</svg>`;
+// A made-up crayon cat: no real child's drawing and no child.
+const cat = (w, paper = true) => `<svg viewBox="0 0 300 260" width="${w}" ${paper ? 'class="paper"' : ''} fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+<path d="M90 120 L80 50 L125 85 Q150 76 175 85 L220 50 L210 120 Q214 170 150 172 Q86 170 90 120Z" fill="#F4A261" stroke="#9B4F14"/>
+<path d="M115 170 Q90 235 120 236 L190 236 Q215 232 188 170" fill="#F4A261" stroke="#9B4F14"/><path d="M200 220 q60 4 52 -60" stroke="#9B4F14"/>
+<path d="M122 117h2M176 117h2" stroke="#2b2424" stroke-width="14"/><path d="M140 138 q10 12 20 0" stroke="#E63946"/><path d="M110 140 L60 132 M112 150 L66 162 M190 140 L240 132 M188 150 L234 162" stroke="#4D96FF" stroke-width="4"/></svg>`;
+const sys = (title, text, a, b) => `<div class="over"><div class="sys"><div><strong>${title}</strong>${text}</div><div class="b"><span>${a}</span><span>${b}</span></div></div></div>`;
+const row = (title, sub, pills, lead = '') => `<div class="row">${lead}<span class="grow">${title}<span class="sub">${sub}</span></span>${pills}</div>`;
+const pill = (t, c = '') => `<span class="pill ${c}">${t}</span>`;
+const dialog = (title, text, a, b, kind = 'rec') => `<div class="over"><div class="dialog"><h3>${title}</h3><div>${text}</div><div class="foot">${btn(a,'grow')}${btn(b,'grow '+kind)}</div></div></div>`;
+const sz = (p, t, ph) => p ? ph : t;
+
+const list = p => hdr('What is stored', pill('1.9 MB in all')) + `<div class="body"><div class="col scroll">
+${row('The name','Recorded 28 Dec · 3 s · 40 KB', pill('▶ Play') + pill('Delete','del'), friend('bo', sz(p,70,36)))}
+${row('Pip and the Big Pond','4 of 11 pages · 1.1 MB', pill('Open ›') + pill('Delete','del'), friend('pip', sz(p,70,36)))}
+${row('Fern’s ribbit','Your own sound · 4 s · 50 KB', pill('▶ Play') + pill('Delete','del'), friend('fern', sz(p,70,36)))}
+${row('The orange cat','Drawing · 0.7 MB', pill('View') + pill('Delete','del'), cat(sz(p,80,40)))}
+</div></div><div class="foot">${btn('Delete everything','grow')}${btn('Turn off and delete everything','grow')}</div>`;
+
+const S = [
+['1. Grown-ups settings','After the gate (hold 3 seconds, then a multiplication). One new row.', p => hdr('Grown-ups') + `<div class="body"><div class="col">
+<div class="row"><span class="grow">Sound</span>${pill('On')}</div><div class="row"><span class="grow">Download stories</span>${pill('On')}</div>
+<div class="row" style="border:4px solid var(--orange)">${friend('pip', sz(p,80,40))}<span class="grow">Voices and drawings<span class="sub">Your voice and your child’s drawings in the stories</span></span>›</div>
+<div class="row"><span class="grow">About</span>›</div></div></div>`],
+
+['2. Consent, the first time','Nothing is on until “Yes, turn it on”. No system prompt yet.', p => hdr('Before you turn this on') + `<div class="body"><div class="col card" style="gap:var(--gap)">
+<div><b>What it does.</b> You can record your child’s name, story pages and animal sounds, and take a picture of a drawing.</div>
+<div><b>When it listens or looks.</b> Only after you press Record or Take a picture. A sign shows the whole time.</div>
+<div><b>Where it stays.</b> Only on this device. Never uploaded, and left out of backups, so it won’t move to a new device.</div>
+<div><b>Deleting.</b> One at a time or all at once, here.</div></div>${p ? '' : `<div class="art" style="width:230px">${friend('olive',220)}</div>`}</div>
+<div class="foot">${btn('Not now','grow')}${btn('Yes, turn it on','grow go')}</div>`],
+
+['3. Voices and drawings','The hub. Every later screen starts here.', p => hdr('Voices and drawings') + `<div class="body"><div class="col">
+${row('Say the name','Record it once', '›', friend('bo', sz(p,80,38)))}
+${row('Read a story in your voice','Page by page', '›', friend('pip', sz(p,80,38)))}
+${row('Your own animal sounds','Ribbit, hoot, quack', '›', friend('fern', sz(p,80,38)))}
+${row('Bring a drawing to life','Take a picture and cut it out', '›', cat(sz(p,80,38)))}
+${row('What is stored','1.9 MB · listen, look, delete', '›')}</div></div>`],
+
+['4. Record the name: ready','The microphone is off.', p => hdr('Say the name') + `<div class="body"><div class="art col">${friend('bo', sz(p,330,130))}</div><div class="col"><div class="card">Say your child’s name the way you say it at home. Up to 5 seconds.</div><div class="note">The microphone is off until you press Record.</div>${btn('● Record','rec')}</div></div>`],
+
+['5. The system asks for the microphone','At the first press of Record only. iPad shows our text; Android shows its own words.', p => hdr('Say the name') + `<div class="body"><div class="art col">${friend('bo', sz(p,330,130))}</div><div class="col"><div class="card">Say your child’s name the way you say it at home.</div></div></div>` + sys('“Giggle Hollow” Would Like to Access the Microphone','Giggle Hollow uses the microphone only while a grown-up records a name, a story page or an animal sound. Recordings stay on this iPad.','Don’t Allow','Allow')],
+
+['6. If the grown-up says no','No second prompt, nothing else is blocked. The camera has the same screen with “camera”.', p => hdr('The microphone is off') + `<div class="body"><div class="art col">${friend('hazel', sz(p,300,120))}</div><div class="col"><div class="card">To record, allow the microphone for Giggle Hollow in your device’s Settings. Stories work as before.</div>${btn('Open Settings','go')}${btn('Not now')}</div></div>`],
+
+['7. Recording now','Red bar, pulsing dot, timer, level meter, big Stop. Leaving the app stops and drops the take.', p => recbar('0:02 / 0:05') + `<div class="body"><div class="art col">${friend('bo', sz(p,330,130))}</div><div class="col"><div class="card">Say the name now.</div>${btn('■ Stop','rec')}</div></div>`],
+
+['8. Keep the name?','Stored only on Save. Back or Record again deletes the take.', p => hdr('Listen first') + `<div class="body"><div class="art col">${friend('bo', sz(p,330,130))}</div><div class="col">${btn('▶ Play')}${btn('Record again')}${btn('Save','go')}<div class="note">Plays when the home screen opens and after a story. Family stories say it on their pages too.</div></div></div>`],
+
+['9. Choose a story','Pages you have recorded replace the narrator. The rest stay as they are.', p => hdr('Read a story') + `<div class="body"><div class="col scroll">
+${row('Pip and the Big Pond','4 of 11 pages in your voice','›', friend('pip', sz(p,100,44)))}
+${row('Goodnight, Bo','Narrator reads it','›', friend('bo', sz(p,100,44)))}</div></div>`],
+
+['10. Record a page: ready','The words of the page, large. The narrator can be heard first.', p => hdr('Page 2 of 11', pill('Pip and the Big Pond')) + `<div class="body"><div class="col"><div class="story">Pip takes a tiny step. Wibble, wobble! The water is so wide.</div></div>${p ? '' : `<div class="art" style="width:280px">${friend('pip',260)}</div>`}</div><div class="foot">${btn('‹ Page')}${btn('▶ Narrator')}${btn('● Record','rec grow')}${btn('Page ›')}</div>`],
+
+['11. Recording a page','Up to 60 seconds.', p => recbar('0:07 / 1:00') + `<div class="body"><div class="col"><div class="story">Pip takes a tiny step. Wibble, wobble! The water is so wide.</div></div></div><div class="foot">${btn('■ Stop','rec grow')}</div>`],
+
+['12. Keep the page?','Save moves to the next page.', p => hdr('Page 2 of 11') + `<div class="body"><div class="col"><div class="story">Pip takes a tiny step. Wibble, wobble! The water is so wide.</div></div></div><div class="foot">${btn('▶ Play')}${btn('Record again')}${btn('Save and next','go grow')}</div>`],
+
+['13. Your own animal sound','Pick a friend. Recording it shows the same red bar, up to 10 seconds.', p => hdr('Animal sounds') + `<div class="body"><div class="col scroll">
+${row('Fern the frog','Your sound · 4 s', pill('▶ Play') + pill('Record again'), friend('fern', sz(p,100,44)))}
+${row('Olive the owl','The app’s sound', pill('● Record'), friend('olive', sz(p,100,44)))}
+${row('Pip the duckling','The app’s sound', pill('● Record'), friend('pip', sz(p,100,44)))}</div></div>`],
+
+['14. Take a picture: the system asks','At the first press of Take a picture only.', p => hdr('A drawing') + `<div class="body"><div class="art col">${cat(sz(p,360,150))}</div><div class="col"><div class="card">Put the drawing flat on a plain table, in good light. Keep faces out of the picture.</div>${btn('Take a picture','go')}</div></div>` + sys('“Giggle Hollow” Would Like to Access the Camera','Giggle Hollow uses the camera only while a grown-up takes a picture of a drawing. The drawing is cut out and kept on this iPad. The photo itself is not saved.','Don’t Allow','Allow')],
+
+['15. Camera on','The live picture, a red “Camera is on” bar, a frame for the paper. Back turns the camera off.', p => `<div class="recbar"><span class="dot"></span>Camera is on</div><div class="camera">${cat(sz(p,480,190))}<div class="guide"></div></div><div class="foot" style="padding-top:var(--gap)">${btn('‹ Back')}${btn('◉ Take picture','go grow')}</div>`],
+
+['16. Cut out','Done on the device. The camera is off. Only the cut-out is saved; the photo is dropped.', p => hdr('Cut out') + `<div class="body"><div class="art col checker">${cat(sz(p,480,190), false)}</div><div class="col"><div class="card">Is all of it there? Slide to keep more or less.<div class="slider" style="margin:var(--gap) 0"></div></div>${btn('Take again')}${btn('Keep it','go')}</div></div>`],
+
+['17. Name it and give it a sound','Then it hops and wiggles in the stories (#1980).', p => hdr('Your new friend') + `<div class="body"><div class="art col" style="overflow:hidden;border-radius:28px">${scenery}<div style="position:relative;margin-top:auto">${cat(sz(p,300,130), false)}</div></div><div class="col"><div class="row">The orange cat ✎</div><div class="card">Its sound</div>${btn('● Record a sound','rec')}${btn('Use a hop sound')}${btn('Done','go')}</div></div>`],
+
+['18. What is stored','Every item, with date and size, and its own Delete.', list],
+
+['19. Delete one','Names the item; cannot be undone.', p => list(p) + dialog('Delete “The orange cat”?','The drawing is removed from this device. There is no copy anywhere, so this can’t be undone.','Keep it','Delete')],
+
+['20. Delete everything','Consent stays; the next recording needs no new yes.', p => list(p) + dialog('Delete everything?','The name, 4 pages, 1 sound and 1 drawing are removed. There is no copy anywhere, so this can’t be undone.','Keep them','Delete all')],
+
+['21. Turn off and delete everything','Withdraws consent. The consent page (2) shows again next time.', p => list(p) + dialog('Turn off and delete?','Everything is removed and voices and drawings are switched off. This can’t be undone. You can also remove the microphone and camera permission in your device’s Settings.','Keep them','Turn off')],
+
+['22. Nothing stored','', p => hdr('What is stored') + `<div class="body"><div class="art col">${friend('tully', sz(p,300,140))}<div class="card">Nothing yet. What you record or draw shows up here.</div></div></div>`],
+];
+
+const main = document.querySelector('main');
+for (const [title, note, draw] of S) {
+  const frame = (k, label) => `<div class="v-${k}"><div class="cap">${label}</div><div class="frame ${k}"><div class="screen">${draw(k === 'phone')}</div></div></div>`;
+  main.insertAdjacentHTML('beforeend', `<section class="step"><h2>${title}</h2><p>${note}</p><div class="pair">${frame('tablet','Tablet')}${frame('phone','Phone')}</div></section>`);
+}
+const fit = () => document.querySelectorAll('.frame').forEach(f => { const s = f.firstElementChild; if (f.clientWidth) s.style.transform = `scale(${f.clientWidth / s.offsetWidth})`; });
+document.querySelectorAll('.bar button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.bar button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  for (const k of ['tablet','phone']) document.querySelectorAll('.v-' + k).forEach(e => e.style.display = b.dataset.v === 'both' || b.dataset.v === k ? '' : 'none');
+  fit();
+});
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

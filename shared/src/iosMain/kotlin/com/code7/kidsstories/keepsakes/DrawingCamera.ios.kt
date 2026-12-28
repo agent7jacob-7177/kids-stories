@@ -164,7 +164,11 @@ private class LiveCamera {
 
     private fun take(done: (Picture?) -> Unit) {
         if (closed) return
-        output.connectionWithMediaType(AVMediaTypeVideo)?.let { turnUpright(it, view) }
+        // Without a running camera (a call, or another app beside this one, has it) the capture ends the app with an
+        // Objective-C exception, which Kotlin cannot catch.
+        val connection = output.connectionWithMediaType(AVMediaTypeVideo)?.takeIf { it.active && it.enabled }
+        if (!session.running || connection == null) return done(null)
+        turnUpright(connection, view)
         val settings = AVCapturePhotoSettings.photoSettings()
         settings.flashMode = AVCaptureFlashModeOff
         receiver = PhotoReceiver(done).also { output.capturePhotoWithSettings(settings, it) }

@@ -73,6 +73,8 @@ fun SettingsScreen(
     onAbout: () -> Unit = {},
     downloads: StoryDownloads? = null,
     family: FamilyPacks? = null,
+    /** Opens "Voices and drawings"; null hides the row. */
+    onVoices: (() -> Unit)? = null,
     /** False hides the child's name: the app passes false until a family story, which may say it, is installed. */
     showName: Boolean = true,
     /** The system file picker; a test passes a stand-in. */
@@ -92,6 +94,8 @@ fun SettingsScreen(
             SoundSwitch(settings, sounds)
             if (downloads != null) DownloadsSection(settings, downloads, sounds)
             if (family != null) FamilySection(family, sounds, rememberPicker)
+
+            if (onVoices != null) ActionRow("Voices and drawings", "voices-button", sounds, onClick = onVoices)
 
             // About button
             Box(

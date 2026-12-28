@@ -20,6 +20,8 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Giggle Hollow uses the microphone only while a grown-up records a name, a story page or an animal sound. Recordings stay on this iPad.</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>

@@ -7,6 +7,9 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 
+/** The screens inside "Voices and drawings". */
+enum class VoicesPage { HUB, NAME, STORED }
+
 /** Where the app is. Each is one full screen. */
 sealed interface Destination {
     data object Home : Destination
@@ -27,6 +30,11 @@ sealed interface Destination {
     data object Settings : Destination
 
     data object About : Destination
+
+    /** "Voices and drawings" (task 1977), reached from the settings. */
+    data class Voices(
+        val page: VoicesPage = VoicesPage.HUB,
+    ) : Destination
 
     /** One licence text, by the file's name in `files/licenses/` without ".txt". */
     data class Licence(
@@ -79,6 +87,10 @@ class AppNav(
         current = Destination.Licence(file)
     }
 
+    fun openVoices(page: VoicesPage = VoicesPage.HUB) {
+        current = Destination.Voices(page)
+    }
+
     fun home() {
         current = Destination.Home
     }
@@ -89,6 +101,7 @@ class AppNav(
             Destination.Home -> return false
             is Destination.Licence -> current = Destination.About
             Destination.About -> current = Destination.Settings
+            is Destination.Voices -> current = voicesParent((current as Destination.Voices).page)
             else -> home()
         }
         return true
@@ -112,19 +125,45 @@ class AppNav(
                 Destination.FriendsBook -> "friends"
                 Destination.Settings -> "settings"
                 Destination.About -> "about"
+                is Destination.Voices -> "voices$SEP${d.page.name}"
                 is Destination.Licence -> "licence$SEP${d.file}"
             }
 
+        @Suppress("CyclomaticComplexMethod")
         internal fun decode(s: String): Destination {
             val parts = s.split(SEP)
             return when (parts[0]) {
-                "story" -> parts.getOrNull(1)?.let { Destination.Story(it) } ?: Destination.Home
-                "end" -> parts.getOrNull(1)?.let { Destination.End(it, parts.getOrElse(2) { "" }) } ?: Destination.Home
-                "friends" -> Destination.FriendsBook
-                "settings" -> Destination.Settings
-                "about" -> Destination.About
-                "licence" -> parts.getOrNull(1)?.let { Destination.Licence(it) } ?: Destination.About
-                else -> Destination.Home
+                "story" -> {
+                    parts.getOrNull(1)?.let { Destination.Story(it) } ?: Destination.Home
+                }
+
+                "end" -> {
+                    parts.getOrNull(1)?.let { Destination.End(it, parts.getOrElse(2) { "" }) } ?: Destination.Home
+                }
+
+                "friends" -> {
+                    Destination.FriendsBook
+                }
+
+                "settings" -> {
+                    Destination.Settings
+                }
+
+                "about" -> {
+                    Destination.About
+                }
+
+                "voices" -> {
+                    decodeVoices(parts.getOrNull(1))
+                }
+
+                "licence" -> {
+                    parts.getOrNull(1)?.let { Destination.Licence(it) } ?: Destination.About
+                }
+
+                else -> {
+                    Destination.Home
+                }
             }
         }
     }
@@ -133,3 +172,9 @@ class AppNav(
 /** The app's navigation state, kept across rotation and recomposition. */
 @Composable
 fun rememberAppNav(): AppNav = rememberSaveable(saver = AppNav.Saver) { AppNav() }
+
+private fun voicesParent(page: VoicesPage): Destination =
+    if (page == VoicesPage.HUB) Destination.Settings else Destination.Voices()
+
+private fun decodeVoices(page: String?): Destination =
+    Destination.Voices(VoicesPage.entries.firstOrNull { it.name == page } ?: VoicesPage.HUB)

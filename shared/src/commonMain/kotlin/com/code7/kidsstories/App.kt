@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -30,11 +31,14 @@ import com.code7.kidsstories.home.HomeScreen
 import com.code7.kidsstories.home.Library
 import com.code7.kidsstories.home.planHome
 import com.code7.kidsstories.home.storiesRead
+import com.code7.kidsstories.keepsakes.Keepsakes
+import com.code7.kidsstories.keepsakes.VoicesScreen
 import com.code7.kidsstories.narration.Narrator
 import com.code7.kidsstories.narration.platformNarrator
 import com.code7.kidsstories.nav.AppNav
 import com.code7.kidsstories.nav.Destination
 import com.code7.kidsstories.nav.SystemBack
+import com.code7.kidsstories.nav.VoicesPage
 import com.code7.kidsstories.nav.rememberAppNav
 import com.code7.kidsstories.pack.DailySchedule
 import com.code7.kidsstories.pack.MemoryScheduleStorage
@@ -55,7 +59,13 @@ import com.code7.kidsstories.settings.StoryDownloads
 import com.code7.kidsstories.settings.persistentContainer
 import com.code7.kidsstories.sound.Sounds
 import com.code7.kidsstories.sound.platformSounds
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+
+private object NameDelay {
+    const val HOME_MS = 400L
+    const val END_MS = 1_200L
+}
 
 /** Warm paper background of every screen. */
 internal val PaperColor = Color(0xFFFFF5DF)
@@ -78,6 +88,8 @@ class AppContainer(
     val downloads: StoryDownloads? = packs?.let { s -> packUpdater?.let { PackDownloads(s, it) } },
     /** The family pack added from a file (task 1974); null in tests and previews. */
     val family: FamilyPacks? = null,
+    /** The grown-up's own recordings (task 1977); null in most tests and previews. */
+    val keepsakes: Keepsakes? = null,
     /** The daily schedule (task 1959); the real app shares it with [packUpdater] and [repository]. */
     val schedule: DailySchedule =
         DailySchedule(
@@ -155,8 +167,13 @@ fun App(container: AppContainer = AppContainer.shared) {
                 onAbout = nav::openAbout,
                 downloads = container.downloads,
                 family = container.family,
+                onVoices = container.keepsakes?.let { { nav.openVoices() } },
                 showName = loaded.usesChildName,
             )
+        }
+
+        is Destination.Voices -> {
+            VoicesRoute(container, nav, here.page)
         }
 
         Destination.About -> {
@@ -171,6 +188,24 @@ fun App(container: AppContainer = AppContainer.shared) {
             LicenceScreen(here.file, onBack = { nav.back() }, sounds = container.sounds)
         }
     }
+}
+
+@Composable
+private fun VoicesRoute(
+    container: AppContainer,
+    nav: AppNav,
+    page: VoicesPage,
+) {
+    val keepsakes = container.keepsakes ?: return nav.home()
+    VoicesScreen(
+        keepsakes,
+        page = page,
+        onPage = nav::openVoices,
+        onBack = { nav.back() },
+        onClose = nav::openSettings,
+        onHome = nav::home,
+        sounds = container.sounds,
+    )
 }
 
 @Composable
@@ -189,6 +224,7 @@ private fun HomeRoute(
         Box(Modifier.fillMaxSize().background(PaperColor))
         return
     }
+    PlayName(container, NameDelay.HOME_MS)
     HomeScreen(
         kit = library.kit,
         today = shown.today,
@@ -248,6 +284,7 @@ private fun EndRoute(
     val tomorrow by produceState<String?>(null, library) {
         value = planHome(container.schedule.view(), library.stories, emptySet(), library.kit.friends.keys)?.tomorrow
     }
+    PlayName(container, NameDelay.END_MS)
     EndScreen(
         story = story,
         path = here.path,
@@ -262,4 +299,21 @@ private fun EndRoute(
         tomorrow = tomorrow,
         colors = here.colors,
     )
+}
+
+// The name comes after the screen's own first sound (the end screen's cheer).
+
+/** Plays the recorded name, if there is one, while this screen shows and sound is on. */
+@Composable
+private fun PlayName(
+    container: AppContainer,
+    delayMs: Long,
+) {
+    val keepsakes = container.keepsakes ?: return
+    LaunchedEffect(Unit) {
+        delay(delayMs)
+        if (container.settings.soundOn) keepsakes.playName()
+    }
+    DisposableEffect(Unit) { onDispose { keepsakes.stopPlaying() } }
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { keepsakes.stopPlaying() }
 }

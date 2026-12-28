@@ -1,6 +1,6 @@
 # Personal touches: rules for recordings and drawings (task 1975)
 
-The rules for tasks 1977 (say the child's name), 1978 (family voices and own animal sounds), 1979 (photograph a drawing), 1980 (the drawing comes alive) and 1981 (the build and privacy texts). The screens are in `docs/mockups/personal-touches/index.html`; Jacob approves them at #1976 before any microphone or camera code is written.
+The rules for tasks 1977 (say the child's name), 1978 (family voices and own animal sounds), 1979 (photograph a drawing), 1980 (the drawing comes alive) and 1981 (the build and privacy texts). The screens are in `docs/mockups/personal-touches/index.html`; the owner approves them at #1976 before any microphone or camera code is written.
 
 Sources were read on 2026-12-28. **This is not legal advice.** "Our choice" marks a decision of ours that no outside rule requires; the reason is next to it. **UNVERIFIED** marks what I could not confirm.
 
@@ -73,7 +73,7 @@ Sources were read on 2026-12-28. **This is not legal advice.** "Our choice" mark
 | D6 | After a delete the app goes back to its own narrator, sound or nothing. A missing or broken file is skipped silently for the child and marked in the list. | Our choice |
 
 ## 6. COPPA
-- The app collects nothing, so it needs no verifiable parental consent: the FTC staff FAQ F.5 says, of an app that edits photos on the device, "You are not collecting personal information simply because your app interacts with personal information" that is stored on the device and never transmitted ([FAQ](https://ftc.gov/tips-advice/business-center/guidance/complying-coppa-frequently-asked-questions)). F.5 is about photos. That it covers recordings the same way is our reading (**UNVERIFIED**; I did not find an answer on device-only audio, and did not read the whole page).
+- The app collects nothing, so it needs no verifiable parental consent: the FTC staff FAQ F.5 says, of an app that edits photos on the device, "You are not collecting personal information simply because your app interacts with personal information" that is stored on the device and never transmitted ([FAQ](https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions)). F.5 is about photos. That it covers recordings the same way is our reading (**UNVERIFIED**; I did not find an answer on device-only audio, and did not read the whole page).
 - Uploading or sharing any of these files would change this answer. That is a new task with new rules, not a small change.
 - The owner decided on 2026-12-23 not to use a lawyer for the store answers (`STORE_COMPLIANCE.md` section 7, #2101). That was before recordings.
 
@@ -122,7 +122,10 @@ Review notes text:
 - `store/CLAIMS.md`: the row "No camera, microphone, ..." and `store/FORMS.md` section 3 (permissions) are rewritten.
 - The merged-manifest audit (`STORE_COMPLIANCE.md` G4) expects `RECORD_AUDIO` and `CAMERA` and nothing else new.
 
-## 8. Open points for Jacob (#1976)
+## 8. Open points for the owner (#1976)
 1. **Where is the recorded name heard?** The bundled and downloaded public stories never say a child's name (`PACK_FORMAT.md` rule 5); only a family pack does. The mockups assume it is also played when the home screen opens and at the end of a story. Without that, most users would record a name they never hear.
 2. **The typed name is backed up on iPad today.** The settings file is in `Documents` (`SettingsFile.ios.kt`), which backups include; the live policy says a backup may include app data. F3 covers only the new files. Moving the settings file would be a separate task.
 3. **No backup means a lost tablet loses the recordings.** That is what this task asked for. The other choice (letting them into the family's own backup) would need different texts.
+4. **Camera only, no photo picker.** The brief of #1979 allows "camera or photo picker"; C7 drops the picker, so the app never opens the family's photos. A drawing already photographed has to be photographed again. If the picker is wanted, C7, F6 and the texts in 2.1 and 7 change.
+
+Kept from the task briefs: the child picks who reads, the family voice or the narrator, and pages without a recording use the narrator (#1978). The cut-out has a simple eraser (#1979).

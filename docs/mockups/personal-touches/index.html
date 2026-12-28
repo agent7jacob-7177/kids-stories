@@ -35,6 +35,7 @@ h3{font-size:var(--h1);color:var(--orange);font-weight:700;line-height:1.1}
 .btn.go{background:var(--orange);border-color:var(--orange);color:#fff}
 .btn.rec{background:var(--red);border-color:var(--red);color:#fff}
 .btn.grow{flex:1}
+.btn.stop{min-height:96px}
 .card{background:#fff;border-radius:28px;padding:var(--gap) var(--pad);font-size:var(--t);line-height:1.35}
 .phone .card{border-radius:16px}
 .card b{font-weight:700}
@@ -74,7 +75,7 @@ h3{font-size:var(--h1);color:var(--orange);font-weight:700;line-height:1.1}
 <div class="intro">
 <h1>Voices and drawings: the grown-up screens</h1>
 <p>Pictures for approval (#1976). Nothing here is built. Rules behind them: <code>docs/PERSONAL_TOUCHES.md</code>. Each screen is shown on a tablet (1180 × 820) and on a small phone held sideways (640 × 360). Lists longer than the screen scroll. The drawing of a cat is made up for this page. System prompts are sketches: Apple and Google draw the real ones.</p>
-<p><b>To decide:</b> (1) where the recorded name is heard: the public stories never say a name, so these pictures assume it also plays when the home screen opens and after a story; (2) recordings are left out of backups, so a lost tablet loses them.</p>
+<p><b>To decide:</b> (1) where the recorded name is heard: the public stories never say a name, so these pictures assume it also plays when the home screen opens and after a story; (2) recordings are left out of backups, so a lost tablet loses them; (3) drawings come from the camera only, not from the photo library.</p>
 </div>
 <div class="bar"><button data-v="both" aria-pressed="true">Tablet and phone</button><button data-v="tablet" aria-pressed="false">Tablet</button><button data-v="phone" aria-pressed="false">Phone</button></div>
 <main></main>
@@ -985,17 +986,17 @@ ${row('What is stored','1.9 MB · listen, look, delete', '›')}</div></div>`],
 
 ['6. If the grown-up says no','No second prompt, nothing else is blocked. The camera has the same screen with “camera”.', p => hdr('The microphone is off') + `<div class="body"><div class="art col">${friend('hazel', sz(p,300,120))}</div><div class="col"><div class="card">To record, allow the microphone for Giggle Hollow in your device’s Settings. Stories work as before.</div>${btn('Open Settings','go')}${btn('Not now')}</div></div>`],
 
-['7. Recording now','Red bar, pulsing dot, timer, level meter, big Stop. Leaving the app stops and drops the take.', p => recbar('0:02 / 0:05') + `<div class="body"><div class="art col">${friend('bo', sz(p,330,130))}</div><div class="col"><div class="card">Say the name now.</div>${btn('■ Stop','rec')}</div></div>`],
+['7. Recording now','Red bar, pulsing dot, timer, level meter, big Stop. Leaving the app stops and drops the take.', p => recbar('0:02 / 0:05') + `<div class="body"><div class="art col">${friend('bo', sz(p,330,130))}</div><div class="col"><div class="card">Say the name now.</div>${btn('■ Stop','rec stop')}</div></div>`],
 
 ['8. Keep the name?','Stored only on Save. Back or Record again deletes the take.', p => hdr('Listen first') + `<div class="body"><div class="art col">${friend('bo', sz(p,330,130))}</div><div class="col">${btn('▶ Play')}${btn('Record again')}${btn('Save','go')}<div class="note">Plays when the home screen opens and after a story. Family stories say it on their pages too.</div></div></div>`],
 
-['9. Choose a story','Pages you have recorded replace the narrator. The rest stay as they are.', p => hdr('Read a story') + `<div class="body"><div class="col scroll">
+['9. Choose a story','The child can then pick who reads: you or the narrator. Pages you have not recorded are read by the narrator.', p => hdr('Read a story') + `<div class="body"><div class="col scroll">
 ${row('Pip and the Big Pond','4 of 11 pages in your voice','›', friend('pip', sz(p,100,44)))}
 ${row('Goodnight, Bo','Narrator reads it','›', friend('bo', sz(p,100,44)))}</div></div>`],
 
 ['10. Record a page: ready','The words of the page, large. The narrator can be heard first.', p => hdr('Page 2 of 11', pill('Pip and the Big Pond')) + `<div class="body"><div class="col"><div class="story">Pip takes a tiny step. Wibble, wobble! The water is so wide.</div></div>${p ? '' : `<div class="art" style="width:280px">${friend('pip',260)}</div>`}</div><div class="foot">${btn('‹ Page')}${btn('▶ Narrator')}${btn('● Record','rec grow')}${btn('Page ›')}</div>`],
 
-['11. Recording a page','Up to 60 seconds.', p => recbar('0:07 / 1:00') + `<div class="body"><div class="col"><div class="story">Pip takes a tiny step. Wibble, wobble! The water is so wide.</div></div></div><div class="foot">${btn('■ Stop','rec grow')}</div>`],
+['11. Recording a page','Up to 60 seconds.', p => recbar('0:07 / 1:00') + `<div class="body"><div class="col"><div class="story">Pip takes a tiny step. Wibble, wobble! The water is so wide.</div></div></div><div class="foot">${btn('■ Stop','rec stop grow')}</div>`],
 
 ['12. Keep the page?','Save moves to the next page.', p => hdr('Page 2 of 11') + `<div class="body"><div class="col"><div class="story">Pip takes a tiny step. Wibble, wobble! The water is so wide.</div></div></div><div class="foot">${btn('▶ Play')}${btn('Record again')}${btn('Save and next','go grow')}</div>`],
 
@@ -1008,7 +1009,7 @@ ${row('Pip the duckling','The app’s sound', pill('● Record'), friend('pip', 
 
 ['15. Camera on','The live picture, a red “Camera is on” bar, a frame for the paper. Back turns the camera off.', p => `<div class="recbar"><span class="dot"></span>Camera is on</div><div class="camera">${cat(sz(p,480,190))}<div class="guide"></div></div><div class="foot" style="padding-top:var(--gap)">${btn('‹ Back')}${btn('◉ Take picture','go grow')}</div>`],
 
-['16. Cut out','Done on the device. The camera is off. Only the cut-out is saved; the photo is dropped.', p => hdr('Cut out') + `<div class="body"><div class="art col checker">${cat(sz(p,480,190), false)}</div><div class="col"><div class="card">Is all of it there? Slide to keep more or less.<div class="slider" style="margin:var(--gap) 0"></div></div>${btn('Take again')}${btn('Keep it','go')}</div></div>`],
+['16. Cut out','Done on the device. The camera is off. The eraser rubs out what does not belong. Only the cut-out is saved; the photo is dropped.', p => hdr('Cut out') + `<div class="body"><div class="art col checker">${cat(sz(p,480,190), false)}</div><div class="col"><div class="card">Is all of it there? Slide to keep more or less.<div class="slider" style="margin:var(--gap) 0"></div></div><div style="display:flex;gap:var(--gap)">${btn('Take again','grow')}${btn('Eraser','grow')}</div>${btn('Keep it','go')}</div></div>`],
 
 ['17. Name it and give it a sound','Then it hops and wiggles in the stories (#1980).', p => hdr('Your new friend') + `<div class="body"><div class="art col" style="overflow:hidden;border-radius:28px">${scenery}<div style="position:relative;margin-top:auto">${cat(sz(p,300,130), false)}</div></div><div class="col"><div class="row">The orange cat ✎</div><div class="card">Its sound</div>${btn('● Record a sound','rec')}${btn('Use a hop sound')}${btn('Done','go')}</div></div>`],
 

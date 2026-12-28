@@ -31,6 +31,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.card.fredokaFontFamily
 import com.code7.kidsstories.content.HelpSpec
@@ -39,12 +40,16 @@ import com.code7.kidsstories.player.LocalAnimateScene
 import com.code7.kidsstories.sound.countChime
 import com.code7.kidsstories.stage.SceneRefs
 import com.code7.kidsstories.stage.TargetRef
+import com.code7.kidsstories.text.largeText
 import kotlinx.coroutines.delay
 
 private object CountConst {
     const val BADGE_SIZE = 64f
     const val FONT_SIZE = 38f
     const val NUMBER_RISE = 26f
+
+    /** With enlarged text the badge grows with its number, up to this many units across. */
+    const val MAX_BADGE_SIZE = 96f
     const val SHADOW_DY = 6f
     const val SHADOW_ALPHA = 0.12f
     const val POP_MS = 500
@@ -100,10 +105,18 @@ class CountMoment(
         val top = rememberResolvedTop(env.fx, ref, scope.refs) ?: return
         val p = rememberPopProgress()
         val scale = 0.3f + 0.7f * p
-        val badgeSize = unit * CountConst.BADGE_SIZE
-        val radius = badgeSize / 2f
         val font = fredokaFontFamily()
-        val fontSize = with(LocalDensity.current) { (unit * CountConst.FONT_SIZE).toSp() }
+        val fit =
+            largeText(
+                listOf(number.toString()),
+                TextStyle(fontFamily = font, fontWeight = FontWeight.Bold),
+                (unit * CountConst.FONT_SIZE).value,
+                maxWidth = unit * CountConst.MAX_BADGE_SIZE,
+                maxHeight = unit * CountConst.MAX_BADGE_SIZE,
+            )
+        val badgeSize = unit * minOf(CountConst.BADGE_SIZE * fit.factor, CountConst.MAX_BADGE_SIZE)
+        val radius = badgeSize / 2f
+        val atDefault = with(LocalDensity.current) { (unit * CountConst.FONT_SIZE).toSp() }
 
         Box(
             Modifier
@@ -125,7 +138,8 @@ class CountMoment(
                     TextStyle(
                         fontFamily = font,
                         fontWeight = FontWeight.Bold,
-                        fontSize = fontSize,
+                        fontSize = if (fit.enlarged) fit.fontSize else atDefault,
+                        lineHeight = if (fit.enlarged) fit.lineHeight else TextUnit.Unspecified,
                         color = NumberInk,
                         textAlign = TextAlign.Center,
                     ),

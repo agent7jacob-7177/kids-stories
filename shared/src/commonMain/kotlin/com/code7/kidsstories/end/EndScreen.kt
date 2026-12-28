@@ -31,8 +31,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -68,7 +66,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.code7.kidsstories.art.Art
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.card.fredokaFontFamily
@@ -92,6 +89,10 @@ import com.code7.kidsstories.stage.SceneRefs
 import com.code7.kidsstories.stage.SceneView
 import com.code7.kidsstories.stage.StageSizing
 import com.code7.kidsstories.stage.snowmanStartItems
+import com.code7.kidsstories.text.LargeText
+import com.code7.kidsstories.text.hiddenFromReaders
+import com.code7.kidsstories.text.largeText
+import com.code7.kidsstories.text.textScale
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
 
@@ -132,6 +133,14 @@ private object EndConst {
     const val HOP_HEIGHT = 22f
     const val SHADOW_STEPS = 5
 
+    // With the system's text enlarged the two cards get more room (stage units), see largeText.
+    const val LARGE_CARD_LEFT = 130f
+    const val LARGE_CARD_W = 700f
+    const val LARGE_TOMORROW_W = 300f
+    const val TITLE_H = 170f
+    const val PATHS_H = 150f
+    const val BTN_TEXT_H = 90f
+    const val TOMORROW_TEXT_H = 300f
     val DayBackdrop = Color(0xFF19142D)
     val DayScrim = Color(0x5919142D) // rgba(25,20,45,.35)
     val BedtimeBackdrop = Color(0xFF0A0A23)
@@ -164,13 +173,23 @@ internal class EndUnits(
      * Text size for [v] stage units, but not under 12 dp: on a phone's small stage (k about 0.44) the smallest label
      * ("Animal Friends", 22 units) would be under 10 dp (task 1987). A tablet (k 0.7 and up) never reaches the floor.
      */
-    fun sp(v: Float): TextUnit = maxOf(v * k, StageSizing.MIN_TEXT_DP).sp
+    fun sp(v: Float): TextUnit = with(density) { size(v).dp.toSp() }
+
+    /** [sp] in dp: what [largeText] starts from. */
+    fun size(v: Float): Float = maxOf(v * k, StageSizing.MIN_TEXT_DP)
+
+    /** True when the system asks for larger text than the default; the layout then makes more room for it. */
+    val large: Boolean = density.textScale(StageSizing.MIN_TEXT_DP) > 1f
 
     /** A line height for [v] stage units, with the floor that goes with [sp]'s. */
-    fun spLine(v: Float): TextUnit = maxOf(v * k, StageSizing.MIN_LINE_DP).sp
+    fun spLine(v: Float): TextUnit = with(density) { line(v).dp.toSp() }
+
+    fun line(v: Float): Float = maxOf(v * k, StageSizing.MIN_LINE_DP)
 
     fun px(v: Float): Float = v * k * density.density
 }
+
+private val EndUnits.cardWidth: Float get() = if (large) EndConst.LARGE_CARD_W else EndConst.CARD_W
 
 /** Title shown at the top of [EndScreen], matching `player.js` `showEnd()`. */
 internal fun endTitle(
@@ -382,7 +401,8 @@ private fun EndUnits.EndCard(
     }
     val cardPop = pop.value
     val cardScale = 0.3f + 0.7f * cardPop
-    val cardLeft = ArtGeometry.STAGE_W * EndConst.CARD_CENTER_X - EndConst.CARD_W / 2f
+    val cardLeft =
+        if (large) EndConst.LARGE_CARD_LEFT else ArtGeometry.STAGE_W * EndConst.CARD_CENTER_X - EndConst.CARD_W / 2f
     // Approximate vertical centering at 48% of the 820 stage; wrapContentHeight centers nicely around this.
     val cast = remember(story.cast) { story.cast.take(EndConst.MAX_CAST) }
 
@@ -395,7 +415,7 @@ private fun EndUnits.EndCard(
         Column(
             Modifier
                 .offset(y = dp((EndConst.CARD_CENTER_Y - 0.5f) * ArtGeometry.STAGE_H))
-                .width(dp(EndConst.CARD_W))
+                .width(dp(cardWidth))
                 .graphicsLayer {
                     scaleX = cardScale
                     scaleY = cardScale
@@ -411,13 +431,23 @@ private fun EndUnits.EndCard(
                 ),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            val title = endTitle(story, bedtime, childName, kit)
+            val titleFit =
+                largeText(
+                    listOf(title),
+                    TextStyle(fontFamily = font, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
+                    size(EndConst.TITLE_SIZE),
+                    maxWidth = dp(cardWidth - 2f * EndConst.CARD_PAD_H),
+                    maxHeight = dp(EndConst.TITLE_H),
+                    lineDp = line(EndConst.TITLE_SIZE),
+                )
             Text(
-                text = endTitle(story, bedtime, childName, kit),
+                text = title,
                 modifier = Modifier.testTag("end-title").semantics { heading() },
                 fontFamily = font,
                 fontWeight = FontWeight.Bold,
-                fontSize = sp(EndConst.TITLE_SIZE),
-                lineHeight = spLine(EndConst.TITLE_SIZE),
+                fontSize = if (titleFit.enlarged) titleFit.fontSize else sp(EndConst.TITLE_SIZE),
+                lineHeight = if (titleFit.enlarged) titleFit.lineHeight else spLine(EndConst.TITLE_SIZE),
                 color = if (bedtime) EndConst.TitleNight else EndConst.TitleDay,
                 textAlign = TextAlign.Center,
             )
@@ -434,6 +464,19 @@ private fun EndUnits.EndCard(
             )
 
             Spacer(Modifier.height(dp(2f)))
+            // Both buttons get the same size: the two words and the padding must fit side by side.
+            val padding = dp(4f * EndConst.BTN_PAD_H + EndConst.BTN_GAP)
+            val room = dp(cardWidth - 2f * EndConst.CARD_PAD_H) - padding
+            val roomPx = with(LocalDensity.current) { room.toPx() }
+            val buttonFit =
+                largeText(
+                    listOf("Read again", "Home"),
+                    TextStyle(fontFamily = font, fontWeight = FontWeight.Bold),
+                    size(EndConst.BTN_SIZE),
+                    maxWidth = room,
+                    maxHeight = dp(EndConst.BTN_TEXT_H),
+                    fitsRow = { it.sum() <= roomPx },
+                )
             Row(
                 horizontalArrangement = Arrangement.spacedBy(dp(EndConst.BTN_GAP)),
                 verticalAlignment = Alignment.CenterVertically,
@@ -444,6 +487,7 @@ private fun EndUnits.EndCard(
                     shadowColor = EndConst.BlueBtnShadow,
                     sounds = sounds,
                     font = font,
+                    fit = buttonFit,
                     onClick = onReadAgain,
                 )
                 EndBigButton(
@@ -452,6 +496,7 @@ private fun EndUnits.EndCard(
                     shadowColor = EndConst.OrangeBtnShadow,
                     sounds = sounds,
                     font = font,
+                    fit = buttonFit,
                     onClick = onHome,
                 )
             }
@@ -465,7 +510,7 @@ private fun EndUnits.CastRow(
     bedtime: Boolean,
     animate: Boolean,
 ) {
-    val innerW = EndConst.CARD_W - 2f * EndConst.CARD_PAD_H
+    val innerW = cardWidth - 2f * EndConst.CARD_PAD_H
     val n = cast.size.coerceAtLeast(1)
     val slotW = minOf(ArtGeometry.FRIEND_BOX_W, (innerW - (n - 1) * EndConst.ROW_GAP) / n)
     val fitScale = minOf(slotW / ArtGeometry.FRIEND_BOX_W, 1f) * EndConst.ROW_FRIEND_SCALE
@@ -538,12 +583,22 @@ private fun EndUnits.PathsRow(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(dp(6f)),
     ) {
+        val found = "You found $foundCount of ${allPaths.size} ways this story can go"
+        val fit =
+            largeText(
+                listOf(found),
+                TextStyle(fontFamily = font, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
+                size(EndConst.PATHS_SIZE),
+                maxWidth = dp(cardWidth - 2f * EndConst.CARD_PAD_H),
+                maxHeight = dp(EndConst.PATHS_H),
+            )
         Text(
-            text = "You found $foundCount of ${allPaths.size} ways this story can go",
+            text = found,
             modifier = Modifier.testTag("end-paths-text"),
             fontFamily = font,
             fontWeight = FontWeight.SemiBold,
-            fontSize = sp(EndConst.PATHS_SIZE),
+            fontSize = if (fit.enlarged) fit.fontSize else sp(EndConst.PATHS_SIZE),
+            lineHeight = if (fit.enlarged) fit.lineHeight else TextUnit.Unspecified,
             color = if (bedtime) EndConst.PathsNight else EndConst.PathsDay,
             textAlign = TextAlign.Center,
         )
@@ -575,6 +630,7 @@ private fun EndUnits.EndBigButton(
     shadowColor: Color,
     sounds: Sounds,
     font: FontFamily,
+    fit: LargeText,
     onClick: () -> Unit,
 ) {
     Box(
@@ -592,22 +648,14 @@ private fun EndUnits.EndBigButton(
                 .padding(horizontal = dp(EndConst.BTN_PAD_H), vertical = dp(EndConst.BTN_PAD_V)),
             contentAlignment = Alignment.Center,
         ) {
-            BasicText(
+            Text(
                 text = label,
-                modifier = Modifier.clearAndSetSemantics {},
-                style =
-                    TextStyle(
-                        fontFamily = font,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = sp(EndConst.BTN_SIZE),
-                        color = Color.White,
-                    ),
-                maxLines = 1,
-                autoSize =
-                    TextAutoSize.StepBased(
-                        minFontSize = StageSizing.MIN_TEXT_DP.sp,
-                        maxFontSize = sp(EndConst.BTN_SIZE),
-                    ),
+                modifier = Modifier.hiddenFromReaders(),
+                fontFamily = font,
+                fontWeight = FontWeight.Bold,
+                fontSize = if (fit.enlarged) fit.fontSize else sp(EndConst.BTN_SIZE),
+                lineHeight = if (fit.enlarged) fit.lineHeight else TextUnit.Unspecified,
+                color = Color.White,
             )
         }
     }
@@ -618,6 +666,17 @@ private fun EndUnits.TomorrowCard(
     friend: String,
     font: FontFamily,
 ) {
+    val width = if (large) EndConst.LARGE_TOMORROW_W else EndConst.TOMORROW_W
+    val words = "Who's coming\ntomorrow?"
+    val fit =
+        largeText(
+            listOf(words),
+            TextStyle(fontFamily = font, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
+            size(EndConst.TOMORROW_TEXT_SIZE),
+            maxWidth = dp(width - 2f * EndConst.TOMORROW_PAD),
+            maxHeight = dp(EndConst.TOMORROW_TEXT_H),
+            lineDp = line(EndConst.TOMORROW_TEXT_LINE),
+        )
     Box(
         Modifier
             .fillMaxSize()
@@ -626,7 +685,7 @@ private fun EndUnits.TomorrowCard(
     ) {
         Column(
             Modifier
-                .width(dp(EndConst.TOMORROW_W))
+                .width(dp(width))
                 .tomorrowShadow(this@TomorrowCard, EndConst.TOMORROW_RADIUS)
                 .clip(RoundedCornerShape(dp(EndConst.TOMORROW_RADIUS)))
                 .background(Color.White)
@@ -645,11 +704,11 @@ private fun EndUnits.TomorrowCard(
                 )
             }
             Text(
-                text = "Who's coming\ntomorrow?",
+                text = words,
                 fontFamily = font,
                 fontWeight = FontWeight.Bold,
-                fontSize = sp(EndConst.TOMORROW_TEXT_SIZE),
-                lineHeight = spLine(EndConst.TOMORROW_TEXT_LINE),
+                fontSize = if (fit.enlarged) fit.fontSize else sp(EndConst.TOMORROW_TEXT_SIZE),
+                lineHeight = if (fit.enlarged) fit.lineHeight else spLine(EndConst.TOMORROW_TEXT_LINE),
                 color = EndConst.Ink,
                 textAlign = TextAlign.Center,
             )
@@ -768,7 +827,7 @@ internal fun FriendSilhouette(
         )
         Text(
             text = "?",
-            modifier = Modifier.align(Alignment.TopCenter).offset(y = questionOffsetY).clearAndSetSemantics {},
+            modifier = Modifier.align(Alignment.TopCenter).offset(y = questionOffsetY).hiddenFromReaders(),
             style =
                 TextStyle(
                     fontFamily = font,

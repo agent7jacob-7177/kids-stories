@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -57,6 +58,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import com.code7.kidsstories.art.Art
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.card.fredokaFontFamily
@@ -67,6 +69,7 @@ import com.code7.kidsstories.engine.fillIns
 import com.code7.kidsstories.player.LocalAnimateScene
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.stage.TargetRef
+import com.code7.kidsstories.text.largeText
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
@@ -81,6 +84,10 @@ private object ChooseConst {
     const val BOTTOM_OFFSET = 90f
     const val LABEL_BOTTOM_PAD = 20f
     const val LABEL_SIZE = 30f
+
+    /** With enlarged text the label may be this large (units), and the portrait takes what it leaves. */
+    const val LABEL_W = 280f
+    const val LABEL_H = 130f
     const val FADE_IN_MS = 300
     const val BOB_MS = 2400
     const val BOB_RISE = -8f
@@ -272,7 +279,6 @@ private fun ChoiceCard(
 
     val pressScale = remember { Animatable(1f) }
     val coroutines = rememberCoroutineScope()
-    val textSize = with(LocalDensity.current) { (unit * ChooseConst.LABEL_SIZE).toSp() }
     val cardBg = if (bedtime) BedtimeCard else Color.White
 
     Box(
@@ -332,24 +338,52 @@ private fun ChoiceCard(
                 }
             },
     ) {
-        Column(
-            Modifier.fillMaxSize().padding(bottom = unit * ChooseConst.LABEL_BOTTOM_PAD),
-            verticalArrangement = Arrangement.Bottom,
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Image(painterResource(Art.portrait(option.who)), null, Modifier.size(unit * ChooseConst.PORTRAIT_SIZE))
-            Text(
-                label,
-                style =
-                    TextStyle(
-                        fontFamily = fredokaFontFamily(),
-                        fontWeight = FontWeight.Bold,
-                        fontSize = textSize,
-                        color = LabelInk,
-                        textAlign = TextAlign.Center,
-                    ),
-            )
-        }
+        ChoiceFace(option.who, label, unit)
+    }
+}
+
+/** The portrait over the label. With enlarged text the portrait takes what the label leaves. */
+@Composable
+private fun ChoiceFace(
+    who: String,
+    label: String,
+    unit: Dp,
+) {
+    val textSize = with(LocalDensity.current) { (unit * ChooseConst.LABEL_SIZE).toSp() }
+    val fit =
+        largeText(
+            listOf(label),
+            TextStyle(fontFamily = fredokaFontFamily(), fontWeight = FontWeight.Bold),
+            (unit * ChooseConst.LABEL_SIZE).value,
+            maxWidth = unit * ChooseConst.LABEL_W,
+            maxHeight = unit * ChooseConst.LABEL_H,
+        )
+    Column(
+        Modifier.fillMaxSize().padding(bottom = unit * ChooseConst.LABEL_BOTTOM_PAD),
+        verticalArrangement = Arrangement.Bottom,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Image(
+            painterResource(Art.portrait(who)),
+            null,
+            if (fit.enlarged) {
+                Modifier.weight(1f).fillMaxWidth()
+            } else {
+                Modifier.size(unit * ChooseConst.PORTRAIT_SIZE)
+            },
+        )
+        Text(
+            label,
+            style =
+                TextStyle(
+                    fontFamily = fredokaFontFamily(),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = if (fit.enlarged) fit.fontSize else textSize,
+                    lineHeight = if (fit.enlarged) fit.lineHeight else TextUnit.Unspecified,
+                    color = LabelInk,
+                    textAlign = TextAlign.Center,
+                ),
+        )
     }
 }
 

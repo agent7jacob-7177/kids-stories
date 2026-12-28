@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -32,11 +33,14 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.card.fredokaFontFamily
 import com.code7.kidsstories.player.LocalAnimateScene
 import com.code7.kidsstories.stage.SceneRefs
 import com.code7.kidsstories.stage.TargetRef
+import com.code7.kidsstories.text.largeText
 import kotlinx.coroutines.delay
 import kotlin.math.cos
 import kotlin.math.sin
@@ -520,6 +524,7 @@ private fun Bubble(
     scaled: Boolean = true,
 ) {
     val size = if (item.big) 62f else 40f
+    val density = androidx.compose.ui.platform.LocalDensity.current
     val (rise, scale, alpha) =
         when {
             p < .25f -> Triple(-.6f + (-.5f) * (p / .25f), .3f + .8f * (p / .25f), p / .25f)
@@ -527,10 +532,24 @@ private fun Bubble(
             else -> Triple(-1.5f + (-.25f) * ((p - .8f) / .2f), 1f - .05f * ((p - .8f) / .2f), 1f - (p - .8f) / .2f)
         }
     val font = fredokaFontFamily()
-    val px = with(androidx.compose.ui.platform.LocalDensity.current) { (unit * size).toSp() }
+    // Enlarged, the words stay inside the stage: a bubble is centred on its x.
+    val room = (2f * minOf(item.x, ArtGeometry.STAGE_W - item.x)).coerceIn(0f, 600f)
+    val fit =
+        largeText(
+            listOf(item.text),
+            TextStyle(fontFamily = font, fontWeight = FontWeight.Bold),
+            (unit * size).value,
+            maxWidth = unit * room,
+            // One line, as at the default size.
+            maxHeight = unit * size * 2f * 1.5f,
+            fitsRow = { widths -> with(density) { widths.first() <= (unit * room).toPx() } },
+        )
+    val grown = size * fit.factor
+    val px = if (fit.enlarged) fit.fontSize else with(density) { (unit * size).toSp() }
+    val line = if (fit.enlarged) fit.lineHeight else TextUnit.Unspecified
     Box(
         Modifier
-            .offset(unit * item.x - unit * 300f, unit * (item.y + size * rise) - unit * size)
+            .offset(unit * item.x - unit * 300f, unit * (item.y + grown * rise) - unit * grown)
             .graphicsLayer {
                 this.alpha = alpha
                 if (scaled) {
@@ -540,23 +559,26 @@ private fun Bubble(
             },
     ) {
         val base =
-            TextStyle(fontFamily = font, fontWeight = FontWeight.Bold, fontSize = px, textAlign = TextAlign.Center)
+            LocalTextStyle.current.merge(
+                TextStyle(fontFamily = font, fontWeight = FontWeight.Bold, fontSize = px, textAlign = TextAlign.Center),
+            )
         val width = unit * 600f
+        val style = if (fit.enlarged) base.copy(lineHeight = line) else base
         Text(
             item.text,
             Modifier.width(width),
             style =
-                base.copy(
+                style.copy(
                     color = BubbleBrown,
                     drawStyle =
                         Stroke(
-                            width = size * 0.18f * unit.value,
+                            width = grown * 0.18f * unit.value,
                             join = androidx.compose.ui.graphics.StrokeJoin.Round,
                         ),
                 ),
             softWrap = false,
         )
-        Text(item.text, Modifier.width(width), style = base.copy(color = BubbleYellow), softWrap = false)
+        Text(item.text, Modifier.width(width), style = style.copy(color = BubbleYellow), softWrap = false)
     }
 }
 

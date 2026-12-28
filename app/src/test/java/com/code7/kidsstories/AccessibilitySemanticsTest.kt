@@ -7,6 +7,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
@@ -86,6 +87,13 @@ class AccessibilitySemanticsTest {
 
     private fun hasRole(role: Role) = SemanticsMatcher.expectValue(SemanticsProperties.Role, role)
 
+    /** How many nodes a screen reader can stop at that say [text]. */
+    private fun spoken(text: String): Int =
+        rule
+            .onAllNodes(hasText(text) and !SemanticsMatcher.keyIsDefined(SemanticsProperties.HideFromAccessibility))
+            .fetchSemanticsNodes()
+            .count { SemanticsProperties.ContentDescription !in it.config }
+
     private fun hasOnClick() = SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.OnClick)
 
     @Test
@@ -113,10 +121,10 @@ class AccessibilitySemanticsTest {
         rule.onNodeWithContentDescription("Animal Friends").assert(hasRole(Role.Button)).assert(hasOnClick())
         // Gift button has "Today's story" and the decorative orange pill below does not duplicate it.
         assertEquals(1, rule.onAllNodesWithContentDescription("Today's story").fetchSemanticsNodes().size)
-        assertEquals(0, rule.onAllNodesWithText("Today's story").fetchSemanticsNodes().size)
+        assertEquals(0, spoken("Today's story"))
         rule.onNodeWithContentDescription("Today's story").assert(hasRole(Role.Button)).assert(hasOnClick())
         // Tomorrow's "?" is hidden from accessibility; only the label is read.
-        assertEquals(0, rule.onAllNodesWithText("?").fetchSemanticsNodes().size)
+        assertEquals(0, spoken("?"))
         rule.onNodeWithText("Who's coming\ntomorrow?").assertIsDisplayed()
         // Shelf book carries its mode in its accessible description without duplicate child text.
         rule.onNodeWithContentDescription("${bedtime.title}, Bedtime").assert(hasRole(Role.Button)).assert(hasOnClick())
@@ -403,7 +411,7 @@ class AccessibilitySemanticsTest {
         rule.onNodeWithTag("end-title").assert(isHeading())
         rule.onNodeWithContentDescription("Read again").assert(hasRole(Role.Button)).assert(hasOnClick())
         rule.onNodeWithContentDescription("Home").assert(hasRole(Role.Button)).assert(hasOnClick())
-        assertEquals(0, rule.onAllNodesWithText("?").fetchSemanticsNodes().size)
+        assertEquals(0, spoken("?"))
     }
 
     @Test
@@ -421,7 +429,7 @@ class AccessibilitySemanticsTest {
         rule.onNodeWithText("Animal Friends").assert(isHeading())
         rule.onNodeWithContentDescription("Back").assert(hasRole(Role.Button)).assert(hasOnClick())
         assertEquals(0, rule.onAllNodesWithText("←").fetchSemanticsNodes().size)
-        assertEquals(0, rule.onAllNodesWithText("?").fetchSemanticsNodes().size)
+        assertEquals(0, spoken("?"))
         rule.onNodeWithContentDescription("Pip").assert(hasRole(Role.Button))
     }
 

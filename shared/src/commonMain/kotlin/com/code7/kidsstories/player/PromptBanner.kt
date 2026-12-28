@@ -46,11 +46,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.code7.kidsstories.art.Art
 import com.code7.kidsstories.card.fredokaFontFamily
 import com.code7.kidsstories.help.BannerMode
 import com.code7.kidsstories.help.BannerState
+import com.code7.kidsstories.text.largeText
+import com.code7.kidsstories.text.textScale
 import org.jetbrains.compose.resources.painterResource
 import kotlin.math.ceil
 
@@ -60,6 +63,16 @@ private object BannerConst {
 
     /** Icon 50 + gap 14 + left padding 14 + right padding 28. */
     const val BANNER_CHROME_UNITS = 106f
+
+    const val TEXT_UNITS = 30f
+    const val LINE_UNITS = 36f
+
+    /**
+     * With enlarged text the pill may be wider, and its text this high: from 22 units down, the pill then ends at
+     * about 192, above the choice cards (their top is at 200), the highest thing a child must touch.
+     */
+    const val LARGE_MAX_UNITS = 1100f
+    const val LARGE_TEXT_H_UNITS = 150f
 }
 
 private val BannerInk = Color(0xFF3B2F2F)
@@ -86,6 +99,8 @@ fun PromptBanner(
     if (visible <= 0.01f) return
     val colors = bannerColors(shown.mode, bedtime)
     val u = scale.dp
+    val large = LocalDensity.current.textScale((u * BannerConst.TEXT_UNITS).value) > 1f
+    val maxUnits = if (large) BannerConst.LARGE_MAX_UNITS else BannerConst.BANNER_MAX_UNITS
     // Reduce motion: the banner only fades, at its place.
     val slide = if (LocalAnimateScene.current) 30f * (1f - visible) else 0f
     Box(
@@ -102,7 +117,7 @@ fun PromptBanner(
                 .offset(y = u * (22f - slide))
                 .graphicsLayer { alpha = visible.coerceIn(0f, 1f) }
                 .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
-                .widthIn(max = u * BannerConst.BANNER_MAX_UNITS)
+                .widthIn(max = u * maxUnits)
                 .drawBehind { drawBannerShadow(u.toPx(), bedtime) }
                 .clip(CircleShape)
                 .background(colors.fill)
@@ -122,26 +137,50 @@ fun PromptBanner(
                 }
             }
             Box(Modifier.size(u * 14f))
-            val density = LocalDensity.current
-            val style =
-                TextStyle(
-                    fontFamily = fredokaFontFamily(),
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = with(density) { (u * 30f).toSp() },
-                    lineHeight = with(density) { (u * 36f).toSp() },
-                    color = colors.text,
-                    textAlign = TextAlign.Start,
-                )
-            val measurer = rememberTextMeasurer()
-            val textMaxPx =
-                with(density) { (u * (BannerConst.BANNER_MAX_UNITS - BannerConst.BANNER_CHROME_UNITS)).roundToPx() }
-            val width = remember(shown.text, style, textMaxPx) { balancedWidth(measurer, shown.text, style, textMaxPx) }
-            // A wrapped line keeps the pill at full width, with the balanced text at the left (as `left: 50%` does).
-            val box = if (width < textMaxPx) textMaxPx else width
-            Box(Modifier.width(with(density) { box.toDp() })) {
-                Text(shown.text, Modifier.width(with(density) { width.toDp() }), style = style)
-            }
+            BannerText(shown.text, colors.text, u, large)
         }
+    }
+}
+
+/** The banner's words, balanced as the prototype's; with enlarged text they may use the wider pill. */
+@Composable
+private fun BannerText(
+    text: String,
+    color: Color,
+    u: Dp,
+    large: Boolean,
+) {
+    val maxUnits = if (large) BannerConst.LARGE_MAX_UNITS else BannerConst.BANNER_MAX_UNITS
+    val density = LocalDensity.current
+    val atDefault =
+        TextStyle(
+            fontFamily = fredokaFontFamily(),
+            fontWeight = FontWeight.SemiBold,
+            fontSize = with(density) { (u * BannerConst.TEXT_UNITS).toSp() },
+            lineHeight = with(density) { (u * BannerConst.LINE_UNITS).toSp() },
+            color = color,
+            textAlign = TextAlign.Start,
+        )
+    val fit =
+        largeText(
+            listOf(text),
+            atDefault,
+            (u * BannerConst.TEXT_UNITS).value,
+            maxWidth = u * (BannerConst.LARGE_MAX_UNITS - BannerConst.BANNER_CHROME_UNITS),
+            maxHeight = u * BannerConst.LARGE_TEXT_H_UNITS,
+            lineDp = (u * BannerConst.LINE_UNITS).value,
+        )
+    val style =
+        if (fit.enlarged) atDefault.copy(fontSize = fit.fontSize, lineHeight = fit.lineHeight) else atDefault
+    val measurer = rememberTextMeasurer()
+    val textMaxPx =
+        with(density) { (u * (maxUnits - BannerConst.BANNER_CHROME_UNITS)).roundToPx() }
+    val width = remember(text, style, textMaxPx) { balancedWidth(measurer, text, style, textMaxPx) }
+    // A wrapped line keeps the pill at full width, with the balanced text at the left (as `left: 50%` does).
+    // Enlarged, the pill may be much wider than the prototype's, so it is only as wide as its words.
+    val box = if (!large && width < textMaxPx) textMaxPx else width
+    Box(Modifier.width(with(density) { box.toDp() })) {
+        Text(text, Modifier.width(with(density) { width.toDp() }), style = style)
     }
 }
 

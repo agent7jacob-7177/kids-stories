@@ -40,6 +40,7 @@ import com.code7.kidsstories.card.fredokaFontFamily
 import com.code7.kidsstories.player.LocalAnimateScene
 import com.code7.kidsstories.stage.SceneRefs
 import com.code7.kidsstories.stage.TargetRef
+import com.code7.kidsstories.text.hiddenFromReaders
 import com.code7.kidsstories.text.largeText
 import kotlinx.coroutines.delay
 import kotlin.math.cos
@@ -566,7 +567,8 @@ private fun Bubble(
         val style = if (fit.enlarged) base.copy(lineHeight = line) else base
         Text(
             item.text,
-            Modifier.width(width),
+            // The outline under the words, not a second set of words.
+            Modifier.width(width).hiddenFromReaders(),
             style =
                 style.copy(
                     color = BubbleBrown,
@@ -651,6 +653,7 @@ private fun ZText(
     val px = with(androidx.compose.ui.platform.LocalDensity.current) { (unit * if (item.big) 40f else 30f).toSp() }
     Text(
         item.text,
+        modifier = Modifier.hiddenFromReaders(),
         style =
             TextStyle(
                 fontFamily = fredokaFontFamily(),

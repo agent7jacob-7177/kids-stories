@@ -40,8 +40,10 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
@@ -290,7 +292,8 @@ private fun SwatchDot(
                 scaleY = scale.value
             }.semantics {
                 contentDescription = colorId
-                onClick {
+                role = Role.Button
+                onClick(label = colorId) {
                     onSemanticClick()
                     true
                 }

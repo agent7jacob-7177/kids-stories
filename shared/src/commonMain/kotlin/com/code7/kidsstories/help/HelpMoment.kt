@@ -51,6 +51,18 @@ interface HelpMoment {
      * `StoryScreen` into `SceneView(glowProps = ...)`, so it should be backed by snapshot state. Default: none.
      */
     val glowProps: Set<TargetRef.Prop> get() = emptySet()
+
+    /** Scene targets that should be exposed as interactive accessibility buttons for this moment. */
+    fun accessibleTargets(refs: SceneRefs): Set<TargetRef> = emptySet()
+
+    /** Optional accessibility state (such as `"counted 1"`) for an active target. */
+    fun targetState(ref: TargetRef): String? = null
+
+    /** Activates [ref] from an accessibility action (e.g. TalkBack double-tap). Returns true if handled. */
+    fun onAccessibleActivate(
+        ref: TargetRef,
+        scope: HelpScope,
+    ): Boolean = onTap(ref, scope)
 }
 
 /**

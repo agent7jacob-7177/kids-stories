@@ -35,6 +35,12 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -47,6 +53,7 @@ import com.code7.kidsstories.art.Art
 import com.code7.kidsstories.card.fredokaFontFamily
 import com.code7.kidsstories.help.BannerMode
 import com.code7.kidsstories.help.BannerState
+import com.code7.kidsstories.text.hiddenFromReaders
 import com.code7.kidsstories.text.largeText
 import com.code7.kidsstories.text.textScale
 import org.jetbrains.compose.resources.painterResource
@@ -77,6 +84,7 @@ private val BannerInk = Color(0xFF3B2F2F)
  * left (the hand while asking, a sparkle on yellow for the `after` line). Hidden, it fades out and slides up. It
  * draws only and takes no touches, so the stage below stays tappable.
  */
+@Suppress("LongMethod")
 @Composable
 fun PromptBanner(
     banner: BannerState?,
@@ -97,13 +105,23 @@ fun PromptBanner(
     val maxUnits = if (large) BannerConst.LARGE_MAX_UNITS else BannerConst.BANNER_MAX_UNITS
     // Reduce motion: the banner only fades, at its place.
     val slide = if (LocalAnimateScene.current) 30f * (1f - visible) else 0f
-    Box(Modifier.fillMaxSize()) {
+    Box(
+        Modifier
+            .fillMaxSize()
+            .semantics {
+                isTraversalGroup = true
+                traversalIndex = 0f
+            },
+    ) {
         Row(
             Modifier
                 .align(Alignment.TopCenter)
                 .offset(y = u * (22f - slide))
                 .graphicsLayer { alpha = visible.coerceIn(0f, 1f) }
-                .widthIn(max = u * maxUnits)
+                .semantics(mergeDescendants = true) {
+                    liveRegion = LiveRegionMode.Polite
+                    contentDescription = shown.text
+                }.widthIn(max = u * maxUnits)
                 .drawBehind { drawBannerShadow(u.toPx(), bedtime) }
                 .clip(CircleShape)
                 .background(colors.fill)
@@ -166,7 +184,7 @@ private fun BannerText(
     // Enlarged, the pill may be much wider than the prototype's, so it is only as wide as its words.
     val box = if (!large && width < textMaxPx) textMaxPx else width
     Box(Modifier.width(with(density) { box.toDp() })) {
-        Text(text, Modifier.width(with(density) { width.toDp() }), style = style)
+        Text(text, Modifier.width(with(density) { width.toDp() }).hiddenFromReaders(), style = style)
     }
 }
 

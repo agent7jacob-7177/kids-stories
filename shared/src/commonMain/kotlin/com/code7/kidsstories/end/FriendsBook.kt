@@ -33,6 +33,9 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -47,6 +50,7 @@ import com.code7.kidsstories.help.friendVoice
 import com.code7.kidsstories.home.bounceTap
 import com.code7.kidsstories.nav.BackButton
 import com.code7.kidsstories.sound.Sounds
+import com.code7.kidsstories.text.hiddenFromReaders
 
 /** Sizes and colours of the prototype's `#friends` (index.html:33, player.js:622-629, player.css:183-192). */
 private object FriendsConst {
@@ -116,7 +120,7 @@ fun FriendsBook(
             with(units) {
                 Text(
                     text = "Animal Friends",
-                    modifier = Modifier.fillMaxWidth().offset(y = dp(FriendsConst.TITLE_TOP)),
+                    modifier = Modifier.fillMaxWidth().offset(y = dp(FriendsConst.TITLE_TOP)).semantics { heading() },
                     fontFamily = fredoka,
                     fontWeight = FontWeight.Bold,
                     fontSize = sp(FriendsConst.TITLE_SIZE),
@@ -206,7 +210,8 @@ private fun EndUnits.FriendCell(
     sounds: Sounds,
     font: FontFamily,
 ) {
-    val tapDesc = if (isMet) friend.displayName(id) else "Mystery friend"
+    val baseDesc = if (isMet) friend.displayName(id) else "Mystery friend"
+    val tapDesc = if (isFamilyFriend(friend)) "$baseDesc, Family" else baseDesc
     val tapSound = if (isMet) friendVoice(id) else null
 
     Box(
@@ -234,6 +239,7 @@ private fun EndUnits.FriendCell(
             if (isMet) {
                 Text(
                     text = friend.displayName(id),
+                    modifier = Modifier.hiddenFromReaders(),
                     fontFamily = font,
                     fontWeight = FontWeight.Bold,
                     fontSize = sp(FriendsConst.NAME_SIZE),
@@ -254,7 +260,8 @@ private fun EndUnits.FriendCell(
                         .offset(dp(-FriendsConst.FAM_RIGHT), dp(FriendsConst.FAM_TOP))
                         .background(FriendsConst.FamilyRed, RoundedCornerShape(50))
                         .padding(horizontal = dp(9f), vertical = dp(2f))
-                        .testTag("family-tag-$id"),
+                        .testTag("family-tag-$id")
+                        .hiddenFromReaders(),
                 fontFamily = font,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = sp(FriendsConst.FAM_SIZE),
@@ -337,6 +344,7 @@ private fun EndUnits.MoreCell(
         ) {
             Text(
                 text = "?",
+                modifier = Modifier.clearAndSetSemantics {},
                 fontFamily = font,
                 fontWeight = FontWeight.Bold,
                 fontSize = sp(FriendsConst.MORE_Q_SIZE),
@@ -345,6 +353,7 @@ private fun EndUnits.MoreCell(
             )
             Text(
                 text = "New friends\ncoming soon",
+                modifier = Modifier.hiddenFromReaders(),
                 fontFamily = font,
                 fontWeight = FontWeight.Bold,
                 fontSize = sp(FriendsConst.NAME_SIZE),

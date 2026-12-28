@@ -57,7 +57,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -73,6 +77,7 @@ import com.code7.kidsstories.card.fredokaFontFamily
 import com.code7.kidsstories.home.bounceTap
 import com.code7.kidsstories.sound.NoSounds
 import com.code7.kidsstories.sound.Sounds
+import com.code7.kidsstories.text.hiddenFromReaders
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -118,6 +123,15 @@ fun GrownUpGate(
     var bannerTimer by remember { mutableStateOf<Job?>(null) }
     var asking by remember { mutableStateOf(false) }
 
+    fun hideBannerSoon() {
+        bannerTimer?.cancel()
+        bannerTimer =
+            coroutines.launch {
+                delay(GateConst.BANNER_MS)
+                banner = false
+            }
+    }
+
     Box(
         Modifier
             .size(GateConst.HIT_DP.dp)
@@ -125,6 +139,18 @@ fun GrownUpGate(
             .semantics {
                 role = Role.Button
                 contentDescription = GateConst.BANNER_TEXT
+                // A screen reader takes the finger for itself, so the hold below never sees it. Its double-tap is
+                // the short tap, its double-tap and hold opens the question (task 3049).
+                onClick {
+                    banner = true
+                    hideBannerSoon()
+                    true
+                }
+                onLongClick {
+                    banner = false
+                    asking = true
+                    true
+                }
             }.pointerInput(Unit) {
                 awaitEachGesture {
                     awaitFirstDown()
@@ -156,11 +182,7 @@ fun GrownUpGate(
                     } else {
                         coroutines.launch { ring.snapTo(0f) }
                     }
-                    bannerTimer =
-                        coroutines.launch {
-                            delay(GateConst.BANNER_MS)
-                            banner = false
-                        }
+                    hideBannerSoon()
                 }
             },
         contentAlignment = Alignment.Center,
@@ -192,6 +214,8 @@ private fun GateBanner() {
         color = Color.White,
         modifier =
             Modifier
+                // The button already says these words.
+                .hiddenFromReaders()
                 .wrapContentSize(Alignment.CenterEnd, unbounded = true)
                 .offset(x = -(GateConst.HIT_DP + 4).dp)
                 .background(Color(0xCC3B2F2F), RoundedCornerShape(50))
@@ -309,6 +333,7 @@ private fun GateQuestionDialog(
         ) {
             Text(
                 "Grown-ups: what is ${question.display}?",
+                modifier = Modifier.semantics { heading() },
                 fontFamily = fredoka,
                 fontWeight = FontWeight.Bold,
                 fontSize = if (compact) 20.sp else 26.sp,
@@ -370,7 +395,8 @@ private fun AnswerField(
                 .background(Color.White, RoundedCornerShape(28.dp))
                 .border(3.dp, Color(0xFFE6D5B8), RoundedCornerShape(28.dp))
                 .focusRequester(focus)
-                .testTag("gate-answer"),
+                .testTag("gate-answer")
+                .semantics { contentDescription = "Answer" },
     )
 }
 
@@ -395,6 +421,7 @@ private fun GateButton(
     ) {
         Text(
             label,
+            modifier = Modifier.hiddenFromReaders(),
             fontFamily = fredokaFontFamily(),
             fontWeight = FontWeight.Bold,
             fontSize = if (compact) 20.sp else 24.sp,

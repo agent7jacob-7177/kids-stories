@@ -118,10 +118,12 @@ class LargeTextTest {
         for (sp in listOf(12f, 24f, 40f, 100f)) assertEquals(sp * EVEN, with(density) { sp.sp.toDp() }.value, 0.01f)
     }
 
-    private fun check() {
+    /** Checks every label on the screen; [expected] are some that must be among them, so none drops out unseen. */
+    private fun check(vararg expected: String) {
         scale = 1f
         rule.waitForIdle()
         val atDefault = labels().associate { it.second.text() to it.second.fontPx() }
+        assertEquals("labels not found", emptySet<String>(), expected.toSet() - atDefault.keys)
         val problems = mutableListOf<String>()
         for (s in listOf(1.5f, 2f, EVEN)) {
             scale = s
@@ -197,26 +199,26 @@ class LargeTextTest {
     @Config(qualifiers = PHONE)
     fun homeLabelsStayWholeOnAPhone() {
         showHome()
-        check()
+        check("Animal Friends", "Today's story", "Goodnight, Bo", "Bedtime", "Family", DECORATION)
     }
 
     @Test
     fun homeLabelsStayWholeOnATablet() {
         showHome()
-        check()
+        check("Animal Friends", "Today's story", "Goodnight, Bo", "Bedtime", "Family", DECORATION)
     }
 
     @Test
     @Config(qualifiers = PHONE)
     fun endLabelsStayWholeOnAPhone() {
         showEnd()
-        check()
+        check("Read again", "Home", DECORATION)
     }
 
     @Test
     fun endLabelsStayWholeOnATablet() {
         showEnd()
-        check()
+        check("Read again", "Home", DECORATION)
     }
 
     @Test

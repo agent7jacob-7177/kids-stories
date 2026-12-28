@@ -49,8 +49,10 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -67,6 +69,7 @@ import com.code7.kidsstories.engine.fillIns
 import com.code7.kidsstories.player.LocalAnimateScene
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.stage.TargetRef
+import com.code7.kidsstories.text.hiddenFromReaders
 import com.code7.kidsstories.text.largeText
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -327,9 +330,10 @@ private fun ChoiceCard(
                     },
                     onTap = { onPick() },
                 )
-            }.semantics {
+            }.semantics(mergeDescendants = true) {
                 contentDescription = label
-                onClick {
+                role = Role.Button
+                onClick(label = label) {
                     onPick()
                     true
                 }
@@ -371,6 +375,7 @@ private fun ChoiceFace(
         )
         Text(
             label,
+            modifier = Modifier.hiddenFromReaders(),
             style =
                 TextStyle(
                     fontFamily = fredokaFontFamily(),

@@ -96,6 +96,9 @@ class HelpHost(
     /** A tap on the scene. True when the moment used it. */
     fun onSceneTap(target: TargetRef?): Boolean = !done && moment.onTap(target, scope)
 
+    /** [target] was activated by a screen reader (double-tap). Like [onSceneTap]: nothing once the moment is done. */
+    fun onAccessibleActivate(target: TargetRef): Boolean = !done && moment.onAccessibleActivate(target, scope)
+
     /** Ends the moment. Later calls are ignored. */
     fun complete(result: HelpResult) {
         if (done) return

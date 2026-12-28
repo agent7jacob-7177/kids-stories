@@ -78,6 +78,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -99,6 +100,7 @@ import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.sound.Sounds
 import com.code7.kidsstories.stage.StageSizing
 import com.code7.kidsstories.text.LargeText
+import com.code7.kidsstories.text.hiddenFromReaders
 import com.code7.kidsstories.text.largeText
 import com.code7.kidsstories.text.textScale
 import kotlinx.coroutines.delay
@@ -345,7 +347,10 @@ private fun Units.Title(
         Modifier
             .fillMaxWidth()
             .offset(y = dp(HomeConst.TITLE_TOP))
-            .clearAndSetSemantics { contentDescription = HomeConst.TITLE },
+            .clearAndSetSemantics {
+                contentDescription = HomeConst.TITLE
+                heading()
+            },
         horizontalArrangement = Arrangement.Center,
     ) {
         val transition = if (animate) rememberInfiniteTransition(label = "title") else null
@@ -434,7 +439,8 @@ private fun Units.FriendsButton(
             "Animal Friends",
             Modifier
                 .padding(top = dp(9f))
-                .then(if (fit.enlarged) Modifier.requiredWidth(dp(HomeConst.FRIENDS_LABEL_W)) else Modifier),
+                .then(if (fit.enlarged) Modifier.requiredWidth(dp(HomeConst.FRIENDS_LABEL_W)) else Modifier)
+                .hiddenFromReaders(),
             fontFamily = font,
             fontWeight = FontWeight.Bold,
             fontSize = if (fit.enlarged) fit.fontSize else sp(22f),
@@ -493,7 +499,7 @@ private fun Units.Tomorrow(
         )
         Text(
             "?",
-            Modifier.align(Alignment.TopCenter).offset(y = dp(176f * 0.64f - 38f)),
+            Modifier.align(Alignment.TopCenter).offset(y = dp(176f * 0.64f - 38f)).hiddenFromReaders(),
             style =
                 TextStyle(
                     fontFamily = font,
@@ -666,6 +672,7 @@ private fun Units.Label(
         ) {
             Text(
                 text,
+                Modifier.hiddenFromReaders(),
                 style =
                     TextStyle(
                         fontFamily = font,
@@ -884,12 +891,7 @@ private fun Units.Book(
             maxHeight = dp(HomeConst.TITLE_ON_BOOK_H),
             lineDp = line(23f),
         )
-    val tag =
-        when {
-            family -> "Family"
-            bedtime -> "Bedtime"
-            else -> null
-        }
+    val tag = bookTag(story)
     val tagFit =
         largeText(
             listOfNotNull(tag),
@@ -898,11 +900,12 @@ private fun Units.Book(
             maxWidth = dp(titleWidth - 24f),
             maxHeight = dp(HomeConst.TAG_H),
         )
+    val bookDescription = if (tag != null) "$title, $tag" else title
     Box(
         Modifier
             .size(dp(bookWidth), dp(bookHeight))
             .testTag("book-${story.id}")
-            .bounceTap(sounds, title) { onOpenStory(story.id) },
+            .bounceTap(sounds, bookDescription) { onOpenStory(story.id) },
     ) {
         Column(
             Modifier
@@ -930,6 +933,7 @@ private fun Units.Book(
             )
             Text(
                 title,
+                modifier = Modifier.hiddenFromReaders(),
                 style =
                     TextStyle(
                         fontFamily = font,
@@ -948,6 +952,14 @@ private fun Units.Book(
     }
 }
 
+/** What the tag on [story]'s book says, or null without one. */
+private fun bookTag(story: Story): String? =
+    when {
+        story.pack == "family" -> "Family"
+        story.mode == StoryMode.BEDTIME -> "Bedtime"
+        else -> null
+    }
+
 /** The "Family" or "Bedtime" tag of a book. */
 @Composable
 private fun Units.BookTag(
@@ -961,7 +973,8 @@ private fun Units.BookTag(
         text,
         modifier
             .background(if (family) Color(0xFFE63946) else Color(0xFFFFB703), RoundedCornerShape(50))
-            .padding(horizontal = dp(12f), vertical = dp(3f)),
+            .padding(horizontal = dp(12f), vertical = dp(3f))
+            .hiddenFromReaders(),
         fontFamily = font,
         fontWeight = FontWeight.SemiBold,
         fontSize = if (fit.enlarged) fit.fontSize else sp(15f),

@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -32,7 +33,13 @@ internal fun BackButton(
         contentAlignment = Alignment.Center,
     ) {
         Box(Modifier.size(58.dp).background(Color.White, CircleShape), contentAlignment = Alignment.Center) {
-            Text("←", fontSize = 34.sp, color = Color(0xFFE8590C), fontWeight = FontWeight.Bold)
+            Text(
+                "←",
+                fontSize = 34.sp,
+                color = Color(0xFFE8590C),
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.clearAndSetSemantics {},
+            )
         }
     }
 }
@@ -59,6 +66,7 @@ internal fun BigButton(
             fontWeight = FontWeight.Bold,
             fontSize = 30.sp,
             color = Color.White,
+            modifier = Modifier.clearAndSetSemantics {},
         )
     }
 }

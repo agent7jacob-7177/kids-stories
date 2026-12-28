@@ -39,7 +39,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
@@ -89,7 +92,14 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.spacedBy(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("Grown-ups", fontFamily = fredoka, fontWeight = FontWeight.Bold, fontSize = 52.sp, color = Orange)
+            Text(
+                "Grown-ups",
+                modifier = Modifier.semantics { heading() },
+                fontFamily = fredoka,
+                fontWeight = FontWeight.Bold,
+                fontSize = 52.sp,
+                color = Orange,
+            )
             if (showName) NameField(settings, sounds)
             SoundSwitch(settings, sounds)
             if (downloads != null) DownloadsSection(settings, downloads, sounds)
@@ -108,6 +118,7 @@ fun SettingsScreen(
             ) {
                 Text(
                     "About",
+                    modifier = Modifier.clearAndSetSemantics {},
                     fontFamily = fredoka,
                     fontWeight = FontWeight.Bold,
                     fontSize = 36.sp,
@@ -128,6 +139,7 @@ fun SettingsScreen(
     }
 }
 
+@Suppress("LongMethod")
 @Composable
 private fun NameField(
     settings: AppSettings,
@@ -139,7 +151,14 @@ private fun NameField(
     var focused by remember { mutableStateOf(false) }
     val bounce = rememberFocusBounce(focused, sounds)
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text("Child's name", fontFamily = fredoka, fontSize = 24.sp, color = Ink, fontWeight = FontWeight.Bold)
+        Text(
+            "Child's name",
+            Modifier.clearAndSetSemantics {},
+            Ink,
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold,
+            fontFamily = fredoka,
+        )
         Box(
             Modifier
                 .fillMaxWidth()
@@ -156,6 +175,7 @@ private fun NameField(
                 // An empty name means "friend" (task 1984): show it as a hint, not as typed text.
                 Text(
                     ChildNameRules.FALLBACK,
+                    modifier = Modifier.clearAndSetSemantics {},
                     fontFamily = fredoka,
                     fontWeight = FontWeight.Bold,
                     fontSize = 36.sp,
@@ -181,6 +201,7 @@ private fun NameField(
                     Modifier
                         .fillMaxWidth()
                         .testTag("name-field")
+                        .semantics { contentDescription = "Child's name" }
                         .onFocusChanged { focused = it.isFocused },
             )
         }
@@ -240,7 +261,14 @@ private fun SwitchRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text(label, fontFamily = fredoka, fontWeight = FontWeight.Bold, fontSize = 36.sp, color = Ink)
+        Text(
+            label,
+            modifier = Modifier.clearAndSetSemantics {},
+            fontFamily = fredoka,
+            fontWeight = FontWeight.Bold,
+            fontSize = 36.sp,
+            color = Ink,
+        )
         Box(
             Modifier
                 .size(width = 120.dp, height = 64.dp)
@@ -393,6 +421,13 @@ internal fun ActionRow(
             .padding(horizontal = 28.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
-        Text(label, fontFamily = fredoka, fontWeight = FontWeight.Bold, fontSize = 32.sp, color = Ink)
+        Text(
+            label,
+            modifier = Modifier.clearAndSetSemantics {},
+            fontFamily = fredoka,
+            fontWeight = FontWeight.Bold,
+            fontSize = 32.sp,
+            color = Ink,
+        )
     }
 }

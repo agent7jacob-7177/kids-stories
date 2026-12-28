@@ -21,6 +21,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -100,7 +103,14 @@ fun AboutScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("About", fontFamily = fredoka, fontWeight = FontWeight.Bold, fontSize = 44.sp, color = Orange)
+            Text(
+                "About",
+                modifier = Modifier.semantics { heading() },
+                fontFamily = fredoka,
+                fontWeight = FontWeight.Bold,
+                fontSize = 44.sp,
+                color = Orange,
+            )
             AboutSection("Version") { AboutText("Giggle Hollow $version", 22) }
             AboutSection("Credits") {
                 SelectionContainer {
@@ -161,7 +171,14 @@ private fun AboutButton(
             .padding(horizontal = 20.dp, vertical = 12.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
-        Text(label, fontFamily = fredokaFontFamily(), fontWeight = FontWeight.Bold, fontSize = 22.sp, color = Ink)
+        Text(
+            label,
+            modifier = Modifier.clearAndSetSemantics {},
+            fontFamily = fredokaFontFamily(),
+            fontWeight = FontWeight.Bold,
+            fontSize = 22.sp,
+            color = Ink,
+        )
     }
 }
 
@@ -171,7 +188,14 @@ private fun AboutSection(
     content: @Composable () -> Unit,
 ) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(title, fontFamily = fredokaFontFamily(), fontWeight = FontWeight.Bold, fontSize = 26.sp, color = Orange)
+        Text(
+            title,
+            modifier = Modifier.semantics { heading() },
+            fontFamily = fredokaFontFamily(),
+            fontWeight = FontWeight.Bold,
+            fontSize = 26.sp,
+            color = Orange,
+        )
         Box(
             Modifier
                 .fillMaxWidth()

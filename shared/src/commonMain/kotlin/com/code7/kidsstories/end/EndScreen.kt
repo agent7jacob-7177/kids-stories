@@ -54,7 +54,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -88,6 +90,7 @@ import com.code7.kidsstories.stage.SceneView
 import com.code7.kidsstories.stage.StageSizing
 import com.code7.kidsstories.stage.snowmanStartItems
 import com.code7.kidsstories.text.LargeText
+import com.code7.kidsstories.text.hiddenFromReaders
 import com.code7.kidsstories.text.largeText
 import com.code7.kidsstories.text.textScale
 import kotlinx.coroutines.delay
@@ -328,7 +331,8 @@ fun EndScreen(
             Box(
                 Modifier
                     .align(Alignment.Center)
-                    .size(units.dp(ArtGeometry.STAGE_W.toFloat()), units.dp(ArtGeometry.STAGE_H.toFloat())),
+                    .size(units.dp(ArtGeometry.STAGE_W.toFloat()), units.dp(ArtGeometry.STAGE_H.toFloat()))
+                    .clearAndSetSemantics {},
             ) {
                 SceneView(
                     scene = endPage.scene,
@@ -439,7 +443,7 @@ private fun EndUnits.EndCard(
                 )
             Text(
                 text = title,
-                modifier = Modifier.testTag("end-title"),
+                modifier = Modifier.testTag("end-title").semantics { heading() },
                 fontFamily = font,
                 fontWeight = FontWeight.Bold,
                 fontSize = if (titleFit.enlarged) titleFit.fontSize else sp(EndConst.TITLE_SIZE),
@@ -610,6 +614,9 @@ private fun EndUnits.PathsRow(
                         .clip(CircleShape)
                         .background(if (isFound) EndConst.PawOn else EndConst.PawOff)
                         .testTag("end-dot-$index")
+                        // The line above the dots says how many were found. Before the name: on iOS this
+                        // clears only what comes after it.
+                        .hiddenFromReaders()
                         .semantics {
                             contentDescription = if (isFound) "Path found" else "Path not found"
                         },
@@ -646,6 +653,7 @@ private fun EndUnits.EndBigButton(
         ) {
             Text(
                 text = label,
+                modifier = Modifier.hiddenFromReaders(),
                 fontFamily = font,
                 fontWeight = FontWeight.Bold,
                 fontSize = if (fit.enlarged) fit.fontSize else sp(EndConst.BTN_SIZE),
@@ -822,7 +830,7 @@ internal fun FriendSilhouette(
         )
         Text(
             text = "?",
-            modifier = Modifier.align(Alignment.TopCenter).offset(y = questionOffsetY),
+            modifier = Modifier.align(Alignment.TopCenter).offset(y = questionOffsetY).hiddenFromReaders(),
             style =
                 TextStyle(
                     fontFamily = font,

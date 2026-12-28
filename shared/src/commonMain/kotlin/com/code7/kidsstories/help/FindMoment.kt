@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameMillis
 import com.code7.kidsstories.content.HelpSpec
 import com.code7.kidsstories.engine.HelpResult
+import com.code7.kidsstories.stage.SceneRefs
 import com.code7.kidsstories.stage.TargetRef
 import kotlinx.coroutines.delay
 
@@ -63,6 +64,8 @@ class FindMoment(
     }
 
     override fun hintTargets(scope: HelpScope): List<TargetRef> = listOf(hideRef)
+
+    override fun accessibleTargets(refs: SceneRefs): Set<TargetRef> = if (completed) emptySet() else setOf(hideRef)
 
     override suspend fun auto(scope: HelpScope) {
         scope.fingerTap(env.fx.centerOf(scope.refs, hideRef))

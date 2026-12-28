@@ -33,6 +33,9 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -116,7 +119,7 @@ fun FriendsBook(
             with(units) {
                 Text(
                     text = "Animal Friends",
-                    modifier = Modifier.fillMaxWidth().offset(y = dp(FriendsConst.TITLE_TOP)),
+                    modifier = Modifier.fillMaxWidth().offset(y = dp(FriendsConst.TITLE_TOP)).semantics { heading() },
                     fontFamily = fredoka,
                     fontWeight = FontWeight.Bold,
                     fontSize = sp(FriendsConst.TITLE_SIZE),
@@ -206,7 +209,8 @@ private fun EndUnits.FriendCell(
     sounds: Sounds,
     font: FontFamily,
 ) {
-    val tapDesc = if (isMet) friend.displayName(id) else "Mystery friend"
+    val baseDesc = if (isMet) friend.displayName(id) else "Mystery friend"
+    val tapDesc = if (isFamilyFriend(friend)) "$baseDesc, Family" else baseDesc
     val tapSound = if (isMet) friendVoice(id) else null
 
     Box(
@@ -337,6 +341,7 @@ private fun EndUnits.MoreCell(
         ) {
             Text(
                 text = "?",
+                modifier = Modifier.clearAndSetSemantics {},
                 fontFamily = font,
                 fontWeight = FontWeight.Bold,
                 fontSize = sp(FriendsConst.MORE_Q_SIZE),

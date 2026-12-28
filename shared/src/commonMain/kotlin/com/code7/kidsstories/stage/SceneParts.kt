@@ -50,6 +50,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.code7.kidsstories.art.Art
@@ -69,6 +75,13 @@ import kotlin.math.sqrt
 internal val PopEasing = CubicBezierEasing(0.25f, 1.35f, 0.5f, 1f)
 internal val DriftEasing = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)
 
+/** Accessibility metadata and activation hook for an interactive scene target. */
+class TargetA11y(
+    val label: String,
+    val state: String? = null,
+    val onActivate: () -> Unit,
+)
+
 /** Sizes and the clocks that every drawn piece needs. */
 @Suppress("LongParameterList")
 internal class SceneCtx(
@@ -86,6 +99,7 @@ internal class SceneCtx(
     val animate: Boolean = true,
     /** Inside a room: no night wash on it, no twinkles on its walls, friends keep their colours. */
     val indoors: Boolean = false,
+    val targetA11y: (TargetRef) -> TargetA11y? = { null },
 ) {
     fun u(v: Float): Dp = unit * v
 }
@@ -191,6 +205,21 @@ internal fun TrackBounds(
     ctx: SceneCtx,
     modifier: Modifier,
 ) {
-    Box(modifier.onGloballyPositioned { ctx.refs.attach(ref, order, it) })
+    val a11y = ctx.targetA11y(ref)
+    val a11yModifier =
+        if (a11y != null) {
+            Modifier.semantics {
+                contentDescription = a11y.label
+                role = Role.Button
+                a11y.state?.let { stateDescription = it }
+                onClick(label = a11y.label) {
+                    a11y.onActivate()
+                    true
+                }
+            }
+        } else {
+            Modifier
+        }
+    Box(modifier.then(a11yModifier).onGloballyPositioned { ctx.refs.attach(ref, order, it) })
     DisposableEffect(ref) { onDispose { ctx.refs.detach(ref) } }
 }

@@ -113,6 +113,7 @@ fun SceneView(
     celestialBliss: Boolean = false,
     glowProps: Set<TargetRef.Prop> = emptySet(),
     given: GivenState = GivenState.None,
+    targetA11y: (TargetRef) -> TargetA11y? = { null },
 ) {
     val layout = remember(scene, revealed, given) { layoutScene(scene, revealed, given) }
     val geo = requireNotNull(ArtGeometry.SETTINGS[scene.setting]) { "Unknown setting: ${scene.setting}" }
@@ -131,7 +132,21 @@ fun SceneView(
         val unit = maxWidth / ArtGeometry.STAGE_W
         val unitPx = with(density) { unit.toPx() }
         SideEffect { refs.minHitUnits = with(density) { SceneConstants.HIT_MIN_DP.dp.toPx() } / unitPx }
-        val ctx = SceneCtx(unit, unitPx, look, refs, memory, pop, time, night, geo.snow, animate, geo.indoors)
+        val ctx =
+            SceneCtx(
+                unit,
+                unitPx,
+                look,
+                refs,
+                memory,
+                pop,
+                time,
+                night,
+                geo.snow,
+                animate,
+                geo.indoors,
+                targetA11y,
+            )
         val tapSlop = LocalViewConfiguration.current.touchSlop
         Box(
             Modifier

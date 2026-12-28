@@ -35,6 +35,11 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -64,6 +69,7 @@ private val BannerInk = Color(0xFF3B2F2F)
  * left (the hand while asking, a sparkle on yellow for the `after` line). Hidden, it fades out and slides up. It
  * draws only and takes no touches, so the stage below stays tappable.
  */
+@Suppress("LongMethod")
 @Composable
 fun PromptBanner(
     banner: BannerState?,
@@ -82,12 +88,20 @@ fun PromptBanner(
     val u = scale.dp
     // Reduce motion: the banner only fades, at its place.
     val slide = if (LocalAnimateScene.current) 30f * (1f - visible) else 0f
-    Box(Modifier.fillMaxSize()) {
+    Box(
+        Modifier
+            .fillMaxSize()
+            .semantics {
+                isTraversalGroup = true
+                traversalIndex = 0f
+            },
+    ) {
         Row(
             Modifier
                 .align(Alignment.TopCenter)
                 .offset(y = u * (22f - slide))
                 .graphicsLayer { alpha = visible.coerceIn(0f, 1f) }
+                .semantics { liveRegion = LiveRegionMode.Polite }
                 .widthIn(max = u * BannerConst.BANNER_MAX_UNITS)
                 .drawBehind { drawBannerShadow(u.toPx(), bedtime) }
                 .clip(CircleShape)

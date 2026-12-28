@@ -56,7 +56,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -310,7 +312,8 @@ fun EndScreen(
             Box(
                 Modifier
                     .align(Alignment.Center)
-                    .size(units.dp(ArtGeometry.STAGE_W.toFloat()), units.dp(ArtGeometry.STAGE_H.toFloat())),
+                    .size(units.dp(ArtGeometry.STAGE_W.toFloat()), units.dp(ArtGeometry.STAGE_H.toFloat()))
+                    .clearAndSetSemantics {},
             ) {
                 SceneView(
                     scene = endPage.scene,
@@ -410,7 +413,7 @@ private fun EndUnits.EndCard(
         ) {
             Text(
                 text = endTitle(story, bedtime, childName, kit),
-                modifier = Modifier.testTag("end-title"),
+                modifier = Modifier.testTag("end-title").semantics { heading() },
                 fontFamily = font,
                 fontWeight = FontWeight.Bold,
                 fontSize = sp(EndConst.TITLE_SIZE),
@@ -591,6 +594,7 @@ private fun EndUnits.EndBigButton(
         ) {
             BasicText(
                 text = label,
+                modifier = Modifier.clearAndSetSemantics {},
                 style =
                     TextStyle(
                         fontFamily = font,
@@ -764,7 +768,7 @@ internal fun FriendSilhouette(
         )
         Text(
             text = "?",
-            modifier = Modifier.align(Alignment.TopCenter).offset(y = questionOffsetY),
+            modifier = Modifier.align(Alignment.TopCenter).offset(y = questionOffsetY).clearAndSetSemantics {},
             style =
                 TextStyle(
                     fontFamily = font,

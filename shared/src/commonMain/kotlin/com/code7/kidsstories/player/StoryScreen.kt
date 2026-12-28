@@ -20,12 +20,16 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.dp
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.card.StoryCard
 import com.code7.kidsstories.content.Kit
 import com.code7.kidsstories.content.Story
 import com.code7.kidsstories.content.StoryMode
+import com.code7.kidsstories.content.displayName
 import com.code7.kidsstories.friends.FriendLife
 import com.code7.kidsstories.help.HelpTimings
 import com.code7.kidsstories.narration.Narrator
@@ -34,8 +38,15 @@ import com.code7.kidsstories.sound.Sounds
 import com.code7.kidsstories.stage.FriendLook
 import com.code7.kidsstories.stage.SceneView
 import com.code7.kidsstories.stage.Stage
+import com.code7.kidsstories.stage.TargetA11y
 import com.code7.kidsstories.stage.TargetRef
 import com.code7.kidsstories.stage.snowmanStartItems
+
+private object StoryTraversal {
+    const val SCENE = 1f
+    const val OVERLAY = 1.5f
+    const val CARD = 2f
+}
 
 /** Tests (goldens) set this to false to freeze the scene's drift and entrance; the app leaves it on. */
 val LocalAnimateScene = compositionLocalOf { true }
@@ -98,6 +109,26 @@ fun StoryScreen(
     val bedtime = story.mode == StoryMode.BEDTIME
     val density = LocalDensity.current
 
+    val activeTargets = host.moment.accessibleTargets(session.refs)
+    val targetA11y: (TargetRef) -> TargetA11y? = { ref ->
+        val isMomentTarget = ref in activeTargets
+        val isFriend = ref is TargetRef.Friend
+        if (!isMomentTarget && !isFriend) {
+            null
+        } else {
+            val multiple =
+                ref is TargetRef.Prop &&
+                    activeTargets.count { it is TargetRef.Prop && it.kind == ref.kind } > 1
+            val label = targetLabel(kit, ref, state.page.scene.time == "night", multiple)
+            val stateDesc = if (isMomentTarget) host.moment.targetState(ref) else null
+            TargetA11y(label = label, state = stateDesc) {
+                if (!host.moment.onAccessibleActivate(ref, host.scope)) {
+                    session.onSceneTap(ref)
+                }
+            }
+        }
+    }
+
     Stage {
         val stageScale = scale
         val unitPx = with(density) { stageScale.dp.toPx() }
@@ -121,7 +152,11 @@ fun StoryScreen(
                 scene = state.page.scene,
                 memory = state.memory,
                 refs = session.refs,
-                modifier = Modifier.fillMaxSize(),
+                modifier =
+                    Modifier.fillMaxSize().semantics {
+                        isTraversalGroup = true
+                        traversalIndex = StoryTraversal.SCENE
+                    },
                 onTap = { target ->
                     session.fx.ripple(lastUp)
                     session.onSceneTap(target)
@@ -138,12 +173,26 @@ fun StoryScreen(
                 celestialBliss = life?.celestialBliss == true,
                 glowProps = host.moment.glowProps,
                 given = state.given,
+                targetA11y = targetA11y,
             )
             life?.RunIdle(LocalAnimateScene.current)
-            Box(Modifier.fillMaxSize()) { host.moment.Overlay(host.scope) }
+            Box(
+                Modifier.fillMaxSize().semantics {
+                    isTraversalGroup = true
+                    traversalIndex = StoryTraversal.OVERLAY
+                },
+            ) { host.moment.Overlay(host.scope) }
             Box(Modifier.fillMaxSize()) { session.fx.Draw() }
             Box(Modifier.fillMaxSize()) { host.hints.Overlay(host.scope) }
-            SlideAway(away = session.ended, stageScale = stageScale) {
+            SlideAway(
+                away = session.ended,
+                stageScale = stageScale,
+                modifier =
+                    Modifier.semantics {
+                        isTraversalGroup = true
+                        traversalIndex = StoryTraversal.CARD
+                    },
+            ) {
                 StoryCard(
                     text = state.text,
                     highlightedWord = session.highlight,
@@ -179,6 +228,7 @@ internal fun cardSlideOffsetUnits(fraction: Float): Float = CardSlide.AWAY_UNITS
 fun SlideAway(
     away: Boolean,
     stageScale: Float,
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
     val animate = LocalAnimateScene.current
@@ -189,8 +239,30 @@ fun SlideAway(
     }
     val density = LocalDensity.current
     Box(
-        Modifier.fillMaxSize().graphicsLayer {
+        modifier.fillMaxSize().graphicsLayer {
             translationY = cardSlideOffsetUnits(slide.value) * stageScale * density.density
         },
     ) { content() }
 }
+
+private fun targetLabel(
+    kit: Kit,
+    ref: TargetRef,
+    night: Boolean,
+    numberFirstProp: Boolean = false,
+): String =
+    when (ref) {
+        is TargetRef.Friend -> {
+            kit.friends[ref.id]?.displayName(ref.id)
+                ?: ref.id.replaceFirstChar { it.uppercaseChar() }
+        }
+
+        is TargetRef.Prop -> {
+            val base = ref.kind.replace('-', ' ').replaceFirstChar { it.uppercaseChar() }
+            if (ref.index > 0 || numberFirstProp) "$base ${ref.index + 1}" else base
+        }
+
+        TargetRef.Celestial -> {
+            if (night) "Moon" else "Sun"
+        }
+    }

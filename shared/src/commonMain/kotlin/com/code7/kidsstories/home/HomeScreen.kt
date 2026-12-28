@@ -78,6 +78,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -310,7 +311,10 @@ private fun Units.Title(
         Modifier
             .fillMaxWidth()
             .offset(y = dp(HomeConst.TITLE_TOP))
-            .clearAndSetSemantics { contentDescription = HomeConst.TITLE },
+            .clearAndSetSemantics {
+                contentDescription = HomeConst.TITLE
+                heading()
+            },
         horizontalArrangement = Arrangement.Center,
     ) {
         val transition = if (animate) rememberInfiniteTransition(label = "title") else null
@@ -388,7 +392,7 @@ private fun Units.FriendsButton(
         }
         BasicText(
             "Animal Friends",
-            Modifier.padding(top = dp(9f)),
+            Modifier.padding(top = dp(9f)).clearAndSetSemantics {},
             style =
                 TextStyle(
                     fontFamily = font,
@@ -441,7 +445,7 @@ private fun Units.Tomorrow(
         )
         Text(
             "?",
-            Modifier.align(Alignment.TopCenter).offset(y = dp(176f * 0.64f - 38f)),
+            Modifier.align(Alignment.TopCenter).offset(y = dp(176f * 0.64f - 38f)).clearAndSetSemantics {},
             style =
                 TextStyle(
                     fontFamily = font,
@@ -580,7 +584,13 @@ private fun Units.Label(
     font: FontFamily,
     y: Float,
 ) {
-    Box(Modifier.offset(dp(HomeConst.SPARK_CX - 130f), dp(y)).width(dp(260f)), contentAlignment = Alignment.Center) {
+    Box(
+        Modifier
+            .offset(dp(HomeConst.SPARK_CX - 130f), dp(y))
+            .width(dp(260f))
+            .clearAndSetSemantics {},
+        contentAlignment = Alignment.Center,
+    ) {
         Box(
             Modifier
                 // The pill may be wider than its 260 units when the text is drawn larger on a phone (task 1987).
@@ -793,11 +803,17 @@ private fun Units.Book(
         }
     val shape = RoundedCornerShape(dp(10f), dp(18f), dp(18f), dp(10f))
     val title = story.title.replace(kit.childPlaceholder, childName)
+    val bookDescription =
+        when {
+            family -> "$title, Family"
+            bedtime -> "$title, Bedtime"
+            else -> title
+        }
     Box(
         Modifier
             .size(dp(HomeConst.BOOK_W), dp(HomeConst.BOOK_H))
             .testTag("book-${story.id}")
-            .bounceTap(sounds, title) { onOpenStory(story.id) },
+            .bounceTap(sounds, bookDescription) { onOpenStory(story.id) },
     ) {
         Column(
             Modifier
@@ -818,6 +834,7 @@ private fun Units.Book(
             )
             Text(
                 title,
+                modifier = Modifier.clearAndSetSemantics {},
                 style =
                     TextStyle(
                         fontFamily = font,
@@ -838,7 +855,8 @@ private fun Units.Book(
                     .offset(dp(10f), dp(-14f))
                     .rotate(6f)
                     .background(if (family) Color(0xFFE63946) else Color(0xFFFFB703), RoundedCornerShape(50))
-                    .padding(horizontal = dp(12f), vertical = dp(3f)),
+                    .padding(horizontal = dp(12f), vertical = dp(3f))
+                    .clearAndSetSemantics {},
                 fontFamily = font,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = sp(15f),

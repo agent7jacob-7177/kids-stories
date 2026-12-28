@@ -21,6 +21,7 @@ import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.content.HelpSpec
 import com.code7.kidsstories.engine.HelpResult
 import com.code7.kidsstories.sound.Sfx
+import com.code7.kidsstories.stage.SceneRefs
 import com.code7.kidsstories.stage.TargetRef
 import kotlin.math.hypot
 
@@ -81,6 +82,17 @@ class RubMoment(
     private fun HelpScope.scopeCenter() = env.fx.centerOf(refs, ref)
 
     override fun hintTargets(scope: HelpScope): List<TargetRef> = listOf(ref)
+
+    override fun accessibleTargets(refs: SceneRefs): Set<TargetRef> = if (finished) emptySet() else setOf(ref)
+
+    override fun onAccessibleActivate(
+        ref: TargetRef,
+        scope: HelpScope,
+    ): Boolean {
+        if (ref != this.ref || finished) return false
+        complete(scope)
+        return true
+    }
 
     override suspend fun auto(scope: HelpScope) {
         val c = scope.scopeCenter() ?: return

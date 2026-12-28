@@ -38,12 +38,18 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.code7.kidsstories.art.Art
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.content.HelpSpec
 import com.code7.kidsstories.content.Pose
+import com.code7.kidsstories.content.displayName
 import com.code7.kidsstories.engine.FOOD_ITEMS
 import com.code7.kidsstories.engine.HelpResult
 import com.code7.kidsstories.player.LocalAnimateScene
@@ -239,11 +245,26 @@ class DragMoment(
     ) {
         val tapSlop = LocalViewConfiguration.current.touchSlop
         val coroutines = rememberCoroutineScope()
+        val itemLabel = spec.item.replace('-', ' ')
+        val toLabel =
+            when (val r = toRef) {
+                is TargetRef.Friend -> env.kit.friends[r.id]?.displayName(r.id) ?: r.id
+                is TargetRef.Prop -> r.kind.replace('-', ' ')
+                TargetRef.Celestial -> "sun"
+            }
+        val actionLabel = "Give $itemLabel to $toLabel"
         Box(
             Modifier
                 .offset(unit * (hitCenter.x - hitW / 2f), unit * (hitCenter.y - hitH / 2f))
                 .size(unit * hitW, unit * hitH)
-                .pointerInput(scope, unitPx) {
+                .semantics {
+                    contentDescription = actionLabel
+                    role = Role.Button
+                    onClick(label = actionLabel) {
+                        finish(scope)
+                        true
+                    }
+                }.pointerInput(scope, unitPx) {
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
                         if (finished) return@awaitEachGesture

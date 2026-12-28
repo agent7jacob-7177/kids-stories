@@ -58,6 +58,7 @@ private val NumberInk = Color(0xFFE8590C)
  * each new item gets its number badge (`1`, `2`, ...) and plays the chime for its number (`countChime`, rising)
  * plus the prop's poke sound. Completes when every item is counted.
  */
+@Suppress("TooManyFunctions")
 class CountMoment(
     override val spec: HelpSpec.Count,
     private val env: HelpEnv,
@@ -143,6 +144,14 @@ class CountMoment(
     }
 
     override fun hintTargets(scope: HelpScope): List<TargetRef> = targets(scope.refs)
+
+    override fun accessibleTargets(refs: SceneRefs): Set<TargetRef> = targets(refs).toSet()
+
+    override fun targetState(ref: TargetRef): String? =
+        (ref as? TargetRef.Prop)
+            ?.takeIf { it.kind == spec.kind }
+            ?.let { numberFor(it.index) }
+            ?.let { "counted $it" }
 
     override fun hintSpots(scope: HelpScope): List<HintSpot> =
         targets(scope.refs).mapNotNull { scope.spotFor(it, done = it.index in counted) }

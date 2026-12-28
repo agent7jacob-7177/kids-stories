@@ -221,10 +221,11 @@ private fun Picture.toBitmap(): Bitmap {
         val p = argb[i]
         for (k in 0..3) bytes[i * 4 + k] = (p shr (8 * k)).toByte()
     }
-    return Bitmap().apply {
-        installPixels(ImageInfo(width, height, ColorType.BGRA_8888, ColorAlphaType.UNPREMUL), bytes, width * 4)
-        setImmutable()
-    }
+    // Not in an `apply`: there, width and height would be those of the empty bitmap.
+    val bitmap = Bitmap()
+    bitmap.installPixels(ImageInfo(width, height, ColorType.BGRA_8888, ColorAlphaType.UNPREMUL), bytes, width * 4)
+    bitmap.setImmutable()
+    return bitmap
 }
 
 internal actual fun Picture.toImageBitmap(): ImageBitmap = toBitmap().asComposeImageBitmap()

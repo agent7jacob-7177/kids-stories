@@ -23,6 +23,9 @@ private object Ink {
     const val PAPER = 0xF4F2EC
     const val CRAYON = 0x2255CC
     const val OPAQUE = 0xFF shl 24
+    const val RED = OPAQUE or 0xFF0000
+    const val GREEN = OPAQUE or 0x00FF00
+    const val BLUE = OPAQUE or 0x0000FF
 }
 
 private fun alpha(argb: Int) = argb ushr 24
@@ -197,6 +200,20 @@ class DrawingTest : PlatformTestBase() {
             assertNull(store.read(stored.item.file))
             assertFalse(fs.exists(root / "drawings/a1.png"))
         }
+
+    @Test
+    fun aPictureIsShownAndStoredWithItsOwnColours() {
+        val clear = 0
+        val picture = Picture(3, 2, intArrayOf(Ink.RED, Ink.GREEN, Ink.BLUE, clear, Ink.BLUE, Ink.RED))
+        val png = assertNotNull(picture.toPng())
+        for (image in listOf(picture.toImageBitmap(), png.decodeToImageBitmap())) {
+            val seen = IntArray(6)
+            image.readPixels(seen)
+            assertEquals(3, image.width)
+            assertEquals(2, image.height)
+            assertEquals(picture.argb.toList(), seen.toList())
+        }
+    }
 
     @Test
     fun aBrokenDrawingIsMarkedAndNotRead() =

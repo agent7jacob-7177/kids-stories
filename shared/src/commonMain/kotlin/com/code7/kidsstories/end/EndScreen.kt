@@ -614,6 +614,9 @@ private fun EndUnits.PathsRow(
                         .clip(CircleShape)
                         .background(if (isFound) EndConst.PawOn else EndConst.PawOff)
                         .testTag("end-dot-$index")
+                        // The line above the dots says how many were found. Before the name: on iOS this
+                        // clears only what comes after it.
+                        .hiddenFromReaders()
                         .semantics {
                             contentDescription = if (isFound) "Path found" else "Path not found"
                         },

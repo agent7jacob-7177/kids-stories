@@ -50,6 +50,7 @@ import com.code7.kidsstories.help.friendVoice
 import com.code7.kidsstories.home.bounceTap
 import com.code7.kidsstories.nav.BackButton
 import com.code7.kidsstories.sound.Sounds
+import com.code7.kidsstories.text.hiddenFromReaders
 
 /** Sizes and colours of the prototype's `#friends` (index.html:33, player.js:622-629, player.css:183-192). */
 private object FriendsConst {
@@ -238,6 +239,7 @@ private fun EndUnits.FriendCell(
             if (isMet) {
                 Text(
                     text = friend.displayName(id),
+                    modifier = Modifier.hiddenFromReaders(),
                     fontFamily = font,
                     fontWeight = FontWeight.Bold,
                     fontSize = sp(FriendsConst.NAME_SIZE),
@@ -258,7 +260,8 @@ private fun EndUnits.FriendCell(
                         .offset(dp(-FriendsConst.FAM_RIGHT), dp(FriendsConst.FAM_TOP))
                         .background(FriendsConst.FamilyRed, RoundedCornerShape(50))
                         .padding(horizontal = dp(9f), vertical = dp(2f))
-                        .testTag("family-tag-$id"),
+                        .testTag("family-tag-$id")
+                        .hiddenFromReaders(),
                 fontFamily = font,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = sp(FriendsConst.FAM_SIZE),
@@ -350,6 +353,7 @@ private fun EndUnits.MoreCell(
             )
             Text(
                 text = "New friends\ncoming soon",
+                modifier = Modifier.hiddenFromReaders(),
                 fontFamily = font,
                 fontWeight = FontWeight.Bold,
                 fontSize = sp(FriendsConst.NAME_SIZE),

@@ -75,6 +75,7 @@ import com.code7.kidsstories.card.fredokaFontFamily
 import com.code7.kidsstories.home.bounceTap
 import com.code7.kidsstories.sound.NoSounds
 import com.code7.kidsstories.sound.Sounds
+import com.code7.kidsstories.text.hiddenFromReaders
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -399,6 +400,7 @@ private fun GateButton(
     ) {
         Text(
             label,
+            modifier = Modifier.hiddenFromReaders(),
             fontFamily = fredokaFontFamily(),
             fontWeight = FontWeight.Bold,
             fontSize = if (compact) 20.sp else 24.sp,

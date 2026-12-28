@@ -69,6 +69,7 @@ import com.code7.kidsstories.engine.fillIns
 import com.code7.kidsstories.player.LocalAnimateScene
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.stage.TargetRef
+import com.code7.kidsstories.text.hiddenFromReaders
 import com.code7.kidsstories.text.largeText
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -374,6 +375,7 @@ private fun ChoiceFace(
         )
         Text(
             label,
+            modifier = Modifier.hiddenFromReaders(),
             style =
                 TextStyle(
                     fontFamily = fredokaFontFamily(),

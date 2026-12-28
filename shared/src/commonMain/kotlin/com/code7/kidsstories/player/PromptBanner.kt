@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -52,6 +53,7 @@ import com.code7.kidsstories.art.Art
 import com.code7.kidsstories.card.fredokaFontFamily
 import com.code7.kidsstories.help.BannerMode
 import com.code7.kidsstories.help.BannerState
+import com.code7.kidsstories.text.hiddenFromReaders
 import com.code7.kidsstories.text.largeText
 import com.code7.kidsstories.text.textScale
 import org.jetbrains.compose.resources.painterResource
@@ -116,8 +118,10 @@ fun PromptBanner(
                 .align(Alignment.TopCenter)
                 .offset(y = u * (22f - slide))
                 .graphicsLayer { alpha = visible.coerceIn(0f, 1f) }
-                .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
-                .widthIn(max = u * maxUnits)
+                .semantics(mergeDescendants = true) {
+                    liveRegion = LiveRegionMode.Polite
+                    contentDescription = shown.text
+                }.widthIn(max = u * maxUnits)
                 .drawBehind { drawBannerShadow(u.toPx(), bedtime) }
                 .clip(CircleShape)
                 .background(colors.fill)
@@ -180,7 +184,7 @@ private fun BannerText(
     // Enlarged, the pill may be much wider than the prototype's, so it is only as wide as its words.
     val box = if (!large && width < textMaxPx) textMaxPx else width
     Box(Modifier.width(with(density) { box.toDp() })) {
-        Text(text, Modifier.width(with(density) { width.toDp() }), style = style)
+        Text(text, Modifier.width(with(density) { width.toDp() }).hiddenFromReaders(), style = style)
     }
 }
 

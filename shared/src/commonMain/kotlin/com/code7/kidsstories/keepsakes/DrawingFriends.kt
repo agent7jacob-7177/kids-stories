@@ -45,7 +45,10 @@ import com.code7.kidsstories.help.friendVoice
 import com.code7.kidsstories.player.LocalAnimateScene
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.sound.Sounds
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.decodeToImageBitmap
 import kotlin.math.PI
@@ -130,7 +133,7 @@ internal fun Keepsakes.playDrawing(
 }
 
 /** The hop and the wiggle of one drawing, each from 0 to 1. Only [lively] ones are ever run. */
-private class FriendMotion(
+internal class FriendMotion(
     val lively: Boolean,
 ) {
     val hop = Animatable(0f)
@@ -147,6 +150,25 @@ private class FriendMotion(
         wiggle.animateTo(1f, tween(Moves.WIGGLE_MS, easing = LinearEasing))
         wiggle.snapTo(0f)
     }
+
+    /** Moves by itself now and then, each time after a rest. */
+    suspend fun idle() {
+        while (true) {
+            delay(Moves.REST_MS)
+            unlessTouched { wiggleOnce() }
+            delay(Moves.REST_MS)
+            unlessTouched { hopOnce() }
+        }
+    }
+
+    /** A tap or a pet takes over a running [move] by cancelling it; that must not end [idle] as well. */
+    private suspend fun unlessTouched(move: suspend () -> Unit) {
+        try {
+            move()
+        } catch (_: CancellationException) {
+            currentCoroutineContext().ensureActive()
+        }
+    }
 }
 
 /** The motion of the drawing [key]: still for goldens and when less motion is asked for, else with rests between. */
@@ -155,14 +177,7 @@ private fun rememberMoves(key: String): FriendMotion {
     val lively = LocalAnimateScene.current && !rememberReducedMotion()
     val motion = remember(key, lively) { FriendMotion(lively) }
     if (lively) {
-        LaunchedEffect(motion) {
-            while (true) {
-                delay(Moves.REST_MS)
-                motion.wiggleOnce()
-                delay(Moves.REST_MS)
-                motion.hopOnce()
-            }
-        }
+        LaunchedEffect(motion) { motion.idle() }
     }
     return motion
 }

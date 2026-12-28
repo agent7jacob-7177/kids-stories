@@ -8,14 +8,13 @@ import kotlin.math.sqrt
 import kotlin.math.tanh
 
 internal object Level {
+    /** The narrator's clips measure about -16 dB while speaking (ffmpeg volumedetect over the bundled clips). */
     const val TARGET_RMS = 0.158f
     const val SILENT_RMS = 0.01f
     const val NOISE_FLOOR = 0.004f
     const val RELATIVE_FLOOR = 0.032f
     const val MAX_GAIN = 20f
 }
-
-/** The narrator's clips measure about -16 dB while speaking (ffmpeg volumedetect over the bundled clips). */
 
 private const val KNEE = 0.7f
 private const val HEADROOM = 0.2f

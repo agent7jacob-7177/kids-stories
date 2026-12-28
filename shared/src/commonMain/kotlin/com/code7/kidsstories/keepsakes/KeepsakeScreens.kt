@@ -63,10 +63,9 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 
 internal object Limits {
+    /** The longest a name may be (V5). */
     const val NAME_MS = 5_000
 }
-
-/** The longest a name may be (V5). */
 
 private val Paper = Color(0xFFFFF6E6)
 private val Red = Color(0xFFD62828)
@@ -323,9 +322,22 @@ private fun NamePage(
     fun record() {
         saveFailed = false
         when {
-            mic.granted() -> recorder.start()
-            keepsakes.store.consent().micRefused -> off = true
-            else -> mic.request { yes -> if (!yes) off = keepsakes.store.micRefused(true) }
+            mic.granted() -> {
+                recorder.start()
+            }
+
+            keepsakes.store.consent().micRefused -> {
+                off = true
+            }
+
+            else -> {
+                mic.request { yes ->
+                    if (!yes) {
+                        keepsakes.store.micRefused(true)
+                        off = true
+                    }
+                }
+            }
         }
     }
 

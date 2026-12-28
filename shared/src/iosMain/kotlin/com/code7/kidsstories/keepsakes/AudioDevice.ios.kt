@@ -73,6 +73,15 @@ private fun useSession(recording: Boolean) {
     session.setActive(true, error = null)
 }
 
+/** A failed Objective-C `init` gives nil, which Kotlin throws as this exception: a damaged file must not crash (D6). */
+@Suppress("TooGenericExceptionCaught")
+private inline fun <T> orNull(make: () -> T): T? =
+    try {
+        make()
+    } catch (ignored: NullPointerException) {
+        null
+    }
+
 private class IosCapture(
     private val recorder: AVAudioRecorder,
     private val raw: String,
@@ -131,9 +140,9 @@ private class IosAudioDevice : AudioDevice {
                 AVLinearPCMIsFloatKey to false,
                 AVLinearPCMIsBigEndianKey to false,
             )
-        val recorder = AVAudioRecorder(NSURL.fileURLWithPath(raw), settings, null)
-        recorder.meteringEnabled = true
-        if (!recorder.recordForDuration(limitMs / 1000.0)) {
+        val recorder = orNull { AVAudioRecorder(NSURL.fileURLWithPath(raw), settings, null) }
+        recorder?.meteringEnabled = true
+        if (recorder == null || !recorder.recordForDuration(limitMs / 1000.0)) {
             useSession(recording = false)
             return null
         }
@@ -167,7 +176,7 @@ private class IosAudioDevice : AudioDevice {
     override fun play(path: String) {
         stopPlaying()
         useSession(recording = false)
-        player = AVAudioPlayer(contentsOfURL = NSURL.fileURLWithPath(path), error = null).also { it.play() }
+        player = orNull { AVAudioPlayer(contentsOfURL = NSURL.fileURLWithPath(path), error = null) }?.also { it.play() }
     }
 
     override fun stopPlaying() {

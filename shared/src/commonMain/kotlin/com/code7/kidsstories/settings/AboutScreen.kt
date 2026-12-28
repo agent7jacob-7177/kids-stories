@@ -57,6 +57,7 @@ internal val licenceTexts =
         LicenceText("Apache-2.0", "Apache License 2.0"),
         LicenceText("Andika-OFL", "SIL Open Font License 1.1 (Andika)"),
         LicenceText("Fredoka-OFL", "SIL Open Font License 1.1 (Fredoka)"),
+        LicenceText("LibYuv-BSD-3-Clause", "BSD 3-Clause (libyuv)"),
         LicenceText("Protobuf-BSD-3-Clause", "BSD 3-Clause (protobuf)"),
         LicenceText("Skia-BSD-3-Clause", "BSD 3-Clause (Skia)"),
     )
@@ -70,6 +71,8 @@ internal val creditLines =
         "Sound effects, synthesised for this app. Our own work.",
         "Kotlin, kotlinx, AndroidX, Compose Multiplatform, Okio, JSpecify, Guava listenablefuture. " +
             "Apache License 2.0.",
+        "CameraX (AndroidX), Dagger and Guava, Apache License 2.0, with libyuv (The LibYuv Project Authors, BSD " +
+            "3-Clause) inside, used on Android for pictures of drawings.",
         "DataStore's protobuf (datastore-preferences-external-protobuf), Google. BSD 3-Clause.",
         "Skiko (JetBrains, Apache License 2.0) with Skia (Google, BSD 3-Clause), used on iPhone and iPad.",
     )

@@ -23,6 +23,8 @@ data class Keepsake(
     val day: Long? = null,
     val bytes: Long = 0,
     val seconds: Int = 0,
+    /** For a drawing: the friend whose sound it makes (docs/PERSONAL_TOUCHES.md, task 1979). */
+    val voice: String? = null,
 )
 
 /** A [Keepsake] as found on disk: [broken] when its file is gone or is not the size that was saved. */
@@ -31,12 +33,13 @@ data class StoredKeepsake(
     val broken: Boolean,
 )
 
-/** What the app keeps about consent (C6): the version of the text and the day of the yes, plus a refused prompt. */
+/** What the app keeps about consent (C6): the version of the text and the day of the yes, plus the refused prompts. */
 @Serializable
 data class ConsentState(
     val version: Int = 0,
     val day: Long = 0,
     val micRefused: Boolean = false,
+    val cameraRefused: Boolean = false,
 )
 
 @Serializable
@@ -74,12 +77,31 @@ class KeepsakeStore(
     fun save(
         item: Keepsake,
         source: Path,
+    ): Boolean = put(item) { fs.copy(source, it) }
+
+    /** As the other [save], for something that is only in memory. */
+    fun save(
+        item: Keepsake,
+        content: ByteArray,
+    ): Boolean = put(item) { part -> fs.write(part) { write(content) } }
+
+    /** What is in [file], or null when there is none or it is broken. */
+    fun read(file: String): ByteArray? =
+        try {
+            playable(file)?.let { path -> fs.read(path) { readByteArray() } }
+        } catch (ignored: IOException) {
+            null
+        }
+
+    private fun put(
+        item: Keepsake,
+        fill: (Path) -> Unit,
     ): Boolean =
         attempt {
             val target = root / item.file
             fs.createDirectories(target.parent!!)
             val part = root / PART
-            fs.copy(source, part)
+            fill(part)
             fs.atomicMove(part, target)
             val saved = item.copy(bytes = sizeOf(target) ?: 0L)
             writeIndex(readIndex().filterNot { it.file == item.file } + saved)
@@ -113,6 +135,8 @@ class KeepsakeStore(
     fun agree(day: Long): Boolean = saveConsent(consent().copy(version = CONSENT_VERSION, day = day))
 
     fun micRefused(refused: Boolean): Boolean = saveConsent(consent().copy(micRefused = refused))
+
+    fun cameraRefused(refused: Boolean): Boolean = saveConsent(consent().copy(cameraRefused = refused))
 
     private fun saveConsent(state: ConsentState): Boolean =
         attempt {
@@ -170,7 +194,7 @@ class KeepsakeStore(
 
     companion object {
         /** Raise it when the consent text changes (a new kind of data or a new use): the page is then shown again. */
-        const val CONSENT_VERSION = 1
+        const val CONSENT_VERSION = 2
 
         const val NAME_FILE = "name.m4a"
         private const val INDEX = "index.json"
@@ -178,6 +202,9 @@ class KeepsakeStore(
         private const val PART = "saving.part"
 
         fun at(path: String) = KeepsakeStore(path.toPath())
+
+        /** The file of the drawing [id], a random one: no file name says what is in it (F5). */
+        fun drawingFile(id: String) = "drawings/$id.png"
 
         private fun kindOf(file: String): KeepsakeKind =
             when {

@@ -68,6 +68,10 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.androidx.core.ktx)
             implementation(libs.androidx.activity.compose)
+            // The live camera picture in "Voices and drawings" (task 1979).
+            implementation(libs.androidx.camera.camera2)
+            implementation(libs.androidx.camera.compose)
+            implementation(libs.androidx.camera.lifecycle)
             implementation(libs.kotlinx.coroutines.android)
         }
         commonTest.dependencies {

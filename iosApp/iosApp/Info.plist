@@ -20,6 +20,8 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Giggle Hollow uses the camera only while a grown-up takes a picture of a drawing. The drawing is cut out and kept on this iPad. The photo itself is not saved.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Giggle Hollow uses the microphone only while a grown-up records a name, a story page or an animal sound. Recordings stay on this iPad.</string>
 	<key>CFBundleDocumentTypes</key>

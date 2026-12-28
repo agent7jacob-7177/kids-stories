@@ -17,6 +17,9 @@ What the app ships, where it comes from, and what each licence asks of us (task 
 | Kotlin, kotlinx, AndroidX, Compose Multiplatform, Okio, JSpecify | Maven POM of every library in `releaseRuntimeClasspath` | Apache-2.0 | Include the licence text and any notices |
 | `datastore-preferences-external-protobuf` | Google protobuf, inside DataStore | BSD-3-Clause | Include the copyright notice and licence text |
 | `com.google.guava:listenablefuture:1.0` | Google Guava, through AndroidX | POM names none; [Guava](https://github.com/google/guava) is Apache-2.0 | Same as Apache-2.0 |
+| Android only: CameraX 1.7.0 (`androidx.camera`, task 1979), with what it brings along: Dagger, Guava, AutoValue annotations, `javax.inject`, `jakarta.inject` | Google; the live camera picture for a drawing | Apache-2.0 ([text](CameraX-Apache-2.0.txt)) | Same as Apache-2.0 |
+| Android only: libyuv, inside CameraX's `camera-core` | The LibYuv Project Authors | BSD-3-Clause ([text](LibYuv-BSD-3-Clause.txt)) | Include the copyright notice and licence text; it is in the in-app credits |
+| Cut-out of drawings and the test pictures of drawings (task 1979) | Our own Kotlin; pictures drawn by `tools/drawings/make_fixtures.py` | Our own work | Nothing; no real child's drawing or photo is used |
 | iOS only: Skiko, with Skia inside | JetBrains, Google | Skiko Apache-2.0, Skia BSD-3-Clause | Include both texts |
 
 The library rows cover the Android release classpath. The iOS list was not resolved from a build; #1985 should generate the credits from both platforms.

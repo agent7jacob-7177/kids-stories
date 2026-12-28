@@ -8,7 +8,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 
 /** The screens inside "Voices and drawings". */
-enum class VoicesPage { HUB, NAME, STORED }
+enum class VoicesPage { HUB, NAME, DRAWING, STORED }
 
 /** Where the app is. Each is one full screen. */
 sealed interface Destination {

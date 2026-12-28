@@ -254,6 +254,7 @@ internal fun NameDrawingPage(
     low: Boolean,
     onBack: () -> Unit,
     onSaved: () -> Unit,
+    onRecord: (String) -> Unit,
 ) {
     val drawing = studio.drawing ?: return
     val image = remember(drawing) { drawing.toImageBitmap() }
@@ -274,7 +275,6 @@ internal fun NameDrawingPage(
     ) {
         LabelField(label, height) { label = drawingLabel(it) }
         if (friends.isNotEmpty()) Words("Its sound", if (low) 20 else 24, bold = true)
-        // Recording an own sound for it (task 1978) gets its button here.
         Row(
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("sound-row"),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -287,16 +287,21 @@ internal fun NameDrawingPage(
             }
         }
         if (failed) Words("Could not save it. Is the device full?", 20, Red)
-        Press(if (saving) "One moment…" else "Save", "save", Modifier.fillMaxWidth(), Green, height) {
-            if (!saving) {
-                saving = true
-                scope.launch {
-                    val saved = studio.save(label, voice)
-                    saving = false
-                    failed = !saved
-                    if (saved) onSaved()
-                }
+
+        fun save(then: () -> Unit) {
+            if (saving) return
+            saving = true
+            scope.launch {
+                val saved = studio.save(label, voice)
+                saving = false
+                failed = !saved
+                if (saved) then()
             }
+        }
+        Press(if (saving) "One moment…" else "Save", "save", Modifier.fillMaxWidth(), Green, height) { save(onSaved) }
+        // The recording is stored under the drawing's id, so the drawing is saved first.
+        Press("● Save and record its own sound", "record-own", Modifier.fillMaxWidth(), minHeight = height) {
+            save { studio.savedFile?.let(onRecord) }
         }
     }
 }
@@ -340,6 +345,7 @@ internal fun DrawingView(
     item: Keepsake,
     sounds: Sounds,
     onClose: () -> Unit,
+    onRecord: (() -> Unit)? = null,
 ) {
     val image =
         remember(item) { store.read(item.file)?.let { runCatching { it.decodeToImageBitmap() }.getOrNull() } }
@@ -349,7 +355,18 @@ internal fun DrawingView(
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         // As large as fits under the title, so that all of it is seen without scrolling.
-        val height = (maxHeight - 108.dp).coerceAtLeast(120.dp)
+        val recordHeight = if (maxHeight < 500.dp) 64 else 96
+        val height =
+            (
+                maxHeight -
+                    if (onRecord ==
+                        null
+                    ) {
+                        108.dp
+                    } else {
+                        108.dp + recordHeight.dp + 16.dp
+                    }
+            ).coerceAtLeast(120.dp)
         Page(item.label, sounds, onClose) {
             Box(
                 Modifier
@@ -360,6 +377,15 @@ internal fun DrawingView(
                 Alignment.Center,
             ) {
                 Image(image, item.label, Modifier.fillMaxSize().padding(16.dp))
+            }
+            if (onRecord != null) {
+                Press(
+                    "● Record its own sound",
+                    "record-own",
+                    Modifier.fillMaxWidth(),
+                    minHeight = recordHeight,
+                    onClick = onRecord,
+                )
             }
         }
     }

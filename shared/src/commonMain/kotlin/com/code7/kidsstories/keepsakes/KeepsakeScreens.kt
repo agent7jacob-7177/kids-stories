@@ -105,7 +105,14 @@ fun VoicesScreen(
     Box(Modifier.fillMaxSize().background(Paper).windowInsetsPadding(WindowInsets.safeDrawing)) {
         when {
             page == VoicesPage.STORED -> {
-                StoredPage(keepsakes, stories, sounds, onBack, onTurnedOff = onClose)
+                StoredPage(
+                    keepsakes,
+                    stories,
+                    sounds,
+                    onBack,
+                    onTurnedOff = onClose,
+                    onRecord = { onPage(VoicesPage.DRAWING_SOUND, it) },
+                )
             }
 
             !consented -> {
@@ -123,7 +130,14 @@ fun VoicesScreen(
             }
 
             page == VoicesPage.DRAWING -> {
-                DrawingPage(keepsakes, camera, friends, sounds, onBack, onHome)
+                DrawingPage(keepsakes, camera, friends, sounds, onBack, onHome) {
+                    onPage(VoicesPage.DRAWING_SOUND, it)
+                }
+            }
+
+            page == VoicesPage.DRAWING_SOUND && keepsakes.drawingFriends().any { it.file == item } -> {
+                val drawing = remember(item) { keepsakes.drawingFriends().first { it.file == item } }
+                DrawingSoundPage(keepsakes, drawing, mic, sounds, onBack, onHome)
             }
 
             page == VoicesPage.STORIES -> {
@@ -471,13 +485,18 @@ private fun StoredPage(
     sounds: Sounds,
     onBack: () -> Unit,
     onTurnedOff: () -> Unit,
+    onRecord: (String) -> Unit,
 ) {
     var revision by remember { mutableIntStateOf(0) }
     val items = remember(revision) { keepsakes.store.items() }
     var ask by remember { mutableStateOf<Ask?>(null) }
     var failed by remember { mutableStateOf(false) }
     var viewed by remember { mutableStateOf<Keepsake?>(null) }
-    viewed?.let { return DrawingView(keepsakes.store, it, sounds) { viewed = null } }
+    viewed?.let { drawing ->
+        // No recording without consent: the list is also reached without it.
+        val record = if (keepsakes.store.consented()) ({ onRecord(drawing.file) }) else null
+        return DrawingView(keepsakes.store, drawing, sounds, { viewed = null }, record)
+    }
     var open by remember { mutableStateOf<String?>(null) }
     val row: @Composable (StoredKeepsake) -> Unit = { stored ->
         StoredRow(stored, onOpen = {
@@ -522,6 +541,8 @@ private fun StoredPage(
     val asked = ask ?: return
     Confirm(asked, items.size, onKeep = { ask = null }) {
         keepsakes.stopPlaying()
+        // No decoded copy of a deleted drawing stays behind (D4).
+        keepsakes.pictures.clear()
         val ok =
             when (asked) {
                 is Ask.One -> keepsakes.store.delete(asked.item.file)
@@ -547,7 +568,9 @@ private fun Confirm(
     val (title, text, yes) =
         when (ask) {
             is Ask.One -> {
-                Triple("Delete “${ask.item.label}”?", "It is removed from this device. $gone", "Delete")
+                val what =
+                    if (ask.item.kind == KeepsakeKind.DRAWING) "It and any sound recorded for it are" else "It is"
+                Triple("Delete “${ask.item.label}”?", "$what removed from this device. $gone", "Delete")
             }
 
             is Ask.WholeStory -> {

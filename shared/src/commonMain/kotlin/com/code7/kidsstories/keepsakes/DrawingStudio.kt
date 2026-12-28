@@ -60,6 +60,10 @@ class DrawingStudio(
 
     private var photo: Picture? = null
 
+    /** The file of the drawing saved last. */
+    var savedFile: String? = null
+        private set
+
     // Leaving while the cut-out is being made must win.
     private var generation = 0
 
@@ -137,7 +141,12 @@ class DrawingStudio(
         val name = drawingLabel(label).trim().ifEmpty { "My drawing" }
         val file = KeepsakeStore.drawingFile(newId())
         val item = Keepsake(KeepsakeKind.DRAWING, file, name, keepsakes.clock.epochDay(), voice = voice)
-        return keepsakes.store.save(item, png).also { if (it) discard() }
+        return keepsakes.store.save(item, png).also {
+            if (it) {
+                savedFile = file
+                discard()
+            }
+        }
     }
 
     /** Turns the camera off and drops the photo and the cut-out. */

@@ -153,12 +153,22 @@ private fun TakeHeader(
 internal fun ColumnScope.FriendBeside(
     friend: String,
     controls: @Composable ColumnScope.() -> Unit,
+) = Beside(
+    picture = { Image(painterResource(Art.friend(friend, Pose.HAPPY)), null, it.fillMaxHeight(0.8f)) },
+    controls = controls,
+)
+
+/** A picture on the left, the controls on the right. */
+@Composable
+internal fun ColumnScope.Beside(
+    picture: @Composable (Modifier) -> Unit,
+    controls: @Composable ColumnScope.() -> Unit,
 ) {
     Row(
         Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Image(painterResource(Art.friend(friend, Pose.HAPPY)), null, Modifier.weight(0.8f).fillMaxHeight(0.8f))
+        picture(Modifier.weight(0.8f))
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(8.dp),

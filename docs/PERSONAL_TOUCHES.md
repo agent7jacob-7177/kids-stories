@@ -135,3 +135,11 @@ Kept from the task briefs: the child picks who reads, the family voice or the na
 - `keepsakes/FamilyNarrator` plays the recording of that page id. Every other line, and every page without a whole recording, goes to the narrator it wraps. The word highlight is an estimate from the recording's length.
 - `keepsakes/OwnSounds` plays a friend's recorded sound wherever the app's own sound for that friend plays.
 - The child picks who reads (`WhoReads`) each time a story with a recording opens. This screen is not in the mockups.
+
+## 10. As built: the drawing as a friend (task 1980)
+- Child screens read `Keepsakes.drawingFriends()`: whole files only, and none without consent of the current text (version 3). Under "What is stored" a grown-up can still view and delete.
+- **Animal Friends book:** drawings come first, each with a page of its own. A tap makes it hop and sound, a held press pets it (wiggle, hearts, purr).
+- **Sound:** `sounds/<drawing id>.m4a` if there is one, else the chosen friend's (`Keepsake.voice`), which is the family's own recording of that friend if there is one. Deleting a drawing deletes its sound.
+- **Own sound:** recorded from the naming page ("Save and record its own sound") or from the drawing's view under "What is stored".
+- **Scenes:** every second page of a story, one drawing in turn, behind the props and friends, in the spot farthest from the friends and the sun or moon. It takes no touches, so it is petted in the book only. The end screen and Home have no visitor.
+- **Motion:** a move, then 3 s of rest. None when the device asks for less motion (Android "Remove animations", iOS "Reduce Motion") or in goldens.

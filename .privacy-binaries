@@ -30,3 +30,5 @@ app/src/test/screenshots/keepsakes_stories_phone.png
 app/src/test/screenshots/keepsakes_stories_tablet.png
 app/src/test/screenshots/keepsakes_who_reads_phone.png
 app/src/test/screenshots/keepsakes_who_reads_tablet.png
+# A drawing as a friend (task 1980): the invented cat of tests/fixtures/drawings and app art only; looked at one by one.
+app/src/test/screenshots/drawing_friend_*.png

@@ -13,6 +13,9 @@ enum class VoicesPage {
     NAME,
     DRAWING,
 
+    /** Recording one drawing's own sound; the item is its file. */
+    DRAWING_SOUND,
+
     /** Choosing the story to read. */
     STORIES,
 
@@ -198,6 +201,7 @@ fun rememberAppNav(): AppNav = rememberSaveable(saver = AppNav.Saver) { AppNav()
 private fun voicesParent(page: VoicesPage): Destination =
     when (page) {
         VoicesPage.HUB -> Destination.Settings
+        VoicesPage.DRAWING_SOUND -> Destination.Voices(VoicesPage.STORED)
         VoicesPage.PAGES -> Destination.Voices(VoicesPage.STORIES)
         VoicesPage.SOUND -> Destination.Voices(VoicesPage.SOUNDS)
         else -> Destination.Voices()

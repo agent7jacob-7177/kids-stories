@@ -37,6 +37,7 @@ import com.code7.kidsstories.keepsakes.Keepsakes
 import com.code7.kidsstories.keepsakes.OwnSounds
 import com.code7.kidsstories.keepsakes.VoicesScreen
 import com.code7.kidsstories.keepsakes.WhoReads
+import com.code7.kidsstories.keepsakes.rememberVisitor
 import com.code7.kidsstories.narration.Narrator
 import com.code7.kidsstories.narration.platformNarrator
 import com.code7.kidsstories.nav.AppNav
@@ -162,7 +163,14 @@ fun App(container: AppContainer = AppContainer.shared) {
 
         Destination.FriendsBook -> {
             val met by produceState(emptySet<String>()) { value = container.progress.friendsMet() }
-            FriendsBook(loaded.kit, met, container.sounds, onBack = nav::home)
+            FriendsBook(
+                loaded.kit,
+                met,
+                container.sounds,
+                onBack = nav::home,
+                keepsakes = container.keepsakes,
+                soundOn = { container.settings.soundOn },
+            )
         }
 
         Destination.Settings -> {
@@ -299,6 +307,7 @@ private fun StoryRoute(
         onEnd = { path -> nav.storyEnded(story.id, path, colors) },
         life = life,
         onColors = { colors = it },
+        visitor = rememberVisitor(keepsakes),
     )
 }
 

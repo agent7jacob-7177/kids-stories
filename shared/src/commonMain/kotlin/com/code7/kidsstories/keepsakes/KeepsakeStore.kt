@@ -116,9 +116,11 @@ class KeepsakeStore(
 
     fun delete(file: String): Boolean =
         attempt {
-            fs.delete(root / file, mustExist = false)
+            // A drawing takes its own sound with it (D4).
+            val gone = listOfNotNull(file, if (file.startsWith(DRAWINGS)) soundFileOfDrawing(file) else null)
+            gone.forEach { fs.delete(root / it, mustExist = false) }
             fs.delete(root / PART, mustExist = false)
-            writeIndex(readIndex().filterNot { it.file == file })
+            writeIndex(readIndex().filterNot { it.file in gone })
         }
 
     /** Removes every item in the folder [folder], such as all pages of one story. */
@@ -210,6 +212,7 @@ class KeepsakeStore(
         const val CONSENT_VERSION = 3
 
         const val NAME_FILE = "name.m4a"
+        private const val DRAWINGS = "drawings/"
         private const val INDEX = "index.json"
         private const val CONSENT = "consent.json"
         private const val PART = "saving.part"
@@ -217,7 +220,10 @@ class KeepsakeStore(
         fun at(path: String) = KeepsakeStore(path.toPath())
 
         /** The file of the drawing [id], a random one: no file name says what is in it (F5). */
-        fun drawingFile(id: String) = "drawings/$id.png"
+        fun drawingFile(id: String) = "$DRAWINGS$id.png"
+
+        /** The own sound of the drawing stored as [drawing]: `sounds/<drawing id>.m4a` (F5). */
+        fun soundFileOfDrawing(drawing: String) = soundFile(drawing.removePrefix(DRAWINGS).removeSuffix(".png"))
 
         /** The folder of the recorded pages of [storyId] (F5). A page is known by its id, not by its place. */
         fun storyFolder(storyId: String) = "voices/${safe(storyId)}"

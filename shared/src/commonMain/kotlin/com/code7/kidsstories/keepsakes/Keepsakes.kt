@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.ImageBitmap
 import com.code7.kidsstories.home.DayClock
 import okio.FileSystem
 import okio.IOException
@@ -20,6 +21,9 @@ class Keepsakes(
     /** Plays the friends' own sounds, so that a tap on a friend does not cut off a recorded page. */
     private val effects: AudioDevice = device,
 ) {
+    /** Drawings as decoded for the size they are shown at, so that each is decoded once. */
+    internal val pictures = HashMap<String, ImageBitmap>()
+
     private val takeFile = takeDir.toPath() / "take.m4a"
 
     init {

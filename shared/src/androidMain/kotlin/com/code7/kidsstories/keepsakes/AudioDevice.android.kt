@@ -149,9 +149,14 @@ private class AndroidAudioDevice : AudioDevice {
         try {
             next.setDataSource(path)
             next.prepare()
-            next.start()
-            player = next
-            return maxOf(0, next.duration)
+            val length = next.duration
+            // A file of unknown length counts as damaged: the caller reads the page itself, so nothing may play here.
+            if (length > 0) {
+                next.start()
+                player = next
+                return length
+            }
+            next.release()
         } catch (ignored: IOException) {
             next.release()
         } catch (ignored: IllegalStateException) {

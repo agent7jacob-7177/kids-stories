@@ -14,6 +14,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.code7.kidsstories.content.ContentRepository
+import com.code7.kidsstories.content.Story
 import com.code7.kidsstories.end.EndScreen
 import com.code7.kidsstories.engine.allPaths
 import com.code7.kidsstories.home.HomeScreen
@@ -60,6 +61,7 @@ class KeepsakeScreenshotTest {
     val rule = createComposeRule()
 
     private var stops = 0
+    private var silences = 0
     private var home = 0
     private var closed = 0
     private val played = mutableListOf<String>()
@@ -92,7 +94,9 @@ class KeepsakeScreenshotTest {
                 return 1_000
             }
 
-            override fun stopPlaying() = Unit
+            override fun stopPlaying() {
+                silences++
+            }
         }
 
     private class Mic(
@@ -471,6 +475,81 @@ class KeepsakeScreenshotTest {
         }
         rule.mainClock.advanceTimeBy(500)
         rule.onNodeWithTag("record").assertDoesNotExist()
+    }
+
+    /** The app on its home screen, with three pages of "Pip and the Big Pond" and no name recorded. */
+    private fun openAppWithVoices() {
+        storedVoices()
+        store.delete(KeepsakeStore.NAME_FILE)
+        owner.registry.currentState = Lifecycle.State.RESUMED
+        val container =
+            AppContainer(
+                settings = AppSettings(soundOn = true),
+                progress = InMemoryProgressStore().also { read -> stories.forEach { markRead(read, it) } },
+                keepsakes = keepsakes,
+                narratorFactory = { TimerNarrator() },
+                soundsFactory = { NoSounds },
+            )
+        rule.setContent {
+            CompositionLocalProvider(LocalLifecycleOwner provides owner) { App(container) }
+        }
+        rule.waitUntil(5_000) { rule.onAllNodesWithTag("grown-up-gate").fetchSemanticsNodes().isNotEmpty() }
+        rule.mainClock.autoAdvance = false
+    }
+
+    // Every story that is not today's gift stands on the shelf once it has been read.
+    private fun markRead(
+        progress: InMemoryProgressStore,
+        story: Story,
+    ) = runBlocking { progress.addPathFound(story.id, allPaths(story).first()) }
+
+    private fun openStory(id: String) {
+        val onShelf = rule.onAllNodesWithTag("book-$id").fetchSemanticsNodes().isNotEmpty()
+        rule.onNodeWithTag(if (onShelf) "book-$id" else "gift").performSemanticsAction(SemanticsActions.OnClick)
+        rule.mainClock.advanceTimeBy(3_000)
+        rule.onNodeWithTag("grown-up-gate").assertDoesNotExist()
+    }
+
+    private fun pick(tag: String) {
+        rule.onNodeWithTag(tag).performSemanticsAction(SemanticsActions.OnClick)
+        rule.waitForIdle()
+        rule.mainClock.advanceTimeBy(300)
+    }
+
+    private val firstPage: String
+        get() {
+            val file = KeepsakeStore.pageFile("pips-big-paddle", stories.first { it.id == "pips-big-paddle" }.start)
+            return root.resolve(file).path
+        }
+
+    @Test
+    fun aStoryWithARecordingAsksWhoReadsAndTheFamilyVoiceStopsWhenTheAppLeaves() {
+        openAppWithVoices()
+        openStory("pips-big-paddle")
+        assertEquals(emptyList<String>(), played)
+        pick("reads-family")
+        rule.onNodeWithTag("reads-family").assertDoesNotExist()
+        assertEquals(listOf(firstPage), played)
+        val before = silences
+        rule.runOnUiThread { owner.registry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE) }
+        assertTrue("the recording went on behind another app", silences > before)
+    }
+
+    @Test
+    fun theNarratorReadsWhenTheChildPicksTheNarrator() {
+        openAppWithVoices()
+        openStory("pips-big-paddle")
+        pick("reads-narrator")
+        rule.onNodeWithTag("reads-narrator").assertDoesNotExist()
+        assertEquals(emptyList<String>(), played)
+    }
+
+    @Test
+    fun aStoryWithoutARecordingDoesNotAsk() {
+        openAppWithVoices()
+        openStory("goodnight-bo")
+        rule.onNodeWithTag("grown-up-gate").assertDoesNotExist()
+        rule.onNodeWithTag("reads-family").assertDoesNotExist()
     }
 
     private fun openApp(soundOn: Boolean) {

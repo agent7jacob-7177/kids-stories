@@ -177,7 +177,8 @@ private class IosAudioDevice : AudioDevice {
         stopPlaying()
         useSession(recording = false)
         val next = orNull { AVAudioPlayer(contentsOfURL = NSURL.fileURLWithPath(path), error = null) }
-        player = next?.takeIf { it.play() }
+        // A file without a length counts as damaged: the caller reads the page itself, so nothing may play here.
+        player = next?.takeIf { it.duration > 0.0 && it.play() }
         return player?.let { (it.duration * 1000).toInt() } ?: 0
     }
 

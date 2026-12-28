@@ -170,6 +170,27 @@ class FamilyVoiceTest : PlatformTestBase() {
         }
 
     @Test
+    fun aPickOnAChoosePageMovesOnOnlyWhenTheRecordingHasEnded() =
+        runTest {
+            val choice = ContentRepository().story(STORY).pages.first { it.help is HelpSpec.Choose }
+            record(page(choice.id))
+            device.length = 50_000
+            val session = session()
+            while (session.state.page.id != choice.id) {
+                session.engine.helpDone()
+                session.engine.next()
+            }
+            session.showPage()
+            pass(1_000)
+            assertTrue(family.readingPage)
+            session.host.complete(HelpResult.Chosen(1))
+            pass(20_000)
+            assertEquals(choice.id, session.state.page.id)
+            pass(31_000)
+            assertEquals((choice.help as HelpSpec.Choose).options[1].next, session.state.page.id)
+        }
+
+    @Test
     fun aBranchingStoryFindsARecordingByPageIdNotByPlace() =
         runTest {
             val story = ContentRepository().story(STORY)

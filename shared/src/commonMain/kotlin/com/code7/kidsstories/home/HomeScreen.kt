@@ -37,6 +37,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -74,6 +76,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -82,6 +86,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.code7.kidsstories.art.Art
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.card.fredokaFontFamily
@@ -170,10 +175,10 @@ private class Units(
      * Text size for [v] stage units, but not under 12 dp: on a phone's small stage (k about 0.44) the smallest label
      * ("Animal Friends", 22 units) would be under 10 dp (task 1987). A tablet (k 0.7 and up) never reaches the floor.
      */
-    fun sp(v: Float): TextUnit = with(density) { maxOf(v * k, StageSizing.MIN_TEXT_DP).dp.toSp() }
+    fun sp(v: Float): TextUnit = maxOf(v * k, StageSizing.MIN_TEXT_DP).sp
 
     /** A line height for [v] stage units, with the floor that goes with [sp]'s. */
-    fun spLine(v: Float): TextUnit = with(density) { maxOf(v * k, StageSizing.MIN_LINE_DP).dp.toSp() }
+    fun spLine(v: Float): TextUnit = maxOf(v * k, StageSizing.MIN_LINE_DP).sp
 
     /** Stage units to pixels, for drawing code. */
     fun px(v: Float): Float = v * k * density.density
@@ -302,7 +307,10 @@ private fun Units.Title(
     animate: Boolean,
 ) {
     Row(
-        Modifier.fillMaxWidth().offset(y = dp(HomeConst.TITLE_TOP)),
+        Modifier
+            .fillMaxWidth()
+            .offset(y = dp(HomeConst.TITLE_TOP))
+            .clearAndSetSemantics { contentDescription = HomeConst.TITLE },
         horizontalArrangement = Arrangement.Center,
     ) {
         val transition = if (animate) rememberInfiniteTransition(label = "title") else null
@@ -378,13 +386,18 @@ private fun Units.FriendsButton(
             MiniFriend("bo", 48f, 120f, 0.34f)
             MiniFriend("luna", 122f, 120f, 0.32f)
         }
-        Text(
+        BasicText(
             "Animal Friends",
             Modifier.padding(top = dp(9f)),
-            fontFamily = font,
-            fontWeight = FontWeight.Bold,
-            fontSize = sp(22f),
-            color = HomeConst.Ink,
+            style =
+                TextStyle(
+                    fontFamily = font,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = sp(22f),
+                    color = HomeConst.Ink,
+                ),
+            maxLines = 2,
+            autoSize = TextAutoSize.StepBased(minFontSize = StageSizing.MIN_TEXT_DP.sp, maxFontSize = sp(22f)),
         )
     }
 }

@@ -31,6 +31,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -64,6 +66,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.code7.kidsstories.art.Art
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.card.fredokaFontFamily
@@ -159,10 +162,10 @@ internal class EndUnits(
      * Text size for [v] stage units, but not under 12 dp: on a phone's small stage (k about 0.44) the smallest label
      * ("Animal Friends", 22 units) would be under 10 dp (task 1987). A tablet (k 0.7 and up) never reaches the floor.
      */
-    fun sp(v: Float): TextUnit = with(density) { maxOf(v * k, StageSizing.MIN_TEXT_DP).dp.toSp() }
+    fun sp(v: Float): TextUnit = maxOf(v * k, StageSizing.MIN_TEXT_DP).sp
 
     /** A line height for [v] stage units, with the floor that goes with [sp]'s. */
-    fun spLine(v: Float): TextUnit = with(density) { maxOf(v * k, StageSizing.MIN_LINE_DP).dp.toSp() }
+    fun spLine(v: Float): TextUnit = maxOf(v * k, StageSizing.MIN_LINE_DP).sp
 
     fun px(v: Float): Float = v * k * density.density
 }
@@ -586,12 +589,21 @@ private fun EndUnits.EndBigButton(
                 .padding(horizontal = dp(EndConst.BTN_PAD_H), vertical = dp(EndConst.BTN_PAD_V)),
             contentAlignment = Alignment.Center,
         ) {
-            Text(
+            BasicText(
                 text = label,
-                fontFamily = font,
-                fontWeight = FontWeight.Bold,
-                fontSize = sp(EndConst.BTN_SIZE),
-                color = Color.White,
+                style =
+                    TextStyle(
+                        fontFamily = font,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = sp(EndConst.BTN_SIZE),
+                        color = Color.White,
+                    ),
+                maxLines = 1,
+                autoSize =
+                    TextAutoSize.StepBased(
+                        minFontSize = StageSizing.MIN_TEXT_DP.sp,
+                        maxFontSize = sp(EndConst.BTN_SIZE),
+                    ),
             )
         }
     }

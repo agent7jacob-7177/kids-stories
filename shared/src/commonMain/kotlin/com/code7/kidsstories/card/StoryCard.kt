@@ -23,7 +23,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -63,6 +65,7 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
+import androidx.compose.ui.unit.sp
 import com.code7.kidsstories.narration.wordIndexAt
 import com.code7.kidsstories.narration.wordRanges
 import com.code7.kidsstories.player.LocalAnimateScene
@@ -153,7 +156,7 @@ fun StoryCard(
                 .align(Alignment.BottomCenter)
                 .padding(start = su(24f), end = su(24f), bottom = su(14f))
                 .fillMaxWidth()
-                .heightIn(min = su(128f))
+                .heightIn(min = su(128f), max = maxHeight * 0.42f)
                 .drawBehind { drawCardBackground(colors, unit) }
                 .padding(start = side, end = side, top = vertical, bottom = vertical),
             verticalAlignment = Alignment.CenterVertically,
@@ -169,7 +172,14 @@ fun StoryCard(
                 edgeDrop = 5f * unit,
                 onClick = onSpeak,
             ) { SpeakerIcon(su(38f)) }
-            CardText(text, highlightedWord, colors, unit, onWordTap, Modifier.weight(1f))
+            CardText(
+                text,
+                highlightedWord,
+                colors,
+                unit,
+                onWordTap,
+                Modifier.weight(1f).verticalScroll(rememberScrollState()),
+            )
             CardButton(
                 slot = slot,
                 size = su(72f),
@@ -247,10 +257,9 @@ private fun CardText(
     onWordTap: (Int) -> Unit,
     modifier: Modifier,
 ) {
-    val density = LocalDensity.current
     val textDp = maxOf(33f * unit, CardMetrics.MIN_TEXT_DP)
-    val fontSize = with(density) { textDp.dp.toSp() }
-    val lineHeight = with(density) { (textDp * 1.36f).dp.toSp() }
+    val fontSize = textDp.sp
+    val lineHeight = (textDp * 1.36f).sp
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val ranges = remember(text) { wordRanges(text) }
     val bounce = remember { Animatable(0f) }

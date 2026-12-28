@@ -68,7 +68,7 @@ private class NoAudio : AudioDevice {
         path: String,
     ) = false
 
-    override fun play(path: String) = Unit
+    override fun play(path: String) = 0
 
     override fun stopPlaying() = Unit
 }

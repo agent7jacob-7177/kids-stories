@@ -19,7 +19,7 @@ import kotlin.test.assertTrue
 
 private const val RATE = 44_100
 
-private fun tone(
+internal fun tone(
     seconds: Double,
     amplitude: Double,
 ): ShortArray =
@@ -27,7 +27,7 @@ private fun tone(
         (amplitude * 32_767 * sin(2 * PI * 220 * it / RATE)).toInt().toShort()
     }
 
-private class FakeCapture(
+internal class FakeCapture(
     private val samples: ShortArray,
 ) : Capture {
     override var elapsedMs = 0
@@ -42,11 +42,15 @@ private class FakeCapture(
     }
 }
 
-private class FakeDevice(
+internal class FakeDevice(
     var samples: ShortArray = tone(1.0, 0.3),
 ) : AudioDevice {
     override val sampleRate = RATE
     val played = mutableListOf<String>()
+
+    /** What [play] says the file lasts; 0 is a file that cannot be played. */
+    var length = 1_000
+    var silences = 0
     var capture: FakeCapture? = null
     var onEncode: () -> Unit = {}
 
@@ -64,11 +68,14 @@ private class FakeDevice(
         return true
     }
 
-    override fun play(path: String) {
+    override fun play(path: String): Int {
         played += path
+        return length
     }
 
-    override fun stopPlaying() = Unit
+    override fun stopPlaying() {
+        silences++
+    }
 }
 
 class KeepsakesTest {

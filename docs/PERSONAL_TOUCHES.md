@@ -129,3 +129,9 @@ Review notes text:
 4. **Camera only, no photo picker.** The brief of #1979 allows "camera or photo picker"; C7 drops the picker, so the app never opens the family's photos. A drawing already photographed has to be photographed again. If the picker is wanted, C7, F6 and the texts in 2.1 and 7 change.
 
 Kept from the task briefs: the child picks who reads, the family voice or the narrator, and pages without a recording use the narrator (#1978). The cut-out has a simple eraser (#1979).
+
+## 9. As built: the family voice (task 1978)
+- `Narrator.sayPage(pageId, text, rate, onWord)` reads a story page (default: `say`). `readingPage` and `awaitPage()` hold the story back while a recording plays, also after a pick on a choose page.
+- `keepsakes/FamilyNarrator` plays the recording of that page id. Every other line, and every page without a whole recording, goes to the narrator it wraps. The word highlight is an estimate from the recording's length.
+- `keepsakes/OwnSounds` plays a friend's recorded sound wherever the app's own sound for that friend plays.
+- The child picks who reads (`WhoReads`) each time a story with a recording opens. This screen is not in the mockups.

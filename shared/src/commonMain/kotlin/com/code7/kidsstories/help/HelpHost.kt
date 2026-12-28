@@ -103,8 +103,16 @@ class HelpHost(
         hints.clear()
         jobs.forEach { it.cancel() }
         jobs.clear()
+        // A choose page's pick moves straight on (nothing to show or say), but not while a recorded page still plays.
+        if (result is HelpResult.Chosen && narrator.readingPage) {
+            jobs +=
+                coroutines.launch {
+                    narrator.awaitPage()
+                    helpDone(result)
+                }
+            return
+        }
         helpDone(result)
-        // A choose page's pick moves straight on: nothing to show or say.
         if (result !is HelpResult.Chosen) showAfter(afterText())
     }
 
@@ -118,6 +126,7 @@ class HelpHost(
     }
 
     private suspend fun finishAfter() {
+        narrator.awaitPage()
         nextUnlocked = true
         if (isEnd) {
             delay(HostConst.END_PAUSE_MS)

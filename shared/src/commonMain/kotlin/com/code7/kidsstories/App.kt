@@ -12,6 +12,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -31,8 +32,11 @@ import com.code7.kidsstories.home.HomeScreen
 import com.code7.kidsstories.home.Library
 import com.code7.kidsstories.home.planHome
 import com.code7.kidsstories.home.storiesRead
+import com.code7.kidsstories.keepsakes.FamilyNarrator
 import com.code7.kidsstories.keepsakes.Keepsakes
+import com.code7.kidsstories.keepsakes.OwnSounds
 import com.code7.kidsstories.keepsakes.VoicesScreen
+import com.code7.kidsstories.keepsakes.WhoReads
 import com.code7.kidsstories.narration.Narrator
 import com.code7.kidsstories.narration.platformNarrator
 import com.code7.kidsstories.nav.AppNav
@@ -103,7 +107,9 @@ class AppContainer(
 ) {
     // Both check the sound setting on every use (task 1340): off means no effects and a silent word highlight.
     val narrator: Narrator by lazy { SettingsNarrator(settings, lazy(narratorFactory)) }
-    val sounds: Sounds by lazy { SettingsSounds(settings, lazy(soundsFactory)) }
+    val sounds: Sounds by lazy {
+        SettingsSounds(settings, lazy { keepsakes?.let { OwnSounds(soundsFactory(), it) } ?: soundsFactory() })
+    }
 
     companion object {
         /** The app's one container: it lives as long as the process, so progress survives a rotation. */
@@ -173,7 +179,7 @@ fun App(container: AppContainer = AppContainer.shared) {
         }
 
         is Destination.Voices -> {
-            VoicesRoute(container, loaded, nav, here.page)
+            VoicesRoute(container, loaded, nav, here)
         }
 
         Destination.About -> {
@@ -195,13 +201,17 @@ private fun VoicesRoute(
     container: AppContainer,
     library: Library,
     nav: AppNav,
-    page: VoicesPage,
+    here: Destination.Voices,
 ) {
     val keepsakes = container.keepsakes ?: return nav.home()
     VoicesScreen(
         keepsakes,
-        page = page,
+        page = here.page,
+        item = here.item,
+        stories = library.stories,
         friends = library.kit.friends,
+        narrator = container.narrator,
+        childName = container.settings.childName,
         onPage = nav::openVoices,
         onBack = { nav.back() },
         onClose = nav::openSettings,
@@ -247,8 +257,6 @@ private fun StoryRoute(
     nav: AppNav,
     here: Destination.Story,
 ) {
-    // Leaving mid-story (system back) must silence the voice.
-    DisposableEffect(here.id) { onDispose { container.narrator.stop() } }
     val story = library.stories.firstOrNull { it.id == here.id }
     if (story == null) {
         nav.home()
@@ -257,10 +265,32 @@ private fun StoryRoute(
     // The friends' own life (task 1335): tap, repeat, hold to pet, idle. One per story screen.
     val life = remember(story.id) { FriendLife() }
     var colors by remember(story.id) { mutableStateOf(emptyMap<String, String>()) }
+    // With a recording of this story the child picks who reads, each time it is opened.
+    val keepsakes = container.keepsakes
+    val recorded =
+        remember(story.id) { keepsakes != null && keepsakes.hasRecordedPage(story.id, story.pages.map { it.id }) }
+    var familyReads by rememberSaveable(story.id) { mutableStateOf(if (recorded) null else false) }
+    val family = familyReads
+    if (family == null) {
+        WhoReads(container.sounds, onPick = { familyReads = it }, onBack = nav::home)
+        return
+    }
+    val narrator =
+        remember(story.id, family) {
+            if (family && keepsakes != null) {
+                FamilyNarrator(container.narrator, keepsakes, story.id) { container.settings.soundOn }
+            } else {
+                container.narrator
+            }
+        }
+    // Leaving mid-story (system back) must silence the voice.
+    DisposableEffect(narrator) { onDispose { narrator.stop() } }
+    // A recording does not go on playing behind another app.
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { if (narrator.readingPage) narrator.stop() }
     StoryScreen(
         story = story,
         kit = library.kit,
-        narrator = container.narrator,
+        narrator = narrator,
         sounds = container.sounds,
         progress = container.progress,
         childName = container.settings.childName,

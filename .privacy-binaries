@@ -11,3 +11,22 @@ app/src/test/screenshots/about_*.png
 tests/fixtures/drawings/*.jpg
 tests/fixtures/drawings/*.png
 docs/design/drawings/cut-outs.jpg
+# Screenshot goldens of "Voices and drawings" (task 1978): each one looked at; invented data and app art only.
+app/src/test/screenshots/keepsakes_delete_story_phone.png
+app/src/test/screenshots/keepsakes_delete_story_tablet.png
+app/src/test/screenshots/keepsakes_page_ready_phone.png
+app/src/test/screenshots/keepsakes_page_ready_tablet.png
+app/src/test/screenshots/keepsakes_page_recording_phone.png
+app/src/test/screenshots/keepsakes_page_recording_tablet.png
+app/src/test/screenshots/keepsakes_page_review_phone.png
+app/src/test/screenshots/keepsakes_page_review_tablet.png
+app/src/test/screenshots/keepsakes_sound_ready_phone.png
+app/src/test/screenshots/keepsakes_sound_ready_tablet.png
+app/src/test/screenshots/keepsakes_sounds_phone.png
+app/src/test/screenshots/keepsakes_sounds_tablet.png
+app/src/test/screenshots/keepsakes_stored_story_phone.png
+app/src/test/screenshots/keepsakes_stored_story_tablet.png
+app/src/test/screenshots/keepsakes_stories_phone.png
+app/src/test/screenshots/keepsakes_stories_tablet.png
+app/src/test/screenshots/keepsakes_who_reads_phone.png
+app/src/test/screenshots/keepsakes_who_reads_tablet.png

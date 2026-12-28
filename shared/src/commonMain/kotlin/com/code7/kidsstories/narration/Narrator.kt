@@ -18,6 +18,22 @@ interface Narrator {
     )
 
     /**
+     * As [say], for the line of the story page [pageId], which a family recording may read instead (task 1978).
+     */
+    suspend fun sayPage(
+        pageId: String,
+        text: String,
+        rate: Float = 1f,
+        onWord: (index: Int) -> Unit = {},
+    ) = say(text, rate, onWord)
+
+    /** True while a recorded page plays: the story does not move on until it has ended. */
+    val readingPage: Boolean get() = false
+
+    /** Returns when no recorded page is playing. */
+    suspend fun awaitPage() {}
+
+    /**
      * Says word [wordIndex] of [text] (indexes as in [wordRanges]) on its own, as a tap on that word. The default has
      * the voice speak the word; an out-of-range index says nothing. A narrator with recordings may play the word's
      * part of the recording instead.

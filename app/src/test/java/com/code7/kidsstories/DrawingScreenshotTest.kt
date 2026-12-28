@@ -95,7 +95,7 @@ class DrawingScreenshotTest {
             path: String,
         ) = false
 
-        override fun play(path: String) = Unit
+        override fun play(path: String) = 0
 
         override fun stopPlaying() = Unit
     }
@@ -173,7 +173,7 @@ class DrawingScreenshotTest {
         owner.registry.currentState = Lifecycle.State.RESUMED
         rule.setContent {
             CompositionLocalProvider(LocalLifecycleOwner provides owner) {
-                VoicesScreen(keepsakes, page, {}, { back++ }, {}, { home++ }, sounds, NoMic, friends, camera)
+                VoicesScreen(keepsakes, page, { _, _ -> }, { back++ }, {}, { home++ }, sounds, NoMic, friends, camera)
             }
         }
     }

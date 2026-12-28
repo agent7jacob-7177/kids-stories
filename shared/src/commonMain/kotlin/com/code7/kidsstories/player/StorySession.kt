@@ -137,7 +137,7 @@ internal class StorySession(
         currentHost = thisHost
         pageJob =
             coroutines.launch {
-                narrator.say(page.text, rate) { highlight = it }
+                narrator.sayPage(page.page.id, page.text, rate) { highlight = it }
                 delay(SessionConst.PAGE_TEXT_GAP_MS)
                 thisHost.start(page.prompt)
             }
@@ -165,7 +165,7 @@ internal class StorySession(
     /** The speaker button: reads the page again. */
     fun speak() {
         sounds.play(Sfx.POP)
-        coroutines.launch { narrator.say(state.text, rate) { highlight = it } }
+        coroutines.launch { narrator.sayPage(state.page.id, state.text, rate) { highlight = it } }
     }
 
     /** A tap on word [index] of the card. */

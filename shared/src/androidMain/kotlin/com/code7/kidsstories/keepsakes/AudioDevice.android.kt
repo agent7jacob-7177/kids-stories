@@ -48,7 +48,7 @@ internal actual fun takeDirPath(): String =
         .resolve("keepsake-take")
         .path
 
-internal actual fun platformAudioDevice(): AudioDevice = AndroidAudioDevice()
+actual fun platformAudioDevice(): AudioDevice = AndroidAudioDevice()
 
 /** The samples are read on a thread of their own; nothing touches the disk until the take is encoded. */
 private class AndroidCapture(
@@ -143,7 +143,7 @@ private class AndroidAudioDevice : AudioDevice {
             }
         }
 
-    override fun play(path: String) {
+    override fun play(path: String): Int {
         stopPlaying()
         val next = MediaPlayer()
         try {
@@ -151,11 +151,13 @@ private class AndroidAudioDevice : AudioDevice {
             next.prepare()
             next.start()
             player = next
+            return maxOf(0, next.duration)
         } catch (ignored: IOException) {
             next.release()
         } catch (ignored: IllegalStateException) {
             next.release()
         }
+        return 0
     }
 
     override fun stopPlaying() {

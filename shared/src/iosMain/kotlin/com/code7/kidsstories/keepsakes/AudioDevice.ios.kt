@@ -55,7 +55,7 @@ internal actual fun keepsakesRootPath(): String = "${directory(NSApplicationSupp
 
 internal actual fun takeDirPath(): String = "${directory(NSCachesDirectory)}/keepsake-take"
 
-internal actual fun platformAudioDevice(): AudioDevice = IosAudioDevice()
+actual fun platformAudioDevice(): AudioDevice = IosAudioDevice()
 
 /** Play-and-record only while the microphone is open, then back to the narrator's playback session. */
 @OptIn(ExperimentalForeignApi::class)
@@ -173,10 +173,12 @@ private class IosAudioDevice : AudioDevice {
         }
     }
 
-    override fun play(path: String) {
+    override fun play(path: String): Int {
         stopPlaying()
         useSession(recording = false)
-        player = orNull { AVAudioPlayer(contentsOfURL = NSURL.fileURLWithPath(path), error = null) }?.also { it.play() }
+        val next = orNull { AVAudioPlayer(contentsOfURL = NSURL.fileURLWithPath(path), error = null) }
+        player = next?.takeIf { it.play() }
+        return player?.let { (it.duration * 1000).toInt() } ?: 0
     }
 
     override fun stopPlaying() {

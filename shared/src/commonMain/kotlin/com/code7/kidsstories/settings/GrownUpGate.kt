@@ -60,6 +60,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -121,6 +123,15 @@ fun GrownUpGate(
     var bannerTimer by remember { mutableStateOf<Job?>(null) }
     var asking by remember { mutableStateOf(false) }
 
+    fun hideBannerSoon() {
+        bannerTimer?.cancel()
+        bannerTimer =
+            coroutines.launch {
+                delay(GateConst.BANNER_MS)
+                banner = false
+            }
+    }
+
     Box(
         Modifier
             .size(GateConst.HIT_DP.dp)
@@ -128,6 +139,18 @@ fun GrownUpGate(
             .semantics {
                 role = Role.Button
                 contentDescription = GateConst.BANNER_TEXT
+                // A screen reader takes the finger for itself, so the hold below never sees it. Its double-tap is
+                // the short tap, its double-tap and hold opens the question (task 3049).
+                onClick {
+                    banner = true
+                    hideBannerSoon()
+                    true
+                }
+                onLongClick {
+                    banner = false
+                    asking = true
+                    true
+                }
             }.pointerInput(Unit) {
                 awaitEachGesture {
                     awaitFirstDown()
@@ -159,11 +182,7 @@ fun GrownUpGate(
                     } else {
                         coroutines.launch { ring.snapTo(0f) }
                     }
-                    bannerTimer =
-                        coroutines.launch {
-                            delay(GateConst.BANNER_MS)
-                            banner = false
-                        }
+                    hideBannerSoon()
                 }
             },
         contentAlignment = Alignment.Center,
@@ -195,6 +214,8 @@ private fun GateBanner() {
         color = Color.White,
         modifier =
             Modifier
+                // The button already says these words.
+                .hiddenFromReaders()
                 .wrapContentSize(Alignment.CenterEnd, unbounded = true)
                 .offset(x = -(GateConst.HIT_DP + 4).dp)
                 .background(Color(0xCC3B2F2F), RoundedCornerShape(50))

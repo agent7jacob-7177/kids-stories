@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
@@ -37,6 +38,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -74,6 +76,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -94,6 +98,9 @@ import com.code7.kidsstories.settings.GrownUpGate
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.sound.Sounds
 import com.code7.kidsstories.stage.StageSizing
+import com.code7.kidsstories.text.LargeText
+import com.code7.kidsstories.text.largeText
+import com.code7.kidsstories.text.textScale
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
@@ -155,6 +162,23 @@ private object HomeConst {
     const val ARROW = 100f
     const val PLANK_SIDE = 330f
     const val PLANK_H = 30f
+
+    // With the system's text enlarged the labels and books get more room (stage units), see largeText.
+    const val TITLE_W = 980f
+    const val TITLE_H = 133f
+    const val FRIENDS_LABEL_W = 260f
+    const val FRIENDS_LABEL_H = 154f
+    const val TOMORROW_LABEL_W = 300f
+    const val TOMORROW_LABEL_H = 154f
+    const val PILL_TEXT_W = 420f
+    const val PILL_TEXT_H = 80f
+    const val LARGE_SHELF_BOTTOM = 790f
+    const val LARGE_BOOK_W = 280f
+    const val LARGE_BOOK_H = 260f
+    const val BOOK_PAD_START = 18f
+    const val BOOK_PAD_END = 10f
+    const val TAG_H = 100f
+    const val TITLE_ON_BOOK_H = 110f
     val Ink = Color(0xFF3B2F2F)
     val Orange = Color(0xFFE8590C)
 }
@@ -170,10 +194,18 @@ private class Units(
      * Text size for [v] stage units, but not under 12 dp: on a phone's small stage (k about 0.44) the smallest label
      * ("Animal Friends", 22 units) would be under 10 dp (task 1987). A tablet (k 0.7 and up) never reaches the floor.
      */
-    fun sp(v: Float): TextUnit = with(density) { maxOf(v * k, StageSizing.MIN_TEXT_DP).dp.toSp() }
+    fun sp(v: Float): TextUnit = with(density) { size(v).dp.toSp() }
+
+    /** [sp] in dp: what [largeText] starts from. */
+    fun size(v: Float): Float = maxOf(v * k, StageSizing.MIN_TEXT_DP)
+
+    /** True when the system asks for larger text than the default; the layout then makes more room for it. */
+    val large: Boolean = density.textScale(StageSizing.MIN_TEXT_DP) > 1f
 
     /** A line height for [v] stage units, with the floor that goes with [sp]'s. */
-    fun spLine(v: Float): TextUnit = with(density) { maxOf(v * k, StageSizing.MIN_LINE_DP).dp.toSp() }
+    fun spLine(v: Float): TextUnit = with(density) { line(v).dp.toSp() }
+
+    fun line(v: Float): Float = maxOf(v * k, StageSizing.MIN_LINE_DP)
 
     /** Stage units to pixels, for drawing code. */
     fun px(v: Float): Float = v * k * density.density
@@ -301,8 +333,19 @@ private fun Units.Title(
     font: FontFamily,
     animate: Boolean,
 ) {
+    val fit =
+        largeText(
+            listOf(HomeConst.TITLE),
+            TextStyle(fontFamily = font, fontWeight = FontWeight.Bold),
+            size(HomeConst.TITLE_SIZE),
+            maxWidth = dp(HomeConst.TITLE_W),
+            maxHeight = dp(HomeConst.TITLE_H),
+        )
     Row(
-        Modifier.fillMaxWidth().offset(y = dp(HomeConst.TITLE_TOP)),
+        Modifier
+            .fillMaxWidth()
+            .offset(y = dp(HomeConst.TITLE_TOP))
+            .clearAndSetSemantics { contentDescription = HomeConst.TITLE },
         horizontalArrangement = Arrangement.Center,
     ) {
         val transition = if (animate) rememberInfiniteTransition(label = "title") else null
@@ -328,6 +371,7 @@ private fun Units.Title(
             ) {
                 val base =
                     TextStyle(fontFamily = font, fontWeight = FontWeight.Bold, fontSize = sp(HomeConst.TITLE_SIZE))
+                        .enlargedBy(fit)
                 val outline = Stroke(width = px(9f), join = StrokeJoin.Round)
                 val orange = Color(0xFFE8590C)
                 val drop = Shadow(Color(0x2E000000), Offset(0f, px(12f)), px(18f))
@@ -378,16 +422,37 @@ private fun Units.FriendsButton(
             MiniFriend("bo", 48f, 120f, 0.34f)
             MiniFriend("luna", 122f, 120f, 0.32f)
         }
+        val fit =
+            largeText(
+                listOf("Animal Friends"),
+                TextStyle(fontFamily = font, fontWeight = FontWeight.Bold),
+                size(22f),
+                maxWidth = dp(HomeConst.FRIENDS_LABEL_W),
+                maxHeight = dp(HomeConst.FRIENDS_LABEL_H),
+            )
         Text(
             "Animal Friends",
-            Modifier.padding(top = dp(9f)),
+            Modifier
+                .padding(top = dp(9f))
+                .then(if (fit.enlarged) Modifier.requiredWidth(dp(HomeConst.FRIENDS_LABEL_W)) else Modifier),
             fontFamily = font,
             fontWeight = FontWeight.Bold,
-            fontSize = sp(22f),
+            fontSize = if (fit.enlarged) fit.fontSize else sp(22f),
+            lineHeight = if (fit.enlarged) fit.lineHeight else TextUnit.Unspecified,
+            textAlign = if (fit.enlarged) TextAlign.Center else null,
             color = HomeConst.Ink,
         )
     }
 }
+
+/** This style at [fit]'s size; as it is while the system asks for no larger text. */
+@Composable
+private fun TextStyle.enlargedBy(fit: LargeText): TextStyle =
+    if (fit.enlarged) {
+        LocalTextStyle.current.merge(this).copy(fontSize = fit.fontSize, lineHeight = fit.lineHeight)
+    } else {
+        this
+    }
 
 /** A friend drawn with its feet at ([x], [y]) inside the 170 x 150 book, at [s] times the drawing's own size. */
 @Composable
@@ -439,15 +504,28 @@ private fun Units.Tomorrow(
                 ),
         )
     }
+    val words = "Who's coming\ntomorrow?"
+    val fit =
+        largeText(
+            listOf(words),
+            TextStyle(fontFamily = font, fontWeight = FontWeight.Bold),
+            size(22f),
+            maxWidth = dp(HomeConst.TOMORROW_LABEL_W),
+            maxHeight = dp(HomeConst.TOMORROW_LABEL_H),
+            lineDp = line(26f),
+        )
+    val width = if (fit.enlarged) HomeConst.TOMORROW_LABEL_W else 220f
     Text(
-        "Who's coming\ntomorrow?",
-        Modifier.offset(dp(HomeConst.TOMORROW_X - 25f), dp(HomeConst.TOMORROW_Y + 182f)).width(dp(220f)),
+        words,
+        Modifier
+            .offset(dp(HomeConst.TOMORROW_X + 85f - width / 2), dp(HomeConst.TOMORROW_Y + 182f))
+            .width(dp(width)),
         fontFamily = font,
         fontWeight = FontWeight.Bold,
-        fontSize = sp(22f),
+        fontSize = if (fit.enlarged) fit.fontSize else sp(22f),
         color = HomeConst.Ink,
         textAlign = TextAlign.Center,
-        lineHeight = spLine(26f),
+        lineHeight = if (fit.enlarged) fit.lineHeight else spLine(26f),
     )
 }
 
@@ -567,6 +645,14 @@ private fun Units.Label(
     font: FontFamily,
     y: Float,
 ) {
+    val fit =
+        largeText(
+            listOf(text),
+            TextStyle(fontFamily = font, fontWeight = FontWeight.Bold),
+            size(30f),
+            maxWidth = dp(HomeConst.PILL_TEXT_W),
+            maxHeight = dp(HomeConst.PILL_TEXT_H),
+        )
     Box(Modifier.offset(dp(HomeConst.SPARK_CX - 130f), dp(y)).width(dp(260f)), contentAlignment = Alignment.Center) {
         Box(
             Modifier
@@ -587,7 +673,7 @@ private fun Units.Label(
                         fontSize = sp(30f),
                         color = Color.White,
                         shadow = Shadow(Color(0x40000000), Offset(0f, px(3f)), 0f),
-                    ),
+                    ).enlargedBy(fit),
             )
         }
     }
@@ -636,12 +722,12 @@ private fun Units.Shelf(
 ) {
     // [side]: units between the stage and the screen's edge. The row and a long plank run to the real edge, so a book
     // that continues off screen is cut by the screen and not in mid-air.
-    val books = stories.size * (HomeConst.BOOK_W + HomeConst.BOOK_GAP) + HomeConst.BOOK_GAP
+    val books = stories.size * (bookWidth + HomeConst.BOOK_GAP) + HomeConst.BOOK_GAP
     val screenW = ArtGeometry.STAGE_W + 2 * side
     val plankW = books.coerceIn(ArtGeometry.STAGE_W - 2 * HomeConst.PLANK_SIDE, screenW)
     Box(
         Modifier
-            .offset(dp((ArtGeometry.STAGE_W - plankW) / 2), dp(HomeConst.SHELF_BOTTOM))
+            .offset(dp((ArtGeometry.STAGE_W - plankW) / 2), dp(shelfBottom))
             .requiredSize(dp(plankW), dp(HomeConst.PLANK_H))
             .softShadow(this@Shelf, dy = 10f, blur = 20f, radius = 8f)
             .clip(RoundedCornerShape(dp(8f)))
@@ -656,10 +742,13 @@ private fun Units.Shelf(
     val canBack by remember { derivedStateOf { list.canScrollBackward } }
     val canForward by remember { derivedStateOf { list.canScrollForward } }
     val many = stories.size > HomeConst.FITS
+    // How far an arrow moves: the books on one screen, fewer when they are wider.
+    val page =
+        if (large) (screenW / (bookWidth + HomeConst.BOOK_GAP)).toInt().coerceAtLeast(1) else HomeConst.FITS
     // Only the covers on screen are composed; a swipe or the arrows move along the row, newest first.
     LazyRow(
         Modifier
-            .offset(dp(-side), dp(HomeConst.SHELF_BOTTOM - HomeConst.BOOK_H))
+            .offset(dp(-side), dp(shelfBottom - bookHeight))
             .wrapContentWidth(Alignment.Start, unbounded = true)
             .requiredWidth(dp(screenW))
             .testTag("shelf"),
@@ -670,11 +759,11 @@ private fun Units.Shelf(
     ) {
         items(stories, key = { it.id }) { Book(it, font, kit, childName, sounds, onOpenStory) }
     }
-    val arrowY = HomeConst.SHELF_BOTTOM - HomeConst.BOOK_H / 2 - HomeConst.ARROW / 2
+    val arrowY = shelfBottom - bookHeight / 2 - HomeConst.ARROW / 2
     if (canBack) {
         ShelfButton("shelf-back", 8f - side, arrowY, sounds, "Earlier stories", ShelfIcon.LEFT) {
             coroutines.launch {
-                show((list.firstVisibleItemIndex - HomeConst.FITS).coerceAtLeast(0))
+                show((list.firstVisibleItemIndex - page).coerceAtLeast(0))
             }
         }
     }
@@ -682,17 +771,22 @@ private fun Units.Shelf(
         val x = ArtGeometry.STAGE_W + side - 8f - HomeConst.ARROW
         ShelfButton("shelf-forward", x, arrowY, sounds, "More stories", ShelfIcon.RIGHT) {
             coroutines.launch {
-                show((list.firstVisibleItemIndex + HomeConst.FITS).coerceAtMost(stories.lastIndex))
+                show((list.firstVisibleItemIndex + page).coerceAtMost(stories.lastIndex))
             }
         }
     }
     if (many && bedtimeAt >= 0) {
-        val moonY = HomeConst.SHELF_BOTTOM - HomeConst.BOOK_H - HomeConst.ARROW - 20f
+        val moonY = shelfBottom - bookHeight - HomeConst.ARROW - 20f
         ShelfButton("shelf-bedtime", 8f - side, moonY, sounds, "Bedtime stories", ShelfIcon.MOON) {
             coroutines.launch { show(bedtimeAt) }
         }
     }
 }
+
+// Books grow with the system's text: wider (the shelf scrolls) and taller (the plank moves down).
+private val Units.bookWidth: Float get() = if (large) HomeConst.LARGE_BOOK_W else HomeConst.BOOK_W
+private val Units.bookHeight: Float get() = if (large) HomeConst.LARGE_BOOK_H else HomeConst.BOOK_H
+private val Units.shelfBottom: Float get() = if (large) HomeConst.LARGE_SHELF_BOTTOM else HomeConst.SHELF_BOTTOM
 
 private enum class ShelfIcon { LEFT, RIGHT, MOON }
 
@@ -780,9 +874,33 @@ private fun Units.Book(
         }
     val shape = RoundedCornerShape(dp(10f), dp(18f), dp(18f), dp(10f))
     val title = story.title.replace(kit.childPlaceholder, childName)
+    val titleWidth = bookWidth - HomeConst.BOOK_PAD_START - HomeConst.BOOK_PAD_END
+    val titleFit =
+        largeText(
+            listOf(title),
+            TextStyle(fontFamily = font, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
+            size(21f),
+            maxWidth = dp(titleWidth),
+            maxHeight = dp(HomeConst.TITLE_ON_BOOK_H),
+            lineDp = line(23f),
+        )
+    val tag =
+        when {
+            family -> "Family"
+            bedtime -> "Bedtime"
+            else -> null
+        }
+    val tagFit =
+        largeText(
+            listOfNotNull(tag),
+            TextStyle(fontFamily = font, fontWeight = FontWeight.SemiBold),
+            size(15f),
+            maxWidth = dp(titleWidth - 24f),
+            maxHeight = dp(HomeConst.TAG_H),
+        )
     Box(
         Modifier
-            .size(dp(HomeConst.BOOK_W), dp(HomeConst.BOOK_H))
+            .size(dp(bookWidth), dp(bookHeight))
             .testTag("book-${story.id}")
             .bounceTap(sounds, title) { onOpenStory(story.id) },
     ) {
@@ -793,14 +911,21 @@ private fun Units.Book(
                 .clip(shape)
                 .background(color)
                 .drawBehind { drawRect(Color(0x1F000000), Offset.Zero, Size(px(10f), size.height)) }
-                .padding(start = dp(18f), top = dp(10f), end = dp(10f), bottom = dp(14f)),
+                .padding(
+                    start = dp(HomeConst.BOOK_PAD_START),
+                    top = dp(10f),
+                    end = dp(HomeConst.BOOK_PAD_END),
+                    bottom = dp(14f),
+                ),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
+            // Enlarged, the tag is a line of its own on the book and the picture takes what the words leave.
+            if (large && tag != null) BookTag(tag, family, font, tagFit, Modifier)
             Image(
                 painterResource(Art.portrait(story.cast.first())),
                 null,
-                Modifier.size(dp(130f)),
+                if (large) Modifier.weight(1f).fillMaxHeight() else Modifier.size(dp(130f)),
                 contentScale = ContentScale.Fit,
             )
             Text(
@@ -809,28 +934,38 @@ private fun Units.Book(
                     TextStyle(
                         fontFamily = font,
                         fontWeight = FontWeight.Bold,
-                        fontSize = sp(21f),
-                        lineHeight = spLine(23f),
+                        fontSize = if (titleFit.enlarged) titleFit.fontSize else sp(21f),
+                        lineHeight = if (titleFit.enlarged) titleFit.lineHeight else spLine(23f),
                         color = Color.White,
                         textAlign = TextAlign.Center,
                         shadow = Shadow(Color(0x33000000), Offset(0f, px(2f)), 0f),
                     ),
             )
         }
-        if (family || bedtime) {
-            Text(
-                if (family) "Family" else "Bedtime",
-                Modifier
-                    .align(Alignment.TopEnd)
-                    .offset(dp(10f), dp(-14f))
-                    .rotate(6f)
-                    .background(if (family) Color(0xFFE63946) else Color(0xFFFFB703), RoundedCornerShape(50))
-                    .padding(horizontal = dp(12f), vertical = dp(3f)),
-                fontFamily = font,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = sp(15f),
-                color = if (family) Color.White else HomeConst.Ink,
-            )
+        if (!large && tag != null) {
+            BookTag(tag, family, font, tagFit, Modifier.align(Alignment.TopEnd).offset(dp(10f), dp(-14f)).rotate(6f))
         }
     }
+}
+
+/** The "Family" or "Bedtime" tag of a book. */
+@Composable
+private fun Units.BookTag(
+    text: String,
+    family: Boolean,
+    font: FontFamily,
+    fit: LargeText,
+    modifier: Modifier,
+) {
+    Text(
+        text,
+        modifier
+            .background(if (family) Color(0xFFE63946) else Color(0xFFFFB703), RoundedCornerShape(50))
+            .padding(horizontal = dp(12f), vertical = dp(3f)),
+        fontFamily = font,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = if (fit.enlarged) fit.fontSize else sp(15f),
+        lineHeight = if (fit.enlarged) fit.lineHeight else TextUnit.Unspecified,
+        color = if (family) Color.White else HomeConst.Ink,
+    )
 }

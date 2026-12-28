@@ -121,11 +121,7 @@ fun StoryScreen(
                     activeTargets.count { it is TargetRef.Prop && it.kind == ref.kind } > 1
             val label = targetLabel(kit, ref, state.page.scene.time == "night", multiple)
             val stateDesc = if (isMomentTarget) host.moment.targetState(ref) else null
-            TargetA11y(label = label, state = stateDesc) {
-                if (!host.moment.onAccessibleActivate(ref, host.scope)) {
-                    session.onSceneTap(ref)
-                }
-            }
+            TargetA11y(label = label, state = stateDesc) { session.onAccessibleActivate(ref) }
         }
     }
 

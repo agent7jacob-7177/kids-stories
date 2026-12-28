@@ -155,6 +155,13 @@ internal class StorySession(
         if (!host.onSceneTap(target)) onUnconsumedTap(target)
     }
 
+    /** A screen reader's double-tap on [target]: the same answer as a touch, but it also finishes a rub. */
+    fun onAccessibleActivate(target: TargetRef) {
+        sounds.play(Sfx.POP)
+        (target as? TargetRef.Friend)?.let { fx.squash(it.id) }
+        if (!host.onAccessibleActivate(target)) onUnconsumedTap(target)
+    }
+
     fun next() {
         sounds.play(Sfx.POP)
         if (!host.nextUnlocked || !state.nextAvailable) return

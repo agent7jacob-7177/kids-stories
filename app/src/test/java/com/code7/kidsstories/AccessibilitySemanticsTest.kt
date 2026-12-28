@@ -39,9 +39,9 @@ import com.code7.kidsstories.settings.AppSettings
 import com.code7.kidsstories.settings.GrownUpGate
 import com.code7.kidsstories.settings.SettingsScreen
 import com.code7.kidsstories.sound.NoSounds
+import com.code7.kidsstories.stage.TargetRef
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -125,12 +125,6 @@ class AccessibilitySemanticsTest {
     @Suppress("LongMethod")
     @Test
     fun story_tapFindCountSayRubDragColorChoose_areCompletableViaSemanticsAndHideDecorativeProps() {
-        val endHelp =
-            stories
-                .first()
-                .pages
-                .last()
-                .help
         val pipHappy = listOf(FriendPlacement("pip", "left", Pose.HAPPY))
         val story =
             Story(
@@ -252,12 +246,13 @@ class AccessibilitySemanticsTest {
                             id = "end",
                             scene = Scene(setting = "pond", time = "day", friends = pipHappy),
                             text = "The end.",
-                            help = endHelp,
+                            help = HelpSpec.Tap(target = "pip", prompt = "Tap Pip!"),
                             end = true,
                         ),
                     ),
             )
         var endedPath: String? = null
+        val unconsumed = mutableListOf<TargetRef?>()
         rule.mainClock.autoAdvance = false
         rule.setContent {
             CompositionLocalProvider(LocalAnimateScene provides false) {
@@ -269,6 +264,7 @@ class AccessibilitySemanticsTest {
                     progress = InMemoryProgressStore(),
                     childName = "Zoe",
                     timings = HelpTimings(hintMs = 600_000, autoMs = 600_000),
+                    onUnconsumedTap = { unconsumed += it },
                     onEnd = { endedPath = it },
                 )
             }
@@ -290,7 +286,8 @@ class AccessibilitySemanticsTest {
             .performSemanticsAction(SemanticsActions.OnClick)
         advance()
 
-        // Find page: log is interactive, decorative apple is not.
+        // Find page: log is interactive, decorative apple is not, and the friend who hides is not given away.
+        assertEquals(0, rule.onAllNodesWithContentDescription("Bo").fetchSemanticsNodes().size)
         assertEquals(0, rule.onAllNodesWithContentDescription("Apple").fetchSemanticsNodes().size)
         rule
             .onNodeWithContentDescription(
@@ -328,6 +325,11 @@ class AccessibilitySemanticsTest {
             ).assert(hasRole(Role.Button))
             .performSemanticsAction(SemanticsActions.OnClick)
         advance()
+        // The moment is over: Pip answers as to a touch and does not say the line again.
+        rule.runOnIdle { unconsumed.clear() }
+        rule.onNodeWithContentDescription("Pip").performSemanticsAction(SemanticsActions.OnClick)
+        advance()
+        rule.runOnIdle { assertEquals(listOf<TargetRef?>(TargetRef.Friend("pip")), unconsumed) }
         rule.onNodeWithContentDescription("Next page").performSemanticsAction(SemanticsActions.OnClick)
         advance()
 
@@ -373,7 +375,9 @@ class AccessibilitySemanticsTest {
 
         // End page
         rule.onNodeWithText("The end.").assertIsDisplayed()
-        rule.runOnIdle { assertTrue(endedPath == null || endedPath == "0") }
+        rule.onNodeWithContentDescription("Pip").performSemanticsAction(SemanticsActions.OnClick)
+        advance(2_000)
+        rule.runOnIdle { assertEquals("0", endedPath) }
     }
 
     @Test

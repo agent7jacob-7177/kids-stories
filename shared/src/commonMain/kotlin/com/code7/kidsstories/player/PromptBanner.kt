@@ -101,7 +101,7 @@ fun PromptBanner(
                 .align(Alignment.TopCenter)
                 .offset(y = u * (22f - slide))
                 .graphicsLayer { alpha = visible.coerceIn(0f, 1f) }
-                .semantics { liveRegion = LiveRegionMode.Polite }
+                .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
                 .widthIn(max = u * BannerConst.BANNER_MAX_UNITS)
                 .drawBehind { drawBannerShadow(u.toPx(), bedtime) }
                 .clip(CircleShape)

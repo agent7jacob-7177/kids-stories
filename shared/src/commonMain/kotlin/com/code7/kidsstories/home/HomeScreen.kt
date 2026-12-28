@@ -467,7 +467,10 @@ private fun Units.Gift(
     onOpenStory: (String) -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
-    val lid by animateFloatAsState(if (open) 1f else 0f, tween(500, easing = CubicBezierEasing(0.3f, 1.5f, 0.5f, 1f)))
+    val lid by animateFloatAsState(
+        if (open) 1f else 0f,
+        if (animate) tween(500, easing = CubicBezierEasing(0.3f, 1.5f, 0.5f, 1f)) else tween(0),
+    )
     val sparkle = remember { Animatable(0f) }
     val sparks =
         remember {
@@ -514,9 +517,11 @@ private fun Units.Gift(
                 } else {
                     open = true
                     sounds.play(Sfx.YAY)
-                    coroutines.launch {
-                        sparkle.snapTo(0f)
-                        sparkle.animateTo(1f, tween(HomeConst.SPARK_MS, easing = LinearOutSlowInEasing))
+                    if (animate) {
+                        coroutines.launch {
+                            sparkle.snapTo(0f)
+                            sparkle.animateTo(1f, tween(HomeConst.SPARK_MS, easing = LinearOutSlowInEasing))
+                        }
                     }
                     coroutines.launch {
                         delay(HomeConst.OPEN_DELAY_MS)

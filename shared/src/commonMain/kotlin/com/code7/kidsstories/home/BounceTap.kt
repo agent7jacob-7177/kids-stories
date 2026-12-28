@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.code7.kidsstories.player.LocalAnimateScene
 import com.code7.kidsstories.sound.Sfx
 import com.code7.kidsstories.sound.Sounds
 import kotlinx.coroutines.launch
@@ -49,10 +50,11 @@ internal fun Modifier.bounceTap(
     sound: Sfx? = Sfx.POP,
     onClick: () -> Unit,
 ): Modifier {
+    val animate = LocalAnimateScene.current
     var pressed by remember { mutableStateOf(false) }
     val press by animateFloatAsState(
-        if (pressed) BounceTapConst.PRESS_SCALE else 1f,
-        spring(BounceTapConst.DAMPING, BounceTapConst.STIFFNESS),
+        if (pressed && animate) BounceTapConst.PRESS_SCALE else 1f,
+        if (animate) spring(BounceTapConst.DAMPING, BounceTapConst.STIFFNESS) else tween(0),
     )
     val pop = remember { Animatable(1f) }
     val coroutines = rememberCoroutineScope()
@@ -71,9 +73,11 @@ internal fun Modifier.bounceTap(
                 },
                 onTap = {
                     sound?.let { sounds.play(it) }
-                    coroutines.launch {
-                        pop.animateTo(BounceTapConst.POP_SCALE, tween(BounceTapConst.POP_MS))
-                        pop.animateTo(1f, spring(Spring.DampingRatioMediumBouncy))
+                    if (animate) {
+                        coroutines.launch {
+                            pop.animateTo(BounceTapConst.POP_SCALE, tween(BounceTapConst.POP_MS))
+                            pop.animateTo(1f, spring(Spring.DampingRatioMediumBouncy))
+                        }
                     }
                     latest.value()
                 },

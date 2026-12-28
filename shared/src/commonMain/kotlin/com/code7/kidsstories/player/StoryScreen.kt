@@ -181,8 +181,12 @@ fun SlideAway(
     stageScale: Float,
     content: @Composable () -> Unit,
 ) {
+    val animate = LocalAnimateScene.current
     val slide = remember { Animatable(if (away) 1f else 0f) }
-    LaunchedEffect(away) { slide.animateTo(if (away) 1f else 0f, tween(CardSlide.MS, easing = CardSlideEasing)) }
+    LaunchedEffect(away, animate) {
+        val target = if (away) 1f else 0f
+        if (animate) slide.animateTo(target, tween(CardSlide.MS, easing = CardSlideEasing)) else slide.snapTo(target)
+    }
     val density = LocalDensity.current
     Box(
         Modifier.fillMaxSize().graphicsLayer {

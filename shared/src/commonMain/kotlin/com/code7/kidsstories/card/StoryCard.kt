@@ -23,9 +23,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -63,27 +61,41 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.max
-import androidx.compose.ui.unit.sp
 import com.code7.kidsstories.narration.wordIndexAt
 import com.code7.kidsstories.narration.wordRanges
 import com.code7.kidsstories.player.LocalAnimateScene
 import com.code7.kidsstories.stage.StageSizing
+import com.code7.kidsstories.text.textScale
 import kotlinx.coroutines.launch
 import kotlin.math.pow
 
-private object CardMetrics {
+internal object CardMetrics {
     const val STAGE_W = 1180f
 
     /** The story text is never set smaller than this, however small the stage (task 1987). */
     const val MIN_TEXT_DP = 16f
     const val ANDIKA_ASCENT_EM = 2500f / 2048f
     const val ANDIKA_DESCENT_EM = 800f / 2048f
+    const val TEXT_DP_UNITS = 33f
+    const val LINE_EM = 1.36f
+
+    /**
+     * With enlarged text the card grows no higher than this many stage units above the stage's bottom edge (and
+     * scrolls from there). Its top then is at 663 of 820, under every drawing a help moment needs touched: the lowest
+     * ones end at 663 (friends) and 658 (the flower that is carried to Pip).
+     */
+    const val MAX_HEIGHT_UNITS = 143f
+
+    /** Room round scrolled text for the word highlight, which reaches outside the line, in em of the text. */
+    const val PILL_ROOM_EM = 0.14f
 }
 
 /** The card's colours: player.css `.look-paper #card` and `.bedtime #card`. */
-private class CardColors(
+internal class CardColors(
     val paper: Color,
     val edge: Color?,
     val text: Color,
@@ -151,12 +163,15 @@ fun StoryCard(
         val side = (su(20f) - extra / 2).coerceAtLeast(0.dp)
         val gap = (su(18f) - extra / 2).coerceAtLeast(0.dp)
         val vertical = (su(16f) - extra / 2).coerceAtLeast(0.dp)
+        val textDp = maxOf(CardMetrics.TEXT_DP_UNITS * unit, CardMetrics.MIN_TEXT_DP)
+        val large = LocalDensity.current.textScale(textDp) > 1f
+        val maxCard = if (large) su(CardMetrics.MAX_HEIGHT_UNITS) else Dp.Unspecified
         Row(
             Modifier
                 .align(Alignment.BottomCenter)
                 .padding(start = su(24f), end = su(24f), bottom = su(14f))
                 .fillMaxWidth()
-                .heightIn(min = su(128f), max = maxHeight * 0.42f)
+                .heightIn(min = su(128f), max = maxCard)
                 .drawBehind { drawCardBackground(colors, unit) }
                 .padding(start = side, end = side, top = vertical, bottom = vertical),
             verticalAlignment = Alignment.CenterVertically,
@@ -172,14 +187,11 @@ fun StoryCard(
                 edgeDrop = 5f * unit,
                 onClick = onSpeak,
             ) { SpeakerIcon(su(38f)) }
-            CardText(
-                text,
-                highlightedWord,
-                colors,
-                unit,
-                onWordTap,
-                Modifier.weight(1f).verticalScroll(rememberScrollState()),
-            )
+            if (large) {
+                LargeCardText(text, highlightedWord, colors, unit, textDp, onWordTap, Modifier.weight(1f))
+            } else {
+                CardText(text, highlightedWord, colors, unit, onWordTap, textDp, Modifier.weight(1f))
+            }
             CardButton(
                 slot = slot,
                 size = su(72f),
@@ -249,17 +261,22 @@ private fun DrawScope.softShadow(
 }
 
 @Composable
-private fun CardText(
+internal fun CardText(
     text: String,
     highlightedWord: Int,
     colors: CardColors,
     unit: Float,
     onWordTap: (Int) -> Unit,
+    textDp: Float,
     modifier: Modifier,
+    lineHeight: TextUnit = TextUnit.Unspecified,
+    onLayout: (TextLayoutResult) -> Unit = {},
 ) {
-    val textDp = maxOf(33f * unit, CardMetrics.MIN_TEXT_DP)
-    val fontSize = textDp.sp
-    val lineHeight = (textDp * 1.36f).sp
+    val density = LocalDensity.current
+    val fontSize = with(density) { textDp.dp.toSp() }
+    val line =
+        lineHeight.takeIf { it != TextUnit.Unspecified }
+            ?: with(density) { (textDp * CardMetrics.LINE_EM).dp.toSp() }
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val ranges = remember(text) { wordRanges(text) }
     val bounce = remember { Animatable(0f) }
@@ -271,7 +288,7 @@ private fun CardText(
             fontFamily = andikaFontFamily(),
             fontWeight = FontWeight.Normal,
             fontSize = fontSize,
-            lineHeight = lineHeight,
+            lineHeight = line,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
             lineBreak = LineBreak.Paragraph,
             color = colors.text,
@@ -279,7 +296,10 @@ private fun CardText(
     BasicText(
         text = text,
         style = style,
-        onTextLayout = { layout = it },
+        onTextLayout = {
+            layout = it
+            onLayout(it)
+        },
         modifier =
             modifier
                 .drawBehind {

@@ -11,6 +11,10 @@ import com.code7.kidsstories.AppContainer
 import com.code7.kidsstories.content.ContentRepository
 import com.code7.kidsstories.content.StoryMode
 import com.code7.kidsstories.home.DayClock
+import com.code7.kidsstories.keepsakes.Keepsakes
+import com.code7.kidsstories.keepsakes.keepsakesRootPath
+import com.code7.kidsstories.keepsakes.platformAudioDevice
+import com.code7.kidsstories.keepsakes.takeDirPath
 import com.code7.kidsstories.narration.ClipNarrator
 import com.code7.kidsstories.pack.DailySchedule
 import com.code7.kidsstories.pack.FamilyImporter
@@ -122,6 +126,7 @@ internal fun persistentContainer(): AppContainer {
         settings = settings,
         progress = PersistentProgressStore(store),
         narratorFactory = { clipNarrator(packs, familyStore, repository) },
+        keepsakes = Keepsakes.at(keepsakesRootPath(), takeDirPath(), platformAudioDevice()),
     )
 }
 

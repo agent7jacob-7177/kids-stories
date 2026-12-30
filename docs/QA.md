@@ -15,6 +15,10 @@ Before a build goes to TestFlight and the LAN page, it is walked on the Android 
 | `pill_timing.py` | The pill's moves and their timing in any recording (`xcrun simctl io recordVideo`, `adb shell screenrecord`). |
 | `proto_check.py` | The browser prototype as published: the LAN page, or a checkout laid out the same way (`--repo`). It checks that the manifest is fetched, the clip plays, the highlight moves, there are no page errors, a line with no clip goes to speechSynthesis, and clips play without a speech voice. Headless Chromium through Playwright. |
 
+## Checks on `main` (task 3205)
+
+`main` is protected. A pull request needs `build`, `connectedDebugAndroidTest` and `ios` to pass, has to be up to date with `main`, and needs every review thread resolved. History stays linear, and force pushes and deletion are off. A check whose files did not change is skipped, which counts as passed, so a docs-only pull request does not wait. The file patterns are in the `changes` job of each workflow. On a pull request `connectedDebugAndroidTest` runs only when the instrumented tests or its own workflow change; after a merge it runs for every app change.
+
 ## Phones and other screens (task 1987)
 
 `android_walk.py` and `gate_check.py` make the emulator another screen with `KS_WM_SIZE` (pixels, `WxH`) and `KS_WM_DENSITY` (dpi), reset at the end, and turn it with `KS_USER_ROTATION`. The `ks_phone` AVD (Pixel 7, Android 16) plays the small phone (`720x1280` at 320 dpi, 640 x 360 dp held sideways) and the large phone (`1080x2400` at 420 dpi, 915 x 411 dp). The results and the list of what is left are in `docs/PHONES.md`. On a foldable the emulator has two displays and adb prints a warning in front of a screenshot: `touch_audit.screencap()` cuts it off.

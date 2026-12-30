@@ -1,0 +1,64 @@
+{
+ "brief": "nell-counting-walk.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 78,
+   "usage": {
+    "completion_tokens": 7366,
+    "prompt_tokens": 4207,
+    "total_tokens": 11573,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p2: find target 'dot' must be a friend with spot 'hidden' on the page",
+    "page p4b: say line must be 'Bzz-zz!' for dot"
+   ],
+   "warnings": [
+    "page p2: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 80,
+   "usage": {
+    "completion_tokens": 7377,
+    "prompt_tokens": 7544,
+    "total_tokens": 14921,
+    "prompt_tokens_details": {
+     "cached_tokens": 4203
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p2: page text does not name the help target or its hiding place",
+    "refrain appears 0x on path ending p8a (aim for 3)",
+    "refrain appears 0x on path ending p8b (aim for 3)",
+    "refrain appears 0x on path ending p8a (aim for 3)",
+    "refrain appears 0x on path ending p8b (aim for 3)"
+   ]
+  }
+ ],
+ "carried": [
+  "p4a: dot",
+  "p4b: pebble",
+  "p5: pebble",
+  "p5: dot",
+  "p6: dot",
+  "p7a: pebble",
+  "p7a: dot",
+  "p7b: olive",
+  "p7b: dot",
+  "p8a: pebble",
+  "p8a: dot",
+  "p8b: olive",
+  "p8b: dot"
+ ],
+ "result": "ok",
+ "total_seconds": 158
+}

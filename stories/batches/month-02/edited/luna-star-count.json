@@ -1,0 +1,548 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "luna-star-count",
+ "title": "Luna and the Star",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "forest",
+ "theme": "Saying good night to the sky.",
+ "refrain": "Luna looks up and smiles.",
+ "cast": [
+  "luna",
+  "hazel",
+  "olive",
+  "maple"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Luna wants to watch the sky, but Hazel is hiding in the leaf pile. Luna looks up and smiles.",
+   "help": {
+    "type": "find",
+    "target": "hazel",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you find Hazel in the leaf pile?",
+    "after": "Rustle, rustle! Hazel pops out and waves."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Luna wants a cozy spot to watch the sky. Hazel and Olive can help.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Luna first?",
+    "options": [
+     {
+      "who": "hazel",
+      "label": "Hazel the hedgehog",
+      "next": "p3a"
+     },
+     {
+      "who": "olive",
+      "label": "Olive the owl",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Hazel the hedgehog scurries over to help Luna smooth out the blanket.",
+   "help": {
+    "type": "rub",
+    "target": "blanket",
+    "prompt": "Can you rub the blanket smooth for Luna?",
+    "after": "Now the blanket is smooth and soft."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive the owl calls from the tree. She has a sleepy song for Luna.",
+   "help": {
+    "type": "say",
+    "target": "olive",
+    "line": "Hoo-hoo!",
+    "prompt": "Can you tap Olive to hear her song?",
+    "after": "\"Hoo-hoo!\" sings Olive, soft and low."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 1
+     }
+    ]
+   },
+   "text": "A star peeps out over the blanket. Luna looks up and smiles.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "red",
+     "blue",
+     "purple"
+    ],
+    "prompt": "What color should Luna's blanket be?",
+    "after": "A {color} blanket, just right for Luna."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Maple the squirrel comes by as the day says goodbye. Who will sit with Luna?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who sits with Luna on the blanket?",
+    "options": [
+     {
+      "who": "maple",
+      "label": "Maple the squirrel",
+      "next": "p6a"
+     },
+     {
+      "who": "hazel",
+      "label": "Hazel the hedgehog",
+      "next": "p6b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p6a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Maple the squirrel sits close to keep Luna company.",
+   "help": {
+    "type": "tap",
+    "target": "maple",
+    "prompt": "Can you tap Maple to say thank you?",
+    "after": "Maple gives her fluffy tail a happy swish."
+   },
+   "next": "p7a"
+  },
+  {
+   "id": "p6b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Hazel the hedgehog snuggles down to keep Luna company.",
+   "help": {
+    "type": "tap",
+    "target": "hazel",
+    "prompt": "Can you tap Hazel to say thank you?",
+    "after": "Hazel gives a sleepy little nod."
+   },
+   "next": "p7b"
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Night is here. Maple stays as Luna waits for a sleepy tummy rub. Luna looks up and smiles.",
+   "help": {
+    "type": "rub",
+    "target": "luna",
+    "prompt": "Can you rub Luna's tummy?",
+    "after": "Luna yawns. Good night, Luna. Good night, Maple."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Night is here. Hazel stays as Luna's ears begin to droop. Luna looks up and smiles.",
+   "help": {
+    "type": "rub",
+    "target": "luna",
+    "prompt": "Can you gently rub Luna's ear?",
+    "after": "Good night, Luna. Good night, Hazel."
+   },
+   "end": true
+  }
+ ]
+}

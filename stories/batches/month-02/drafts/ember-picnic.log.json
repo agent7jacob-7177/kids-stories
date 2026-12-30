@@ -1,0 +1,88 @@
+{
+ "brief": "ember-picnic.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 69,
+   "usage": {
+    "completion_tokens": 6554,
+    "prompt_tokens": 4195,
+    "total_tokens": 10749,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p3: pip and bo share spot 'left'",
+    "page p5: pip and bo share spot 'left'",
+    "page p6: hazel and pip share spot 'right'"
+   ],
+   "warnings": [
+    "page p8a: page text does not name the help target or its hiding place",
+    "page p8b: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 54,
+   "usage": {
+    "completion_tokens": 4998,
+    "prompt_tokens": 6721,
+    "total_tokens": 11719,
+    "prompt_tokens_details": {
+     "cached_tokens": 4191
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p3: bo cannot be in the tree",
+    "page p5: pip cannot be in the tree",
+    "page p6: pip cannot be in the tree"
+   ],
+   "warnings": [
+    "page p8a: page text does not name the help target or its hiding place",
+    "page p8b: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair2",
+   "seconds": 71,
+   "usage": {
+    "completion_tokens": 6491,
+    "prompt_tokens": 9240,
+    "total_tokens": 15731,
+    "prompt_tokens_details": {
+     "cached_tokens": 6717
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p8a: page text does not name the help target or its hiding place",
+    "page p8b: page text does not name the help target or its hiding place",
+    "same help type 'tap' twice in a row (at p8a)",
+    "same help type 'tap' twice in a row (at p8a)"
+   ]
+  }
+ ],
+ "carried": [
+  "p3: leaf-pile",
+  "p4a: leaf-pile",
+  "p4b: leaf-pile",
+  "p5: leaf-pile",
+  "p6: leaf-pile",
+  "p7a: bo",
+  "p7a: leaf-pile",
+  "p7b: pip",
+  "p7b: leaf-pile",
+  "p8a: bo",
+  "p8a: cookie",
+  "p8a: leaf-pile",
+  "p8b: pip",
+  "p8b: leaf-pile"
+ ],
+ "result": "ok",
+ "total_seconds": 194
+}

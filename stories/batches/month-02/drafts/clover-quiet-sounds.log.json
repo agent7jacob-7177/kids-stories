@@ -1,0 +1,69 @@
+{
+ "brief": "clover-quiet-sounds.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 66,
+   "usage": {
+    "completion_tokens": 6384,
+    "prompt_tokens": 4218,
+    "total_tokens": 10602,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p5: color target 'quilt-bed' must be a colourable prop on the page",
+    "page p5: text has 100 characters (max 97)"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 69,
+   "usage": {
+    "completion_tokens": 6378,
+    "prompt_tokens": 6572,
+    "total_tokens": 12950,
+    "prompt_tokens_details": {
+     "cached_tokens": 4214
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "carried": [
+  "p2: bell",
+  "p3: log",
+  "p3: bell",
+  "p4a: bo",
+  "p4a: bramble",
+  "p4a: log",
+  "p4b: dot",
+  "p4b: bramble",
+  "p4b: log",
+  "p5: bell",
+  "p5: quilt-bed",
+  "p5: log",
+  "p6: bo",
+  "p6: blanket",
+  "p6: bell",
+  "p6: log",
+  "p7a: bramble",
+  "p7a: bo",
+  "p7a: blanket",
+  "p7a: bell",
+  "p7a: log",
+  "p7b: dot",
+  "p7b: bo",
+  "p7b: blanket",
+  "p7b: bell",
+  "p7b: log"
+ ],
+ "result": "ok",
+ "total_seconds": 135
+}

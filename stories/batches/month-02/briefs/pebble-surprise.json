@@ -1,0 +1,32 @@
+{
+ "id": "pebble-surprise",
+ "pack": "public",
+ "mode": "day",
+ "setting": "pond",
+ "season": "spring",
+ "theme_key": "a-surprise-present",
+ "theme": "Making something kind for a friend feels good.",
+ "hero": "pebble",
+ "cast": [
+  "pebble",
+  "finn",
+  "skip",
+  "fern"
+ ],
+ "premise": "Pebble gets a little surprise ready for a friend, without the friend peeking. It is spring. Friends: Pebble the mouse (she), Finn the seal pup (he), Skip the crab (he), Fern the frog (she). It can start by day and end at sunset.",
+ "help_types": [
+  "tap",
+  "find",
+  "color",
+  "drag",
+  "rub"
+ ],
+ "choices": [
+  "First choice: who helps Pebble first, Finn or Skip. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Pebble at the end, Fern or Finn. Each one brings a different ending."
+ ],
+ "props": [
+  "flower"
+ ],
+ "ideas": "Use these help types besides the two choices: tap, find, color, drag, rub. Things that fit: flower. Hiding places here: bush, log. Write American English."
+}

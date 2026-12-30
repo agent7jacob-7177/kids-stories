@@ -1,0 +1,530 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "ember-lost-and-found",
+ "title": "Ember and the Lost Flower",
+ "pack": "public",
+ "mode": "day",
+ "setting": "puddles",
+ "theme": "Looking carefully, together, finds things.",
+ "refrain": "Splish, splash, in the puddles!",
+ "cast": [
+  "ember",
+  "otto",
+  "tully",
+  "maple"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "worried"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Ember's flower blew away, so she peeks in the boots. Splish, splash, in the puddles!",
+   "help": {
+    "type": "tap",
+    "target": "boots",
+    "prompt": "Can you tap the boots to help Ember look?",
+    "after": "Plop, there is only a bit of rainwater in there!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Otto the otter and Tully the turtle come along. Otto has a cheery hello!",
+   "help": {
+    "type": "say",
+    "target": "otto",
+    "prompt": "Can you tap Otto to hear him say hello?",
+    "line": "Chirrup!",
+    "after": "\"Chirrup,\" says Otto, \"we will help you look!\""
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Now Ember has two good helpers to search for her flower.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who looks first, Otto or Tully?",
+    "options": [
+     {
+      "who": "otto",
+      "label": "Otto the otter",
+      "next": "p3a"
+     },
+     {
+      "who": "tully",
+      "label": "Tully the turtle",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Otto goes to search the leaf pile, but Tully has crawled in there first!",
+   "help": {
+    "type": "find",
+    "target": "tully",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you tap the leaf pile to find Tully?",
+    "after": "Out pops Tully, saying, \"Blub-blub, no flower in here!\""
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Tully wants another look at the boots, but they are too muddy to check.",
+   "help": {
+    "type": "rub",
+    "target": "boots",
+    "prompt": "Can you rub the boots clean for Tully?",
+    "after": "The boots are clean now, but there is no flower inside."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Then, at last, Ember spots her flower! Splish, splash, in the puddles!",
+   "help": {
+    "type": "drag",
+    "item": "flower",
+    "to": "ember",
+    "prompt": "Can you drag the flower to Ember?",
+    "after": "Ember hugs her flower and says, \"Thank you!\""
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "As the sun sinks low, Ember keeps her flower close and takes a big sniff.",
+   "help": {
+    "type": "tap",
+    "target": "flower",
+    "prompt": "Can you tap the flower so Ember can smell it?",
+    "after": "Mmm, it smells as sweet as a spring day."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The flower is found, and Maple comes to play. There is still time for some fun!",
+   "help": {
+    "type": "choose",
+    "prompt": "Who stays to play with Ember, Maple or Otto?",
+    "options": [
+     {
+      "who": "maple",
+      "label": "Maple the squirrel",
+      "next": "p6a"
+     },
+     {
+      "who": "otto",
+      "label": "Otto the otter",
+      "next": "p6b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p6a",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Maple the squirrel has a cookie to share. Splish, splash, in the puddles!",
+   "help": {
+    "type": "drag",
+    "item": "cookie",
+    "to": "ember",
+    "prompt": "Can you drag the cookie to Ember?",
+    "after": "Ember takes a nibble and says, \"Yum, thank you!\""
+   },
+   "end": true
+  },
+  {
+   "id": "p6b",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "boots",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Otto stays and gets ready to make Ember laugh. Splish, splash, in the puddles!",
+   "help": {
+    "type": "tap",
+    "target": "otto",
+    "prompt": "Can you tap Otto to make him splash?",
+    "after": "Otto makes a great big splash, and Ember giggles!"
+   },
+   "end": true
+  }
+ ]
+}

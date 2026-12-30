@@ -1,0 +1,33 @@
+{
+ "id": "nell-counting-walk",
+ "pack": "public",
+ "mode": "day",
+ "setting": "snowy-hill",
+ "season": "winter",
+ "theme_key": "counting-walk",
+ "theme": "Noticing small things is fun.",
+ "hero": "nell",
+ "cast": [
+  "nell",
+  "pebble",
+  "dot",
+  "olive"
+ ],
+ "premise": "Nell goes for a slow walk and finds something to count at every stop. It is winter. Friends: Nell the robin (she), Pebble the mouse (she), Dot the ladybug (she), Olive the owl (she). Every page is at day.",
+ "help_types": [
+  "tap",
+  "rub",
+  "find",
+  "color",
+  "say"
+ ],
+ "choices": [
+  "First choice: who helps Nell first, Pebble or Dot. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Nell at the end, Olive or Pebble. Each one brings a different ending."
+ ],
+ "props": [
+  "bell",
+  "gift"
+ ],
+ "ideas": "Use these help types besides the two choices: tap, rub, find, color, say. Things that fit: bell, gift. Hiding places here: snow-pile. Write American English."
+}

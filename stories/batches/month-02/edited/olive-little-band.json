@@ -1,0 +1,489 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "olive-little-band",
+ "title": "Olive's Little Band",
+ "pack": "public",
+ "mode": "day",
+ "setting": "snowy-hill",
+ "theme": "Every friend has a sound, and together they make a song.",
+ "refrain": "Olive hoots her happy little tune.",
+ "cast": [
+  "olive",
+  "willow",
+  "clover",
+  "bo"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive wants a band, and she has two bells. Olive hoots her happy little tune.",
+   "help": {
+    "type": "count",
+    "kind": "bell",
+    "n": 2,
+    "prompt": "Can you count the shiny bells for Olive?",
+    "after": "One, two, ding-dong, two shiny bells!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The snowman can be the first to listen. Olive wants to pat its snowy tummy.",
+   "help": {
+    "type": "rub",
+    "target": "snowman",
+    "prompt": "Can you rub the snowman to make it nice and smooth?",
+    "after": "The snowman is smooth, round, and ready to listen!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Along come Willow and Clover. Olive needs one of them to start the band.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who starts the band, snorting Willow or baa-ing Clover?",
+    "options": [
+     {
+      "who": "willow",
+      "label": "Willow the fawn",
+      "next": "p4a"
+     },
+     {
+      "who": "clover",
+      "label": "Clover the lamb",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Willow steps up to help Olive. She has a funny snort to add to the song.",
+   "help": {
+    "type": "tap",
+    "target": "willow",
+    "prompt": "Can you tap Willow to hear her snort?",
+    "after": "Willow taps her hoof and goes, \"Snort-snort!\""
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Clover steps up to help Olive. She has a soft, sweet baa to add to the song.",
+   "help": {
+    "type": "tap",
+    "target": "clover",
+    "prompt": "Can you tap Clover to hear her baa?",
+    "after": "Clover lifts her woolly head and sings, \"Baa-baa!\""
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive hoots her happy little tune. The band still has room for more!",
+   "help": {
+    "type": "choose",
+    "prompt": "Will Bo join with a thump, or will Willow lead the song?",
+    "options": [
+     {
+      "who": "bo",
+      "label": "Bo the bunny",
+      "next": "p6a"
+     },
+     {
+      "who": "willow",
+      "label": "Willow the fawn",
+      "next": "p6b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p6a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Thump, thump! Bo is on the hilltop, keeping the beat. His neck is chilly!",
+   "help": {
+    "type": "drag",
+    "item": "scarf",
+    "to": "bo",
+    "prompt": "Can you drag the scarf to Bo?",
+    "after": "Bo wears the scarf and thumps a cozy beat!"
+   },
+   "next": "p7a"
+  },
+  {
+   "id": "p6b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Willow wants to lead the song, but her nose is cold from the snow.",
+   "help": {
+    "type": "rub",
+    "target": "willow",
+    "prompt": "Can you rub Willow's nose to warm it up?",
+    "after": "Willow's nose is warm, and out comes a great big snort!"
+   },
+   "next": "p7b"
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive hoots her happy little tune. Thump goes Bo! The band did it, so Olive claps.",
+   "help": {
+    "type": "tap",
+    "target": "olive",
+    "prompt": "Can you tap Olive to clap her wings?",
+    "after": "Olive claps her wings for her whole little band!"
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowman",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     },
+     {
+      "kind": "scarf",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive hoots her happy little tune. Willow snorts along, and Olive feels so glad!",
+   "help": {
+    "type": "tap",
+    "target": "olive",
+    "prompt": "Can you tap Olive to flap her feathers?",
+    "after": "Olive flaps her feathers with joy for her little band!"
+   },
+   "end": true
+  }
+ ]
+}

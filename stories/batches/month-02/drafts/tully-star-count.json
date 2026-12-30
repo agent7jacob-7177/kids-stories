@@ -1,0 +1,531 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "tully-star-count",
+ "title": "Good Night Stars",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "forest",
+ "theme": "Saying good night to the sky.",
+ "refrain": "Tully whispers good night to the sky.",
+ "cast": [
+  "tully",
+  "pebble",
+  "pip",
+  "otto"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Tully wants to say good night to the stars. They sit under the tall trees.",
+   "help": {
+    "type": "rub",
+    "target": "tully",
+    "prompt": "Can you rub Tully's shell to keep him warm?",
+    "after": "Tully feels cozy and happy."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 5
+     }
+    ]
+   },
+   "text": "The first stars peek out. Who helps Tully first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will help Tully first?",
+    "options": [
+     {
+      "who": "pebble",
+      "label": "Pebble the mouse",
+      "next": "p3a"
+     },
+     {
+      "who": "pip",
+      "label": "Pip the duckling",
+      "next": "p4a"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Pebble drags a soft blanket to Tully.",
+   "help": {
+    "type": "drag",
+    "item": "blanket",
+    "to": "tully",
+    "prompt": "Can you drag the blanket to Tully?",
+    "after": "Tully rests on the blanket."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Pip looks for a friend to help.",
+   "help": {
+    "type": "find",
+    "target": "pebble",
+    "hide_in": "bush",
+    "prompt": "Can you find Pebble hiding in the bush?",
+    "after": "Pebble pops out and smiles!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Night falls. The friends get ready.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "blue",
+     "purple",
+     "green"
+    ],
+    "prompt": "What color should the blanket be?",
+    "after": "A {color} blanket, warm and soft!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Tully looks at the shining stars.",
+   "help": {
+    "type": "say",
+    "target": "tully",
+    "line": "Blub-blub!",
+    "prompt": "Can you tap Tully to say his sound?",
+    "after": "Tully says \"Blub-blub!\" to the sky."
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Who joins Tully for the last good night?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will sit with Tully now?",
+    "options": [
+     {
+      "who": "otto",
+      "label": "Otto the otter",
+      "next": "p8a"
+     },
+     {
+      "who": "pebble",
+      "label": "Pebble the mouse",
+      "next": "p8b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Otto whispers \"Good night\" to the stars.",
+   "help": {
+    "type": "rub",
+    "target": "tully",
+    "prompt": "Can you rub Tully until he falls asleep?",
+    "after": "Tully sleeps soundly. Good night!"
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "forest",
+    "time": "night",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "log",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 5
+     }
+    ]
+   },
+   "text": "Pebble whispers \"Good night\" to the stars.",
+   "help": {
+    "type": "rub",
+    "target": "blanket",
+    "prompt": "Can you rub the blanket to keep him warm?",
+    "after": "The blanket feels warm and snug. Good night!"
+   },
+   "end": true
+  }
+ ]
+}

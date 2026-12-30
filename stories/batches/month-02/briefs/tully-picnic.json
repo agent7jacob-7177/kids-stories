@@ -1,0 +1,32 @@
+{
+ "id": "tully-picnic",
+ "pack": "public",
+ "mode": "day",
+ "setting": "cove",
+ "season": "summer",
+ "theme_key": "sharing-a-snack",
+ "theme": "Sharing makes a snack taste better.",
+ "hero": "tully",
+ "cast": [
+  "tully",
+  "skip",
+  "finn",
+  "nell"
+ ],
+ "premise": "Tully has a few cookies and wants everyone to have one. It is summer. Friends: Tully the turtle (he), Skip the crab (he), Finn the seal pup (he), Nell the robin (she). It can start by day and end at sunset.",
+ "help_types": [
+  "color",
+  "count",
+  "say",
+  "rub",
+  "drag"
+ ],
+ "choices": [
+  "First choice: who helps Tully first, Skip or Finn. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Tully at the end, Nell or Skip. Each one brings a different ending."
+ ],
+ "props": [
+  "cookie"
+ ],
+ "ideas": "Use these help types besides the two choices: color, count, say, rub, drag. Things that fit: cookie. Write American English."
+}

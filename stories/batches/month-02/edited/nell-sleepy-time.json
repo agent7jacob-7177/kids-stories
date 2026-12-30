@@ -1,0 +1,535 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "nell-sleepy-time",
+ "title": "Nell's Sleepy Time",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "theme": "Winding down for sleep, one calm step at a time.",
+ "refrain": "Nell snuggles down, soft and snug.",
+ "cast": [
+  "nell",
+  "pip",
+  "dot",
+  "clover"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "firefly",
+      "count": 3
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell the robin cannot sleep, so she watches the fireflies. Nell snuggles down, soft and snug.",
+   "help": {
+    "type": "count",
+    "kind": "firefly",
+    "n": 3,
+    "prompt": "Can you count the fireflies with Nell?",
+    "after": "One, two, three fireflies, glowing soft and slow."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "firefly",
+      "count": 3
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pip and Dot want to help Nell feel sleepy.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Nell get sleepy first?",
+    "options": [
+     {
+      "who": "pip",
+      "label": "Pip the duckling",
+      "next": "p3a"
+     },
+     {
+      "who": "dot",
+      "label": "Dot the ladybug",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "firefly",
+      "count": 3
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pip the duckling sees that Nell is chilly. She goes to get the blanket.",
+   "help": {
+    "type": "drag",
+    "item": "blanket",
+    "to": "nell",
+    "prompt": "Can you help Pip drag the blanket to Nell?",
+    "after": "Now Nell is warm from wings to toes."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "firefly",
+      "count": 3
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot the ladybug thinks the lamp is too bright for sleeping.",
+   "help": {
+    "type": "tap",
+    "target": "lamp",
+    "prompt": "Can you tap the lamp to help Dot?",
+    "after": "Tap! Now the lamp glows soft and low."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "firefly",
+      "count": 3
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell pats her quilt-bed until it is just right. Nell snuggles down, soft and snug.",
+   "help": {
+    "type": "rub",
+    "target": "quilt-bed",
+    "prompt": "Can you rub the quilt-bed for Nell?",
+    "after": "Ahh, the quilt-bed is soft and warm."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "firefly",
+      "count": 3
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Before sleep, Dot hums one quiet little song for Nell.",
+   "help": {
+    "type": "say",
+    "target": "dot",
+    "line": "Bzz-zz!",
+    "prompt": "Can you tap Dot to hear her song?",
+    "after": "\"Bzz-zz,\" hums Dot, soft and low."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "firefly",
+      "count": 3
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell gives a big yawn. Who will be beside her as she drifts off?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who stays close to Nell at sleep time?",
+    "options": [
+     {
+      "who": "clover",
+      "label": "Clover the lamb",
+      "next": "p7a"
+     },
+     {
+      "who": "pip",
+      "label": "Pip the duckling",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "firefly",
+      "count": 3
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Clover the lamb stays near as Nell folds her wings. Nell snuggles down, soft and snug.",
+   "help": {
+    "type": "tap",
+    "target": "nell",
+    "prompt": "Can you tap Nell's wing very softly?",
+    "after": "Good night, Nell. Good night, Clover."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "firefly",
+      "count": 3
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pip sits by Nell and strokes her wing. Nell snuggles down, soft and snug.",
+   "help": {
+    "type": "rub",
+    "target": "nell",
+    "prompt": "Can you rub Nell's wing, soft and slow?",
+    "after": "Good night, Nell. Good night, Pip."
+   },
+   "end": true
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "brief": "olive-little-band.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 76,
+   "usage": {
+    "completion_tokens": 7289,
+    "prompt_tokens": 4202,
+    "total_tokens": 11491,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p5: find target 'bo' must be a friend with spot 'hidden' on the page",
+    "page p6a: drag item 'bell' must be a draggable prop on the page",
+    "page p6b: drag item 'bell' must be a draggable prop on the page",
+    "page p2: pronoun 'him' fits no friend here (see pronoun in kit.json)"
+   ],
+   "warnings": [
+    "page p5: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 80,
+   "usage": {
+    "completion_tokens": 7295,
+    "prompt_tokens": 7506,
+    "total_tokens": 14801,
+    "prompt_tokens_details": {
+     "cached_tokens": 4198
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "carried": [],
+ "result": "ok",
+ "total_seconds": 156
+}

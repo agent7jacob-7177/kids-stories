@@ -1,0 +1,32 @@
+{
+ "id": "luna-sleepover",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "season": "autumn",
+ "theme_key": "first-night-out",
+ "theme": "Trying something new is easier next to a friend.",
+ "hero": "luna",
+ "cast": [
+  "luna",
+  "otto",
+  "tully",
+  "gus"
+ ],
+ "premise": "Luna is having a first sleepover and wants it to feel like home. It is autumn. Friends: Luna the wolf pup (she), Otto the otter (he), Tully the turtle (he), Gus the snail (he). It is night on every page.",
+ "help_types": [
+  "rub",
+  "count",
+  "drag",
+  "tap",
+  "say"
+ ],
+ "choices": [
+  "First choice: who helps Luna first, Otto or Tully. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Luna at the end, Gus or Otto. Each one brings a different ending."
+ ],
+ "props": [
+  "blanket"
+ ],
+ "ideas": "Use these help types besides the two choices: rub, count, drag, tap, say. Things that fit: blanket. Write American English."
+}

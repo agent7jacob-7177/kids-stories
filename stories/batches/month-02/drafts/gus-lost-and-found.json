@@ -1,0 +1,510 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "gus-lost-and-found",
+ "title": "Gus Finds His Bell",
+ "pack": "public",
+ "mode": "day",
+ "setting": "snowy-hill",
+ "theme": "Looking carefully, together, finds things.",
+ "refrain": "Look here and look there, friends will find it right away!",
+ "cast": [
+  "gus",
+  "olive",
+  "luna",
+  "nell"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Gus looks around for his bell. Look here and look there, friends will find it right away!",
+   "help": {
+    "type": "count",
+    "kind": "bell",
+    "n": 2,
+    "prompt": "Can you count the shiny bells on the hill?",
+    "after": "Gus counts two bells on the snow."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Gus looks at his friends. He asks, \"Who helps me first?\"",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Gus first?",
+    "options": [
+     {
+      "who": "olive",
+      "label": "Olive the owl",
+      "next": "p3a"
+     },
+     {
+      "who": "luna",
+      "label": "Luna the wolf pup",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Olive the owl looks down. She offers to help.",
+   "help": {
+    "type": "say",
+    "target": "olive",
+    "line": "Hoo-hoo!",
+    "prompt": "Can you make Olive say her sound?",
+    "after": "Olive says Hoo-hoo!"
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Luna the wolf pup checks the snow. She offers to help.",
+   "help": {
+    "type": "rub",
+    "target": "snow-pile",
+    "prompt": "Can you rub the snow pile to warm it up?",
+    "after": "Gus rubs the snow pile. It feels soft!"
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     }
+    ]
+   },
+   "text": "They look together. Look here and look there, friends will find it right away!",
+   "help": {
+    "type": "tap",
+    "target": "gus",
+    "prompt": "Can you tap Gus to cheer him up?",
+    "after": "Gus taps his shell. He feels better!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Gus sees his friends again. He asks, \"Who joins me now?\"",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins Gus at the end?",
+    "options": [
+     {
+      "who": "nell",
+      "label": "Nell the robin",
+      "next": "p6a"
+     },
+     {
+      "who": "olive",
+      "label": "Olive the owl",
+      "next": "p6b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p6a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Nell the robin looks in the snow pile. She offers to help.",
+   "help": {
+    "type": "find",
+    "target": "gus",
+    "hide_in": "snow-pile",
+    "prompt": "Can you find Gus in the snow pile?",
+    "after": "Gus pops out! He found his bell!"
+   },
+   "next": "p7a"
+  },
+  {
+   "id": "p6b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Olive the owl looks in the snow pile. She offers to help.",
+   "help": {
+    "type": "rub",
+    "target": "gus",
+    "prompt": "Can you rub Gus's shell to warm him up?",
+    "after": "Ahh! Gus is warm, and off he slides to his bells."
+   },
+   "next": "p7b"
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Nell and Gus go home. Look here and look there, friends will find it right away!",
+   "help": {
+    "type": "tap",
+    "target": "nell",
+    "prompt": "Can you tap Nell to say thank you?",
+    "after": "Nell says Tweet-tweedle! She is happy."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Olive and Gus go home. Look here and look there, friends will find it right away!",
+   "help": {
+    "type": "tap",
+    "target": "olive",
+    "prompt": "Can you tap Olive to say thank you?",
+    "after": "Olive says Hoo-hoo! She is happy."
+   },
+   "end": true
+  }
+ ]
+}

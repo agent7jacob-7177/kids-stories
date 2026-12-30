@@ -1,0 +1,581 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "bo-lost-and-found",
+ "title": "Bo's Missing Berry Box",
+ "pack": "public",
+ "mode": "day",
+ "setting": "orchard",
+ "theme": "Looking carefully, together, finds things.",
+ "refrain": "More friends, more eyes to look!",
+ "cast": [
+  "bo",
+  "pip",
+  "willow",
+  "gus"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Bo has four berries, but where is his berry box? More friends, more eyes to look!",
+   "help": {
+    "type": "count",
+    "kind": "berry",
+    "n": 4,
+    "prompt": "Can you count Bo's berries?",
+    "after": "One, two, three, four, but the berry box is still missing!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Pip and Willow both want to help Bo find his box.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who should help Bo look, Pip or Willow?",
+    "options": [
+     {
+      "who": "pip",
+      "label": "Pip the duckling",
+      "next": "p3a"
+     },
+     {
+      "who": "willow",
+      "label": "Willow the fawn",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Pip waddles up to help. Her feathers are all ruffled from the breeze!",
+   "help": {
+    "type": "rub",
+    "target": "pip",
+    "prompt": "Can you rub Pip's feathers smooth?",
+    "after": "Pip is neat and tidy, and ready to look!"
+   },
+   "next": "p4a"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Willow stretches her long neck to look. Rustle, rustle, goes the bush!",
+   "help": {
+    "type": "find",
+    "target": "gus",
+    "hide_in": "bush",
+    "prompt": "Can you tap the bush to see who is hiding?",
+    "after": "It is Gus the snail! He slides off to look by the trees."
+   },
+   "next": "p4b"
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Pip flaps and hops. She has big news for Bo!",
+   "help": {
+    "type": "say",
+    "target": "pip",
+    "line": "Quack!",
+    "prompt": "Can you tap Pip to hear her quack?",
+    "after": "\"Quack,\" says Pip, \"let's look over by the trees!\""
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Willow stamps her hoof. She has big news for Bo!",
+   "help": {
+    "type": "say",
+    "target": "willow",
+    "line": "Snort-snort!",
+    "prompt": "Can you tap Willow to hear her snort?",
+    "after": "\"Snort-snort,\" says Willow, \"let's look over by the trees!\""
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     }
+    ]
+   },
+   "text": "At last, Bo spots his box with the big bow! More friends, more eyes to look!",
+   "help": {
+    "type": "color",
+    "target": "gift",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "What color is Bo's berry box?",
+    "after": "It is Bo's {color} box, safe and sound!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Bo has his box back, and it is time for a treat. Who will share it with him?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who shares berries with Bo, Gus or Pip?",
+    "options": [
+     {
+      "who": "gus",
+      "label": "Gus the snail",
+      "next": "p7a"
+     },
+     {
+      "who": "pip",
+      "label": "Pip the duckling",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     }
+    ]
+   },
+   "text": "The sun sinks low. Willow goes home, and here comes Gus. His tummy is empty!",
+   "help": {
+    "type": "drag",
+    "item": "berry",
+    "to": "gus",
+    "prompt": "Can you drag a berry to Gus?",
+    "after": "Gus munches and mumbles, \"Sloosh-sloosh, yum!\""
+   },
+   "next": "p8a"
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     }
+    ]
+   },
+   "text": "The sun sinks low. Pip has slipped behind the bush to play hide-and-seek!",
+   "help": {
+    "type": "find",
+    "target": "pip",
+    "hide_in": "bush",
+    "prompt": "Can you tap the bush to find Pip?",
+    "after": "Pip pops out and giggles, \"Quack, you found me!\""
+   },
+   "next": "p8b"
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Bo has his berry box, and Gus has a full tummy. More friends, more eyes to look!",
+   "help": {
+    "type": "rub",
+    "target": "gus",
+    "prompt": "Can you rub Gus to make him feel cozy?",
+    "after": "Gus snuggles close and says, \"Thank you, Bo!\""
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Bo shares his sweet berries with Pip, and she beams. More friends, more eyes to look!",
+   "help": {
+    "type": "tap",
+    "target": "pip",
+    "prompt": "Can you tap Pip to say thank you?",
+    "after": "Pip wiggles her tail and says, \"Thank you, Bo!\""
+   },
+   "end": true
+  }
+ ]
+}

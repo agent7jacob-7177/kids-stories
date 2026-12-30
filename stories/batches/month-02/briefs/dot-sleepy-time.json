@@ -1,0 +1,33 @@
+{
+ "id": "dot-sleepy-time",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "season": "autumn",
+ "theme_key": "cannot-sleep",
+ "theme": "Winding down for sleep, one calm step at a time.",
+ "hero": "dot",
+ "cast": [
+  "dot",
+  "pip",
+  "tully",
+  "ember"
+ ],
+ "premise": "Dot is wide awake at bedtime, and friends help Dot get sleepy. It is autumn. Friends: Dot the ladybug (she), Pip the duckling (she), Tully the turtle (he), Ember the fox kit (she). It is night on every page.",
+ "help_types": [
+  "color",
+  "find",
+  "say",
+  "tap",
+  "drag"
+ ],
+ "choices": [
+  "First choice: who helps Dot first, Pip or Tully. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Dot at the end, Ember or Pip. Each one brings a different ending."
+ ],
+ "props": [
+  "blanket",
+  "lamp"
+ ],
+ "ideas": "Use these help types besides the two choices: color, find, say, tap, drag. Things that fit: blanket, lamp. Hiding places here: log, quilt-bed. Write American English."
+}

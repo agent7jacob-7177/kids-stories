@@ -1,0 +1,67 @@
+{
+ "brief": "ember-lost-and-found.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 76,
+   "usage": {
+    "completion_tokens": 7309,
+    "prompt_tokens": 4216,
+    "total_tokens": 11525,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p2: say line must be 'Chirrup!' for otto",
+    "page p6a: prop berry not available in puddles",
+    "page p6b: tap target 'puddle' must be a visible friend or a single prop on the page"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 80,
+   "usage": {
+    "completion_tokens": 7315,
+    "prompt_tokens": 7511,
+    "total_tokens": 14826,
+    "prompt_tokens_details": {
+     "cached_tokens": 4212
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "refrain appears 0x on path ending p6a (aim for 3)",
+    "refrain appears 0x on path ending p6b (aim for 3)",
+    "refrain appears 0x on path ending p6a (aim for 3)",
+    "refrain appears 0x on path ending p6b (aim for 3)"
+   ]
+  }
+ ],
+ "carried": [
+  "p3: flower",
+  "p3a: flower",
+  "p3b: flower",
+  "p4: leaf-pile",
+  "p4: boots",
+  "p5: leaf-pile",
+  "p5: boots",
+  "p6: tully",
+  "p6: leaf-pile",
+  "p6: boots",
+  "p6a: otto",
+  "p6a: tully",
+  "p6a: leaf-pile",
+  "p6a: boots",
+  "p6b: maple",
+  "p6b: tully",
+  "p6b: leaf-pile",
+  "p6b: boots"
+ ],
+ "result": "ok",
+ "total_seconds": 156
+}

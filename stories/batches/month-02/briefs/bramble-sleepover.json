@@ -1,0 +1,32 @@
+{
+ "id": "bramble-sleepover",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "snowy-hill",
+ "season": "winter",
+ "theme_key": "first-night-out",
+ "theme": "Trying something new is easier next to a friend.",
+ "hero": "bramble",
+ "cast": [
+  "bramble",
+  "hazel",
+  "willow",
+  "maple"
+ ],
+ "premise": "Bramble is having a first sleepover and wants it to feel like home. It is winter. Friends: Bramble the bear cub (he), Hazel the hedgehog (she), Willow the fawn (she), Maple the squirrel (she). It is night on every page.",
+ "help_types": [
+  "color",
+  "say",
+  "count",
+  "drag",
+  "tap"
+ ],
+ "choices": [
+  "First choice: who helps Bramble first, Hazel or Willow. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Bramble at the end, Maple or Hazel. Each one brings a different ending."
+ ],
+ "props": [
+  "blanket"
+ ],
+ "ideas": "Use these help types besides the two choices: color, say, count, drag, tap. Things that fit: blanket. Write American English."
+}

@@ -1,0 +1,30 @@
+{
+ "id": "willow-little-band",
+ "pack": "public",
+ "mode": "day",
+ "setting": "orchard",
+ "season": "autumn",
+ "theme_key": "making-music",
+ "theme": "Every friend has a sound, and together they make a song.",
+ "hero": "willow",
+ "cast": [
+  "willow",
+  "nell",
+  "clover",
+  "pip"
+ ],
+ "premise": "Willow wants to make a song, and each friend adds their own sound. It is autumn. Friends: Willow the fawn (she), Nell the robin (she), Clover the lamb (she), Pip the duckling (she). It can start by day and end at sunset.",
+ "help_types": [
+  "count",
+  "tap",
+  "say",
+  "find",
+  "rub"
+ ],
+ "choices": [
+  "First choice: who helps Willow first, Nell or Clover. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Willow at the end, Pip or Nell. Each one brings a different ending."
+ ],
+ "props": [],
+ "ideas": "Use these help types besides the two choices: count, tap, say, find, rub. Hiding places here: bush, leaf-pile. Write American English."
+}

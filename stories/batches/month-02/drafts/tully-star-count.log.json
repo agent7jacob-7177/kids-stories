@@ -1,0 +1,67 @@
+{
+ "brief": "tully-star-count.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 74,
+   "usage": {
+    "completion_tokens": 7087,
+    "prompt_tokens": 4208,
+    "total_tokens": 11295,
+    "prompt_tokens_details": {
+     "cached_tokens": 4204
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p1: otto cannot be in the tree",
+    "page p2: otto cannot be in the tree",
+    "page p3a: otto cannot be in the tree",
+    "page p3a: drag item 'leaf-pile' must be a draggable prop on the page",
+    "page p4a: otto cannot be in the tree",
+    "page p4a: find target 'pebble' must be a friend with spot 'hidden' on the page",
+    "page p5: otto cannot be in the tree",
+    "page p6: otto cannot be in the tree",
+    "page p7: otto cannot be in the tree",
+    "page p8a: otto cannot be in the tree",
+    "page p8b: otto cannot be in the tree"
+   ],
+   "warnings": [
+    "page p4a: page text does not name the help target or its hiding place",
+    "page p8a: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 75,
+   "usage": {
+    "completion_tokens": 6924,
+    "prompt_tokens": 7383,
+    "total_tokens": 14307,
+    "prompt_tokens_details": {
+     "cached_tokens": 4204
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p4a: page text does not name the help target or its hiding place",
+    "page p8a: page text does not name the help target or its hiding place",
+    "refrain appears 0x on path ending p8a (aim for 3)",
+    "refrain appears 0x on path ending p8b (aim for 3)",
+    "refrain appears 0x on path ending p8a (aim for 3)",
+    "refrain appears 0x on path ending p8b (aim for 3)"
+   ]
+  }
+ ],
+ "carried": [
+  "p5: leaf-pile",
+  "p6: leaf-pile",
+  "p7: leaf-pile",
+  "p8a: leaf-pile",
+  "p8b: leaf-pile"
+ ],
+ "result": "ok",
+ "total_seconds": 149
+}

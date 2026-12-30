@@ -1,0 +1,546 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "clover-lost-and-found",
+ "title": "Clover's Lost Blanket",
+ "pack": "public",
+ "mode": "day",
+ "setting": "forest",
+ "theme": "Looking carefully, together, finds things.",
+ "refrain": "Together they look, and soon the sun dips low.",
+ "cast": [
+  "clover",
+  "hazel",
+  "fern",
+  "willow"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Clover looks for her favorite red blanket. It is gone.",
+   "help": {
+    "type": "count",
+    "kind": "acorn",
+    "n": 3,
+    "prompt": "Can you count the acorns?",
+    "after": "One, two, three shiny acorns!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "She needs help. Who will look first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Clover first?",
+    "options": [
+     {
+      "who": "hazel",
+      "label": "Hazel the hedgehog",
+      "next": "p3a"
+     },
+     {
+      "who": "fern",
+      "label": "Fern the frog",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "hazel",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Hazel hides behind the leaf-pile to look.",
+   "help": {
+    "type": "find",
+    "target": "hazel",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you find Hazel?",
+    "after": "Hazel pops out! 'Snuffle-snuffle!'"
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Fern hops near the tree to look.",
+   "help": {
+    "type": "say",
+    "target": "fern",
+    "line": "Ribbit!",
+    "prompt": "Can you make Fern say her sound?",
+    "after": "Fern says, 'Ribbit!'"
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "They look behind the bush. No red blanket.",
+   "help": {
+    "type": "tap",
+    "target": "bush",
+    "prompt": "Can you tap the bush to help them look?",
+    "after": "Swish, swish! Only leaves, and still no blanket."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 2
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The sky gets darker. Who joins the search?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins Clover now?",
+    "options": [
+     {
+      "who": "willow",
+      "label": "Willow the fawn",
+      "next": "p6a"
+     },
+     {
+      "who": "hazel",
+      "label": "Hazel the hedgehog",
+      "next": "p6b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p6a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 3
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Willow brings a plain blanket for her.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "red",
+     "blue",
+     "yellow"
+    ],
+    "prompt": "Pick a color for the blanket?",
+    "after": "A {color} blanket, soft and warm!"
+   },
+   "next": "p7a"
+  },
+  {
+   "id": "p6b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 3
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Hazel drags a shiny gift to her.",
+   "help": {
+    "type": "drag",
+    "item": "gift",
+    "to": "clover",
+    "prompt": "Can you drag the gift to Clover?",
+    "after": "Clover hugs the gift! 'Thank you!'"
+   },
+   "next": "p7b"
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Together they look, and soon the sun dips low.",
+   "help": {
+    "type": "tap",
+    "target": "clover",
+    "prompt": "Can you tap Clover goodnight?",
+    "after": "Clover smiles and closes her eyes."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 4
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Together they look, and soon the sun dips low.",
+   "help": {
+    "type": "rub",
+    "target": "clover",
+    "prompt": "Can you rub Clover's nose?",
+    "after": "Clover giggles and feels cozy."
+   },
+   "end": true
+  }
+ ]
+}

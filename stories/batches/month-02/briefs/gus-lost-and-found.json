@@ -1,0 +1,33 @@
+{
+ "id": "gus-lost-and-found",
+ "pack": "public",
+ "mode": "day",
+ "setting": "snowy-hill",
+ "season": "winter",
+ "theme_key": "something-lost",
+ "theme": "Looking carefully, together, finds things.",
+ "hero": "gus",
+ "cast": [
+  "gus",
+  "olive",
+  "luna",
+  "nell"
+ ],
+ "premise": "Gus cannot find a favorite thing, and friends help look in one place after another. It is winter. Friends: Gus the snail (he), Olive the owl (she), Luna the wolf pup (she), Nell the robin (she). Every page is at day.",
+ "help_types": [
+  "say",
+  "find",
+  "tap",
+  "rub",
+  "count"
+ ],
+ "choices": [
+  "First choice: who helps Gus first, Olive or Luna. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Gus at the end, Nell or Olive. Each one brings a different ending."
+ ],
+ "props": [
+  "bell",
+  "snow-pile"
+ ],
+ "ideas": "Use these help types besides the two choices: say, find, tap, rub, count. Things that fit: bell, snow-pile. Hiding places here: snow-pile. Write American English."
+}

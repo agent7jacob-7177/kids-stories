@@ -1,0 +1,50 @@
+{
+ "brief": "bo-picnic.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 65,
+   "usage": {
+    "completion_tokens": 6281,
+    "prompt_tokens": 4192,
+    "total_tokens": 10473,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p5: gus and fern share spot 'right'"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 67,
+   "usage": {
+    "completion_tokens": 6281,
+    "prompt_tokens": 6417,
+    "total_tokens": 12698,
+    "prompt_tokens_details": {
+     "cached_tokens": 4188
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "carried": [
+  "p7a: fern",
+  "p7a: olive",
+  "p7a: cookie",
+  "p7a: log",
+  "p7b: fern",
+  "p7b: gus",
+  "p7b: cookie",
+  "p7b: log"
+ ],
+ "result": "ok",
+ "total_seconds": 132
+}

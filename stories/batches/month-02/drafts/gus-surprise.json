@@ -1,0 +1,449 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "gus-surprise",
+ "title": "Gus's Happy Surprise",
+ "pack": "public",
+ "mode": "day",
+ "setting": "meadow",
+ "theme": "Making something kind for a friend feels good.",
+ "refrain": "Gus wants to make a happy surprise.",
+ "cast": [
+  "gus",
+  "maple",
+  "ember",
+  "pebble"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Gus has a surprise. He wants to make it just right.",
+   "help": {
+    "type": "tap",
+    "target": "gus",
+    "prompt": "Can you tap Gus to say hello?",
+    "after": "Gus waves his little shell."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Gus looks at the kite. He loves the bright kite.",
+   "help": {
+    "type": "count",
+    "kind": "dandelion",
+    "n": 3,
+    "prompt": "Can you count the dandelions with Gus?",
+    "after": "One, two, three! Three dandelions in the meadow."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Gus needs a friend to help. Who should he call?",
+   "help": {
+    "type": "choose",
+    "prompt": "Can you pick who helps Gus first?",
+    "options": [
+     {
+      "who": "maple",
+      "label": "Maple the squirrel",
+      "next": "p4a"
+     },
+     {
+      "who": "ember",
+      "label": "Ember the fox kit",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Maple hops up the hill. She brings the bright kite for Gus.",
+   "help": {
+    "type": "drag",
+    "item": "kite",
+    "to": "gus",
+    "prompt": "Can you drag the kite to Gus?",
+    "after": "Gus holds the kite high in the air!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Ember trots over to Gus. She brings the soft flower for Gus.",
+   "help": {
+    "type": "rub",
+    "target": "flower",
+    "prompt": "Can you rub the flower to make it smell nice?",
+    "after": "The flower feels soft and warm!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Gus gets the surprise ready. He feels so proud.",
+   "help": {
+    "type": "say",
+    "target": "gus",
+    "line": "Sloosh-sloosh!",
+    "prompt": "Can you tap Gus to hear his happy sound?",
+    "after": "Gus says, 'Sloosh-sloosh!' with joy."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "It is time to show the surprise. Who should he call?",
+   "help": {
+    "type": "choose",
+    "prompt": "Can you pick who joins Gus at the end?",
+    "options": [
+     {
+      "who": "pebble",
+      "label": "Pebble the mouse",
+      "next": "p7a"
+     },
+     {
+      "who": "maple",
+      "label": "Maple the squirrel",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Pebble runs to Gus. She shares the bright kite.",
+   "help": {
+    "type": "tap",
+    "target": "pebble",
+    "prompt": "Can you tap Pebble to say thank you?",
+    "after": "Pebble smiles and gives a little hug."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Maple flies over to Gus. She watches the pretty flower.",
+   "help": {
+    "type": "rub",
+    "target": "gus",
+    "prompt": "Can you rub Gus to give a gentle pat?",
+    "after": "Gus feels loved and happy."
+   },
+   "end": true
+  }
+ ]
+}

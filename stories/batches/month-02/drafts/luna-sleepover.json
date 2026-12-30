@@ -1,0 +1,499 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "luna-sleepover",
+ "title": "Luna's First Sleepover",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "theme": "Trying something new is easier next to a friend.",
+ "refrain": "She snuggles close and feels just right.",
+ "cast": [
+  "luna",
+  "otto",
+  "tully",
+  "gus"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Luna’s first sleepover. She wants it to feel just right.",
+   "help": {
+    "type": "count",
+    "kind": "berry",
+    "n": 3,
+    "prompt": "How many berries do you see?",
+    "after": "Three red berries on the shelf!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The night is quiet. Friends gather round.",
+   "help": {
+    "type": "drag",
+    "item": "blanket",
+    "to": "luna",
+    "prompt": "Can you drag the blanket to Luna?",
+    "after": "A soft blanket, warm and cozy!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Luna needs a little help getting ready.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Luna first?",
+    "options": [
+     {
+      "who": "otto",
+      "label": "Otto the otter",
+      "next": "p4a"
+     },
+     {
+      "who": "tully",
+      "label": "Tully the turtle",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Otto smiles at her. He wants to help.",
+   "help": {
+    "type": "rub",
+    "target": "otto",
+    "prompt": "Can you rub Otto's paws?",
+    "after": "Otto rubs back and feels so glad!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Tully smiles at her. He wants to help.",
+   "help": {
+    "type": "tap",
+    "target": "tully",
+    "prompt": "Can you tap Tully's shell?",
+    "after": "Tully taps back and feels so glad!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Luna feels happy. The room feels cozy.",
+   "help": {
+    "type": "say",
+    "target": "luna",
+    "line": "Awoo!",
+    "prompt": "Can you tap Luna to say her sound?",
+    "after": "Awoo! Luna says her happy sound!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The sleepover is almost over. Who stays with Luna?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins Luna for the last story?",
+    "options": [
+     {
+      "who": "gus",
+      "label": "Gus the snail",
+      "next": "p8a"
+     },
+     {
+      "who": "otto",
+      "label": "Otto the otter",
+      "next": "p8b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "gus",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "otto",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Gus stays close. He brings quiet hugs.",
+   "help": {
+    "type": "rub",
+    "target": "gus",
+    "prompt": "Can you rub Gus's little shell?",
+    "after": "Gus rubs back and feels so safe!"
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "luna",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "otto",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Otto stays close. He brings soft jokes.",
+   "help": {
+    "type": "tap",
+    "target": "otto",
+    "prompt": "Can you tap Otto's wet nose?",
+    "after": "Otto taps back and feels so glad!"
+   },
+   "end": true
+  }
+ ]
+}

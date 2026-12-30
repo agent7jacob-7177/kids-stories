@@ -1,0 +1,73 @@
+{
+ "brief": "maple-surprise.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 75,
+   "usage": {
+    "completion_tokens": 7149,
+    "prompt_tokens": 4203,
+    "total_tokens": 11352,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p1: prop scarf count 2 must be 1..1",
+    "page p2: prop scarf count 2 must be 1..1",
+    "page p2: rub target 'scarf' must be a visible friend or a single prop on the page",
+    "page p3: prop scarf count 2 must be 1..1",
+    "page p4a: prop scarf count 2 must be 1..1",
+    "page p4b: prop scarf count 2 must be 1..1",
+    "page p5: prop scarf count 2 must be 1..1",
+    "page p6: prop scarf count 2 must be 1..1",
+    "page p8a: prop scarf count 2 must be 1..1",
+    "page p9a: prop scarf count 2 must be 1..1",
+    "page p8b: prop scarf count 2 must be 1..1",
+    "page p9b: prop scarf count 2 must be 1..1",
+    "page p9b: count n=1 must be 2-5 and equal the page's gift count (1)"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 78,
+   "usage": {
+    "completion_tokens": 7145,
+    "prompt_tokens": 7525,
+    "total_tokens": 14670,
+    "prompt_tokens_details": {
+     "cached_tokens": 4199
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p9a: rub target 'gift' must be a visible friend or a single prop on the page"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair2",
+   "seconds": 52,
+   "usage": {
+    "completion_tokens": 4672,
+    "prompt_tokens": 10623,
+    "total_tokens": 15295,
+    "prompt_tokens_details": {
+     "cached_tokens": 7521
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "carried": [
+  "p5: pebble",
+  "p6: pebble"
+ ],
+ "result": "ok",
+ "total_seconds": 205
+}

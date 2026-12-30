@@ -1,0 +1,33 @@
+{
+ "id": "pebble-quiet-sounds",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "season": "autumn",
+ "theme_key": "night-noises",
+ "theme": "The little sounds at night are friends saying good night.",
+ "hero": "pebble",
+ "cast": [
+  "pebble",
+  "gus",
+  "bramble",
+  "dot"
+ ],
+ "premise": "Pebble hears a soft little sound at bedtime and finds out which friend made it. It is autumn. Friends: Pebble the mouse (she), Gus the snail (he), Bramble the bear cub (he), Dot the ladybug (she). It is night on every page.",
+ "help_types": [
+  "drag",
+  "tap",
+  "find",
+  "say",
+  "rub"
+ ],
+ "choices": [
+  "First choice: who helps Pebble first, Gus or Bramble. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Pebble at the end, Dot or Gus. Each one brings a different ending."
+ ],
+ "props": [
+  "bell",
+  "quilt-bed"
+ ],
+ "ideas": "Use these help types besides the two choices: drag, tap, find, say, rub. Things that fit: bell, quilt-bed. Hiding places here: log, quilt-bed. Write American English."
+}

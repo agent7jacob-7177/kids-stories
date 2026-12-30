@@ -1,0 +1,526 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "ember-picnic",
+ "title": "Ember's Cookie Picnic",
+ "pack": "public",
+ "mode": "day",
+ "setting": "forest",
+ "theme": "Sharing makes a snack taste better.",
+ "refrain": "There is a treat for each friend.",
+ "cast": [
+  "ember",
+  "bo",
+  "hazel"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Ember has packed cookies for a picnic. There is a treat for each friend.",
+   "help": {
+    "type": "count",
+    "kind": "cookie",
+    "n": 4,
+    "prompt": "How many cookies did Ember bring?",
+    "after": "Four cookies, all round and yummy!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Ember wants Hazel to come too, but where can she be? The leaf pile wiggles!",
+   "help": {
+    "type": "find",
+    "target": "hazel",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you tap the leaf pile to find Hazel?",
+    "after": "Out pops Hazel with a happy wiggle!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "The picnic can begin! Bo and Hazel are both ready for a cookie.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who gets a cookie first, Bo or Hazel?",
+    "options": [
+     {
+      "who": "bo",
+      "label": "Bo the bunny",
+      "next": "p4a"
+     },
+     {
+      "who": "hazel",
+      "label": "Hazel the hedgehog",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Bo's nose twitches, twitches, twitches. He would love a cookie!",
+   "help": {
+    "type": "drag",
+    "item": "cookie",
+    "to": "bo",
+    "prompt": "Can you drag the cookie to Bo?",
+    "after": "Bo takes the cookie and says, \"Thank you, Ember!\""
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Ember gives Hazel a cookie. Hazel has a thank-you dance to do!",
+   "help": {
+    "type": "tap",
+    "target": "hazel",
+    "prompt": "Can you tap Hazel to see her dance?",
+    "after": "Hazel wiggles her prickles and says a big thank you!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Ember spreads out a blanket for the picnic. There is a treat for each friend.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "blue",
+     "green",
+     "purple"
+    ],
+    "prompt": "What color is the picnic blanket?",
+    "after": "The {color} blanket is so soft to sit on."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The blanket is ready, and there is a cozy spot right next to Ember.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who sits by Ember, Hazel or Bo?",
+    "options": [
+     {
+      "who": "hazel",
+      "label": "Hazel the hedgehog",
+      "next": "p7a"
+     },
+     {
+      "who": "bo",
+      "label": "Bo the bunny",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Hazel plops down by Ember. She is so happy that she wants to cheer!",
+   "help": {
+    "type": "tap",
+    "target": "hazel",
+    "prompt": "Can you tap Hazel to make her cheer?",
+    "after": "\"Hooray for picnics!\" cheers Hazel, with a little spin."
+   },
+   "next": "p8a"
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Bo sits by Ember and eyes the cookies. Ember says he may have one more.",
+   "help": {
+    "type": "drag",
+    "item": "cookie",
+    "to": "bo",
+    "prompt": "Can you drag the cookie to Bo?",
+    "after": "Bo munches it up and says, \"Thank you, Ember!\""
+   },
+   "next": "p8b"
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The sun dips low, and Ember yawns beside Hazel. There is a treat for each friend.",
+   "help": {
+    "type": "rub",
+    "target": "ember",
+    "prompt": "Can you give Ember a gentle rub so she can rest?",
+    "after": "Ember shuts her eyes with a happy smile."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "ember",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 2
+     }
+    ]
+   },
+   "text": "With full tummies, Ember and Bo watch the sun dip low. There is a treat for each friend.",
+   "help": {
+    "type": "rub",
+    "target": "ember",
+    "prompt": "Can you give Ember a gentle rub so she can rest?",
+    "after": "Ember closes her eyes, full of cookie and very happy."
+   },
+   "end": true
+  }
+ ]
+}

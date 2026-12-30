@@ -1,0 +1,33 @@
+{
+ "id": "bo-lost-and-found",
+ "pack": "public",
+ "mode": "day",
+ "setting": "orchard",
+ "season": "summer",
+ "theme_key": "something-lost",
+ "theme": "Looking carefully, together, finds things.",
+ "hero": "bo",
+ "cast": [
+  "bo",
+  "pip",
+  "willow",
+  "gus"
+ ],
+ "premise": "Bo cannot find a favorite thing, and friends help look in one place after another. It is summer. Friends: Bo the bunny (he), Pip the duckling (she), Willow the fawn (she), Gus the snail (he). It can start by day and end at sunset.",
+ "help_types": [
+  "color",
+  "find",
+  "say",
+  "count",
+  "drag"
+ ],
+ "choices": [
+  "First choice: who helps Bo first, Pip or Willow. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Bo at the end, Gus or Pip. Each one brings a different ending."
+ ],
+ "props": [
+  "berry",
+  "leaf-pile"
+ ],
+ "ideas": "Use these help types besides the two choices: color, find, say, count, drag. Things that fit: berry, leaf-pile. Hiding places here: bush, leaf-pile. Write American English."
+}

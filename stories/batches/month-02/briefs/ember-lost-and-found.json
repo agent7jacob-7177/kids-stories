@@ -1,0 +1,33 @@
+{
+ "id": "ember-lost-and-found",
+ "pack": "public",
+ "mode": "day",
+ "setting": "puddles",
+ "season": "spring",
+ "theme_key": "something-lost",
+ "theme": "Looking carefully, together, finds things.",
+ "hero": "ember",
+ "cast": [
+  "ember",
+  "otto",
+  "tully",
+  "maple"
+ ],
+ "premise": "Ember cannot find a favorite thing, and friends help look in one place after another. It is spring. Friends: Ember the fox kit (she), Otto the otter (he), Tully the turtle (he), Maple the squirrel (she). It can start by day and end at sunset.",
+ "help_types": [
+  "say",
+  "tap",
+  "rub",
+  "drag",
+  "find"
+ ],
+ "choices": [
+  "First choice: who helps Ember first, Otto or Tully. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Ember at the end, Maple or Otto. Each one brings a different ending."
+ ],
+ "props": [
+  "boots",
+  "flower"
+ ],
+ "ideas": "Use these help types besides the two choices: say, tap, rub, drag, find. Things that fit: boots, flower. Hiding places here: boots, leaf-pile. Write American English."
+}

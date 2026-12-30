@@ -1,0 +1,69 @@
+{
+ "brief": "fern-cozy-bed.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 74,
+   "usage": {
+    "completion_tokens": 7128,
+    "prompt_tokens": 4212,
+    "total_tokens": 11340,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4: find target 'fern' must be a friend with spot 'hidden' on the page"
+   ],
+   "warnings": [
+    "page p4: page text does not name the help target or its hiding place",
+    "page p6b: page text does not name the help target or its hiding place",
+    "page p7a: page text does not name the help target or its hiding place",
+    "page p7b: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 46,
+   "usage": {
+    "completion_tokens": 4210,
+    "prompt_tokens": 7292,
+    "total_tokens": 11502,
+    "prompt_tokens_details": {
+     "cached_tokens": 4208
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p4: page text does not name the help target or its hiding place",
+    "page p6b: page text does not name the help target or its hiding place",
+    "page p7a: page text does not name the help target or its hiding place",
+    "page p7b: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p3a: otto",
+  "p3b: bramble",
+  "p4: bramble",
+  "p4: otto",
+  "p5: berry",
+  "p6a: bramble",
+  "p6a: otto",
+  "p6a: berry",
+  "p6b: otto",
+  "p6b: clover",
+  "p6b: berry",
+  "p7a: bramble",
+  "p7a: otto",
+  "p7a: berry",
+  "p7b: otto",
+  "p7b: clover",
+  "p7b: berry"
+ ],
+ "result": "ok",
+ "total_seconds": 120
+}

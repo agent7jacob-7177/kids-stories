@@ -1,0 +1,78 @@
+{
+ "brief": "clover-lost-and-found.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 68,
+   "usage": {
+    "completion_tokens": 6587,
+    "prompt_tokens": 4218,
+    "total_tokens": 10805,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p3a: hazel spot 'leaf-pile' not in ['left', 'middle', 'right', 'tree', 'hidden']",
+    "page p3a: find target 'hazel' must be a friend with spot 'hidden' on the page",
+    "page p3b: say line must be 'Ribbit!' for fern",
+    "page p6a: willow cannot be in the tree",
+    "page p7a: willow cannot be in the tree"
+   ],
+   "warnings": [
+    "page p7a: page text does not name the help target or its hiding place",
+    "page p7b: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 43,
+   "usage": {
+    "completion_tokens": 3958,
+    "prompt_tokens": 6836,
+    "total_tokens": 10794,
+    "prompt_tokens_details": {
+     "cached_tokens": 4214
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p7a: page text does not name the help target or its hiding place",
+    "page p7b: page text does not name the help target or its hiding place",
+    "refrain appears 1x on path ending p7a (aim for 3)",
+    "refrain appears 1x on path ending p7b (aim for 3)",
+    "refrain appears 1x on path ending p7a (aim for 3)",
+    "refrain appears 1x on path ending p7b (aim for 3)"
+   ]
+  }
+ ],
+ "carried": [
+  "p2: bush",
+  "p3a: fern",
+  "p3a: bush",
+  "p3b: hazel",
+  "p3b: bush",
+  "p4: leaf-pile",
+  "p5: bush",
+  "p5: leaf-pile",
+  "p6a: hazel",
+  "p6a: acorn",
+  "p6a: bush",
+  "p6a: leaf-pile",
+  "p6b: fern",
+  "p6b: bush",
+  "p6b: leaf-pile",
+  "p7a: hazel",
+  "p7a: acorn",
+  "p7a: bush",
+  "p7a: leaf-pile",
+  "p7b: fern",
+  "p7b: bush",
+  "p7b: leaf-pile"
+ ],
+ "result": "ok",
+ "total_seconds": 111
+}

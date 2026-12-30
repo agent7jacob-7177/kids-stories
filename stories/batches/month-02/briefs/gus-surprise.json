@@ -1,0 +1,33 @@
+{
+ "id": "gus-surprise",
+ "pack": "public",
+ "mode": "day",
+ "setting": "meadow",
+ "season": "summer",
+ "theme_key": "a-surprise-present",
+ "theme": "Making something kind for a friend feels good.",
+ "hero": "gus",
+ "cast": [
+  "gus",
+  "maple",
+  "ember",
+  "pebble"
+ ],
+ "premise": "Gus gets a little surprise ready for a friend, without the friend peeking. It is summer. Friends: Gus the snail (he), Maple the squirrel (she), Ember the fox kit (she), Pebble the mouse (she). Every page is at day.",
+ "help_types": [
+  "say",
+  "drag",
+  "rub",
+  "tap",
+  "count"
+ ],
+ "choices": [
+  "First choice: who helps Gus first, Maple or Ember. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Gus at the end, Pebble or Maple. Each one brings a different ending."
+ ],
+ "props": [
+  "flower",
+  "kite"
+ ],
+ "ideas": "Use these help types besides the two choices: say, drag, rub, tap, count. Things that fit: flower, kite. Write American English."
+}

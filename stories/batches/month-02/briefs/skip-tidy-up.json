@@ -1,0 +1,33 @@
+{
+ "id": "skip-tidy-up",
+ "pack": "public",
+ "mode": "day",
+ "setting": "cove",
+ "season": "summer",
+ "theme_key": "tidy-up",
+ "theme": "Putting things back together is a game.",
+ "hero": "skip",
+ "cast": [
+  "skip",
+  "ember",
+  "luna",
+  "nell"
+ ],
+ "premise": "The wind blew Skip's things about, and friends help put each one back. It is summer. Friends: Skip the crab (he), Ember the fox kit (she), Luna the wolf pup (she), Nell the robin (she). It can start by day and end at sunset.",
+ "help_types": [
+  "rub",
+  "color",
+  "find",
+  "say",
+  "drag"
+ ],
+ "choices": [
+  "First choice: who helps Skip first, Ember or Luna. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Skip at the end, Nell or Ember. Each one brings a different ending."
+ ],
+ "props": [
+  "bucket",
+  "shell"
+ ],
+ "ideas": "Use these help types besides the two choices: rub, color, find, say, drag. Things that fit: bucket, shell. Hiding places here: driftwood-pile, log. Write American English."
+}

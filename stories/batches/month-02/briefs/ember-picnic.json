@@ -1,0 +1,32 @@
+{
+ "id": "ember-picnic",
+ "pack": "public",
+ "mode": "day",
+ "setting": "forest",
+ "season": "summer",
+ "theme_key": "sharing-a-snack",
+ "theme": "Sharing makes a snack taste better.",
+ "hero": "ember",
+ "cast": [
+  "ember",
+  "bo",
+  "pip",
+  "hazel"
+ ],
+ "premise": "Ember has a few cookies and wants everyone to have one. It is summer. Friends: Ember the fox kit (she), Bo the bunny (he), Pip the duckling (she), Hazel the hedgehog (she). Every page is at sunset.",
+ "help_types": [
+  "drag",
+  "color",
+  "find",
+  "tap",
+  "count"
+ ],
+ "choices": [
+  "First choice: who helps Ember first, Bo or Pip. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Ember at the end, Hazel or Bo. Each one brings a different ending."
+ ],
+ "props": [
+  "cookie"
+ ],
+ "ideas": "Use these help types besides the two choices: drag, color, find, tap, count. Things that fit: cookie. Hiding places here: bush, leaf-pile, log. Write American English."
+}

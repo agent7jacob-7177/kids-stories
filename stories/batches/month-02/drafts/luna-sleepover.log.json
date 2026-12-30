@@ -1,0 +1,73 @@
+{
+ "brief": "luna-sleepover.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 67,
+   "usage": {
+    "completion_tokens": 6376,
+    "prompt_tokens": 4199,
+    "total_tokens": 10575,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p5: say line must be 'Awoo!' for luna"
+   ],
+   "warnings": [
+    "page p4a: pronoun 'her' does not fit otto: check who it means",
+    "page p4b: pronoun 'her' does not fit tully: check who it means",
+    "page p5: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 68,
+   "usage": {
+    "completion_tokens": 6386,
+    "prompt_tokens": 6520,
+    "total_tokens": 12906,
+    "prompt_tokens_details": {
+     "cached_tokens": 4195
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p4a: pronoun 'her' does not fit otto: check who it means",
+    "page p4b: pronoun 'her' does not fit tully: check who it means",
+    "refrain appears 0x on path ending p8a (aim for 3)",
+    "refrain appears 0x on path ending p8b (aim for 3)",
+    "refrain appears 0x on path ending p8a (aim for 3)",
+    "refrain appears 0x on path ending p8b (aim for 3)",
+    "bedtime ending p8a should say good night",
+    "bedtime ending p8b should say good night",
+    "bedtime ending p8a should say good night",
+    "bedtime ending p8b should say good night"
+   ]
+  }
+ ],
+ "carried": [
+  "p2: berry",
+  "p3: berry",
+  "p4a: tully",
+  "p4a: gus",
+  "p4a: berry",
+  "p4b: otto",
+  "p4b: gus",
+  "p4b: berry",
+  "p5: berry",
+  "p6: berry",
+  "p8a: otto",
+  "p8a: tully",
+  "p8a: berry",
+  "p8b: tully",
+  "p8b: gus",
+  "p8b: berry"
+ ],
+ "result": "ok",
+ "total_seconds": 135
+}

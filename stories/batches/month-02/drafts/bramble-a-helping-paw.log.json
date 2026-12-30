@@ -1,0 +1,56 @@
+{
+ "brief": "bramble-a-helping-paw.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 72,
+   "usage": {
+    "completion_tokens": 6842,
+    "prompt_tokens": 4197,
+    "total_tokens": 11039,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "carried": [
+  "p2: kite",
+  "p3: bush",
+  "p3: dandelion",
+  "p4a: hazel",
+  "p4a: gus",
+  "p4a: bush",
+  "p4a: dandelion",
+  "p4b: luna",
+  "p4b: gus",
+  "p4b: bush",
+  "p4b: dandelion",
+  "p5: bush",
+  "p5: dandelion",
+  "p6: bush",
+  "p6: dandelion",
+  "p7a: luna",
+  "p7a: hazel",
+  "p7a: bush",
+  "p7a: dandelion",
+  "p7b: hazel",
+  "p7b: gus",
+  "p7b: bush",
+  "p7b: dandelion",
+  "p8a: luna",
+  "p8a: hazel",
+  "p8a: bush",
+  "p8a: dandelion",
+  "p8b: hazel",
+  "p8b: gus",
+  "p8b: bush",
+  "p8b: dandelion"
+ ],
+ "result": "ok",
+ "total_seconds": 72
+}

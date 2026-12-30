@@ -1,0 +1,84 @@
+{
+ "brief": "olive-counting-walk.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 226,
+   "usage": {
+    "completion_tokens": 6251,
+    "prompt_tokens": 4212,
+    "total_tokens": 10463,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4a: find target 'otto' must be a friend with spot 'hidden' on the page",
+    "page p7: willow cannot be in the tree",
+    "page p8a: willow cannot be in the tree"
+   ],
+   "warnings": [
+    "page p8b: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 215,
+   "usage": {
+    "completion_tokens": 6251,
+    "prompt_tokens": 6443,
+    "total_tokens": 12694,
+    "prompt_tokens_details": {
+     "cached_tokens": 4208
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p7: willow and luna share spot 'right'"
+   ],
+   "warnings": [
+    "page p8b: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair2",
+   "seconds": 47,
+   "usage": {
+    "completion_tokens": 4299,
+    "prompt_tokens": 8638,
+    "total_tokens": 12937,
+    "prompt_tokens_details": {
+     "cached_tokens": 6439
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p8b: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p3: apple",
+  "p4a: luna",
+  "p4a: apple",
+  "p5b: otto",
+  "p5b: apple",
+  "p6: leaf-pile",
+  "p6: apple",
+  "p7: leaf-pile",
+  "p7: apple",
+  "p8a: otto",
+  "p8a: flower",
+  "p8a: leaf-pile",
+  "p8a: apple",
+  "p8b: luna",
+  "p8b: flower",
+  "p8b: leaf-pile",
+  "p8b: apple"
+ ],
+ "result": "ok",
+ "total_seconds": 488
+}

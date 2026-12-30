@@ -1,0 +1,33 @@
+{
+ "id": "olive-counting-walk",
+ "pack": "public",
+ "mode": "day",
+ "setting": "orchard",
+ "season": "autumn",
+ "theme_key": "counting-walk",
+ "theme": "Noticing small things is fun.",
+ "hero": "olive",
+ "cast": [
+  "olive",
+  "otto",
+  "luna",
+  "willow"
+ ],
+ "premise": "Olive goes for a slow walk and finds something to count at every stop. It is autumn. Friends: Olive the owl (she), Otto the otter (he), Luna the wolf pup (she), Willow the fawn (she). It can start by day and end at sunset.",
+ "help_types": [
+  "say",
+  "find",
+  "count",
+  "tap",
+  "color"
+ ],
+ "choices": [
+  "First choice: who helps Olive first, Otto or Luna. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Olive at the end, Willow or Otto. Each one brings a different ending."
+ ],
+ "props": [
+  "apple",
+  "berry"
+ ],
+ "ideas": "Use these help types besides the two choices: say, find, count, tap, color. Things that fit: apple, berry. Hiding places here: bush, leaf-pile. Write American English."
+}

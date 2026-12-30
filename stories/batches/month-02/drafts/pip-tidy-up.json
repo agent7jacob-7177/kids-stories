@@ -1,0 +1,543 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "pip-tidy-up",
+ "title": "Pip Tidy-Up Game",
+ "pack": "public",
+ "mode": "day",
+ "setting": "forest",
+ "theme": "Putting things back together is a game.",
+ "refrain": "Pip takes a deep breath and starts to play.",
+ "cast": [
+  "pip",
+  "maple",
+  "luna",
+  "otto"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log"
+     },
+     {
+      "kind": "leaf-pile"
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The autumn wind blew hard. Pip takes a deep breath and starts to play.",
+   "help": {
+    "type": "find",
+    "target": "otto",
+    "hide_in": "log",
+    "prompt": "Can you find Otto in the log?",
+    "after": "Otto pops out with a happy grin."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "worried"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log"
+     },
+     {
+      "kind": "leaf-pile"
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Who will Pip ask for help first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will Pip ask for help first?",
+    "options": [
+     {
+      "who": "maple",
+      "label": "Maple the squirrel",
+      "next": "p3a"
+     },
+     {
+      "who": "luna",
+      "label": "Luna the wolf pup",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log"
+     },
+     {
+      "kind": "leaf-pile"
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Maple waves her fluffy tail. She drags an acorn to the basket.",
+   "help": {
+    "type": "drag",
+    "item": "acorn",
+    "to": "pip",
+    "prompt": "Can you drag the acorn to Pip?",
+    "after": "Maple slides it right to her friend."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log"
+     },
+     {
+      "kind": "leaf-pile"
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Luna hops over the moss. She counts the shiny acorns.",
+   "help": {
+    "type": "count",
+    "kind": "acorn",
+    "n": 3,
+    "prompt": "Can you count the acorns with Luna?",
+    "after": "One, two, three acorns, and Luna gives a happy smile."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log"
+     },
+     {
+      "kind": "leaf-pile"
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The friends work together. Pip takes a deep breath and starts to play.",
+   "help": {
+    "type": "tap",
+    "target": "pip",
+    "prompt": "Can you tap Pip for a big cheer?",
+    "after": "Pip claps her wings and says, 'Quack!'"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log"
+     },
+     {
+      "kind": "leaf-pile"
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Now who joins Pip to finish the game?",
+   "help": {
+    "type": "choose",
+    "prompt": "Now who joins Pip to finish the game?",
+    "options": [
+     {
+      "who": "otto",
+      "label": "Otto the otter",
+      "next": "p6a"
+     },
+     {
+      "who": "maple",
+      "label": "Maple the squirrel",
+      "next": "p6b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p6a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log"
+     },
+     {
+      "kind": "leaf-pile"
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Otto brings a soft blanket. He wants to color it blue.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "blue",
+     "green",
+     "yellow"
+    ],
+    "prompt": "Can you pick a color for Otto's blanket?",
+    "after": "A {color} blanket, warm and cozy!"
+   },
+   "next": "p7a"
+  },
+  {
+   "id": "p6b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log"
+     },
+     {
+      "kind": "leaf-pile"
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Maple drags an acorn. She wants to put it in the basket.",
+   "help": {
+    "type": "rub",
+    "target": "leaf-pile",
+    "prompt": "Can you rub the leaf pile smooth?",
+    "after": "Swish, swish! The leaf pile is neat, and Maple cheers."
+   },
+   "next": "p7b"
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log"
+     },
+     {
+      "kind": "leaf-pile"
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The forest is tidy and warm. Pip takes a deep breath and starts to play.",
+   "help": {
+    "type": "tap",
+    "target": "otto",
+    "prompt": "Can you tap Otto for a happy grin?",
+    "after": "Otto smiles and waves his paws."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pip",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "maple",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "otto",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log"
+     },
+     {
+      "kind": "leaf-pile"
+     },
+     {
+      "kind": "acorn",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The forest is tidy and warm. Pip takes a deep breath and starts to play.",
+   "help": {
+    "type": "tap",
+    "target": "pip",
+    "prompt": "Can you tap Pip to say well done?",
+    "after": "Pip snuggles down and closes her eyes."
+   },
+   "end": true
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "luna-star-count",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "forest",
+ "season": "autumn",
+ "theme_key": "counting-stars",
+ "theme": "Saying good night to the sky.",
+ "hero": "luna",
+ "cast": [
+  "luna",
+  "hazel",
+  "olive",
+  "maple"
+ ],
+ "premise": "Luna wants to say good night to the stars before sleeping. It is autumn. Friends: Luna the wolf pup (she), Hazel the hedgehog (she), Olive the owl (she), Maple the squirrel (she). It starts at sunset and ends at night.",
+ "help_types": [
+  "color",
+  "say",
+  "tap",
+  "rub",
+  "find"
+ ],
+ "choices": [
+  "First choice: who helps Luna first, Hazel or Olive. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Luna at the end, Maple or Hazel. Each one brings a different ending."
+ ],
+ "props": [
+  "star"
+ ],
+ "ideas": "Use these help types besides the two choices: color, say, tap, rub, find. Things that fit: star. Hiding places here: bush, leaf-pile, log. Write American English."
+}

@@ -1,0 +1,437 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "willow-little-band",
+ "title": "Willow's Autumn Song",
+ "pack": "public",
+ "mode": "day",
+ "setting": "orchard",
+ "theme": "Every friend has a sound, and together they make a song.",
+ "refrain": "Each friend has a sound to share.",
+ "cast": [
+  "willow",
+  "nell",
+  "clover",
+  "pip"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Willow wants to make a song, and she spots some berries. Each friend has a sound to share.",
+   "help": {
+    "type": "count",
+    "kind": "berry",
+    "n": 4,
+    "prompt": "How many berries can you count for Willow?",
+    "after": "One, two, three, four berries, like four little beats!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Willow wants to start the song herself. She just needs a little tap.",
+   "help": {
+    "type": "tap",
+    "target": "willow",
+    "prompt": "Can you tap Willow to wake up her song?",
+    "after": "Willow wiggles her ears and hums her first note."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     }
+    ]
+   },
+   "text": "A song is better with friends. Willow looks around for someone to join her.",
+   "help": {
+    "type": "choose",
+    "prompt": "Will Nell play peekaboo, or will Clover sing?",
+    "options": [
+     {
+      "who": "nell",
+      "label": "Nell the robin",
+      "next": "p4a"
+     },
+     {
+      "who": "clover",
+      "label": "Clover the lamb",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Willow hears a rustle. Nell is hiding in the leaf pile, ready to help!",
+   "help": {
+    "type": "find",
+    "target": "nell",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you find Nell in the leaf pile?",
+    "after": "Nell pops out of the leaves with a happy chirp!"
+   },
+   "next": "p5a"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Clover trots up. She has a soft sound for Willow's song.",
+   "help": {
+    "type": "say",
+    "target": "clover",
+    "line": "Baa-baa!",
+    "prompt": "Can you tap Clover to hear her sing?",
+    "after": "\"Baa-baa!\" sings Clover, soft and warm."
+   },
+   "next": "p5b"
+  },
+  {
+   "id": "p5a",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell spots a flower. Maybe it has a sound that Willow can use!",
+   "help": {
+    "type": "tap",
+    "target": "flower",
+    "prompt": "Can you tap the flower for Nell?",
+    "after": "The flower sways and goes ting, like a tiny bell!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p5b",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Clover spots a flower. A gentle rub may find a sound that Willow can use!",
+   "help": {
+    "type": "rub",
+    "target": "flower",
+    "prompt": "Can you rub the flower for Clover?",
+    "after": "The flower goes thrum, thrum, like a tiny drum!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "orchard",
+    "time": "day",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Now Nell and Clover both join in. Each friend has a sound to share. Who is next?",
+   "help": {
+    "type": "choose",
+    "prompt": "Will Pip play peekaboo, or will Nell sing for everyone?",
+    "options": [
+     {
+      "who": "pip",
+      "label": "Pip the duckling",
+      "next": "p7a"
+     },
+     {
+      "who": "nell",
+      "label": "Nell the robin",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Each friend has a sound to share. Now who is rustling in the leaf pile?",
+   "help": {
+    "type": "find",
+    "target": "pip",
+    "hide_in": "leaf-pile",
+    "prompt": "Can you find Pip in the leaf pile?",
+    "after": "Pip pops out with a \"Quack, quack,\" and Willow's song is complete!"
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "orchard",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "clover",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "leaf-pile",
+      "count": 1
+     },
+     {
+      "kind": "berry",
+      "count": 4
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Each friend has a sound to share. Nell saves a sweet one to end Willow's song.",
+   "help": {
+    "type": "say",
+    "target": "nell",
+    "line": "Tweet-tweedle!",
+    "prompt": "Can you tap Nell to hear her song?",
+    "after": "Nell sings, \"Tweet-tweedle,\" and Willow's song is complete!"
+   },
+   "end": true
+  }
+ ]
+}

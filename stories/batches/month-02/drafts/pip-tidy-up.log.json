@@ -1,0 +1,84 @@
+{
+ "brief": "pip-tidy-up.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 70,
+   "usage": {
+    "completion_tokens": 6737,
+    "prompt_tokens": 4214,
+    "total_tokens": 10951,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4: otto cannot be in the tree",
+    "page p5: otto cannot be in the tree",
+    "page p6b: drag item 'leaf-pile' must be a draggable prop on the page",
+    "page p7a: help.prompt must be a question ending with '?'",
+    "page p7a: help.after missing",
+    "page p7a: help.type None not in ['choose', 'color', 'count', 'drag', 'find', 'rub', 'say', 'tap']",
+    "page p7b: help.prompt must be a question ending with '?'",
+    "page p7b: help.after missing",
+    "page p7b: help.type None not in ['choose', 'color', 'count', 'drag', 'find', 'rub', 'say', 'tap']"
+   ],
+   "warnings": [
+    "page p1: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 57,
+   "usage": {
+    "completion_tokens": 5290,
+    "prompt_tokens": 7050,
+    "total_tokens": 12340,
+    "prompt_tokens_details": {
+     "cached_tokens": 4210
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4: otto and luna share spot 'right'",
+    "page p5: otto and luna share spot 'right'"
+   ],
+   "warnings": [
+    "page p1: page text does not name the help target or its hiding place",
+    "page p7a: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair2",
+   "seconds": 75,
+   "usage": {
+    "completion_tokens": 6848,
+    "prompt_tokens": 9855,
+    "total_tokens": 16703,
+    "prompt_tokens_details": {
+     "cached_tokens": 7046
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p1: page text does not name the help target or its hiding place",
+    "page p7a: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p3a: luna",
+  "p3b: maple",
+  "p6a: maple",
+  "p6a: luna",
+  "p6b: luna",
+  "p7a: maple",
+  "p7a: luna",
+  "p7b: luna"
+ ],
+ "result": "ok",
+ "total_seconds": 203
+}

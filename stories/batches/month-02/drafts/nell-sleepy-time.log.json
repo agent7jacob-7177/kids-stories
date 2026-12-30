@@ -1,0 +1,73 @@
+{
+ "brief": "nell-sleepy-time.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 71,
+   "usage": {
+    "completion_tokens": 6847,
+    "prompt_tokens": 4211,
+    "total_tokens": 11058,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p5: find target 'dot' must be a friend with spot 'hidden' on the page"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 43,
+   "usage": {
+    "completion_tokens": 3875,
+    "prompt_tokens": 7010,
+    "total_tokens": 10885,
+    "prompt_tokens_details": {
+     "cached_tokens": 4207
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "bedtime ending p7b should say good night",
+    "bedtime ending p7b should say good night"
+   ]
+  }
+ ],
+ "carried": [
+  "p2: clover",
+  "p2: firefly",
+  "p3a: dot",
+  "p3a: clover",
+  "p3a: firefly",
+  "p3b: pip",
+  "p3b: clover",
+  "p3b: firefly",
+  "p4: clover",
+  "p4: blanket",
+  "p4: lamp",
+  "p4: firefly",
+  "p5: clover",
+  "p5: quilt-bed",
+  "p5: firefly",
+  "p6: log",
+  "p6: lamp",
+  "p6: firefly",
+  "p7a: pip",
+  "p7a: dot",
+  "p7a: log",
+  "p7a: lamp",
+  "p7a: firefly",
+  "p7b: dot",
+  "p7b: clover",
+  "p7b: log",
+  "p7b: lamp",
+  "p7b: firefly"
+ ],
+ "result": "ok",
+ "total_seconds": 114
+}

@@ -1,0 +1,81 @@
+{
+ "brief": "pebble-quiet-sounds.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 70,
+   "usage": {
+    "completion_tokens": 6717,
+    "prompt_tokens": 4225,
+    "total_tokens": 10942,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4a: drag item 'bell' must be a draggable prop on the page",
+    "page p5: say line must be 'Squeak-squeak!' for pebble"
+   ],
+   "warnings": [
+    "page p1: page text does not name the help target or its hiding place",
+    "page p5: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 73,
+   "usage": {
+    "completion_tokens": 6738,
+    "prompt_tokens": 6912,
+    "total_tokens": 13650,
+    "prompt_tokens_details": {
+     "cached_tokens": 4221
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4a: drag item 'quilt-bed' must be a draggable prop on the page"
+   ],
+   "warnings": [
+    "page p1: page text does not name the help target or its hiding place",
+    "page p5: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair2",
+   "seconds": 75,
+   "usage": {
+    "completion_tokens": 6779,
+    "prompt_tokens": 9601,
+    "total_tokens": 16380,
+    "prompt_tokens_details": {
+     "cached_tokens": 6908
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p1: page text does not name the help target or its hiding place",
+    "page p5: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p4a: dot",
+  "p4b: dot",
+  "p5: dot",
+  "p6: dot",
+  "p7a: gus",
+  "p7a: bramble",
+  "p7b: bramble",
+  "p7b: dot",
+  "p8a: gus",
+  "p8a: bramble",
+  "p8b: bramble",
+  "p8b: dot"
+ ],
+ "result": "ok",
+ "total_seconds": 218
+}

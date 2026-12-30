@@ -1,0 +1,441 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "bramble-sleepover",
+ "title": "Bramble's Cozy Blanket",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "snowy-hill",
+ "theme": "Trying something new is easier next to a friend.",
+ "refrain": "One little bear, in the quiet night.",
+ "cast": [
+  "bramble",
+  "hazel",
+  "willow",
+  "maple"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Bramble sits on the snowy hill. The stars twinkle above.",
+   "help": {
+    "type": "count",
+    "kind": "star",
+    "n": 3,
+    "prompt": "How many stars twinkle above Bramble?",
+    "after": "Three little stars shine bright!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Bramble has a new blanket. It looks plain and gray.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "Pick a color for Bramble's cozy blanket?",
+    "after": "A {color} blanket, warm and soft!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The blanket feels great. Bramble yawns softly.",
+   "help": {
+    "type": "tap",
+    "target": "bramble",
+    "prompt": "Can you tap Bramble's soft nose?",
+    "after": "Bramble snuggles down and smiles."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Who will help Bramble feel at home?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Bramble first?",
+    "options": [
+     {
+      "who": "hazel",
+      "label": "Hazel the hedgehog",
+      "next": "p5a"
+     },
+     {
+      "who": "willow",
+      "label": "Willow the fawn",
+      "next": "p5b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Hazel gives Bramble a warm hug.",
+   "help": {
+    "type": "say",
+    "target": "hazel",
+    "prompt": "Can you tap Hazel to hear her happy sound?",
+    "line": "Snuffle-snuffle!",
+    "after": "Snuffle-snuffle! Hazel is so glad to help."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p5b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Willow shares a soft leaf with Bramble.",
+   "help": {
+    "type": "say",
+    "target": "willow",
+    "prompt": "Can you tap Willow to hear her happy sound?",
+    "line": "Snort-snort!",
+    "after": "Snort-snort! Willow is so glad to help."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The night is calm and cool. Friends share the moment.",
+   "help": {
+    "type": "drag",
+    "item": "blanket",
+    "to": "bramble",
+    "prompt": "Can you drag the blanket to Bramble?",
+    "after": "The blanket is tucked in tight."
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "sleepy"
+     },
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Who will join Bramble for bedtime?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins Bramble at the end?",
+    "options": [
+     {
+      "who": "maple",
+      "label": "Maple the squirrel",
+      "next": "p8a"
+     },
+     {
+      "who": "hazel",
+      "label": "Hazel the hedgehog",
+      "next": "p8b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "sleepy"
+     },
+     {
+      "who": "maple",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Maple curls up beside Bramble. They feel safe.",
+   "help": {
+    "type": "tap",
+    "target": "bramble",
+    "prompt": "Can you tap Bramble to say good night?",
+    "after": "Bramble closes his eyes. Good night!"
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "night",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "hilltop",
+      "pose": "sleepy"
+     },
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "willow",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "star",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Hazel snuggles close to Bramble. They share a smile.",
+   "help": {
+    "type": "tap",
+    "target": "bramble",
+    "prompt": "Can you tap Bramble to say good night?",
+    "after": "Bramble closes his eyes. Good night!"
+   },
+   "end": true
+  }
+ ]
+}

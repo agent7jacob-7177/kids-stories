@@ -146,3 +146,21 @@ the edited story, then `edit_manifest.json` was updated, as in the pilot):
 | A prop behind another one: the blanket or the log behind the quilt bed, the basket behind the bush, the present behind the driftwood, two cookies on one place | props are drawn in list order: list `quilt-bed`, the blanket and `driftwood-pile` before what must be seen; in the orchard, one hiding prop at a time |
 | 55 pages over 97 characters (three lines on a sideways phone) | none left; the refrain is best under about 45 characters |
 | Seen only in the app: Otto "splashes up" on the grass while Skip the crab sits in the water (`finn-a-helping-paw` p8a) | a friend who splashes or swims stands on the `water` spot |
+
+**The second month (`stories/batches/month-02`, 30 stories, 2026-12-30).** 20 day and 10 bedtime stories. Drafts: 67 s
+to 488 s each, 80 minutes for all, $0; three stories needed a second round. Text edit with Claude Sonnet: three runs of
+ten, 928 s, 3.27 at the CLI's list price. The checker found one banned word. Reading every path and looking at every page
+led to scene or help fixes in most stories (made in the draft and in the edited story, then `edit_manifest.json` was
+updated). Friends who vanish and counts that jump were the most common again. New this time:
+
+| Found | Look for it in the next batch |
+|---|---|
+| A friend on the `bed` spot with no `quilt-bed` in the picture (4 stories; the checker does not see it) | every page of the story needs the prop, not only the endings |
+| The burrow has no free place for a log beside the bed: with both, one stands on the other | in the burrow, hide friends only in the `quilt-bed`, and only while nobody is in it |
+| The lost thing lies in the picture while the friend looks for it | take it out of the scene until it is found |
+| "Take a look at the berry" as a drag: the app eats it | rub or tap instead, or let the friend eat it |
+| A drag page that already shows one snack less | the drag page shows the count from before; the next page shows one less |
+| More than five small things (acorns, mushrooms, flowers) in one scene lie on each other | at most five things of the front row on a page, all kinds together |
+| A thing moves although nobody touched it | props take their places in list order: keep the same order on every page |
+| At the cove, a present or a blanket lies on the driftwood; a bucket dragged to the shell covers it | leave one of them out |
+| Friends change places from page to page for no reason | give each friend one spot and keep it |

@@ -1,0 +1,33 @@
+{
+ "id": "clover-lost-and-found",
+ "pack": "public",
+ "mode": "day",
+ "setting": "forest",
+ "season": "summer",
+ "theme_key": "something-lost",
+ "theme": "Looking carefully, together, finds things.",
+ "hero": "clover",
+ "cast": [
+  "clover",
+  "hazel",
+  "fern",
+  "willow"
+ ],
+ "premise": "Clover cannot find a favorite thing, and friends help look in one place after another. It is summer. Friends: Clover the lamb (she), Hazel the hedgehog (she), Fern the frog (she), Willow the fawn (she). Every page is at sunset.",
+ "help_types": [
+  "say",
+  "find",
+  "color",
+  "drag",
+  "count"
+ ],
+ "choices": [
+  "First choice: who helps Clover first, Hazel or Fern. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Clover at the end, Willow or Hazel. Each one brings a different ending."
+ ],
+ "props": [
+  "acorn",
+  "leaf-pile"
+ ],
+ "ideas": "Use these help types besides the two choices: say, find, color, drag, count. Things that fit: acorn, leaf-pile. Hiding places here: bush, leaf-pile, log. Write American English."
+}

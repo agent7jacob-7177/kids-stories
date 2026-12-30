@@ -1,0 +1,33 @@
+{
+ "id": "otto-cozy-bed",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "season": "winter",
+ "theme_key": "a-cozy-bed",
+ "theme": "A bed feels best when friends help make it.",
+ "hero": "otto",
+ "cast": [
+  "otto",
+  "bo",
+  "olive",
+  "pebble"
+ ],
+ "premise": "Otto is making a soft, snug bed for the night. It is winter. Friends: Otto the otter (he), Bo the bunny (he), Olive the owl (she), Pebble the mouse (she). It is night on every page.",
+ "help_types": [
+  "color",
+  "count",
+  "drag",
+  "find",
+  "rub"
+ ],
+ "choices": [
+  "First choice: who helps Otto first, Bo or Olive. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Otto at the end, Pebble or Bo. Each one brings a different ending."
+ ],
+ "props": [
+  "blanket",
+  "quilt-bed"
+ ],
+ "ideas": "Use these help types besides the two choices: color, count, drag, find, rub. Things that fit: blanket, quilt-bed. Hiding places here: log, quilt-bed. Write American English."
+}

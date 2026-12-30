@@ -1,0 +1,78 @@
+{
+ "brief": "otto-cozy-bed.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 70,
+   "usage": {
+    "completion_tokens": 6692,
+    "prompt_tokens": 4210,
+    "total_tokens": 10902,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p1: count n=1 must be 2-5 and equal the page's quilt-bed count (1)"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 50,
+   "usage": {
+    "completion_tokens": 4639,
+    "prompt_tokens": 6858,
+    "total_tokens": 11497,
+    "prompt_tokens_details": {
+     "cached_tokens": 4206
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p1: prop quilt-bed count 2 must be 1..1",
+    "page p2: prop quilt-bed count 2 must be 1..1",
+    "page p3a: prop quilt-bed count 2 must be 1..1",
+    "page p3a: rub target 'quilt-bed' must be a visible friend or a single prop on the page",
+    "page p3b: prop quilt-bed count 2 must be 1..1",
+    "page p4: prop quilt-bed count 2 must be 1..1",
+    "page p5: prop quilt-bed count 2 must be 1..1",
+    "page p6a: prop quilt-bed count 2 must be 1..1",
+    "page p6b: prop quilt-bed count 2 must be 1..1",
+    "page p7a: prop quilt-bed count 2 must be 1..1",
+    "page p7b: prop quilt-bed count 2 must be 1..1"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair2",
+   "seconds": 76,
+   "usage": {
+    "completion_tokens": 6828,
+    "prompt_tokens": 9693,
+    "total_tokens": 16521,
+    "prompt_tokens_details": {
+     "cached_tokens": 6854
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "bedtime ending p7a should say good night",
+    "bedtime ending p7b should say good night",
+    "bedtime ending p7a should say good night",
+    "bedtime ending p7b should say good night"
+   ]
+  }
+ ],
+ "carried": [
+  "p6a: bo",
+  "p7a: olive",
+  "p7a: bo",
+  "p7b: olive"
+ ],
+ "result": "ok",
+ "total_seconds": 196
+}

@@ -1,0 +1,69 @@
+{
+ "brief": "luna-star-count.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 74,
+   "usage": {
+    "completion_tokens": 7153,
+    "prompt_tokens": 4203,
+    "total_tokens": 11356,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4: color target 'star' must be a colourable prop on the page"
+   ],
+   "warnings": [
+    "page p1: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 63,
+   "usage": {
+    "completion_tokens": 5776,
+    "prompt_tokens": 7305,
+    "total_tokens": 13081,
+    "prompt_tokens_details": {
+     "cached_tokens": 4199
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p1: page text does not name the help target or its hiding place",
+    "page p5: the sky goes from 1 stars to 0; keep the number or let it grow",
+    "page p5: the sky goes from 1 stars to 0; keep the number or let it grow",
+    "page p5: the sky goes from 1 stars to 0; keep the number or let it grow",
+    "page p5: the sky goes from 1 stars to 0; keep the number or let it grow"
+   ]
+  }
+ ],
+ "carried": [
+  "p3a: olive",
+  "p3a: bush",
+  "p3b: hazel",
+  "p3b: bush",
+  "p4: leaf-pile",
+  "p4: bush",
+  "p5: star",
+  "p5: leaf-pile",
+  "p5: bush",
+  "p6a: star",
+  "p6a: leaf-pile",
+  "p6a: bush",
+  "p6b: star",
+  "p6b: leaf-pile",
+  "p6b: bush",
+  "p7a: leaf-pile",
+  "p7a: bush",
+  "p7b: leaf-pile",
+  "p7b: bush"
+ ],
+ "result": "ok",
+ "total_seconds": 137
+}

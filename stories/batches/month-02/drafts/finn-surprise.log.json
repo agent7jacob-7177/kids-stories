@@ -1,0 +1,43 @@
+{
+ "brief": "finn-surprise.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 76,
+   "usage": {
+    "completion_tokens": 7220,
+    "prompt_tokens": 4204,
+    "total_tokens": 11424,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p4b: say line must be 'Click-clack!' for skip",
+    "page p7a: dot spot 'tree' not in ['left', 'middle', 'right', 'water', 'hidden']",
+    "page p8a: dot spot 'tree' not in ['left', 'middle', 'right', 'water', 'hidden']"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 78,
+   "usage": {
+    "completion_tokens": 7230,
+    "prompt_tokens": 7429,
+    "total_tokens": 14659,
+    "prompt_tokens_details": {
+     "cached_tokens": 4200
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "carried": [],
+ "result": "ok",
+ "total_seconds": 155
+}

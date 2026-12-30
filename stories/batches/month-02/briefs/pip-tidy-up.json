@@ -1,0 +1,33 @@
+{
+ "id": "pip-tidy-up",
+ "pack": "public",
+ "mode": "day",
+ "setting": "forest",
+ "season": "autumn",
+ "theme_key": "tidy-up",
+ "theme": "Putting things back together is a game.",
+ "hero": "pip",
+ "cast": [
+  "pip",
+  "maple",
+  "luna",
+  "otto"
+ ],
+ "premise": "The wind blew Pip's things about, and friends help put each one back. It is autumn. Friends: Pip the duckling (she), Maple the squirrel (she), Luna the wolf pup (she), Otto the otter (he). Every page is at sunset.",
+ "help_types": [
+  "color",
+  "find",
+  "count",
+  "tap",
+  "drag"
+ ],
+ "choices": [
+  "First choice: who helps Pip first, Maple or Luna. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Pip at the end, Otto or Maple. Each one brings a different ending."
+ ],
+ "props": [
+  "acorn",
+  "leaf-pile"
+ ],
+ "ideas": "Use these help types besides the two choices: color, find, count, tap, drag. Things that fit: acorn, leaf-pile. Hiding places here: bush, leaf-pile, log. Write American English."
+}

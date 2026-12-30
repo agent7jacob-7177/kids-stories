@@ -1,0 +1,64 @@
+{
+ "brief": "willow-little-band.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 71,
+   "usage": {
+    "completion_tokens": 6774,
+    "prompt_tokens": 4197,
+    "total_tokens": 10971,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p7a: find target 'pip' must be a friend with spot 'hidden' on the page"
+   ],
+   "warnings": [
+    "page p2: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 34,
+   "usage": {
+    "completion_tokens": 3104,
+    "prompt_tokens": 6924,
+    "total_tokens": 10028,
+    "prompt_tokens_details": {
+     "cached_tokens": 4193
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p2: page text does not name the help target or its hiding place",
+    "same help type 'rub' twice in a row (at p5b)",
+    "same help type 'rub' twice in a row (at p5b)"
+   ]
+  }
+ ],
+ "carried": [
+  "p3: berry",
+  "p4a: bush",
+  "p4b: bush",
+  "p4b: leaf-pile",
+  "p5a: leaf-pile",
+  "p5a: bush",
+  "p5b: bush",
+  "p5b: leaf-pile",
+  "p6: leaf-pile",
+  "p6: bush",
+  "p7a: nell",
+  "p7a: clover",
+  "p7a: leaf-pile",
+  "p7b: clover",
+  "p7b: leaf-pile",
+  "p7b: bush"
+ ],
+ "result": "ok",
+ "total_seconds": 105
+}

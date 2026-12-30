@@ -1,0 +1,554 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "dot-sleepy-time",
+ "title": "Dot Can't Sleep",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "theme": "Winding down for sleep, one calm step at a time.",
+ "refrain": "Sleep is coming, soft and slow.",
+ "cast": [
+  "dot",
+  "pip",
+  "tully",
+  "ember"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "bed",
+      "pose": "worried"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot cannot fall asleep, for her wings still want to wiggle. Sleep is coming, soft and slow.",
+   "help": {
+    "type": "tap",
+    "target": "dot",
+    "prompt": "Can you tap Dot to help her wiggle?",
+    "after": "Dot wiggles and stretches until her wings feel still."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "bed",
+      "pose": "worried"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Her friends are here to help. Dot just needs to feel a bit more cozy.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Dot get cozy, Pip or Tully?",
+    "options": [
+     {
+      "who": "pip",
+      "label": "Pip the duckling",
+      "next": "p3a"
+     },
+     {
+      "who": "tully",
+      "label": "Tully the turtle",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "bed",
+      "pose": "worried"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pip thinks Dot may feel chilly. A soft blanket would help!",
+   "help": {
+    "type": "drag",
+    "item": "blanket",
+    "to": "dot",
+    "prompt": "Can you drag the blanket to Dot?",
+    "after": "Now Dot is snug from her head to her toes."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "bed",
+      "pose": "worried"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Tully thinks the lamp is a bit too bright for Dot's sleepy eyes.",
+   "help": {
+    "type": "tap",
+    "target": "lamp",
+    "prompt": "Can you tap the lamp to help Tully?",
+    "after": "Now the lamp glows soft and low, just right for Dot."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot feels cozy now, and she hums to her friends. Sleep is coming, soft and slow.",
+   "help": {
+    "type": "say",
+    "target": "dot",
+    "line": "Bzz-zz!",
+    "prompt": "Can you tap Dot to hear her hum?",
+    "after": "\"Bzz-zz,\" hums Dot, and she rubs her eyes."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot's eyes feel heavy. One friend can sit close while she drifts off.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who sits close to Dot, Ember or Pip?",
+    "options": [
+     {
+      "who": "ember",
+      "label": "Ember the fox kit",
+      "next": "p6a"
+     },
+     {
+      "who": "pip",
+      "label": "Pip the duckling",
+      "next": "p6b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p6a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Ember gently fluffs up Dot's blanket in the soft lamp light.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "red",
+     "blue",
+     "purple"
+    ],
+    "prompt": "What color is Dot's bedtime blanket?",
+    "after": "Dot's {color} blanket is warm and fluffy."
+   },
+   "next": "p7a"
+  },
+  {
+   "id": "p6b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pip nestles down near Dot, as quiet as a feather. She has a gentle pat to give.",
+   "help": {
+    "type": "tap",
+    "target": "pip",
+    "prompt": "Can you tap Pip so she pats the blanket?",
+    "after": "Pat, pat, goes Pip, very softly on the blanket."
+   },
+   "next": "p7b"
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Ember curls up, and Dot's eyes slowly close. Sleep is coming, soft and slow.",
+   "help": {
+    "type": "rub",
+    "target": "ember",
+    "prompt": "Can you rub Ember to help her fall asleep?",
+    "after": "Ember tucks in her tail and whispers, \"Good night.\""
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "pip",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "lamp",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pip peeps a tiny song as Dot's eyes slowly close. Sleep is coming, soft and slow.",
+   "help": {
+    "type": "rub",
+    "target": "pip",
+    "prompt": "Can you rub Pip's soft head to say good night?",
+    "after": "\"Good night, Dot,\" peeps Pip, very softly."
+   },
+   "end": true
+  }
+ ]
+}

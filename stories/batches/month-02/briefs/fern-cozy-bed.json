@@ -1,0 +1,33 @@
+{
+ "id": "fern-cozy-bed",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "season": "winter",
+ "theme_key": "a-cozy-bed",
+ "theme": "A bed feels best when friends help make it.",
+ "hero": "fern",
+ "cast": [
+  "fern",
+  "bramble",
+  "otto",
+  "clover"
+ ],
+ "premise": "Fern is making a soft, snug bed for the night. It is winter. Friends: Fern the frog (she), Bramble the bear cub (he), Otto the otter (he), Clover the lamb (she). It is night on every page.",
+ "help_types": [
+  "rub",
+  "count",
+  "tap",
+  "find",
+  "color"
+ ],
+ "choices": [
+  "First choice: who helps Fern first, Bramble or Otto. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Fern at the end, Clover or Bramble. Each one brings a different ending."
+ ],
+ "props": [
+  "blanket",
+  "quilt-bed"
+ ],
+ "ideas": "Use these help types besides the two choices: rub, count, tap, find, color. Things that fit: blanket, quilt-bed. Hiding places here: log, quilt-bed. Write American English."
+}

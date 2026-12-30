@@ -1,0 +1,597 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "bramble-a-helping-paw",
+ "title": "Bramble and the Kite",
+ "pack": "public",
+ "mode": "day",
+ "setting": "meadow",
+ "theme": "It is brave to ask for help, and friends like helping.",
+ "refrain": "It is brave to ask a friend.",
+ "cast": [
+  "bramble",
+  "luna",
+  "hazel",
+  "gus"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Bramble's kite just flops down by the dandelions. It is brave to ask a friend.",
+   "help": {
+    "type": "count",
+    "kind": "dandelion",
+    "n": 3,
+    "prompt": "Can you count the dandelions?",
+    "after": "One, two, three dandelions nod beside the kite."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "gus",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Bramble looks for a helper. Rustle, rustle, goes the bush!",
+   "help": {
+    "type": "find",
+    "target": "gus",
+    "hide_in": "bush",
+    "prompt": "Can you tap the bush to see who is there?",
+    "after": "It is Gus, and he says, \"I will help you!\""
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Gus slides up the hill, but a kite needs lots of helpers. Who will Bramble ask next?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will Bramble ask, Luna or Hazel?",
+    "options": [
+     {
+      "who": "luna",
+      "label": "Luna the wolf pup",
+      "next": "p4a"
+     },
+     {
+      "who": "hazel",
+      "label": "Hazel the hedgehog",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Luna wants to help, but the wind has made her paws chilly. They need a rub!",
+   "help": {
+    "type": "rub",
+    "target": "luna",
+    "prompt": "Can you rub Luna to warm her up?",
+    "after": "Luna's paws are toasty now, and she is ready to help!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Hazel checks the kite from top to tail. Is it ready to fly?",
+   "help": {
+    "type": "tap",
+    "target": "kite",
+    "prompt": "Can you tap the kite to help Hazel check it?",
+    "after": "Tap, tap, and Hazel says the kite is just fine!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Now Bramble needs the kite in his own paws. It is brave to ask a friend.",
+   "help": {
+    "type": "drag",
+    "item": "kite",
+    "to": "bramble",
+    "prompt": "Can you drag the kite to Bramble?",
+    "after": "Bramble holds on tight and says, \"Thank you!\""
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The kite is ready, but Bramble cannot launch it alone. Who will he ask?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Bramble fly the kite, Gus or Luna?",
+    "options": [
+     {
+      "who": "gus",
+      "label": "Gus the snail",
+      "next": "p7a"
+     },
+     {
+      "who": "luna",
+      "label": "Luna the wolf pup",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "gus",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Gus waits on the hilltop to watch for wind. His shell could use a warm rub.",
+   "help": {
+    "type": "rub",
+    "target": "gus",
+    "prompt": "Can you rub Gus to warm his shell?",
+    "after": "Gus feels snug, and he calls, \"Here comes the wind!\""
+   },
+   "next": "p8a"
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "worried"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Luna sniffs the air for wind. She is all set to run when someone says go!",
+   "help": {
+    "type": "tap",
+    "target": "luna",
+    "prompt": "Can you tap Luna to tell her to go?",
+    "after": "Luna lifts her nose, feels the wind and gets set!"
+   },
+   "next": "p8b"
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Up goes the kite! Gus and Bramble laugh out loud. It is brave to ask a friend.",
+   "help": {
+    "type": "say",
+    "target": "gus",
+    "line": "Sloosh-sloosh!",
+    "prompt": "Can you tap Gus to hear him cheer?",
+    "after": "\"Sloosh-sloosh!\" cheers Gus as the kite dips and dances."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "meadow",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bramble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "hazel",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "kite",
+      "count": 1
+     },
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "dandelion",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Luna runs with Bramble, and up goes the kite! It is brave to ask a friend.",
+   "help": {
+    "type": "rub",
+    "target": "luna",
+    "prompt": "Can you rub Luna to say thank you?",
+    "after": "Luna wags her tail and says, \"That was fun!\""
+   },
+   "end": true
+  }
+ ]
+}

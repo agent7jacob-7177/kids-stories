@@ -1,0 +1,33 @@
+{
+ "id": "dot-counting-walk",
+ "pack": "public",
+ "mode": "day",
+ "setting": "puddles",
+ "season": "spring",
+ "theme_key": "counting-walk",
+ "theme": "Noticing small things is fun.",
+ "hero": "dot",
+ "cast": [
+  "dot",
+  "fern",
+  "ember",
+  "finn"
+ ],
+ "premise": "Dot goes for a slow walk and finds something to count at every stop. It is spring. Friends: Dot the ladybug (she), Fern the frog (she), Ember the fox kit (she), Finn the seal pup (he). It can start by day and end at sunset.",
+ "help_types": [
+  "count",
+  "color",
+  "say",
+  "drag",
+  "tap"
+ ],
+ "choices": [
+  "First choice: who helps Dot first, Fern or Ember. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Dot at the end, Finn or Fern. Each one brings a different ending."
+ ],
+ "props": [
+  "puddle",
+  "stone"
+ ],
+ "ideas": "Use these help types besides the two choices: count, color, say, drag, tap. Things that fit: puddle, stone. Write American English."
+}

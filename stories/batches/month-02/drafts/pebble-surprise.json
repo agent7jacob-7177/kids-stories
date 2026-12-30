@@ -1,0 +1,443 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "pebble-surprise",
+ "title": "Pebble's Surprise Flower",
+ "pack": "public",
+ "mode": "day",
+ "setting": "pond",
+ "theme": "Making something kind for a friend feels good.",
+ "refrain": "A little surprise, bright and new!",
+ "cast": [
+  "pebble",
+  "finn",
+  "skip",
+  "fern"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pebble finds a flower. Pebble has a plan.",
+   "help": {
+    "type": "tap",
+    "target": "flower",
+    "prompt": "Can you tap the flower for Pebble?",
+    "after": "The flower wiggles for Pebble."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "A little surprise, bright and new! Pebble hides the flower. Oh! Someone is hiding too.",
+   "help": {
+    "type": "find",
+    "target": "fern",
+    "hide_in": "bush",
+    "prompt": "Can you find the friend in the bush?",
+    "after": "Fern pops out!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pebble needs help. Who will help first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Can you choose who helps Pebble?",
+    "options": [
+     {
+      "who": "finn",
+      "label": "Finn the seal pup",
+      "next": "p4a"
+     },
+     {
+      "who": "skip",
+      "label": "Skip the crab",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Finn comes to help. Finn loves colors.",
+   "help": {
+    "type": "color",
+    "target": "flower",
+    "options": [
+     "red",
+     "blue",
+     "yellow"
+    ],
+    "prompt": "Can you color the flower for Finn?",
+    "after": "A {color} flower, just for the surprise!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Skip comes to help. Skip likes shiny things.",
+   "help": {
+    "type": "rub",
+    "target": "flower",
+    "prompt": "Can you rub the flower for Skip?",
+    "after": "The flower feels soft and warm!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "A little surprise, bright and new! Pebble moves the flower.",
+   "help": {
+    "type": "drag",
+    "item": "flower",
+    "to": "pebble",
+    "prompt": "Can you drag the flower to Pebble?",
+    "after": "Pebble holds the flower tight!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Who joins the surprise now?",
+   "help": {
+    "type": "choose",
+    "prompt": "Can you choose who joins Pebble?",
+    "options": [
+     {
+      "who": "fern",
+      "label": "Fern the frog",
+      "next": "p7a"
+     },
+     {
+      "who": "finn",
+      "label": "Finn the seal pup",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "A little surprise, bright and new! Pebble shares with Fern.",
+   "help": {
+    "type": "drag",
+    "item": "flower",
+    "to": "fern",
+    "prompt": "Can you drag the flower to Fern?",
+    "after": "Fern sings, \"Ribbit, thank you, Pebble!\""
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "water",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bush",
+      "count": 1
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "A little surprise, bright and new! Pebble shares with Finn.",
+   "help": {
+    "type": "rub",
+    "target": "finn",
+    "prompt": "Can you rub Finn for a happy pup?",
+    "after": "Finn says, 'Arf-arf! Thank you, Pebble!'"
+   },
+   "end": true
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "brief": "bramble-sleepover.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 66,
+   "usage": {
+    "completion_tokens": 6422,
+    "prompt_tokens": 4203,
+    "total_tokens": 10625,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p5a: say line must be 'Snuffle-snuffle!' for hazel",
+    "page p5b: say line must be 'Snort-snort!' for willow"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 36,
+   "usage": {
+    "completion_tokens": 3305,
+    "prompt_tokens": 6594,
+    "total_tokens": 9899,
+    "prompt_tokens_details": {
+     "cached_tokens": 4199
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p2: the sky goes from 3 stars to 0; keep the number or let it grow",
+    "refrain appears 0x on path ending p8a (aim for 3)",
+    "page p2: the sky goes from 3 stars to 0; keep the number or let it grow",
+    "refrain appears 0x on path ending p8b (aim for 3)",
+    "page p2: the sky goes from 3 stars to 0; keep the number or let it grow",
+    "refrain appears 0x on path ending p8a (aim for 3)",
+    "page p2: the sky goes from 3 stars to 0; keep the number or let it grow",
+    "refrain appears 0x on path ending p8b (aim for 3)"
+   ]
+  }
+ ],
+ "carried": [
+  "p2: star",
+  "p3: star",
+  "p4: star",
+  "p5a: willow",
+  "p5a: star",
+  "p5b: hazel",
+  "p5b: star",
+  "p6: willow",
+  "p6: star",
+  "p7: willow",
+  "p7: star",
+  "p8a: hazel",
+  "p8a: willow",
+  "p8b: willow"
+ ],
+ "result": "ok",
+ "total_seconds": 102
+}

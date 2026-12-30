@@ -1,0 +1,552 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "skip-tidy-up",
+ "title": "Skip Tidies the Cove",
+ "pack": "public",
+ "mode": "day",
+ "setting": "cove",
+ "theme": "Putting things back together is a game.",
+ "refrain": "The cove friends work together.",
+ "cast": [
+  "skip",
+  "ember",
+  "luna",
+  "nell"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "hidden",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "A gust blew Skip's shell away. The cove friends work together.",
+   "help": {
+    "type": "find",
+    "target": "skip",
+    "hide_in": "driftwood-pile",
+    "prompt": "Can you find the shiny shell hiding in the driftwood?",
+    "after": "There it is! Skip smiles at the bright shell."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The bucket fell on its side. The cove needs a clean pail.",
+   "help": {
+    "type": "rub",
+    "target": "bucket",
+    "prompt": "Can you rub the bucket until it shines?",
+    "after": "The bucket is warm and shiny now!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Who helps Skip fix the bucket first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Can you pick who helps first?",
+    "options": [
+     {
+      "who": "ember",
+      "label": "Ember the fox kit",
+      "next": "p4a"
+     },
+     {
+      "who": "luna",
+      "label": "Luna the wolf pup",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Ember the fox kit pats the shell.",
+   "help": {
+    "type": "say",
+    "target": "ember",
+    "line": "Yip-yip!",
+    "prompt": "Can you ask Ember to say her happy sound?",
+    "after": "Ember says Yip-yip! and the shell clicks happy."
+   },
+   "next": "p5a"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Luna the wolf pup looks at the gift.",
+   "help": {
+    "type": "rub",
+    "target": "luna",
+    "prompt": "Can you rub the sand off Luna?",
+    "after": "Swish, swish! Luna is clean and ready to tidy."
+   },
+   "next": "p5b"
+  },
+  {
+   "id": "p5a",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Ember lifts the bucket.",
+   "help": {
+    "type": "drag",
+    "item": "bucket",
+    "to": "ember",
+    "prompt": "Can you drag the bucket to Ember?",
+    "after": "Ember holds the bucket tight and wags her tail."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p5b",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Luna lifts the bucket.",
+   "help": {
+    "type": "tap",
+    "target": "driftwood-pile",
+    "prompt": "Can you tap the driftwood to help Luna check?",
+    "after": "Tap, tap! Nobody is in there now, and Luna grins."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The sun dips low. The cove friends work together.",
+   "help": {
+    "type": "say",
+    "target": "skip",
+    "line": "Click-clack!",
+    "prompt": "Can you ask Skip to say his happy sound?",
+    "after": "Skip says Click-clack! and waves his claws."
+   },
+   "next": "p7"
+  },
+  {
+   "id": "p7",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "The tide pulls back. It is time to rest.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins Skip at the end?",
+    "options": [
+     {
+      "who": "nell",
+      "label": "Nell the robin",
+      "next": "p8a"
+     },
+     {
+      "who": "ember",
+      "label": "Ember the fox kit",
+      "next": "p8b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "nell",
+      "spot": "rock",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell lands softly. The cove friends work together.",
+   "help": {
+    "type": "rub",
+    "target": "shell",
+    "prompt": "Can you rub the shell until it is smooth?",
+    "after": "The shell is smooth and ready for bed."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "skip",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "luna",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "driftwood-pile",
+      "count": 1
+     },
+     {
+      "kind": "bucket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Ember curls up. The cove friends work together.",
+   "help": {
+    "type": "rub",
+    "target": "skip",
+    "prompt": "Can you rub Skip's shell to help him rest?",
+    "after": "Skip feels warm and snug, and he gives a happy yawn."
+   },
+   "end": true
+  }
+ ]
+}

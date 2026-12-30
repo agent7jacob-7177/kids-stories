@@ -1,0 +1,91 @@
+{
+ "brief": "bo-lost-and-found.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 78,
+   "usage": {
+    "completion_tokens": 7328,
+    "prompt_tokens": 4216,
+    "total_tokens": 11544,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p1: willow cannot be in the tree",
+    "page p2: willow cannot be in the tree",
+    "page p3a: willow cannot be in the tree",
+    "page p3b: willow cannot be in the tree",
+    "page p4a: willow cannot be in the tree",
+    "page p4b: willow cannot be in the tree",
+    "page p5: willow cannot be in the tree",
+    "page p6: willow cannot be in the tree",
+    "page p7b: find target 'pip' must be a friend with spot 'hidden' on the page",
+    "page p7b: find hide_in 'leaf-pile' must be a hiding prop on the page"
+   ],
+   "warnings": [
+    "page p8a: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 80,
+   "usage": {
+    "completion_tokens": 7349,
+    "prompt_tokens": 7628,
+    "total_tokens": 14977,
+    "prompt_tokens_details": {
+     "cached_tokens": 4212
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p1: gus and willow share spot 'right'",
+    "page p2: gus and willow share spot 'right'",
+    "page p3a: gus and willow share spot 'right'",
+    "page p4a: gus and willow share spot 'right'",
+    "page p4b: gus and willow share spot 'right'",
+    "page p5: gus and willow share spot 'right'",
+    "page p6: gus and willow share spot 'right'",
+    "page p7b: find target 'pip' must be a friend with spot 'hidden' on the page"
+   ],
+   "warnings": [
+    "page p8a: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair2",
+   "seconds": 81,
+   "usage": {
+    "completion_tokens": 7202,
+    "prompt_tokens": 11045,
+    "total_tokens": 18247,
+    "prompt_tokens_details": {
+     "cached_tokens": 7624
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p8a: page text does not name the help target or its hiding place",
+    "refrain appears 0x on path ending p8a (aim for 3)",
+    "refrain appears 0x on path ending p8b (aim for 3)",
+    "refrain appears 0x on path ending p8a (aim for 3)",
+    "refrain appears 0x on path ending p8b (aim for 3)"
+   ]
+  }
+ ],
+ "carried": [
+  "p4b: bush",
+  "p7a: pip",
+  "p7b: willow",
+  "p8a: pip",
+  "p8b: willow",
+  "p8b: leaf-pile"
+ ],
+ "result": "ok",
+ "total_seconds": 239
+}

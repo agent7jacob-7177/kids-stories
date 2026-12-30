@@ -1,0 +1,604 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "hazel-counting-walk",
+ "title": "Hazel's Counting Walk",
+ "pack": "public",
+ "mode": "day",
+ "setting": "forest",
+ "theme": "Noticing small things is fun.",
+ "refrain": "Hazel takes a walk, and looks around.",
+ "cast": [
+  "hazel",
+  "ember",
+  "tully",
+  "nell"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "acorn",
+      "count": 2
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Hazel takes a slow walk in the forest.",
+   "help": {
+    "type": "count",
+    "kind": "acorn",
+    "n": 2,
+    "prompt": "Can you count the acorns with Hazel?",
+    "after": "One, two acorns! What a good find."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "acorn",
+      "count": 2
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "She sees some soft flowers.",
+   "help": {
+    "type": "color",
+    "target": "flower",
+    "options": [
+     "red",
+     "orange",
+     "yellow"
+    ],
+    "prompt": "Which color for the pretty flowers?",
+    "after": "A {color} flower, bright and bold!"
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "acorn",
+      "count": 2
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "It is time for a helping hand. \"Hazel takes a walk, and looks around.\"",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Hazel first?",
+    "options": [
+     {
+      "who": "ember",
+      "label": "Ember the fox",
+      "next": "p4a"
+     },
+     {
+      "who": "tully",
+      "label": "Tully the turtle",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "acorn",
+      "count": 2
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Ember rubs a hard acorn.",
+   "help": {
+    "type": "count",
+    "kind": "mushroom",
+    "n": 2,
+    "prompt": "Can you count the mushrooms with Ember?",
+    "after": "One, two! Two little mushrooms, side by side."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "acorn",
+      "count": 2
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Tully helps Hazel move an acorn.",
+   "help": {
+    "type": "drag",
+    "item": "acorn",
+    "to": "hazel",
+    "prompt": "Can you drag the acorn to Hazel?",
+    "after": "The acorn sits right by Hazel's toes!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "acorn",
+      "count": 2
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Both friends help with a happy smile. \"Hazel takes a walk, and looks around.\"",
+   "help": {
+    "type": "say",
+    "target": "tully",
+    "line": "Blub-blub!",
+    "prompt": "Can you make Tully say his sound?",
+    "after": "Tully says, 'Blub-blub!' with a big smile."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "acorn",
+      "count": 2
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "A new friend comes to the walk.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins Hazel for the last stop?",
+    "options": [
+     {
+      "who": "nell",
+      "label": "Nell the robin",
+      "next": "p7a"
+     },
+     {
+      "who": "ember",
+      "label": "Ember the fox",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "acorn",
+      "count": 2
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell sings a sweet song for Hazel.",
+   "help": {
+    "type": "say",
+    "target": "nell",
+    "line": "Tweet-tweedle!",
+    "prompt": "Can you hear Nell's song?",
+    "after": "Nell says, 'Tweet-tweedle!' and hops by Hazel."
+   },
+   "next": "p8a"
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "acorn",
+      "count": 2
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Ember rubs Hazel's soft fur.",
+   "help": {
+    "type": "rub",
+    "target": "hazel",
+    "prompt": "Can you rub Hazel's soft fur?",
+    "after": "Hazel feels happy and warm!"
+   },
+   "next": "p8b"
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "acorn",
+      "count": 2
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell sings a sweet song for Hazel. \"Hazel takes a walk, and looks around.\"",
+   "help": {
+    "type": "tap",
+    "target": "hazel",
+    "prompt": "Can you tap Hazel to wave goodbye?",
+    "after": "Hazel waves and heads home with a happy heart."
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "forest",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "hazel",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "tully",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "acorn",
+      "count": 2
+     },
+     {
+      "kind": "mushroom",
+      "count": 2
+     },
+     {
+      "kind": "flower",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Ember curls up by Hazel. \"Hazel takes a walk, and looks around.\"",
+   "help": {
+    "type": "tap",
+    "target": "ember",
+    "prompt": "Can you tap Ember to say thank you?",
+    "after": "Ember swishes her tail. What a lovely walk!"
+   },
+   "end": true
+  }
+ ]
+}

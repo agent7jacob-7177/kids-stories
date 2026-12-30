@@ -1,0 +1,33 @@
+{
+ "id": "hazel-counting-walk",
+ "pack": "public",
+ "mode": "day",
+ "setting": "forest",
+ "season": "summer",
+ "theme_key": "counting-walk",
+ "theme": "Noticing small things is fun.",
+ "hero": "hazel",
+ "cast": [
+  "hazel",
+  "ember",
+  "tully",
+  "nell"
+ ],
+ "premise": "Hazel goes for a slow walk and finds something to count at every stop. It is summer. Friends: Hazel the hedgehog (she), Ember the fox kit (she), Tully the turtle (he), Nell the robin (she). Every page is at sunset.",
+ "help_types": [
+  "color",
+  "count",
+  "rub",
+  "say",
+  "drag"
+ ],
+ "choices": [
+  "First choice: who helps Hazel first, Ember or Tully. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Hazel at the end, Nell or Ember. Each one brings a different ending."
+ ],
+ "props": [
+  "acorn",
+  "mushroom"
+ ],
+ "ideas": "Use these help types besides the two choices: color, count, rub, say, drag. Things that fit: acorn, mushroom. Write American English."
+}

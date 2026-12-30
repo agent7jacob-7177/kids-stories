@@ -1,0 +1,32 @@
+{
+ "id": "olive-little-band",
+ "pack": "public",
+ "mode": "day",
+ "setting": "snowy-hill",
+ "season": "winter",
+ "theme_key": "making-music",
+ "theme": "Every friend has a sound, and together they make a song.",
+ "hero": "olive",
+ "cast": [
+  "olive",
+  "willow",
+  "clover",
+  "bo"
+ ],
+ "premise": "Olive wants to make a song, and each friend adds their own sound. It is winter. Friends: Olive the owl (she), Willow the fawn (she), Clover the lamb (she), Bo the bunny (he). Every page is at day.",
+ "help_types": [
+  "drag",
+  "count",
+  "rub",
+  "tap",
+  "find"
+ ],
+ "choices": [
+  "First choice: who helps Olive first, Willow or Clover. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Olive at the end, Bo or Willow. Each one brings a different ending."
+ ],
+ "props": [
+  "bell"
+ ],
+ "ideas": "Use these help types besides the two choices: drag, count, rub, tap, find. Things that fit: bell. Hiding places here: snow-pile. Write American English."
+}

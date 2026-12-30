@@ -1,0 +1,459 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "clover-quiet-sounds",
+ "title": "Quiet Sounds in the Burrow",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "theme": "The little sounds at night are friends saying good night.",
+ "refrain": "The quiet sounds whisper, good night.",
+ "cast": [
+  "clover",
+  "dot",
+  "bo",
+  "bramble"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "bed",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Clover lays down on her soft bed. Three little bells sit on the shelf.",
+   "help": {
+    "type": "count",
+    "kind": "bell",
+    "n": 3,
+    "prompt": "Can you count the little bells?",
+    "after": "One, two, three shiny bells!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "A soft rustle comes from the log pile. The quiet sounds whisper, good night.",
+   "help": {
+    "type": "say",
+    "target": "bramble",
+    "line": "Grumble-rumble!",
+    "prompt": "Can you tap Bramble to hear his sleepy rumble?",
+    "after": "\"Grumble-rumble,\" says Bramble, \"I came to say good night.\""
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Clover hears two new friends. She needs help to say hello.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Clover first, Dot or Bo?",
+    "options": [
+     {
+      "who": "dot",
+      "label": "Dot the ladybug",
+      "next": "p4a"
+     },
+     {
+      "who": "bo",
+      "label": "Bo the bunny",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Dot flies close to the bed. She wants to share a quiet song.",
+   "help": {
+    "type": "say",
+    "target": "dot",
+    "line": "Bzz-zz!",
+    "prompt": "Can you ask Dot to sing her sound?",
+    "after": "Dot sings, Bzz-zz, all soft and sweet."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "bed",
+      "pose": "happy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Bo hops near the warm quilt. He wants to give a gentle pat.",
+   "help": {
+    "type": "tap",
+    "target": "bo",
+    "prompt": "Can you tap Bo on his soft ear?",
+    "after": "Bo gives a happy little thump."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The room is calm. They warm the cozy blanket. The quiet sounds whisper, good night.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "purple",
+     "blue",
+     "green"
+    ],
+    "prompt": "Can you pick a warm color for the blanket?",
+    "after": "A {color} blanket, soft and cozy!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The night grows deep and still. Clover wants one more friend nearby.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins Clover at the end, Bramble or Dot?",
+    "options": [
+     {
+      "who": "dot",
+      "label": "Dot the ladybug",
+      "next": "p7a"
+     },
+     {
+      "who": "bramble",
+      "label": "Bramble the bear cub",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The quiet sounds whisper, good night. Dot flies to the pillow top.",
+   "help": {
+    "type": "tap",
+    "target": "dot",
+    "prompt": "Can you tap Dot to say good night?",
+    "after": "Dot snuggles down and closes her eyes."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "burrow",
+    "time": "night",
+    "friends": [
+     {
+      "who": "clover",
+      "spot": "bed",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bramble",
+      "spot": "right",
+      "pose": "sleepy"
+     },
+     {
+      "who": "dot",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "bo",
+      "spot": "middle",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "quilt-bed",
+      "count": 1
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The quiet sounds whisper, good night. Bramble crawls to the warm corner.",
+   "help": {
+    "type": "tap",
+    "target": "bramble",
+    "prompt": "Can you tap Bramble on his furry nose?",
+    "after": "Bramble nods slowly and drifts to sleep."
+   },
+   "end": true
+  }
+ ]
+}

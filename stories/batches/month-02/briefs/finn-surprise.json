@@ -1,0 +1,33 @@
+{
+ "id": "finn-surprise",
+ "pack": "public",
+ "mode": "day",
+ "setting": "puddles",
+ "season": "spring",
+ "theme_key": "a-surprise-present",
+ "theme": "Making something kind for a friend feels good.",
+ "hero": "finn",
+ "cast": [
+  "finn",
+  "clover",
+  "skip",
+  "dot"
+ ],
+ "premise": "Finn gets a little surprise ready for a friend, without the friend peeking. It is spring. Friends: Finn the seal pup (he), Clover the lamb (she), Skip the crab (he), Dot the ladybug (she). It can start by day and end at sunset.",
+ "help_types": [
+  "rub",
+  "count",
+  "tap",
+  "say",
+  "color"
+ ],
+ "choices": [
+  "First choice: who helps Finn first, Clover or Skip. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Finn at the end, Dot or Clover. Each one brings a different ending."
+ ],
+ "props": [
+  "flower",
+  "umbrella"
+ ],
+ "ideas": "Use these help types besides the two choices: rub, count, tap, say, color. Things that fit: flower, umbrella. Write American English."
+}

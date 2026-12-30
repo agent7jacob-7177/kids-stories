@@ -1,0 +1,445 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "bo-picnic",
+ "title": "Bo's Pond Picnic",
+ "pack": "public",
+ "mode": "day",
+ "setting": "pond",
+ "theme": "Sharing makes a snack taste better.",
+ "refrain": "Snacks taste best with friends!",
+ "cast": [
+  "bo",
+  "olive",
+  "fern",
+  "gus"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Bo hops to the pond with cookies to share. Snacks taste best with friends!",
+   "help": {
+    "type": "count",
+    "kind": "cookie",
+    "n": 3,
+    "prompt": "How many cookies did Bo bring?",
+    "after": "Three round cookies, and Bo cannot wait to share them!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Olive and Fern come close to see Bo's cookies. Who will get one first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who gets a cookie first, Olive or Fern?",
+    "options": [
+     {
+      "who": "olive",
+      "label": "Olive the owl",
+      "next": "p3a"
+     },
+     {
+      "who": "fern",
+      "label": "Fern the frog",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Olive blinks her big eyes at the cookies. She is too polite to ask.",
+   "help": {
+    "type": "drag",
+    "item": "cookie",
+    "to": "olive",
+    "prompt": "Can you drag a cookie to Olive?",
+    "after": "Olive munches it up and gives a happy little bow."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "cookie",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Fern bounces up and down. She has something to say about those cookies!",
+   "help": {
+    "type": "say",
+    "target": "fern",
+    "line": "Ribbit!",
+    "prompt": "Can you tap Fern to hear what she says?",
+    "after": "\"Ribbit, yes please!\" says Fern, and Bo gives her a cookie."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "pond",
+    "time": "day",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log"
+     },
+     {
+      "kind": "cookie",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Bo still has cookies when the log goes rustle, rustle. Snacks taste best with friends!",
+   "help": {
+    "type": "find",
+    "target": "gus",
+    "hide_in": "log",
+    "prompt": "Can you tap the log to see who is there?",
+    "after": "Out peeks Gus the snail, who smelled something yummy!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log"
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 2
+     }
+    ]
+   },
+   "text": "The sun sinks low, and Bo spreads out a blanket for a picnic by the pond.",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "prompt": "What color is Bo's picnic blanket?",
+    "after": "Bo's {color} blanket is just right for a picnic!"
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log"
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 2
+     }
+    ]
+   },
+   "text": "The picnic is over, and it is time to head home. Who will go along with Bo?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who goes home with Bo, Gus or Olive?",
+    "options": [
+     {
+      "who": "gus",
+      "label": "Gus the snail",
+      "next": "p7a"
+     },
+     {
+      "who": "olive",
+      "label": "Olive the owl",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log"
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 2
+     }
+    ]
+   },
+   "text": "Bo will go nice and slow, so Gus can come too. Snacks taste best with friends!",
+   "help": {
+    "type": "tap",
+    "target": "gus",
+    "prompt": "Can you tap Gus to make him wave?",
+    "after": "Gus waves his feelers and says, \"What a yummy day!\""
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "pond",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "bo",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "tree",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "gus",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "log"
+     },
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 2
+     }
+    ]
+   },
+   "text": "From her tree, Olive says she will fly home with Bo. Snacks taste best with friends!",
+   "help": {
+    "type": "say",
+    "target": "olive",
+    "line": "Hoo-hoo!",
+    "prompt": "Can you tap Olive to hear her hoot?",
+    "after": "\"Hoo-hoo,\" sings Olive, \"off we go, Bo!\""
+   },
+   "end": true
+  }
+ ]
+}

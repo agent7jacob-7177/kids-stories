@@ -1,0 +1,33 @@
+{
+ "id": "maple-surprise",
+ "pack": "public",
+ "mode": "day",
+ "setting": "snowy-hill",
+ "season": "winter",
+ "theme_key": "a-surprise-present",
+ "theme": "Making something kind for a friend feels good.",
+ "hero": "maple",
+ "cast": [
+  "maple",
+  "willow",
+  "bo",
+  "pebble"
+ ],
+ "premise": "Maple gets a little surprise ready for a friend, without the friend peeking. It is winter. Friends: Maple the squirrel (she), Willow the fawn (she), Bo the bunny (he), Pebble the mouse (she). Every page is at day.",
+ "help_types": [
+  "say",
+  "color",
+  "drag",
+  "count",
+  "rub"
+ ],
+ "choices": [
+  "First choice: who helps Maple first, Willow or Bo. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Maple at the end, Pebble or Willow. Each one brings a different ending."
+ ],
+ "props": [
+  "gift",
+  "scarf"
+ ],
+ "ideas": "Use these help types besides the two choices: say, color, drag, count, rub. Things that fit: gift, scarf. Write American English."
+}

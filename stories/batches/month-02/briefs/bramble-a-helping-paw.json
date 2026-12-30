@@ -1,0 +1,30 @@
+{
+ "id": "bramble-a-helping-paw",
+ "pack": "public",
+ "mode": "day",
+ "setting": "meadow",
+ "season": "summer",
+ "theme_key": "asking-for-help",
+ "theme": "It is brave to ask for help, and friends like helping.",
+ "hero": "bramble",
+ "cast": [
+  "bramble",
+  "luna",
+  "hazel",
+  "gus"
+ ],
+ "premise": "Bramble wants to do one thing that feels too big to do alone. It is summer. Friends: Bramble the bear cub (he), Luna the wolf pup (she), Hazel the hedgehog (she), Gus the snail (he). Every page is at day.",
+ "help_types": [
+  "tap",
+  "find",
+  "count",
+  "rub",
+  "drag"
+ ],
+ "choices": [
+  "First choice: who helps Bramble first, Luna or Hazel. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Bramble at the end, Gus or Luna. Each one brings a different ending."
+ ],
+ "props": [],
+ "ideas": "Use these help types besides the two choices: tap, find, count, rub, drag. Hiding places here: bush. Write American English."
+}

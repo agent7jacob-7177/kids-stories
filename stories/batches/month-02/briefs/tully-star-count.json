@@ -1,0 +1,32 @@
+{
+ "id": "tully-star-count",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "forest",
+ "season": "autumn",
+ "theme_key": "counting-stars",
+ "theme": "Saying good night to the sky.",
+ "hero": "tully",
+ "cast": [
+  "tully",
+  "pebble",
+  "pip",
+  "otto"
+ ],
+ "premise": "Tully wants to say good night to the stars before sleeping. It is autumn. Friends: Tully the turtle (he), Pebble the mouse (she), Pip the duckling (she), Otto the otter (he). It starts at sunset and ends at night.",
+ "help_types": [
+  "rub",
+  "color",
+  "say",
+  "drag",
+  "find"
+ ],
+ "choices": [
+  "First choice: who helps Tully first, Pebble or Pip. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Tully at the end, Otto or Pebble. Each one brings a different ending."
+ ],
+ "props": [
+  "star"
+ ],
+ "ideas": "Use these help types besides the two choices: rub, color, say, drag, find. Things that fit: star. Hiding places here: bush, leaf-pile, log. Write American English."
+}

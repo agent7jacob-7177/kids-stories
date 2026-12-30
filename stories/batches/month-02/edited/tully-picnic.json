@@ -1,0 +1,465 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "tully-picnic",
+ "title": "Tully's Cookie Picnic",
+ "pack": "public",
+ "mode": "day",
+ "setting": "cove",
+ "theme": "Sharing makes a snack taste better.",
+ "refrain": "Tully shares his treats, one by one.",
+ "cast": [
+  "tully",
+  "skip",
+  "finn",
+  "nell"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "rock",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "shell",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Tully has four cookies for a picnic. Tully shares his treats, one by one.",
+   "help": {
+    "type": "count",
+    "kind": "cookie",
+    "n": 4,
+    "prompt": "Can you count Tully's cookies?",
+    "after": "One, two, three, four cookies to share!"
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "rock",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "shell",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Before the picnic, there are jobs to do. Skip and Finn both want to help Tully.",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Tully first, Skip with claws or Finn with flippers?",
+    "options": [
+     {
+      "who": "skip",
+      "label": "Skip the crab",
+      "next": "p3a"
+     },
+     {
+      "who": "finn",
+      "label": "Finn the seal pup",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "rock",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "shell",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Skip helps Tully by cleaning a sandy shell to make the picnic pretty.",
+   "help": {
+    "type": "rub",
+    "target": "shell",
+    "prompt": "Can you rub the shell until it is shiny?",
+    "after": "The shell sparkles for Tully's picnic!"
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "cove",
+    "time": "day",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "rock",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "shell",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Finn helps Tully by calling everyone to the picnic.",
+   "help": {
+    "type": "say",
+    "target": "finn",
+    "line": "Arf-arf!",
+    "prompt": "Can you tap Finn to hear him call?",
+    "after": "\"Arf-arf! Picnic time!\" barks Finn."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "rock",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "The sky turns pink. Tully shares his treats, one by one. First, a blanket!",
+   "help": {
+    "type": "color",
+    "target": "blanket",
+    "options": [
+     "blue",
+     "green",
+     "red"
+    ],
+    "prompt": "Which color should Tully's picnic blanket be?",
+    "after": "Tully's picnic blanket is {color}, soft and wide!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "rock",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Flutter, flutter! Nell drops in to see Tully. She has a picnic song to sing.",
+   "help": {
+    "type": "say",
+    "target": "nell",
+    "line": "Tweet-tweedle!",
+    "prompt": "Can you tap Nell to hear her song?",
+    "after": "Nell sings, \"Tweet-tweedle!\""
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "rock",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "The picnic is ready! Tully has cookies to share. Who will munch first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who gets the first cookie, Nell or Skip?",
+    "options": [
+     {
+      "who": "nell",
+      "label": "Nell the robin",
+      "next": "p7a"
+     },
+     {
+      "who": "skip",
+      "label": "Skip the crab",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "rock",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Tully shares his treats, one by one. The first cookie is for Nell!",
+   "help": {
+    "type": "drag",
+    "item": "cookie",
+    "to": "nell",
+    "prompt": "Can you drag a cookie to Nell?",
+    "after": "Nell pecks a happy bite, and Tully smiles."
+   },
+   "end": true
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "cove",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "tully",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "skip",
+      "spot": "rock",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "nell",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "blanket",
+      "count": 1
+     },
+     {
+      "kind": "shell",
+      "count": 1
+     },
+     {
+      "kind": "cookie",
+      "count": 4
+     }
+    ]
+   },
+   "text": "Tully shares his treats, one by one. Skip clicks his claws for the first cookie!",
+   "help": {
+    "type": "drag",
+    "item": "cookie",
+    "to": "skip",
+    "prompt": "Can you drag a cookie to Skip?",
+    "after": "Skip munches a happy bite, and Tully smiles."
+   },
+   "end": true
+  }
+ ]
+}

@@ -1,0 +1,473 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "dot-counting-walk",
+ "title": "Dot's Spring Walk",
+ "pack": "public",
+ "mode": "day",
+ "setting": "puddles",
+ "theme": "Noticing small things is fun.",
+ "refrain": "Dot sees the world, one small thing at a time.",
+ "cast": [
+  "dot",
+  "fern",
+  "ember",
+  "finn"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Dot walks in the soft rain. Dot sees the world, one small thing at a time.",
+   "help": {
+    "type": "count",
+    "kind": "puddle",
+    "n": 3,
+    "prompt": "Can you count the puddles for Dot?",
+    "after": "Dot smiles at three shiny puddles."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Dot hears a quiet rustle. Who will Dot meet first?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will Dot meet first, Fern or Ember?",
+    "options": [
+     {
+      "who": "fern",
+      "label": "Name the frog",
+      "next": "p3a"
+     },
+     {
+      "who": "ember",
+      "label": "Name the fox kit",
+      "next": "p3b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3a",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Fern waits by the mossy wall. Dot waves to her new friend.",
+   "help": {
+    "type": "say",
+    "target": "fern",
+    "line": "Ribbit!",
+    "prompt": "Can you tap Fern so she says hello?",
+    "after": "Fern hops and says, Ribbit!"
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p3b",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Ember brings a big umbrella. Dot feels safe and dry.",
+   "help": {
+    "type": "drag",
+    "item": "umbrella",
+    "to": "dot",
+    "prompt": "Can you drag the umbrella to Dot?",
+    "after": "The umbrella covers Dot from the rain."
+   },
+   "next": "p4"
+  },
+  {
+   "id": "p4",
+   "scene": {
+    "setting": "puddles",
+    "time": "day",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The friends walk together. Dot sees the world, one small thing at a time.",
+   "help": {
+    "type": "color",
+    "target": "umbrella",
+    "prompt": "Which color should Dot pick for the umbrella?",
+    "options": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "after": "A {color} umbrella, bright and cheerful!"
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The walk is almost done. Who will join Dot now?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who will join Dot now, Finn or Fern?",
+    "options": [
+     {
+      "who": "finn",
+      "label": "Name the seal pup",
+      "next": "p6c"
+     },
+     {
+      "who": "fern",
+      "label": "Name the frog",
+      "next": "p6d"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p6c",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "water",
+      "pose": "happy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Finn runs to join Dot. They share a quiet wave.",
+   "help": {
+    "type": "tap",
+    "target": "finn",
+    "prompt": "Can you tap Finn to say hello?",
+    "after": "Finn waves with a happy smile."
+   },
+   "next": "p7c"
+  },
+  {
+   "id": "p6d",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     }
+    ]
+   },
+   "text": "Fern walks with Dot again. They share a quiet wave.",
+   "help": {
+    "type": "tap",
+    "target": "fern",
+    "prompt": "Can you tap Fern to say thanks?",
+    "after": "Fern hops close and stays with Dot."
+   },
+   "next": "p7d"
+  },
+  {
+   "id": "p7c",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "fern",
+      "spot": "water",
+      "pose": "sleepy"
+     },
+     {
+      "who": "finn",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The sun warms the sand. Dot sees the world, one small thing at a time.",
+   "help": {
+    "type": "rub",
+    "target": "dot",
+    "prompt": "Can you give Dot a gentle rub so she can rest?",
+    "after": "Dot folds her wings and has a nice, cozy rest."
+   },
+   "end": true
+  },
+  {
+   "id": "p7d",
+   "scene": {
+    "setting": "puddles",
+    "time": "sunset",
+    "friends": [
+     {
+      "who": "dot",
+      "spot": "middle",
+      "pose": "sleepy"
+     },
+     {
+      "who": "fern",
+      "spot": "left",
+      "pose": "sleepy"
+     },
+     {
+      "who": "ember",
+      "spot": "right",
+      "pose": "sleepy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "stone",
+      "count": 2
+     },
+     {
+      "kind": "umbrella",
+      "count": 1
+     },
+     {
+      "kind": "puddle",
+      "count": 3
+     }
+    ]
+   },
+   "text": "The sun warms the sand. Dot sees the world, one small thing at a time.",
+   "help": {
+    "type": "rub",
+    "target": "dot",
+    "prompt": "Can you give Dot a gentle rub so she can rest?",
+    "after": "Dot tucks in her wings, happy from her long walk."
+   },
+   "end": true
+  }
+ ]
+}

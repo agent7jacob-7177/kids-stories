@@ -1,0 +1,46 @@
+{
+ "brief": "dot-counting-walk.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 70,
+   "usage": {
+    "completion_tokens": 6674,
+    "prompt_tokens": 4202,
+    "total_tokens": 10876,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p3a: say line must be 'Ribbit!' for fern"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 72,
+   "usage": {
+    "completion_tokens": 6683,
+    "prompt_tokens": 6822,
+    "total_tokens": 13505,
+    "prompt_tokens_details": {
+     "cached_tokens": 4198
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "same help type 'tap' twice in a row (at p7c)",
+    "same help type 'tap' twice in a row (at p7d)",
+    "same help type 'tap' twice in a row (at p7c)",
+    "same help type 'tap' twice in a row (at p7d)"
+   ]
+  }
+ ],
+ "carried": [],
+ "result": "ok",
+ "total_seconds": 142
+}

@@ -1,0 +1,33 @@
+{
+ "id": "nell-sleepy-time",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "season": "winter",
+ "theme_key": "cannot-sleep",
+ "theme": "Winding down for sleep, one calm step at a time.",
+ "hero": "nell",
+ "cast": [
+  "nell",
+  "pip",
+  "dot",
+  "clover"
+ ],
+ "premise": "Nell is wide awake at bedtime, and friends help Nell get sleepy. It is winter. Friends: Nell the robin (she), Pip the duckling (she), Dot the ladybug (she), Clover the lamb (she). It is night on every page.",
+ "help_types": [
+  "rub",
+  "drag",
+  "count",
+  "tap",
+  "find"
+ ],
+ "choices": [
+  "First choice: who helps Nell first, Pip or Dot. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Nell at the end, Clover or Pip. Each one brings a different ending."
+ ],
+ "props": [
+  "blanket",
+  "lamp"
+ ],
+ "ideas": "Use these help types besides the two choices: rub, drag, count, tap, find. Things that fit: blanket, lamp. Hiding places here: log, quilt-bed. Write American English."
+}

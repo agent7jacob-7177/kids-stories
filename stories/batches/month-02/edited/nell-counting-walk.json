@@ -1,0 +1,540 @@
+{
+ "format": "kids-stories/0.2",
+ "id": "nell-counting-walk",
+ "title": "Nell's Snowy Walk",
+ "pack": "public",
+ "mode": "day",
+ "setting": "snowy-hill",
+ "theme": "Noticing small things is fun.",
+ "refrain": "Hop, hop! Nell finds something new.",
+ "cast": [
+  "nell",
+  "pebble",
+  "dot",
+  "olive"
+ ],
+ "start": "p1",
+ "pages": [
+  {
+   "id": "p1",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Nell the robin sees a bell in the snow! Hop, hop! Nell finds something new.",
+   "help": {
+    "type": "tap",
+    "target": "bell",
+    "prompt": "Can you tap the shiny bell?",
+    "after": "Ting-a-ling! What a pretty sound."
+   },
+   "next": "p2"
+  },
+  {
+   "id": "p2",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "hidden",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Rustle, rustle! Dot the ladybug is hiding in the snow pile.",
+   "help": {
+    "type": "find",
+    "target": "dot",
+    "hide_in": "snow-pile",
+    "prompt": "Can you find Dot in the snow pile?",
+    "after": "Dot pops out! \"Bzz-zz!\" says Dot."
+   },
+   "next": "p3"
+  },
+  {
+   "id": "p3",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pebble the mouse is here, too. Who will explore the bell with Nell?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who helps Nell look at the bell?",
+    "options": [
+     {
+      "who": "pebble",
+      "label": "Pebble the mouse",
+      "next": "p4a"
+     },
+     {
+      "who": "dot",
+      "label": "Dot the ladybug",
+      "next": "p4b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pebble the mouse sees frost on the bell. She wants to make it shine.",
+   "help": {
+    "type": "rub",
+    "target": "bell",
+    "prompt": "Can you rub the bell with Pebble?",
+    "after": "Rub, rub! Now the bell shines brightly."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p4b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Dot the ladybug wants to answer the bell with a song of her own.",
+   "help": {
+    "type": "say",
+    "target": "dot",
+    "line": "Bzz-zz!",
+    "prompt": "Can you tap Dot to hear her buzz?",
+    "after": "\"Bzz-zz!\" sings Dot, as happy as can be."
+   },
+   "next": "p5"
+  },
+  {
+   "id": "p5",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "There is a gift in the snow! Hop, hop! Nell finds something new.",
+   "help": {
+    "type": "color",
+    "target": "gift",
+    "options": [
+     "red",
+     "blue",
+     "yellow"
+    ],
+    "prompt": "What color should the gift be?",
+    "after": "A {color} gift! How pretty in the snow."
+   },
+   "next": "p6"
+  },
+  {
+   "id": "p6",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive the owl swoops in to see. Who will Nell share the last find with?",
+   "help": {
+    "type": "choose",
+    "prompt": "Who joins Nell at the end of the walk?",
+    "options": [
+     {
+      "who": "olive",
+      "label": "Olive the owl",
+      "next": "p7a"
+     },
+     {
+      "who": "pebble",
+      "label": "Pebble the mouse",
+      "next": "p7b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive the owl has not heard the bell ring yet. Nell wants her to hear it.",
+   "help": {
+    "type": "tap",
+    "target": "bell",
+    "prompt": "Can you tap the bell for Olive?",
+    "after": "Ting-a-ling! Olive blinks and smiles."
+   },
+   "next": "p8a"
+  },
+  {
+   "id": "p7b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pebble the mouse scampers up to the gift. She wonders how it feels.",
+   "help": {
+    "type": "rub",
+    "target": "gift",
+    "prompt": "Can you rub the gift with Pebble?",
+    "after": "Pebble giggles, \"It feels so nice!\""
+   },
+   "next": "p8b"
+  },
+  {
+   "id": "p8a",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Olive fluffs up her feathers beside Nell. Hop, hop! Nell finds something new.",
+   "help": {
+    "type": "rub",
+    "target": "olive",
+    "prompt": "Can you rub Olive's soft feathers?",
+    "after": "Olive hoots, \"What a happy walk with you, Nell!\""
+   },
+   "end": true
+  },
+  {
+   "id": "p8b",
+   "scene": {
+    "setting": "snowy-hill",
+    "time": "day",
+    "friends": [
+     {
+      "who": "nell",
+      "spot": "hilltop",
+      "pose": "happy"
+     },
+     {
+      "who": "pebble",
+      "spot": "left",
+      "pose": "happy"
+     },
+     {
+      "who": "olive",
+      "spot": "middle",
+      "pose": "happy"
+     },
+     {
+      "who": "dot",
+      "spot": "right",
+      "pose": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snow-pile",
+      "count": 1
+     },
+     {
+      "kind": "gift",
+      "count": 1
+     },
+     {
+      "kind": "bell",
+      "count": 1
+     }
+    ]
+   },
+   "text": "Pebble lifts her little nose up to Nell. Hop, hop! Nell finds something new.",
+   "help": {
+    "type": "tap",
+    "target": "pebble",
+    "prompt": "Can you tap Pebble's tiny nose?",
+    "after": "Squeak! \"What a happy walk!\" says Pebble."
+   },
+   "end": true
+  }
+ ]
+}

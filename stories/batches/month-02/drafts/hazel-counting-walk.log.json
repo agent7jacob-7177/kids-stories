@@ -1,0 +1,88 @@
+{
+ "brief": "hazel-counting-walk.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 74,
+   "usage": {
+    "completion_tokens": 7068,
+    "prompt_tokens": 4202,
+    "total_tokens": 11270,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p2: color target 'mushroom' must be a colourable prop on the page",
+    "page p4a: rub target 'acorn' must be a visible friend or a single prop on the page",
+    "page p4b: drag item 'mushroom' must be a draggable prop on the page",
+    "page p8a: tap target 'acorn' must be a visible friend or a single prop on the page"
+   ],
+   "warnings": [
+    "page p5: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 77,
+   "usage": {
+    "completion_tokens": 7058,
+    "prompt_tokens": 7293,
+    "total_tokens": 14351,
+    "prompt_tokens_details": {
+     "cached_tokens": 4198
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p5: page text does not name the help target or its hiding place",
+    "same help type 'rub' twice in a row (at p8b)",
+    "same help type 'rub' twice in a row (at p8b)"
+   ]
+  }
+ ],
+ "carried": [
+  "p2: ember",
+  "p2: tully",
+  "p2: nell",
+  "p2: acorn",
+  "p2: mushroom",
+  "p3: nell",
+  "p3: flower",
+  "p4a: tully",
+  "p4a: nell",
+  "p4a: mushroom",
+  "p4a: flower",
+  "p4b: ember",
+  "p4b: nell",
+  "p4b: mushroom",
+  "p4b: flower",
+  "p5: nell",
+  "p5: flower",
+  "p6: ember",
+  "p6: tully",
+  "p6: nell",
+  "p6: flower",
+  "p7a: ember",
+  "p7a: tully",
+  "p7a: mushroom",
+  "p7a: flower",
+  "p7b: tully",
+  "p7b: nell",
+  "p7b: acorn",
+  "p7b: flower",
+  "p8a: ember",
+  "p8a: tully",
+  "p8a: mushroom",
+  "p8a: flower",
+  "p8b: tully",
+  "p8b: nell",
+  "p8b: acorn",
+  "p8b: flower"
+ ],
+ "result": "ok",
+ "total_seconds": 150
+}

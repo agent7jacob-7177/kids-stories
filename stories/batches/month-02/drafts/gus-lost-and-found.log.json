@@ -1,0 +1,53 @@
+{
+ "brief": "gus-lost-and-found.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 72,
+   "usage": {
+    "completion_tokens": 6894,
+    "prompt_tokens": 4214,
+    "total_tokens": 11108,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p1: nell spot 'tree' not in ['left', 'middle', 'right', 'hilltop', 'hidden']",
+    "page p2: nell spot 'tree' not in ['left', 'middle', 'right', 'hilltop', 'hidden']",
+    "page p3a: nell spot 'tree' not in ['left', 'middle', 'right', 'hilltop', 'hidden']",
+    "page p3b: nell spot 'tree' not in ['left', 'middle', 'right', 'hilltop', 'hidden']",
+    "page p4: nell spot 'tree' not in ['left', 'middle', 'right', 'hilltop', 'hidden']",
+    "page p5: nell spot 'tree' not in ['left', 'middle', 'right', 'hilltop', 'hidden']",
+    "page p6a: nell spot 'tree' not in ['left', 'middle', 'right', 'hilltop', 'hidden']",
+    "page p6b: nell spot 'tree' not in ['left', 'middle', 'right', 'hilltop', 'hidden']",
+    "page p7a: nell spot 'tree' not in ['left', 'middle', 'right', 'hilltop', 'hidden']",
+    "page p7b: nell spot 'tree' not in ['left', 'middle', 'right', 'hilltop', 'hidden']",
+    "page p1: text has 101 characters (max 97)"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 75,
+   "usage": {
+    "completion_tokens": 6896,
+    "prompt_tokens": 7352,
+    "total_tokens": 14248,
+    "prompt_tokens_details": {
+     "cached_tokens": 4210
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p4: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [],
+ "result": "ok",
+ "total_seconds": 147
+}

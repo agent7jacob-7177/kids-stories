@@ -1,0 +1,33 @@
+{
+ "id": "clover-quiet-sounds",
+ "pack": "public",
+ "mode": "bedtime",
+ "setting": "burrow",
+ "season": "winter",
+ "theme_key": "night-noises",
+ "theme": "The little sounds at night are friends saying good night.",
+ "hero": "clover",
+ "cast": [
+  "clover",
+  "dot",
+  "bo",
+  "bramble"
+ ],
+ "premise": "Clover hears a soft little sound at bedtime and finds out which friend made it. It is winter. Friends: Clover the lamb (she), Dot the ladybug (she), Bo the bunny (he), Bramble the bear cub (he). It is night on every page.",
+ "help_types": [
+  "tap",
+  "say",
+  "count",
+  "find",
+  "color"
+ ],
+ "choices": [
+  "First choice: who helps Clover first, Dot or Bo. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Clover at the end, Bramble or Dot. Each one brings a different ending."
+ ],
+ "props": [
+  "bell",
+  "quilt-bed"
+ ],
+ "ideas": "Use these help types besides the two choices: tap, say, count, find, color. Things that fit: bell, quilt-bed. Hiding places here: log, quilt-bed. Write American English."
+}

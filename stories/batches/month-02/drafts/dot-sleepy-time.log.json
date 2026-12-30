@@ -1,0 +1,53 @@
+{
+ "brief": "dot-sleepy-time.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 71,
+   "usage": {
+    "completion_tokens": 6714,
+    "prompt_tokens": 4214,
+    "total_tokens": 10928,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p7a: help.prompt must be a question ending with '?'",
+    "page p7a: help.after missing",
+    "page p7a: help.type None not in ['choose', 'color', 'count', 'drag', 'find', 'rub', 'say', 'tap']",
+    "page p7b: help.prompt must be a question ending with '?'",
+    "page p7b: help.after missing",
+    "page p7b: help.type None not in ['choose', 'color', 'count', 'drag', 'find', 'rub', 'say', 'tap']"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 76,
+   "usage": {
+    "completion_tokens": 7058,
+    "prompt_tokens": 6981,
+    "total_tokens": 14039,
+    "prompt_tokens_details": {
+     "cached_tokens": 4210
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "refrain appears 0x on path ending p7a (aim for 3)",
+    "same help type 'tap' twice in a row (at p7b)",
+    "refrain appears 0x on path ending p7b (aim for 3)",
+    "refrain appears 0x on path ending p7a (aim for 3)",
+    "same help type 'tap' twice in a row (at p7b)",
+    "refrain appears 0x on path ending p7b (aim for 3)"
+   ]
+  }
+ ],
+ "carried": [],
+ "result": "ok",
+ "total_seconds": 147
+}

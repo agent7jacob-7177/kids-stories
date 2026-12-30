@@ -1,0 +1,71 @@
+{
+ "brief": "tully-picnic.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 68,
+   "usage": {
+    "completion_tokens": 6556,
+    "prompt_tokens": 4191,
+    "total_tokens": 10747,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p5: nell spot 'tree' not in ['left', 'middle', 'right', 'water', 'rock', 'hidden']",
+    "page p5: say line must be 'Tweet-tweedle!' for nell",
+    "page p6: nell spot 'tree' not in ['left', 'middle', 'right', 'water', 'rock', 'hidden']",
+    "page p7a: nell spot 'tree' not in ['left', 'middle', 'right', 'water', 'rock', 'hidden']",
+    "page p7b: nell spot 'tree' not in ['left', 'middle', 'right', 'water', 'rock', 'hidden']"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair1",
+   "seconds": 71,
+   "usage": {
+    "completion_tokens": 6556,
+    "prompt_tokens": 6820,
+    "total_tokens": 13376,
+    "prompt_tokens_details": {
+     "cached_tokens": 4187
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p5: nell and finn share spot 'right'",
+    "page p5: say line must be 'Tweet-tweedle!' for nell",
+    "page p6: nell and finn share spot 'right'",
+    "page p7a: nell and finn share spot 'right'",
+    "page p7b: nell and finn share spot 'right'"
+   ],
+   "warnings": []
+  },
+  {
+   "kind": "repair2",
+   "seconds": 45,
+   "usage": {
+    "completion_tokens": 4117,
+    "prompt_tokens": 9381,
+    "total_tokens": 13498,
+    "prompt_tokens_details": {
+     "cached_tokens": 6816
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "refrain appears 0x on path ending p7a (aim for 3)",
+    "refrain appears 0x on path ending p7b (aim for 3)",
+    "refrain appears 0x on path ending p7a (aim for 3)",
+    "refrain appears 0x on path ending p7b (aim for 3)"
+   ]
+  }
+ ],
+ "carried": [],
+ "result": "ok",
+ "total_seconds": 184
+}

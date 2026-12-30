@@ -1,0 +1,71 @@
+{
+ "brief": "skip-tidy-up.json",
+ "model": "qwen3.6-35b-a3b",
+ "attempts": [
+  {
+   "kind": "draft",
+   "seconds": 72,
+   "usage": {
+    "completion_tokens": 6861,
+    "prompt_tokens": 4209,
+    "total_tokens": 11070,
+    "prompt_tokens_details": {
+     "cached_tokens": 3832
+    }
+   },
+   "finish": "stop",
+   "errors": [
+    "page p1: find target 'skip' must be a friend with spot 'hidden' on the page",
+    "page p4a: say line must be 'Yip-yip!' for ember",
+    "page p4b: color target 'shell' must be a colourable prop on the page",
+    "page p5a: drag to 'rock' must be a visible friend or another prop on the page",
+    "page p5b: drag to 'rock' must be a visible friend or another prop on the page",
+    "page p6: say line must be 'Click-clack!' for skip",
+    "page p8b: color target 'shell' must be a colourable prop on the page"
+   ],
+   "warnings": [
+    "page p6: page text does not name the help target or its hiding place"
+   ]
+  },
+  {
+   "kind": "repair1",
+   "seconds": 74,
+   "usage": {
+    "completion_tokens": 6882,
+    "prompt_tokens": 7146,
+    "total_tokens": 14028,
+    "prompt_tokens_details": {
+     "cached_tokens": 4205
+    }
+   },
+   "finish": "stop",
+   "errors": [],
+   "warnings": [
+    "page p6: page text does not name the help target or its hiding place"
+   ]
+  }
+ ],
+ "carried": [
+  "p3: driftwood-pile",
+  "p4a: luna",
+  "p4a: driftwood-pile",
+  "p4b: ember",
+  "p4b: shell",
+  "p4b: driftwood-pile",
+  "p5a: luna",
+  "p5a: driftwood-pile",
+  "p5b: ember",
+  "p5b: gift",
+  "p5b: driftwood-pile",
+  "p6: driftwood-pile",
+  "p7: driftwood-pile",
+  "p8a: ember",
+  "p8a: luna",
+  "p8a: driftwood-pile",
+  "p8b: luna",
+  "p8b: shell",
+  "p8b: driftwood-pile"
+ ],
+ "result": "ok",
+ "total_seconds": 146
+}

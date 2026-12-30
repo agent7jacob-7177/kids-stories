@@ -1,0 +1,32 @@
+{
+ "id": "bo-picnic",
+ "pack": "public",
+ "mode": "day",
+ "setting": "pond",
+ "season": "spring",
+ "theme_key": "sharing-a-snack",
+ "theme": "Sharing makes a snack taste better.",
+ "hero": "bo",
+ "cast": [
+  "bo",
+  "olive",
+  "fern",
+  "gus"
+ ],
+ "premise": "Bo has a few cookies and wants everyone to have one. It is spring. Friends: Bo the bunny (he), Olive the owl (she), Fern the frog (she), Gus the snail (he). It can start by day and end at sunset.",
+ "help_types": [
+  "tap",
+  "find",
+  "color",
+  "say",
+  "count"
+ ],
+ "choices": [
+  "First choice: who helps Bo first, Olive or Fern. Each one helps in a different way (a different action with a different thing).",
+  "Second choice: who joins Bo at the end, Gus or Olive. Each one brings a different ending."
+ ],
+ "props": [
+  "cookie"
+ ],
+ "ideas": "Use these help types besides the two choices: tap, find, color, say, count. Things that fit: cookie. Hiding places here: bush, log. Write American English."
+}

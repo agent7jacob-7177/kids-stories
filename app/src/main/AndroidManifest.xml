@@ -13,6 +13,15 @@
         android:name="android.hardware.microphone"
         android:required="false" />
 
+    <!-- Only while a grown-up takes a picture of a drawing in "Voices and drawings". Not required either. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+
     <!-- Android 11+: without this the text-to-speech engine cannot be bound. -->
     <queries>
         <intent>
@@ -27,6 +36,16 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.KidsStories">
+
+        <!-- Large screens turn themselves and restart a landscape app when its camera opens, for apps that show the
+             picture the wrong way round. CameraX turns it itself, and the restart would count as leaving the app: the
+             camera would go off at once. Read only here, not in the activity. -->
+        <property
+            android:name="android.window.PROPERTY_CAMERA_COMPAT_ALLOW_FORCE_ROTATION"
+            android:value="false" />
+        <property
+            android:name="android.window.PROPERTY_CAMERA_COMPAT_ALLOW_REFRESH"
+            android:value="false" />
 
         <activity
             android:name=".MainActivity"

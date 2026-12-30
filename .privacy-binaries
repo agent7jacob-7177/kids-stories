@@ -1,3 +1,13 @@
 # Binary files the pre-push privacy scan lets through, one glob per line. Add a file only after checking its content.
 # Rendered voice clip, transcribed: "This is Dot the ladybug. Bzz-zz!" (task 2426)
 docs/design/voice/friends/dot.m4a
+# Screens of "Voices and drawings" with invented test content, and the About page; looked at one by one (task 1979)
+app/src/test/screenshots/drawings_*.png
+app/src/test/screenshots/keepsakes_consent_*.png
+app/src/test/screenshots/keepsakes_hub_*.png
+app/src/test/screenshots/keepsakes_turn_off_*.png
+app/src/test/screenshots/about_*.png
+# Invented drawings made by tools/drawings/make_fixtures.py, their masks, and the sheet of cut-outs (task 1979)
+tests/fixtures/drawings/*.jpg
+tests/fixtures/drawings/*.png
+docs/design/drawings/cut-outs.jpg

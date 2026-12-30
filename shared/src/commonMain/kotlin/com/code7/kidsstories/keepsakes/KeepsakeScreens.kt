@@ -50,6 +50,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.code7.kidsstories.art.Art
 import com.code7.kidsstories.card.fredokaFontFamily
+import com.code7.kidsstories.content.KitFriend
 import com.code7.kidsstories.content.Pose
 import com.code7.kidsstories.nav.BackButton
 import com.code7.kidsstories.nav.PlatformBackHandler
@@ -67,10 +68,10 @@ internal object Limits {
     const val NAME_MS = 5_000
 }
 
-private val Paper = Color(0xFFFFF6E6)
-private val Red = Color(0xFFD62828)
-private val Green = Color(0xFF2B8A3E)
-private val Soft = Color(0xFF6B5B5B)
+internal val Paper = Color(0xFFFFF6E6)
+internal val Red = Color(0xFFD62828)
+internal val Green = Color(0xFF2B8A3E)
+internal val Soft = Color(0xFF6B5B5B)
 
 /**
  * The grown-ups' "Voices and drawings" screens (docs/PERSONAL_TOUCHES.md). Only reached from the settings, which are
@@ -87,6 +88,8 @@ fun VoicesScreen(
     onHome: () -> Unit,
     sounds: Sounds,
     mic: MicAccess = rememberMicAccess(),
+    friends: Map<String, KitFriend> = emptyMap(),
+    camera: DrawingCamera = rememberDrawingCamera(),
 ) {
     var consented by remember { mutableStateOf(keepsakes.store.consented()) }
     DisposableEffect(Unit) { onDispose { keepsakes.stopPlaying() } }
@@ -112,6 +115,10 @@ fun VoicesScreen(
                 NamePage(keepsakes, mic, sounds, onBack, onHome)
             }
 
+            page == VoicesPage.DRAWING -> {
+                DrawingPage(keepsakes, camera, friends, sounds, onBack, onHome)
+            }
+
             else -> {
                 HubPage(keepsakes, sounds, onBack, onPage)
             }
@@ -120,7 +127,7 @@ fun VoicesScreen(
 }
 
 @Composable
-private fun Words(
+internal fun Words(
     text: String,
     size: Int = 24,
     color: Color = Ink,
@@ -136,12 +143,14 @@ private fun Words(
 )
 
 @Composable
-private fun Press(
+internal fun Press(
     label: String,
     tag: String,
     modifier: Modifier = Modifier,
     color: Color = Color.White,
     minHeight: Int = 96,
+    textSize: Int = 28,
+    padding: Int = 24,
     onClick: () -> Unit,
 ) {
     Box(
@@ -150,14 +159,14 @@ private fun Press(
             .testTag(tag)
             .background(color, RoundedCornerShape(28.dp))
             .clickable(onClick = onClick)
-            .padding(horizontal = 24.dp),
+            .padding(horizontal = padding.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             label,
             fontFamily = fredokaFontFamily(),
             fontWeight = FontWeight.Bold,
-            fontSize = 28.sp,
+            fontSize = textSize.sp,
             textAlign = TextAlign.Center,
             color = if (color == Color.White) Ink else Color.White,
         )
@@ -166,7 +175,7 @@ private fun Press(
 
 /** A title beside the back arrow, then a centred, scrolling column. */
 @Composable
-private fun Page(
+internal fun Page(
     title: String,
     sounds: Sounds,
     onBack: (() -> Unit)?,
@@ -212,7 +221,7 @@ private fun ConsentPage(
         val answers = @Composable {
             Row(Modifier.widthIn(max = 760.dp).padding(if (low) 6.dp else 12.dp), Arrangement.spacedBy(16.dp)) {
                 Press("Not now", "consent-no", Modifier.weight(1f), minHeight = height, onClick = onNo)
-                Press("Yes, turn it on", "consent-yes", Modifier.weight(1f), Green, height, onYes)
+                Press("Yes, turn it on", "consent-yes", Modifier.weight(1f), Green, height, onClick = onYes)
             }
         }
         Page("Before you turn this on", sounds, null, footer = answers, compact = low) {
@@ -223,8 +232,16 @@ private fun ConsentPage(
                     .padding(if (low) 12.dp else 20.dp),
                 verticalArrangement = Arrangement.spacedBy(if (low) 4.dp else 10.dp),
             ) {
-                Words("What it does. You can record your child’s name, and the app plays it back.", size)
-                Words("When it listens. Only after you press Record. A sign shows the whole time.", size)
+                Words(
+                    "What it does. You can record your child’s name, and take a picture of a drawing. The drawing is " +
+                        "cut out and the photo is not kept.",
+                    size,
+                )
+                Words(
+                    "When it listens or looks. Only after you press Record or Take a picture. A sign shows the " +
+                        "whole time.",
+                    size,
+                )
                 Words(
                     "Where it stays. Only on this device. Never uploaded, and left out of backups, so it won’t " +
                         "move to a new device.",
@@ -247,6 +264,7 @@ private fun HubPage(
     val total = remember { keepsakes.store.items().sumOf { it.item.bytes } }
     Page("Voices and drawings", sounds, onBack) {
         Press("Say the name", "hub-name", Modifier.fillMaxWidth()) { onPage(VoicesPage.NAME) }
+        Press("Take a picture of a drawing", "hub-drawing", Modifier.fillMaxWidth()) { onPage(VoicesPage.DRAWING) }
         Press("What is stored · ${formatBytes(total)}", "hub-stored", Modifier.fillMaxWidth()) {
             onPage(VoicesPage.STORED)
         }
@@ -464,9 +482,11 @@ internal fun shortDate(epochDay: Long): String {
     return "$day ${MONTHS[(month - 1).toInt()]}"
 }
 
+@Suppress("ReturnCount")
 private fun details(stored: StoredKeepsake): String {
     val item = stored.item
     if (stored.broken) return "The file is missing or damaged"
+    if (item.kind == KeepsakeKind.DRAWING) return drawingDetails(item)
     val date = item.day?.let { "Recorded ${shortDate(it)} · " }.orEmpty()
     return "$date${item.seconds} s · ${formatBytes(item.bytes)}"
 }
@@ -485,7 +505,7 @@ private sealed interface Ask {
 @Composable
 private fun StoredRow(
     stored: StoredKeepsake,
-    onPlay: () -> Unit,
+    onOpen: () -> Unit,
     onDelete: () -> Unit,
 ) {
     Row(
@@ -497,7 +517,8 @@ private fun StoredRow(
             Words(stored.item.label, 28, bold = true)
             Words(details(stored), 20, if (stored.broken) Red else Soft)
         }
-        if (!stored.broken) Press("▶ Play", "play-${stored.item.file}", color = Green, onClick = onPlay)
+        val (open, tag) = if (stored.item.kind == KeepsakeKind.DRAWING) "View" to "view" else "▶ Play" to "play"
+        if (!stored.broken) Press(open, "$tag-${stored.item.file}", color = Green, onClick = onOpen)
         Press("Delete", "delete-${stored.item.file}", color = Red, onClick = onDelete)
     }
 }
@@ -514,6 +535,8 @@ private fun StoredPage(
     val items = remember(revision) { keepsakes.store.items() }
     var ask by remember { mutableStateOf<Ask?>(null) }
     var failed by remember { mutableStateOf(false) }
+    var viewed by remember { mutableStateOf<Keepsake?>(null) }
+    viewed?.let { return DrawingView(keepsakes.store, it, sounds) { viewed = null } }
     Page("What is stored", sounds, onBack) {
         if (items.isEmpty()) {
             Words("Nothing yet. What you record or draw shows up here.")
@@ -522,7 +545,14 @@ private fun StoredPage(
         }
         if (failed) Words("Could not delete it. Try again.", 22, Red)
         items.forEach { stored ->
-            StoredRow(stored, onPlay = { keepsakes.play(stored.item.file) }, onDelete = { ask = Ask.One(stored.item) })
+            StoredRow(
+                stored,
+                onOpen = {
+                    val item = stored.item
+                    if (item.kind == KeepsakeKind.DRAWING) viewed = item else keepsakes.play(item.file)
+                },
+                onDelete = { ask = Ask.One(stored.item) },
+            )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             if (items.isNotEmpty()) Press("Delete everything", "delete-all", Modifier.weight(1f)) { ask = Ask.All }
@@ -570,7 +600,7 @@ private fun Confirm(
                 Triple(
                     "Turn off and delete?",
                     "Everything is removed and voices and drawings are switched off. This can’t be undone. You can " +
-                        "also remove the microphone permission in your device’s Settings.",
+                        "also remove the microphone and camera permission in your device’s Settings.",
                     "Turn off",
                 )
             }

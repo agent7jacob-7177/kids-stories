@@ -173,7 +173,7 @@ fun App(container: AppContainer = AppContainer.shared) {
         }
 
         is Destination.Voices -> {
-            VoicesRoute(container, nav, here.page)
+            VoicesRoute(container, loaded, nav, here.page)
         }
 
         Destination.About -> {
@@ -193,6 +193,7 @@ fun App(container: AppContainer = AppContainer.shared) {
 @Composable
 private fun VoicesRoute(
     container: AppContainer,
+    library: Library,
     nav: AppNav,
     page: VoicesPage,
 ) {
@@ -200,6 +201,7 @@ private fun VoicesRoute(
     VoicesScreen(
         keepsakes,
         page = page,
+        friends = library.kit.friends,
         onPage = nav::openVoices,
         onBack = { nav.back() },
         onClose = nav::openSettings,

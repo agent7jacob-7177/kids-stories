@@ -245,7 +245,7 @@ private fun scenePageCanRender(page: Page?): Boolean {
  * (the same friend as on Home; null until it is known). At [bedtime], dims to `rgba(6,6,22,.86)` after 3.5 s.
  *
  * Beyond the contract's 6-argument signature (task 1337), adds defaulted parameters [sounds], [childName], [bedtime],
- * [kit], and [animate] (false freezes transitions for goldens).
+ * [kit], and [animate] (false: nothing pops or hops, for reduce motion and goldens; the bedtime dim, a fade, stays).
  */
 @Suppress("LongParameterList", "LongMethod")
 @Composable
@@ -268,9 +268,10 @@ fun EndScreen(
         sounds.play(Sfx.YAY)
     }
 
-    var sleep by remember(story.id, path, bedtime, animate) { mutableStateOf(false) }
-    LaunchedEffect(story.id, path, bedtime, animate) {
-        if (bedtime && animate) {
+    // The dim is a fade, so it stays with reduce motion.
+    var sleep by remember(story.id, path, bedtime) { mutableStateOf(false) }
+    LaunchedEffect(story.id, path, bedtime) {
+        if (bedtime) {
             delay(EndConst.SLEEP_DELAY_MS)
             sleep = true
         }
@@ -283,7 +284,7 @@ fun EndScreen(
                 sleep -> EndConst.BedtimeSleepScrim
                 else -> EndConst.BedtimeScrim
             },
-        animationSpec = tween(if (bedtime && animate) EndConst.SLEEP_FADE_MS else 0),
+        animationSpec = tween(if (bedtime) EndConst.SLEEP_FADE_MS else 0),
         label = "endScrim",
     )
 

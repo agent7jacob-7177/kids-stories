@@ -220,7 +220,7 @@ fun HomeScreen(
                 FriendsButton(fredoka, sounds, onFriendsBook)
                 Tomorrow(fredoka, tomorrow)
                 Gift(fredoka, today, sounds, animate, onOpenStory)
-                Shelf(fredoka, kit, shelf, childName, sounds, onOpenStory, side)
+                Shelf(fredoka, kit, shelf, childName, sounds, onOpenStory, side, animate)
             }
         }
         Box(Modifier.align(Alignment.TopEnd).padding(12.dp)) { GrownUpGate(onSettings, sounds) }
@@ -467,7 +467,10 @@ private fun Units.Gift(
     onOpenStory: (String) -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
-    val lid by animateFloatAsState(if (open) 1f else 0f, tween(500, easing = CubicBezierEasing(0.3f, 1.5f, 0.5f, 1f)))
+    val lid by animateFloatAsState(
+        if (open) 1f else 0f,
+        if (animate) tween(500, easing = CubicBezierEasing(0.3f, 1.5f, 0.5f, 1f)) else tween(0),
+    )
     val sparkle = remember { Animatable(0f) }
     val sparks =
         remember {
@@ -514,9 +517,11 @@ private fun Units.Gift(
                 } else {
                     open = true
                     sounds.play(Sfx.YAY)
-                    coroutines.launch {
-                        sparkle.snapTo(0f)
-                        sparkle.animateTo(1f, tween(HomeConst.SPARK_MS, easing = LinearOutSlowInEasing))
+                    if (animate) {
+                        coroutines.launch {
+                            sparkle.snapTo(0f)
+                            sparkle.animateTo(1f, tween(HomeConst.SPARK_MS, easing = LinearOutSlowInEasing))
+                        }
                     }
                     coroutines.launch {
                         delay(HomeConst.OPEN_DELAY_MS)
@@ -627,6 +632,7 @@ private fun Units.Shelf(
     sounds: Sounds,
     onOpenStory: (String) -> Unit,
     side: Float,
+    animate: Boolean,
 ) {
     // [side]: units between the stage and the screen's edge. The row and a long plank run to the real edge, so a book
     // that continues off screen is cut by the screen and not in mid-air.
@@ -645,6 +651,8 @@ private fun Units.Shelf(
     val list = rememberLazyListState()
     val coroutines = rememberCoroutineScope()
     val bedtimeAt = stories.indexOfFirst { it.mode == StoryMode.BEDTIME }
+    // Reduce motion: the arrows put the shelf at its new place at once. Dragging it with the finger stays.
+    val show: suspend (Int) -> Unit = { if (animate) list.animateScrollToItem(it) else list.scrollToItem(it) }
     val canBack by remember { derivedStateOf { list.canScrollBackward } }
     val canForward by remember { derivedStateOf { list.canScrollForward } }
     val many = stories.size > HomeConst.FITS
@@ -666,7 +674,7 @@ private fun Units.Shelf(
     if (canBack) {
         ShelfButton("shelf-back", 8f - side, arrowY, sounds, "Earlier stories", ShelfIcon.LEFT) {
             coroutines.launch {
-                list.animateScrollToItem((list.firstVisibleItemIndex - HomeConst.FITS).coerceAtLeast(0))
+                show((list.firstVisibleItemIndex - HomeConst.FITS).coerceAtLeast(0))
             }
         }
     }
@@ -674,14 +682,14 @@ private fun Units.Shelf(
         val x = ArtGeometry.STAGE_W + side - 8f - HomeConst.ARROW
         ShelfButton("shelf-forward", x, arrowY, sounds, "More stories", ShelfIcon.RIGHT) {
             coroutines.launch {
-                list.animateScrollToItem((list.firstVisibleItemIndex + HomeConst.FITS).coerceAtMost(stories.lastIndex))
+                show((list.firstVisibleItemIndex + HomeConst.FITS).coerceAtMost(stories.lastIndex))
             }
         }
     }
     if (many && bedtimeAt >= 0) {
         val moonY = HomeConst.SHELF_BOTTOM - HomeConst.BOOK_H - HomeConst.ARROW - 20f
         ShelfButton("shelf-bedtime", 8f - side, moonY, sounds, "Bedtime stories", ShelfIcon.MOON) {
-            coroutines.launch { list.animateScrollToItem(bedtimeAt) }
+            coroutines.launch { show(bedtimeAt) }
         }
     }
 }

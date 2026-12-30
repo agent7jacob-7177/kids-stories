@@ -123,6 +123,34 @@ class EndTapTest {
         rule.onNodeWithTag("end-backdrop-sleep").assertExists()
     }
 
+    /** Reduce motion: nothing hops, but the screen still goes dark for sleep. */
+    @Test
+    fun bedtimeEndStillDimsWithReduceMotion() {
+        val story = stories.getValue("goodnight-bo")
+        val paths = allPaths(story)
+        rule.mainClock.autoAdvance = false
+        rule.setContent {
+            EndScreen(
+                story = story,
+                path = paths.first(),
+                pathsFound = setOf(paths.first()),
+                allPaths = paths,
+                onReadAgain = {},
+                onHome = {},
+                bedtime = true,
+                kit = kit,
+                animate = false,
+            )
+        }
+        rule.mainClock.advanceTimeBy(1_000)
+        rule.waitForIdle()
+        rule.onNodeWithTag("end-backdrop-sleep").assertDoesNotExist()
+
+        rule.mainClock.advanceTimeBy(3_000)
+        rule.waitForIdle()
+        rule.onNodeWithTag("end-backdrop-sleep").assertExists()
+    }
+
     @Test
     fun familyEndIncludesChildName() {
         val story = stories.getValue(TestStories.SNOW_ID)

@@ -249,8 +249,10 @@ private fun ChoiceCard(
     val bobY = rememberCardBobY(animate && pickedIndex == null, index)
 
     val pickedProgress = remember { Animatable(0f) }
-    LaunchedEffect(isPicked) {
-        if (isPicked) {
+    LaunchedEffect(isPicked, animate) {
+        if (isPicked && !animate) {
+            pickedProgress.snapTo(1f)
+        } else if (isPicked) {
             pickedProgress.animateTo(
                 1f,
                 tween(ChooseConst.PICK_ANIM_MS, easing = CubicBezierEasing(0.3f, 1.5f, 0.5f, 1f)),
@@ -262,7 +264,7 @@ private fun ChoiceCard(
         tween(ChooseConst.UNPICK_ANIM_MS),
     )
     val unpickedScale by animateFloatAsState(
-        if (isUnpicked) 0.7f else 1f,
+        if (isUnpicked && animate) 0.7f else 1f,
         tween(ChooseConst.UNPICK_ANIM_MS),
     )
 
@@ -304,9 +306,10 @@ private fun ChoiceCard(
                 }
             }.clip(RoundedCornerShape(unit * ChooseConst.CARD_RADIUS))
             .background(cardBg)
-            .pointerInput(index, onPick) {
+            .pointerInput(index, onPick, animate) {
                 detectTapGestures(
                     onPress = {
+                        if (!animate) return@detectTapGestures
                         coroutines.launch { pressScale.animateTo(0.95f, tween(70)) }
                         tryAwaitRelease()
                         coroutines.launch {

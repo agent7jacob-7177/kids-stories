@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -40,6 +41,8 @@ import com.code7.kidsstories.pack.DailySchedule
 import com.code7.kidsstories.pack.MemoryScheduleStorage
 import com.code7.kidsstories.pack.PackStore
 import com.code7.kidsstories.pack.PackUpdater
+import com.code7.kidsstories.platform.isReduceMotionEnabled
+import com.code7.kidsstories.player.LocalAnimateScene
 import com.code7.kidsstories.player.StoryScreen
 import com.code7.kidsstories.progress.InMemoryProgressStore
 import com.code7.kidsstories.progress.ProgressStore
@@ -129,46 +132,49 @@ fun App(container: AppContainer = AppContainer.shared) {
         Box(Modifier.fillMaxSize().background(PaperColor))
         return
     }
-    when (val here = nav.current) {
-        Destination.Home -> {
-            HomeRoute(container, loaded, nav)
-        }
+    val reduceMotion = remember(resumes) { isReduceMotionEnabled() }
+    CompositionLocalProvider(LocalAnimateScene provides !reduceMotion) {
+        when (val here = nav.current) {
+            Destination.Home -> {
+                HomeRoute(container, loaded, nav)
+            }
 
-        is Destination.Story -> {
-            StoryRoute(container, loaded, nav, here)
-        }
+            is Destination.Story -> {
+                StoryRoute(container, loaded, nav, here)
+            }
 
-        is Destination.End -> {
-            EndRoute(container, loaded, nav, here)
-        }
+            is Destination.End -> {
+                EndRoute(container, loaded, nav, here)
+            }
 
-        Destination.FriendsBook -> {
-            val met by produceState(emptySet<String>()) { value = container.progress.friendsMet() }
-            FriendsBook(loaded.kit, met, container.sounds, onBack = nav::home)
-        }
+            Destination.FriendsBook -> {
+                val met by produceState(emptySet<String>()) { value = container.progress.friendsMet() }
+                FriendsBook(loaded.kit, met, container.sounds, onBack = nav::home)
+            }
 
-        Destination.Settings -> {
-            SettingsScreen(
-                container.settings,
-                onBack = nav::home,
-                sounds = container.sounds,
-                onAbout = nav::openAbout,
-                downloads = container.downloads,
-                family = container.family,
-                showName = loaded.usesChildName,
-            )
-        }
+            Destination.Settings -> {
+                SettingsScreen(
+                    container.settings,
+                    onBack = nav::home,
+                    sounds = container.sounds,
+                    onAbout = nav::openAbout,
+                    downloads = container.downloads,
+                    family = container.family,
+                    showName = loaded.usesChildName,
+                )
+            }
 
-        Destination.About -> {
-            AboutScreen(
-                onBack = { nav.back() },
-                onLicence = nav::openLicence,
-                sounds = container.sounds,
-            )
-        }
+            Destination.About -> {
+                AboutScreen(
+                    onBack = { nav.back() },
+                    onLicence = nav::openLicence,
+                    sounds = container.sounds,
+                )
+            }
 
-        is Destination.Licence -> {
-            LicenceScreen(here.file, onBack = { nav.back() }, sounds = container.sounds)
+            is Destination.Licence -> {
+                LicenceScreen(here.file, onBack = { nav.back() }, sounds = container.sounds)
+            }
         }
     }
 }
@@ -199,6 +205,7 @@ private fun HomeRoute(
         onOpenStory = nav::openStory,
         onFriendsBook = nav::openFriendsBook,
         onSettings = nav::openSettings,
+        animate = LocalAnimateScene.current,
     )
 }
 
@@ -261,5 +268,6 @@ private fun EndRoute(
         kit = library.kit,
         tomorrow = tomorrow,
         colors = here.colors,
+        animate = LocalAnimateScene.current,
     )
 }

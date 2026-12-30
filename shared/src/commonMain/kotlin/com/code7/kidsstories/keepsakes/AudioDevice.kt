@@ -32,8 +32,11 @@ interface AudioDevice {
         path: String,
     ): Boolean
 
-    /** Plays the file at [path]; a file that cannot be played is skipped silently (D6). */
-    fun play(path: String)
+    /**
+     * Plays the file at [path] and gives its length in milliseconds. A file that cannot be played is skipped silently
+     * (D6) and gives 0.
+     */
+    fun play(path: String): Int
 
     fun stopPlaying()
 }
@@ -55,7 +58,7 @@ internal expect fun keepsakesRootPath(): String
 /** A folder in the cache for a take that is not saved yet (F6). */
 internal expect fun takeDirPath(): String
 
-internal expect fun platformAudioDevice(): AudioDevice
+expect fun platformAudioDevice(): AudioDevice
 
 @Composable
 internal expect fun rememberMicAccess(): MicAccess

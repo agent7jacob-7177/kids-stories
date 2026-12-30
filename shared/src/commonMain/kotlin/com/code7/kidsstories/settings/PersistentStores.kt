@@ -126,7 +126,8 @@ internal fun persistentContainer(): AppContainer {
         settings = settings,
         progress = PersistentProgressStore(store),
         narratorFactory = { clipNarrator(packs, familyStore, repository) },
-        keepsakes = Keepsakes.at(keepsakesRootPath(), takeDirPath(), platformAudioDevice()),
+        keepsakes =
+            deviceKeepsakes(),
     )
 }
 
@@ -140,3 +141,7 @@ private fun clipNarrator(
     family = family,
     isBedtime = { id -> runCatching { repository.story(id).mode == StoryMode.BEDTIME }.getOrNull() },
 )
+
+/** Two players: a tap on a friend's own sound must not cut off a recorded page. */
+private fun deviceKeepsakes() =
+    Keepsakes.at(keepsakesRootPath(), takeDirPath(), platformAudioDevice(), effects = platformAudioDevice())

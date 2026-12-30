@@ -1,3 +1,26 @@
 # Binary files the pre-push privacy scan lets through, one glob per line. Add a file only after checking its content.
 # Rendered voice clip, transcribed: "This is Dot the ladybug. Bzz-zz!" (task 2426)
 docs/design/voice/friends/dot.m4a
+# Screenshot goldens of "Voices and drawings" (task 1978): each one looked at; invented data and app art only.
+app/src/test/screenshots/keepsakes_consent_phone.png
+app/src/test/screenshots/keepsakes_consent_tablet.png
+app/src/test/screenshots/keepsakes_delete_story_phone.png
+app/src/test/screenshots/keepsakes_delete_story_tablet.png
+app/src/test/screenshots/keepsakes_hub_phone.png
+app/src/test/screenshots/keepsakes_hub_tablet.png
+app/src/test/screenshots/keepsakes_page_ready_phone.png
+app/src/test/screenshots/keepsakes_page_ready_tablet.png
+app/src/test/screenshots/keepsakes_page_recording_phone.png
+app/src/test/screenshots/keepsakes_page_recording_tablet.png
+app/src/test/screenshots/keepsakes_page_review_phone.png
+app/src/test/screenshots/keepsakes_page_review_tablet.png
+app/src/test/screenshots/keepsakes_sound_ready_phone.png
+app/src/test/screenshots/keepsakes_sound_ready_tablet.png
+app/src/test/screenshots/keepsakes_sounds_phone.png
+app/src/test/screenshots/keepsakes_sounds_tablet.png
+app/src/test/screenshots/keepsakes_stored_story_phone.png
+app/src/test/screenshots/keepsakes_stored_story_tablet.png
+app/src/test/screenshots/keepsakes_stories_phone.png
+app/src/test/screenshots/keepsakes_stories_tablet.png
+app/src/test/screenshots/keepsakes_who_reads_phone.png
+app/src/test/screenshots/keepsakes_who_reads_tablet.png

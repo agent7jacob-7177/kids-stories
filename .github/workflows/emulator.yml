@@ -2,23 +2,8 @@ name: Emulator
 
 on:
   pull_request:
-    paths:
-      - 'app/src/androidTest/**'
-      - '.github/workflows/emulator.yml'
   push:
     branches: [main]
-    paths:
-      - 'app/**'
-      - 'shared/**'
-      - 'gradle/**'
-      - '*.gradle.kts'
-      - 'gradle.properties'
-      - 'gradlew'
-      - 'config/**'
-      - 'kit/**'
-      - 'stories/samples/edited/**'
-      - '.github/workflows/ci.yml'
-      - '.github/workflows/emulator.yml'
   workflow_dispatch:
 
 concurrency:
@@ -29,8 +14,61 @@ permissions:
   contents: read
 
 jobs:
+  # Path filtering happens here, not in `on:` (as in ios.yml, tasks 874 and 3205): the job's check is required on main.
+  # A workflow skipped by `paths:` never reports its check, so the pull request would wait forever; a job skipped by `if:`
+  # counts as passed. When this job itself fails, the job below runs.
+  # A pull request runs the emulator only for the instrumented tests themselves; a push to main for every app change.
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      run: ${{ steps.diff.outputs.run }}
+    steps:
+      - name: Did relevant files change?
+        id: diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          PATTERN: >-
+            ${{ github.event_name == 'pull_request'
+            && '^(app/src/androidTest/|\.github/workflows/emulator\.yml$)'
+            || '^(app/|shared/|gradle/|config/|kit/|stories/samples/edited/|[^/]*\.gradle\.kts$|gradle\.properties$|gradlew$|\.github/workflows/(ci|emulator)\.yml$)' }}
+          MODE: only-matching
+        run: |
+          set -euo pipefail
+          files=""
+          case "$EVENT" in
+            pull_request) files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename') ;;
+            push)
+              if [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ]; then
+                files=$(gh api "repos/$REPO/compare/$BEFORE...$AFTER" --jq '.files[].filename')
+                # the compare API lists at most 300 files: treat a bigger push as relevant
+                [ "$(printf '%s\n' "$files" | grep -c .)" -lt 300 ] || files=""
+              fi ;;
+          esac
+          # here-strings, not pipes: with pipefail, a grep -q that stops early would read as "no match" on a long list
+          if [ -z "$files" ]; then
+            run=true; why="no file list ($EVENT): run"
+          elif [ "$MODE" = only-matching ]; then
+            if grep -Eq "$PATTERN" <<< "$files"; then run=true; why="relevant files changed"; else run=false; why="no relevant files changed"; fi
+          else
+            if grep -Evq "$PATTERN" <<< "$files"; then run=true; why="non-docs files changed"; else run=false; why="docs-only change"; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          { echo "### changes: run=$run ($why)"; echo '```'; head -50 <<< "$files"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
   android-test:
     name: connectedDebugAndroidTest
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.run != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:

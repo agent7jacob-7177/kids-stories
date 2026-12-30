@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.ImageBitmap
 import com.code7.kidsstories.home.DayClock
 import okio.FileSystem
 import okio.IOException
@@ -17,7 +18,12 @@ class Keepsakes(
     private val takeDir: String,
     internal val clock: DayClock = DayClock.System,
     private val fs: FileSystem = FileSystem.SYSTEM,
+    /** Plays the friends' own sounds, so that a tap on a friend does not cut off a recorded page. */
+    private val effects: AudioDevice = device,
 ) {
+    /** Drawings as decoded for the size they are shown at, so that each is decoded once. */
+    internal val pictures = HashMap<String, ImageBitmap>()
+
     private val takeFile = takeDir.toPath() / "take.m4a"
 
     init {
@@ -25,14 +31,27 @@ class Keepsakes(
         clearTakes()
     }
 
-    /** Plays the item at [file] if it is there and whole; otherwise nothing happens. */
-    fun play(file: String) {
-        store.playable(file)?.let { device.play(it.toString()) }
-    }
+    /**
+     * Plays the item at [file] if it is there and whole; otherwise nothing happens. Gives its length in milliseconds,
+     * 0 when nothing plays.
+     */
+    fun play(file: String): Int = store.playable(file)?.let { device.play(it.toString()) } ?: 0
+
+    /** As [play], beside whatever else is playing. */
+    fun playEffect(file: String): Int = store.playable(file)?.let { effects.play(it.toString()) } ?: 0
+
+    /** True when at least one of these pages of [storyId] can be played. */
+    fun hasRecordedPage(
+        storyId: String,
+        pageIds: List<String>,
+    ): Boolean = pageIds.any { store.playable(KeepsakeStore.pageFile(storyId, it)) != null }
 
     fun playName() = play(KeepsakeStore.NAME_FILE)
 
-    fun stopPlaying() = device.stopPlaying()
+    fun stopPlaying() {
+        device.stopPlaying()
+        effects.stopPlaying()
+    }
 
     internal fun clearTakes() {
         try {
@@ -46,7 +65,7 @@ class Keepsakes(
         try {
             clearTakes()
             fs.createDirectories(takeDir.toPath())
-            device.stopPlaying()
+            stopPlaying()
             device.startCapture(limitMs, takeDir)
         } catch (ignored: IOException) {
             null
@@ -54,7 +73,9 @@ class Keepsakes(
 
     internal suspend fun encodeTake(pcm: ShortArray): Boolean = device.encode(pcm, takeFile.toString())
 
-    internal fun playTake() = device.play(takeFile.toString())
+    internal fun playTake() {
+        device.play(takeFile.toString())
+    }
 
     internal fun saveTake(item: Keepsake): Boolean {
         device.stopPlaying()
@@ -69,8 +90,9 @@ class Keepsakes(
             root: String,
             takeDir: String,
             device: AudioDevice,
+            effects: AudioDevice = device,
             clock: DayClock = DayClock.System,
-        ) = Keepsakes(KeepsakeStore.at(root), device, takeDir, clock)
+        ) = Keepsakes(KeepsakeStore.at(root), device, takeDir, clock, effects = effects)
     }
 }
 

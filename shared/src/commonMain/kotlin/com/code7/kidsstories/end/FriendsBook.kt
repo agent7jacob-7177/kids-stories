@@ -2,6 +2,7 @@
 
 package com.code7.kidsstories.end
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,6 +21,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,6 +44,9 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.card.fredokaFontFamily
 import com.code7.kidsstories.content.Kit
@@ -45,7 +55,14 @@ import com.code7.kidsstories.content.Pose
 import com.code7.kidsstories.content.displayName
 import com.code7.kidsstories.help.friendVoice
 import com.code7.kidsstories.home.bounceTap
+import com.code7.kidsstories.keepsakes.DrawingFriend
+import com.code7.kidsstories.keepsakes.Keepsake
+import com.code7.kidsstories.keepsakes.Keepsakes
+import com.code7.kidsstories.keepsakes.drawingFriends
+import com.code7.kidsstories.keepsakes.drawingImage
+import com.code7.kidsstories.keepsakes.playDrawing
 import com.code7.kidsstories.nav.BackButton
+import com.code7.kidsstories.nav.PlatformBackHandler
 import com.code7.kidsstories.sound.Sounds
 
 /** Sizes and colours of the prototype's `#friends` (index.html:33, player.js:622-629, player.css:183-192). */
@@ -98,8 +115,27 @@ fun FriendsBook(
     met: Set<String>,
     sounds: Sounds,
     onBack: () -> Unit,
+    keepsakes: Keepsakes? = null,
+    soundOn: () -> Boolean = { true },
 ) {
     val fredoka = fredokaFontFamily()
+    // The child's drawings, each with a page of its own (task 1980).
+    val drawings = remember(keepsakes) { keepsakes?.drawingFriends().orEmpty() }
+    var open by rememberSaveable { mutableStateOf<String?>(null) }
+    val shown = drawings.firstOrNull { it.file == open }
+    if (keepsakes != null) {
+        DisposableEffect(Unit) { onDispose { keepsakes.stopPlaying() } }
+        LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { keepsakes.stopPlaying() }
+    }
+    if (keepsakes != null && shown != null) {
+        val close = {
+            keepsakes.stopPlaying()
+            open = null
+        }
+        PlatformBackHandler(close)
+        DrawingBookPage(keepsakes, shown, sounds, soundOn, fredoka, close)
+        return
+    }
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
@@ -135,7 +171,10 @@ fun FriendsBook(
                             ).testTag("friends-back"),
                 )
 
-                FriendsGrid(kit = kit, met = met, sounds = sounds, font = fredoka)
+                FriendsGrid(kit, met, sounds, fredoka, keepsakes, drawings) {
+                    keepsakes?.playDrawing(it, sounds, soundOn())
+                    open = it.file
+                }
             }
         }
     }
@@ -147,6 +186,10 @@ private sealed interface BookCell {
         val friend: KitFriend,
     ) : BookCell
 
+    data class Drawing(
+        val item: Keepsake,
+    ) : BookCell
+
     data object More : BookCell
 }
 
@@ -156,8 +199,15 @@ private fun EndUnits.FriendsGrid(
     met: Set<String>,
     sounds: Sounds,
     font: FontFamily,
+    keepsakes: Keepsakes?,
+    drawings: List<Keepsake>,
+    onDrawing: (Keepsake) -> Unit,
 ) {
-    val cells: List<BookCell> = kit.friends.entries.map { (id, f) -> BookCell.Friend(id, f) } + BookCell.More
+    // The child's own friends come first.
+    val cells: List<BookCell> =
+        drawings.map { BookCell.Drawing(it) } +
+            kit.friends.entries.map { (id, f) -> BookCell.Friend(id, f) } +
+            BookCell.More
     val rows = cells.chunked(FriendsConst.COLUMNS)
     val scrollModifier = if (rows.size > 2) Modifier.verticalScroll(rememberScrollState()) else Modifier
 
@@ -186,6 +236,12 @@ private fun EndUnits.FriendsGrid(
                                 sounds = sounds,
                                 font = font,
                             )
+                        }
+
+                        is BookCell.Drawing -> {
+                            if (keepsakes != null) {
+                                DrawingCell(keepsakes, cell.item, sounds, font) { onDrawing(cell.item) }
+                            }
                         }
 
                         BookCell.More -> {
@@ -353,5 +409,78 @@ private fun EndUnits.MoreCell(
                 textAlign = TextAlign.Center,
             )
         }
+    }
+}
+
+@Composable
+private fun EndUnits.DrawingCell(
+    keepsakes: Keepsakes,
+    item: Keepsake,
+    sounds: Sounds,
+    font: FontFamily,
+    onOpen: () -> Unit,
+) {
+    Column(
+        Modifier
+            .size(dp(FriendsConst.CELL_W), dp(FriendsConst.CELL_H))
+            .testTag("drawing-cell-${item.file}")
+            .bounceTap(sounds, item.label, sound = null, onClick = onOpen)
+            .clip(RoundedCornerShape(dp(FriendsConst.CELL_RADIUS)))
+            .background(FriendsConst.CellBg)
+            .padding(dp(10f)),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        val picture =
+            remember(item.file, item.bytes) { keepsakes.drawingImage(item, px(FriendsConst.CELL_W).toInt() * 2) }
+        Box(Modifier.weight(1f).fillMaxWidth(), Alignment.Center) {
+            if (picture != null) Image(picture, null, Modifier.fillMaxSize())
+        }
+        Text(
+            text = item.label,
+            fontFamily = font,
+            fontWeight = FontWeight.Bold,
+            fontSize = sp(FriendsConst.NAME_SIZE),
+            color = FriendsConst.Ink,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+        )
+    }
+}
+
+/** One drawing's page: large, to be tapped and petted. No button but Back. */
+@Composable
+private fun DrawingBookPage(
+    keepsakes: Keepsakes,
+    item: Keepsake,
+    sounds: Sounds,
+    soundOn: () -> Boolean,
+    font: FontFamily,
+    onBack: () -> Unit,
+) {
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(Brush.verticalGradient(listOf(FriendsConst.BgTop, FriendsConst.BgBottom)))
+            .testTag("drawing-page"),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(Modifier.fillMaxWidth().padding(8.dp)) {
+            BackButton(sounds, onBack, Modifier.align(Alignment.CenterStart).testTag("drawing-back"))
+            Text(
+                text = item.label,
+                modifier = Modifier.align(Alignment.Center).padding(horizontal = 100.dp),
+                fontFamily = font,
+                fontWeight = FontWeight.Bold,
+                fontSize = 36.sp,
+                color = FriendsConst.Orange,
+                textAlign = TextAlign.Center,
+            )
+        }
+        DrawingFriend(
+            keepsakes,
+            item,
+            Modifier.weight(1f).fillMaxWidth(0.7f).padding(top = 32.dp, bottom = 32.dp),
+            sounds,
+        ) { keepsakes.playDrawing(item, sounds, soundOn()) }
     }
 }

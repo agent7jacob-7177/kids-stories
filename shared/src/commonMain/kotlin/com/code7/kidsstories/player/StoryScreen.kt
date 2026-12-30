@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.code7.kidsstories.art.generated.ArtGeometry
 import com.code7.kidsstories.card.StoryCard
@@ -68,6 +69,8 @@ fun StoryScreen(
     onEnd: (path: String) -> Unit,
     life: FriendLife? = null,
     onColors: (Map<String, String>) -> Unit = {},
+    /** The child's drawings (task 1980): gets the page's number, the places taken and one stage unit. */
+    visitor: (@Composable (Int, List<Float>, Dp) -> Unit)? = null,
 ) {
     val coroutines = rememberCoroutineScope()
     val latestUnconsumed by rememberUpdatedState(onUnconsumedTap)
@@ -138,6 +141,10 @@ fun StoryScreen(
                 celestialBliss = life?.celestialBliss == true,
                 glowProps = host.moment.glowProps,
                 given = state.given,
+                visitor =
+                    visitor?.let { visit ->
+                        { taken, unit -> visit(story.pages.indexOf(state.page), taken, unit) }
+                    },
             )
             life?.RunIdle(LocalAnimateScene.current)
             Box(Modifier.fillMaxSize()) { host.moment.Overlay(host.scope) }

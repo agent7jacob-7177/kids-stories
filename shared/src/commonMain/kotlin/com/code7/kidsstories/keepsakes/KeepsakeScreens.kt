@@ -2,7 +2,6 @@
 
 package com.code7.kidsstories.keepsakes
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -30,12 +28,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,24 +44,31 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
-import com.code7.kidsstories.art.Art
 import com.code7.kidsstories.card.fredokaFontFamily
 import com.code7.kidsstories.content.KitFriend
 import com.code7.kidsstories.content.Pose
+import com.code7.kidsstories.content.Story
+import com.code7.kidsstories.narration.Narrator
+import com.code7.kidsstories.narration.TimerNarrator
 import com.code7.kidsstories.nav.BackButton
-import com.code7.kidsstories.nav.PlatformBackHandler
 import com.code7.kidsstories.nav.VoicesPage
 import com.code7.kidsstories.settings.Ink
 import com.code7.kidsstories.settings.Orange
 import com.code7.kidsstories.settings.formatBytes
 import com.code7.kidsstories.sound.Sounds
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 
 internal object Limits {
     /** The longest a name may be (V5). */
     const val NAME_MS = 5_000
+    const val PAGE_MS = 60_000
+    const val SOUND_MS = 10_000
+
+    /** The narrator's speed for a bedtime story, as in the player. */
+    const val BEDTIME_RATE = 0.82f
+
+    /** Between a story's title and the page number in a recorded page's label. */
+    const val PAGE_MARK = ", page "
 }
 
 internal val Paper = Color(0xFFFFF6E6)
@@ -82,7 +85,7 @@ internal val Soft = Color(0xFF6B5B5B)
 fun VoicesScreen(
     keepsakes: Keepsakes,
     page: VoicesPage,
-    onPage: (VoicesPage) -> Unit,
+    onPage: (VoicesPage, String?) -> Unit,
     onBack: () -> Unit,
     onClose: () -> Unit,
     onHome: () -> Unit,
@@ -90,6 +93,10 @@ fun VoicesScreen(
     mic: MicAccess = rememberMicAccess(),
     friends: Map<String, KitFriend> = emptyMap(),
     camera: DrawingCamera = rememberDrawingCamera(),
+    item: String? = null,
+    stories: List<Story> = emptyList(),
+    narrator: Narrator = remember { TimerNarrator() },
+    childName: String? = null,
 ) {
     var consented by remember { mutableStateOf(keepsakes.store.consented()) }
     DisposableEffect(Unit) { onDispose { keepsakes.stopPlaying() } }
@@ -98,7 +105,14 @@ fun VoicesScreen(
     Box(Modifier.fillMaxSize().background(Paper).windowInsetsPadding(WindowInsets.safeDrawing)) {
         when {
             page == VoicesPage.STORED -> {
-                StoredPage(keepsakes, sounds, onBack, onTurnedOff = onClose)
+                StoredPage(
+                    keepsakes,
+                    stories,
+                    sounds,
+                    onBack,
+                    onTurnedOff = onClose,
+                    onRecord = { onPage(VoicesPage.DRAWING_SOUND, it) },
+                )
             }
 
             !consented -> {
@@ -107,7 +121,7 @@ fun VoicesScreen(
                     sounds = sounds,
                     onNo = onClose,
                     onYes = { consented = keepsakes.store.agree(keepsakes.clock.epochDay()) },
-                    onStored = { onPage(VoicesPage.STORED) },
+                    onStored = { onPage(VoicesPage.STORED, null) },
                 )
             }
 
@@ -116,7 +130,31 @@ fun VoicesScreen(
             }
 
             page == VoicesPage.DRAWING -> {
-                DrawingPage(keepsakes, camera, friends, sounds, onBack, onHome)
+                DrawingPage(keepsakes, camera, friends, sounds, onBack, onHome) {
+                    onPage(VoicesPage.DRAWING_SOUND, it)
+                }
+            }
+
+            page == VoicesPage.DRAWING_SOUND && keepsakes.drawingFriends().any { it.file == item } -> {
+                val drawing = remember(item) { keepsakes.drawingFriends().first { it.file == item } }
+                DrawingSoundPage(keepsakes, drawing, mic, sounds, onBack, onHome)
+            }
+
+            page == VoicesPage.STORIES -> {
+                StoriesPage(keepsakes, stories, sounds, onBack) { onPage(VoicesPage.PAGES, it) }
+            }
+
+            page == VoicesPage.PAGES && stories.any { it.id == item } -> {
+                val story = stories.first { it.id == item }
+                PagesPage(keepsakes, story, childName, narrator, mic, sounds, onBack, onHome)
+            }
+
+            page == VoicesPage.SOUNDS -> {
+                SoundsPage(keepsakes, friends, sounds, onBack) { onPage(VoicesPage.SOUND, it) }
+            }
+
+            page == VoicesPage.SOUND && item in friends -> {
+                SoundPage(keepsakes, item!!, friends.getValue(item), mic, sounds, onBack, onHome)
             }
 
             else -> {
@@ -233,8 +271,8 @@ private fun ConsentPage(
                 verticalArrangement = Arrangement.spacedBy(if (low) 4.dp else 10.dp),
             ) {
                 Words(
-                    "What it does. You can record your child’s name, and take a picture of a drawing. The drawing is " +
-                        "cut out and the photo is not kept.",
+                    "What it does. You can record your child’s name, story pages and animal sounds, and take a " +
+                        "picture of a drawing. The drawing is cut out and the photo is not kept.",
                     size,
                 )
                 Words(
@@ -259,14 +297,17 @@ private fun HubPage(
     keepsakes: Keepsakes,
     sounds: Sounds,
     onBack: () -> Unit,
-    onPage: (VoicesPage) -> Unit,
+    onPage: (VoicesPage, String?) -> Unit,
 ) {
     val total = remember { keepsakes.store.items().sumOf { it.item.bytes } }
     Page("Voices and drawings", sounds, onBack) {
-        Press("Say the name", "hub-name", Modifier.fillMaxWidth()) { onPage(VoicesPage.NAME) }
-        Press("Take a picture of a drawing", "hub-drawing", Modifier.fillMaxWidth()) { onPage(VoicesPage.DRAWING) }
+        val wide = Modifier.fillMaxWidth()
+        Press("Say the name", "hub-name", wide) { onPage(VoicesPage.NAME, null) }
+        Press("Read a story in your voice", "hub-stories", wide) { onPage(VoicesPage.STORIES, null) }
+        Press("Your own animal sounds", "hub-sounds", wide) { onPage(VoicesPage.SOUNDS, null) }
+        Press("Take a picture of a drawing", "hub-drawing", wide) { onPage(VoicesPage.DRAWING, null) }
         Press("What is stored · ${formatBytes(total)}", "hub-stored", Modifier.fillMaxWidth()) {
-            onPage(VoicesPage.STORED)
+            onPage(VoicesPage.STORED, null)
         }
     }
 }
@@ -275,7 +316,7 @@ private fun clock(ms: Int): String = "${ms / 60_000}:${(ms / 1000 % 60).toString
 
 /** The large red sign shown the whole time the microphone is open (V1). */
 @Composable
-private fun RecordingBar(recorder: TakeRecorder) {
+internal fun RecordingBar(recorder: TakeRecorder) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -300,7 +341,6 @@ private fun RecordingBar(recorder: TakeRecorder) {
     }
 }
 
-@Suppress("LongMethod")
 @Composable
 private fun NamePage(
     keepsakes: Keepsakes,
@@ -309,94 +349,30 @@ private fun NamePage(
     onBack: () -> Unit,
     onHome: () -> Unit,
 ) {
-    val recorder = remember { TakeRecorder(keepsakes, Limits.NAME_MS) }
-    val scope = rememberCoroutineScope()
-    val stop: () -> Unit = { scope.launch { recorder.stop() } }
-    var off by remember { mutableStateOf(false) }
-    var saveFailed by remember { mutableStateOf(false) }
-    DisposableEffect(Unit) { onDispose { recorder.discard() } }
-    // Also for a call or a system panel over the app: an open microphone never stays behind it (V4).
-    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
-        if (recorder.state == TakeState.RECORDING) {
-            recorder.discard()
-            onHome()
-        }
-    }
-    val recording = recorder.state == TakeState.RECORDING
-    // Back while the microphone is open drops the take and closes the grown-up area (V4).
-    if (recording) {
-        PlatformBackHandler {
-            recorder.discard()
-            onHome()
-        }
-    }
-    LaunchedEffect(recording) {
-        while (recording) {
-            delay(50)
-            if (recorder.poll()) stop()
-        }
-    }
-
-    fun record() {
-        saveFailed = false
-        when {
-            mic.granted() -> {
-                recorder.start()
-            }
-
-            keepsakes.store.consent().micRefused -> {
-                off = true
-            }
-
-            else -> {
-                mic.request { yes ->
-                    if (!yes) {
-                        keepsakes.store.micRefused(true)
-                        off = true
-                    }
-                }
-            }
-        }
-    }
-
-    if (off) {
-        MicOffPage(sounds, onBack) {
-            off = false
-            mic.openSettings()
-        }
-        return
-    }
-    Column(Modifier.fillMaxSize()) {
-        NameHeader(recorder, sounds, onBack)
-        Row(
-            Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Image(painterResource(Art.friend("bo", Pose.HAPPY)), null, Modifier.weight(0.8f).fillMaxHeight(0.8f))
-            Column(
-                Modifier.weight(1f).verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                NameControls(
-                    recorder,
-                    saveFailed,
-                    onRecord = ::record,
-                    onStop = stop,
-                    onSave = {
-                        if (recorder.save(KeepsakeKind.NAME, KeepsakeStore.NAME_FILE, "The name")) {
-                            onBack()
-                        } else {
-                            saveFailed = true
-                        }
-                    },
-                )
-            }
+    TakeStudio(
+        keepsakes,
+        mic,
+        sounds,
+        Limits.NAME_MS,
+        takeKey = Unit,
+        title = { if (it == TakeState.REVIEW) "Listen first" else "Say the name" },
+        onBack = onBack,
+        onHome = onHome,
+    ) { take ->
+        FriendBeside("bo") {
+            TakeControls(
+                take,
+                speakNow = "Say the name now.",
+                ask = "Say your child’s name the way you say it at home. Up to 5 seconds.",
+                saved = "Plays when the home screen opens and after a story.",
+                onSave = { take.save(KeepsakeKind.NAME, KeepsakeStore.NAME_FILE, "The name", onBack) },
+            )
         }
     }
 }
 
 @Composable
-private fun MicOffPage(
+internal fun MicOffPage(
     sounds: Sounds,
     onBack: () -> Unit,
     onSettings: () -> Unit,
@@ -405,66 +381,6 @@ private fun MicOffPage(
         Words("To record, allow the microphone for Giggle Hollow in your device’s Settings. Stories work as before.")
         Press("Open Settings", "open-settings", Modifier.fillMaxWidth(), Green, onClick = onSettings)
         Press("Not now", "mic-not-now", Modifier.fillMaxWidth(), onClick = onBack)
-    }
-}
-
-/** The title and back arrow, replaced by the red sign while the microphone is open. */
-@Composable
-private fun NameHeader(
-    recorder: TakeRecorder,
-    sounds: Sounds,
-    onBack: () -> Unit,
-) {
-    if (recorder.state == TakeState.RECORDING) {
-        RecordingBar(recorder)
-        return
-    }
-    Row(
-        Modifier.fillMaxWidth().height(80.dp).padding(horizontal = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        BackButton(sounds, onBack)
-        val title = if (recorder.state == TakeState.REVIEW) "Listen first" else "Say the name"
-        Words(title, 36, Orange, bold = true, modifier = Modifier.padding(start = 12.dp))
-    }
-}
-
-@Composable
-private fun NameControls(
-    recorder: TakeRecorder,
-    saveFailed: Boolean,
-    onRecord: () -> Unit,
-    onStop: () -> Unit,
-    onSave: () -> Unit,
-) {
-    val wide = Modifier.fillMaxWidth()
-    when (recorder.state) {
-        TakeState.RECORDING -> {
-            Words("Say the name now.", 30)
-            Press("■ Stop", "stop", wide, Red, onClick = onStop)
-        }
-
-        TakeState.WORKING -> {
-            Words("One moment…", 30)
-        }
-
-        TakeState.REVIEW -> {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Press("▶ Play", "listen", Modifier.weight(1f)) { recorder.listen() }
-                Press("Record again", "again", Modifier.weight(1f), onClick = onRecord)
-            }
-            Press("Save", "save", wide, Green, onClick = onSave)
-            if (saveFailed) Words("Could not save it. Is the device full?", 20, Red)
-            Words("Plays when the home screen opens and after a story.", 18, Soft)
-        }
-
-        else -> {
-            if (recorder.state == TakeState.NOTHING_HEARD) Words("We did not hear anything. Try again.", 24, Red)
-            if (recorder.state == TakeState.FAILED) Words("The recording did not work. Try again.", 24, Red)
-            Words("Say your child’s name the way you say it at home. Up to 5 seconds.", 20)
-            Words("The microphone is off until you press Record.", 18, Soft)
-            Press("● Record", "record", wide, Red, onClick = onRecord)
-        }
     }
 }
 
@@ -497,6 +413,12 @@ private sealed interface Ask {
         val item: Keepsake,
     ) : Ask
 
+    data class WholeStory(
+        val folder: String,
+        val title: String,
+        val pages: Int,
+    ) : Ask
+
     data object All : Ask
 
     data object Off : Ask
@@ -523,20 +445,65 @@ private fun StoredRow(
     }
 }
 
-@Suppress("CyclomaticComplexMethod")
+/** The title of a story that is no longer installed, from the label its pages were saved with. */
+private fun storyTitle(page: Keepsake): String =
+    if (Limits.PAGE_MARK in page.label) page.label.substringBeforeLast(Limits.PAGE_MARK) else "A story"
+
+@Composable
+private fun StoryRow(
+    folder: String,
+    title: String,
+    recorded: List<StoredKeepsake>,
+    story: Story?,
+    opened: Boolean,
+    onOpen: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    Row(
+        Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(28.dp)).padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Column(Modifier.weight(1f).padding(start = 8.dp)) {
+            Words(title, 28, bold = true)
+            val count =
+                story?.let { "${recorded.size} of ${it.pages.size} pages" }
+                    ?: if (recorded.size == 1) "1 page" else "${recorded.size} pages"
+            Words("$count · ${formatBytes(recorded.sumOf { it.item.bytes })}", 20, Soft)
+            if (recorded.any { it.broken }) Words("A file is missing or damaged", 20, Red)
+        }
+        Press(if (opened) "Close" else "Open ›", "open-$folder", color = Green, onClick = onOpen)
+        Press("Delete", "delete-$folder", color = Red, onClick = onDelete)
+    }
+}
+
+@Suppress("CyclomaticComplexMethod", "LongMethod")
 @Composable
 private fun StoredPage(
     keepsakes: Keepsakes,
+    stories: List<Story>,
     sounds: Sounds,
     onBack: () -> Unit,
     onTurnedOff: () -> Unit,
+    onRecord: (String) -> Unit,
 ) {
     var revision by remember { mutableIntStateOf(0) }
     val items = remember(revision) { keepsakes.store.items() }
     var ask by remember { mutableStateOf<Ask?>(null) }
     var failed by remember { mutableStateOf(false) }
     var viewed by remember { mutableStateOf<Keepsake?>(null) }
-    viewed?.let { return DrawingView(keepsakes.store, it, sounds) { viewed = null } }
+    viewed?.let { drawing ->
+        // No recording without consent: the list is also reached without it.
+        val record = if (keepsakes.store.consented()) ({ onRecord(drawing.file) }) else null
+        return DrawingView(keepsakes.store, drawing, sounds, { viewed = null }, record)
+    }
+    var open by remember { mutableStateOf<String?>(null) }
+    val row: @Composable (StoredKeepsake) -> Unit = { stored ->
+        StoredRow(stored, onOpen = {
+            val item = stored.item
+            if (item.kind == KeepsakeKind.DRAWING) viewed = item else keepsakes.play(item.file)
+        }, onDelete = { ask = Ask.One(stored.item) })
+    }
     Page("What is stored", sounds, onBack) {
         if (items.isEmpty()) {
             Words("Nothing yet. What you record or draw shows up here.")
@@ -544,16 +511,26 @@ private fun StoredPage(
             Words("${formatBytes(items.sumOf { it.item.bytes })} in all", 22, Soft)
         }
         if (failed) Words("Could not delete it. Try again.", 22, Red)
-        items.forEach { stored ->
-            StoredRow(
-                stored,
-                onOpen = {
-                    val item = stored.item
-                    if (item.kind == KeepsakeKind.DRAWING) viewed = item else keepsakes.play(item.file)
-                },
-                onDelete = { ask = Ask.One(stored.item) },
+        val (pages, others) = items.partition { it.item.kind == KeepsakeKind.PAGE }
+        others.filter { it.item.kind == KeepsakeKind.NAME }.forEach { row(it) }
+        pages.groupBy { it.item.file.substringBeforeLast('/') }.forEach { (folder, recorded) ->
+            val story = stories.firstOrNull { KeepsakeStore.storyFolder(it.id) == folder }
+            val title = story?.title ?: storyTitle(recorded.first().item)
+            StoryRow(
+                folder,
+                title,
+                recorded,
+                story,
+                opened = open == folder,
+                onOpen = { open = if (open == folder) null else folder },
+                onDelete = { ask = Ask.WholeStory(folder, title, recorded.size) },
             )
+            if (open == folder) {
+                val order = story?.pages?.map { KeepsakeStore.pageFile(story.id, it.id) }.orEmpty()
+                recorded.sortedBy { order.indexOf(it.item.file) }.forEach { row(it) }
+            }
         }
+        others.filter { it.item.kind != KeepsakeKind.NAME }.forEach { row(it) }
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             if (items.isNotEmpty()) Press("Delete everything", "delete-all", Modifier.weight(1f)) { ask = Ask.All }
             if (items.isNotEmpty() || keepsakes.store.consented()) {
@@ -564,9 +541,12 @@ private fun StoredPage(
     val asked = ask ?: return
     Confirm(asked, items.size, onKeep = { ask = null }) {
         keepsakes.stopPlaying()
+        // No decoded copy of a deleted drawing stays behind (D4).
+        keepsakes.pictures.clear()
         val ok =
             when (asked) {
                 is Ask.One -> keepsakes.store.delete(asked.item.file)
+                is Ask.WholeStory -> keepsakes.store.deleteFolder(asked.folder)
                 Ask.All -> keepsakes.store.deleteAll()
                 Ask.Off -> keepsakes.store.turnOff()
             }
@@ -588,7 +568,14 @@ private fun Confirm(
     val (title, text, yes) =
         when (ask) {
             is Ask.One -> {
-                Triple("Delete “${ask.item.label}”?", "It is removed from this device. $gone", "Delete")
+                val what =
+                    if (ask.item.kind == KeepsakeKind.DRAWING) "It and any sound recorded for it are" else "It is"
+                Triple("Delete “${ask.item.label}”?", "$what removed from this device. $gone", "Delete")
+            }
+
+            is Ask.WholeStory -> {
+                val what = if (ask.pages == 1) "1 page is" else "${ask.pages} pages are"
+                Triple("Delete “${ask.title}”?", "$what removed from this device. $gone", "Delete")
             }
 
             Ask.All -> {

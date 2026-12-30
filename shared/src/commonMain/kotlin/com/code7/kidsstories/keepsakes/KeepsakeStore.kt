@@ -71,7 +71,13 @@ class KeepsakeStore(
     }
 
     /** The playable file of [file], or null when there is none or it is broken. */
-    fun playable(file: String): Path? = items().firstOrNull { it.item.file == file && !it.broken }?.let { root / file }
+    fun playable(file: String): Path? {
+        val path = root / file
+        val size = sizeOf(path) ?: return null
+        // A file without an index line is judged by itself. Only this one file is read: it runs on every tap.
+        val saved = readIndex().firstOrNull { it.file == file }?.bytes ?: size
+        return path.takeIf { size > 0 && size == saved }
+    }
 
     /** Stores a copy of [source] as [item], replacing what was there. False when the device could not write it. */
     fun save(
@@ -110,9 +116,18 @@ class KeepsakeStore(
 
     fun delete(file: String): Boolean =
         attempt {
-            fs.delete(root / file, mustExist = false)
+            // A drawing takes its own sound with it (D4).
+            val gone = listOfNotNull(file, if (file.startsWith(DRAWINGS)) soundFileOfDrawing(file) else null)
+            gone.forEach { fs.delete(root / it, mustExist = false) }
             fs.delete(root / PART, mustExist = false)
-            writeIndex(readIndex().filterNot { it.file == file })
+            writeIndex(readIndex().filterNot { it.file in gone })
+        }
+
+    /** Removes every item in the folder [folder], such as all pages of one story. */
+    fun deleteFolder(folder: String): Boolean =
+        attempt {
+            fs.deleteRecursively(root / folder, mustExist = false)
+            writeIndex(readIndex().filterNot { it.file.startsWith("$folder/") })
         }
 
     /** Removes every item; consent stays (D3). */
@@ -194,9 +209,10 @@ class KeepsakeStore(
 
     companion object {
         /** Raise it when the consent text changes (a new kind of data or a new use): the page is then shown again. */
-        const val CONSENT_VERSION = 2
+        const val CONSENT_VERSION = 3
 
         const val NAME_FILE = "name.m4a"
+        private const val DRAWINGS = "drawings/"
         private const val INDEX = "index.json"
         private const val CONSENT = "consent.json"
         private const val PART = "saving.part"
@@ -204,7 +220,23 @@ class KeepsakeStore(
         fun at(path: String) = KeepsakeStore(path.toPath())
 
         /** The file of the drawing [id], a random one: no file name says what is in it (F5). */
-        fun drawingFile(id: String) = "drawings/$id.png"
+        fun drawingFile(id: String) = "$DRAWINGS$id.png"
+
+        /** The own sound of the drawing stored as [drawing]: `sounds/<drawing id>.m4a` (F5). */
+        fun soundFileOfDrawing(drawing: String) = soundFile(drawing.removePrefix(DRAWINGS).removeSuffix(".png"))
+
+        /** The folder of the recorded pages of [storyId] (F5). A page is known by its id, not by its place. */
+        fun storyFolder(storyId: String) = "voices/${safe(storyId)}"
+
+        fun pageFile(
+            storyId: String,
+            pageId: String,
+        ) = "${storyFolder(storyId)}/${safe(pageId)}.m4a"
+
+        fun soundFile(friendId: String) = "sounds/${safe(friendId)}.m4a"
+
+        // Ids come from story files, also downloaded ones: one must never lead out of the keepsakes folder.
+        private fun safe(id: String) = id.replace(Regex("[^A-Za-z0-9_-]"), "_")
 
         private fun kindOf(file: String): KeepsakeKind =
             when {

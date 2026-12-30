@@ -8,7 +8,27 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 
 /** The screens inside "Voices and drawings". */
-enum class VoicesPage { HUB, NAME, DRAWING, STORED }
+enum class VoicesPage {
+    HUB,
+    NAME,
+    DRAWING,
+
+    /** Recording one drawing's own sound; the item is its file. */
+    DRAWING_SOUND,
+
+    /** Choosing the story to read. */
+    STORIES,
+
+    /** Recording one story's pages; the item is its id. */
+    PAGES,
+
+    /** The friends and their sounds. */
+    SOUNDS,
+
+    /** Recording one friend's sound; the item is its id. */
+    SOUND,
+    STORED,
+}
 
 /** Where the app is. Each is one full screen. */
 sealed interface Destination {
@@ -34,6 +54,8 @@ sealed interface Destination {
     /** "Voices and drawings" (task 1977), reached from the settings. */
     data class Voices(
         val page: VoicesPage = VoicesPage.HUB,
+        /** The story or friend [page] is about. */
+        val item: String? = null,
     ) : Destination
 
     /** One licence text, by the file's name in `files/licenses/` without ".txt". */
@@ -87,8 +109,11 @@ class AppNav(
         current = Destination.Licence(file)
     }
 
-    fun openVoices(page: VoicesPage = VoicesPage.HUB) {
-        current = Destination.Voices(page)
+    fun openVoices(
+        page: VoicesPage = VoicesPage.HUB,
+        item: String? = null,
+    ) {
+        current = Destination.Voices(page, item)
     }
 
     fun home() {
@@ -125,7 +150,7 @@ class AppNav(
                 Destination.FriendsBook -> "friends"
                 Destination.Settings -> "settings"
                 Destination.About -> "about"
-                is Destination.Voices -> "voices$SEP${d.page.name}"
+                is Destination.Voices -> "voices$SEP${d.page.name}$SEP${d.item.orEmpty()}"
                 is Destination.Licence -> "licence$SEP${d.file}"
             }
 
@@ -154,7 +179,7 @@ class AppNav(
                 }
 
                 "voices" -> {
-                    decodeVoices(parts.getOrNull(1))
+                    decodeVoices(parts.getOrNull(1), parts.getOrNull(2))
                 }
 
                 "licence" -> {
@@ -174,7 +199,19 @@ class AppNav(
 fun rememberAppNav(): AppNav = rememberSaveable(saver = AppNav.Saver) { AppNav() }
 
 private fun voicesParent(page: VoicesPage): Destination =
-    if (page == VoicesPage.HUB) Destination.Settings else Destination.Voices()
+    when (page) {
+        VoicesPage.HUB -> Destination.Settings
+        VoicesPage.DRAWING_SOUND -> Destination.Voices(VoicesPage.STORED)
+        VoicesPage.PAGES -> Destination.Voices(VoicesPage.STORIES)
+        VoicesPage.SOUND -> Destination.Voices(VoicesPage.SOUNDS)
+        else -> Destination.Voices()
+    }
 
-private fun decodeVoices(page: String?): Destination =
-    Destination.Voices(VoicesPage.entries.firstOrNull { it.name == page } ?: VoicesPage.HUB)
+private fun decodeVoices(
+    page: String?,
+    item: String?,
+): Destination =
+    Destination.Voices(
+        VoicesPage.entries.firstOrNull { it.name == page } ?: VoicesPage.HUB,
+        item?.takeIf { it.isNotEmpty() },
+    )

@@ -113,6 +113,8 @@ fun SceneView(
     celestialBliss: Boolean = false,
     glowProps: Set<TargetRef.Prop> = emptySet(),
     given: GivenState = GivenState.None,
+    /** Something of the app's own in the background: gets the places taken and one stage unit. Takes no touches. */
+    visitor: (@Composable (List<Float>, Dp) -> Unit)? = null,
 ) {
     val layout = remember(scene, revealed, given) { layoutScene(scene, revealed, given) }
     val geo = requireNotNull(ArtGeometry.SETTINGS[scene.setting]) { "Unknown setting: ${scene.setting}" }
@@ -144,6 +146,8 @@ fun SceneView(
             SkyLayer(scene, geo, ctx, celestialBliss)
             BackdropLayer(scene, SettingLayer.FAR, SceneConstants.POP_DELAY_FAR, ctx)
             BackdropLayer(scene, SettingLayer.MID, SceneConstants.POP_DELAY_MID, ctx)
+            // Away from the friends, and from the sun or moon, which can be tapped too.
+            visitor?.invoke(layout.friends.map { it.x } + listOfNotNull(geo.celestial[scene.time]?.x), unit)
             SceneLayer {
                 // player.js: a hiding friend is put in the prop layer just before its prop, so the prop hides it.
                 layout.props.filterNot { it.inEmit }.forEachIndexed { i, p ->

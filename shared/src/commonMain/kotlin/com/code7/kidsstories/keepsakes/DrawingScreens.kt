@@ -69,6 +69,7 @@ internal fun DrawingPage(
     sounds: Sounds,
     onBack: () -> Unit,
     onHome: () -> Unit,
+    onRecord: (String) -> Unit = {},
 ) {
     val studio = remember { DrawingStudio(keepsakes) }
     val scope = rememberCoroutineScope()
@@ -132,7 +133,7 @@ internal fun DrawingPage(
             }
 
             studio.stage == DrawingStage.NAME -> {
-                NameDrawingPage(studio, friends, sounds, low, close, onSaved = onBack)
+                NameDrawingPage(studio, friends, sounds, low, close, onSaved = onBack, onRecord = onRecord)
             }
 
             studio.cutOut != null -> {
